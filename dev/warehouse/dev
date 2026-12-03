@@ -30,6 +30,9 @@ def prepare():
     (ROOT / ".local").chmod(0o700)
     LOCAL.chmod(0o700)
     environment = os.environ.copy()
+    # Odoo reloads with argv[0]="python"; keep its interpreter lookup in this venv.
+    environment["VIRTUAL_ENV"] = str(VENV)
+    environment["PATH"] = str(VENV / "bin") + os.pathsep + environment.get("PATH", "")
     values = {}
     for name in ("db_password", "master_password", "admin_password"):
         path = LOCAL / name
@@ -115,10 +118,10 @@ def warehouse_addons():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("command", choices=("setup", "up", "install", "test", "logs", "down"))
-    parser.add_argument("addons", nargs="*", help="Optional warehouse addon names for install")
+    parser.add_argument("addons", nargs="*", help="Optional warehouse addon names for install or test")
     arguments = parser.parse_args()
-    if arguments.addons and arguments.command != "install":
-        parser.error("Addon names are supported only with install")
+    if arguments.addons and arguments.command not in ("install", "test"):
+        parser.error("Addon names are supported only with install or test")
     environment = prepare()
 
     def compose(*args, **kwargs):
@@ -190,17 +193,23 @@ def main():
             pending.unlink()
         start_server(environment)
     else:
+        available = warehouse_addons()
+        selected = arguments.addons or available
+        unknown = set(selected) - set(available)
+        if unknown or not selected:
+            parser.error("Check warehouse submodule and requested addon names: " + ", ".join(sorted(unknown)))
         database = "warehouse_test_" + uuid.uuid4().hex[:12]
         # Odoo's test runner starts HTTP even with --no-http; avoid the dev port.
         with socket.socket() as listener:
             listener.bind(("127.0.0.1", 0))
             test_port = listener.getsockname()[1]
-        print(f"Testing stock_inventory in isolated database {database}.", flush=True)
+        print(f"Testing {len(selected)} warehouse addons in isolated database {database}.", flush=True)
         try:
             with tempfile.TemporaryDirectory(prefix="warehouse-test-") as data:
                 odoo(
-                    "-d", database, "-i", "stock_inventory", "--test-enable", "--test-tags=/stock_inventory",
-                    "--stop-after-init", "--no-http", "--without-demo", "--data-dir=" + data,
+                    "-d", database, "-i", ",".join(selected), "--test-enable",
+                    "--test-tags=" + ",".join("/" + addon for addon in selected),
+                    "--stop-after-init", "--no-http", "--with-demo", "--data-dir=" + data,
                     "--http-interface=127.0.0.1", "--http-port=" + str(test_port),
                 )
         finally:

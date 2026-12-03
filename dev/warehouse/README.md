@@ -32,15 +32,22 @@ git submodule update --init --recursive
 
 ```sh
 ./dev/warehouse/dev up       # تشغيل الخدمات بعد التثبيت
-./dev/warehouse/dev test     # اختبارات stock_inventory في قاعدة مؤقتة مستقلة
+./dev/warehouse/dev test     # اختبارات جميع إضافات المخازن في قاعدة مؤقتة مستقلة
+./dev/warehouse/dev test stock_inventory  # اختبار إضافة محددة
 ./dev/warehouse/dev logs     # متابعة السجل؛ Ctrl+C للخروج
 ./dev/warehouse/dev down     # إيقاف الخدمات مع الاحتفاظ بالبيانات
 ```
 
-يحذف أمر الاختبار قاعدته المؤقتة بعد انتهائه. تبقى قاعدة التطوير في Docker volume،
+يشغّل الاختبار بيانات العرض المطلوبة للاختبارات، ويستخدم منفذًا مؤقتًا مستقلًا،
+ثم يحذف قاعدته بعد انتهائه. تبقى قاعدة التطوير في Docker volume،
 وملفات Odoo في `.local/warehouse/data`. عند تعديل الحقول أو XML، أعد `install` للوحدات
 المعدلة لتحديثها. ابحث في Apps بعد إزالة فلتر Apps إن لم تظهر الإضافات.
 
 يشمل `addons_path` مجلدَي Odoo الأساسيين، ومستودعات `stock-logistics-warehouse` و
 `product-attribute` و`server-ux` و`web` تحت `custom_addons`. لا تحتاج حزمة البداية إلى
 Enterprise. هذه بيئة تطوير وليست إعداد نشر إنتاجي.
+
+للتحقق من واجهة مصفوفة التخزين الآلي، سجّل الدخول وافتح
+`/web/tests?tag=stock_vlm_mgmt_compatibility&preset=desktop`.
+شمل تحقق التوافق بتاريخ 2026-12-03 اختبارات Python الـ149 للحزمة كاملة، واختبارات
+Hoot الأربعة، وتحديد مهمة من القائمة وفتح معالجها في Chromium.
