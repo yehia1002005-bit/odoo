@@ -17,11 +17,22 @@ git submodule update --init --recursive
 
 يجهز `setup` بيئة `.local/warehouse/venv` دون تعديل متطلبات Odoo الأصلية:
 يستخدم `psycopg2-binary` للتطوير، ويستثني `python-ldap` الذي تحتاجه مصادقة LDAP
-الاختيارية فقط. يثبت `install` إضافات المخازن الـ26 واعتمادياتها. للبدء بوحدات محددة:
+الاختيارية فقط. يثبت `install` إضافات المخازن الـ27 واعتمادياتها. للبدء بوحدات محددة:
 
 ```sh
 ./dev/warehouse/dev install stock_inventory stock_inventory_discrepancy stock_inventory_justification
 ```
+
+لإظهار تطبيق مستقل في قائمة التطبيقات الرئيسية، ثبّت `warehouse_operations_suite`:
+
+```sh
+./dev/warehouse/dev install warehouse_operations_suite
+```
+
+يظهر باسم **Warehouse Operations / إدارة المخازن** ويثبت الأدوات واعتمادياتها.
+يوفر فرع Odoo.sh `19` أيضًا ملف بيانات صغيرًا في
+`deploy/warehouse_operations_suite-import.zip` لتفعيله من واجهة استيراد الوحدات
+بعد نشر كود الاعتماديات وبناء المشروع عبر Git.
 
 قاعدة التطوير `warehouse_dev`؛ Odoo على المنفذ `8069` وPostgreSQL على
 `127.0.0.1:54329`. اسم الدخول `admin`، وكلمة المرور المولّدة في
