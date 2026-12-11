@@ -341,5 +341,17 @@
   "Open corrective or overlapping planned maintenance prevents operation.": "تمنع الصيانة التصحيحية المفتوحة أو الصيانة المخططة المتداخلة تشغيل المعدة.",
   "External services require a customer. Internal work is not external revenue.": "يلزم تحديد عميل للخدمات الخارجية؛ ولا يعد التشغيل الداخلي إيراداً خارجياً.",
   "Approve capacity for every selected equipment/day before interpreting utilization or availability. Missing capacity is not treated as zero.": "اعتمد خطة الطاقة لكل معدة ولكل يوم خلال الفترة قبل تفسير الاستغلال أو الجاهزية. لا تُعامل البيانات الناقصة على أنها صفر.",
-  "Result includes only approved allocations from posted expenses. Reconcile complete cost allocation before treating this as operating profit. Internal operations are excluded from external service revenue.": "تشمل النتيجة تخصيصات المصروفات المُرحّلة والمعتمدة فقط. تحقق من اكتمال تخصيص التكاليف قبل اعتبارها ربحاً تشغيلياً. لا يحتسب التشغيل الداخلي ضمن إيرادات الخدمات الخارجية."
+  "Result includes only approved allocations from posted expenses. Reconcile complete cost allocation before treating this as operating profit. Internal operations are excluded from external service revenue.": "تشمل النتيجة تخصيصات المصروفات المُرحّلة والمعتمدة فقط. تحقق من اكتمال تخصيص التكاليف قبل اعتبارها ربحاً تشغيلياً. لا يحتسب التشغيل الداخلي ضمن إيرادات الخدمات الخارجية.",
+  "<span class=\"o_equipment_kpi_label\">Equipment Count</span>": "<span class=\"o_equipment_kpi_label\">عدد المعدات</span>",
+  "<span class=\"o_equipment_kpi_label\">Available Count</span>": "<span class=\"o_equipment_kpi_label\">المعدات المتاحة</span>",
+  "<span class=\"o_equipment_kpi_label\">Operating Count</span>": "<span class=\"o_equipment_kpi_label\">المعدات قيد التشغيل</span>",
+  "<span class=\"o_equipment_kpi_label\">Maintenance Count</span>": "<span class=\"o_equipment_kpi_label\">المعدات تحت الصيانة والفحص</span>",
+  "<span class=\"o_equipment_kpi_label\">Broken Count</span>": "<span class=\"o_equipment_kpi_label\">المعدات المعطلة</span>",
+  "<span class=\"o_equipment_kpi_label\">Rented Count</span>": "<span class=\"o_equipment_kpi_label\">المعدات المستأجرة</span>",
+  "<span class=\"o_equipment_kpi_label\">Operating Hours</span>": "<span class=\"o_equipment_kpi_label\">ساعات التشغيل</span>",
+  "<span class=\"o_equipment_kpi_label\">Productive Hours</span>": "<span class=\"o_equipment_kpi_label\">ساعات التشغيل المنتجة</span>",
+  "<span class=\"o_equipment_kpi_label\">Waiting Hours</span>": "<span class=\"o_equipment_kpi_label\">ساعات الانتظار</span>",
+  "<span class=\"o_equipment_kpi_label\">Downtime Hours</span>": "<span class=\"o_equipment_kpi_label\">ساعات التوقف</span>",
+  "Technical Properties": "الخصائص الفنية",
+  "Only equipment commercial officers can allocate approved log billing.": "يسمح لمسؤولي خدمات المعدات فقط بتخصيص السجل التشغيلي للفوترة."
 }

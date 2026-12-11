@@ -1,7 +1,6 @@
 """Build and read back a custom-addon-only development release ZIP."""
 import hashlib
 import json
-import subprocess
 import zipfile
 from pathlib import Path
 
