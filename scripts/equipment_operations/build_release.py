@@ -1,0 +1,56 @@
+"""Build and read back a custom-addon-only development release ZIP."""
+
+import hashlib
+import json
+import zipfile
+from pathlib import Path
+
+root = Path(__file__).resolve().parents[2]
+output = Path("/workspace/releases")
+output.mkdir(exist_ok=True)
+archive = output / "equipment-operations-19.0.1.0.0-dev.zip"
+files = {}
+for pattern in (
+    "addons/equipment_operations_*/**/*",
+    "docs/equipment_operations/**/*",
+    "scripts/equipment_operations/*",
+):
+    for file in root.glob(pattern):
+        if file.is_file() and "__pycache__" not in file.parts and file.suffix != ".pyc":
+            files[str(file.relative_to(root))] = file.read_bytes()
+files["README.md"] = (root / "EQUIPMENT_OPERATIONS_README.md").read_bytes()
+files["LICENSE"] = (root / "LICENSE").read_bytes()
+files["COPYRIGHT"] = (
+    b"Equipment Operations Project, 2026. Custom addons LGPL-3. Native Arabic terminology retains Odoo source copyright; see dependencies/license documentation.\n"
+)
+files[".github/workflows/equipment-operations.yml"] = (
+    root / ".github/workflows/equipment-operations.yml"
+).read_bytes()
+manifest = {
+    name: hashlib.sha256(content).hexdigest() for name, content in sorted(files.items())
+}
+files["SOURCE_SHA256.json"] = (json.dumps(manifest, indent=2) + "\n").encode()
+with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as release:
+    for name, content in sorted(files.items()):
+        release.writestr(name, content)
+with zipfile.ZipFile(archive) as release:
+    assert release.testzip() is None
+    assert (
+        len([name for name in release.namelist() if name.endswith("/__manifest__.py")])
+        == 9
+    )
+    for name, digest in manifest.items():
+        assert hashlib.sha256(release.read(name)).hexdigest() == digest
+checksum = hashlib.sha256(archive.read_bytes()).hexdigest()
+(output / (archive.name + ".sha256")).write_text(checksum + "  " + archive.name + "\n")
+print(
+    json.dumps(
+        {
+            "archive": str(archive),
+            "files": len(files),
+            "bytes": archive.stat().st_size,
+            "sha256": checksum,
+            "integrity": "PASS",
+        }
+    )
+)

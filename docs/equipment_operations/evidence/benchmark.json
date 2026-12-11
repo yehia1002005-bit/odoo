@@ -1,0 +1,7 @@
+{
+  "synthetic_equipment": 5000,
+  "batch_create_seconds": 2.511,
+  "dashboard_read_seconds": 0.011,
+  "count_verified": 5001,
+  "scope": "single-session synthetic register baseline; no concurrent load SLA"
+}

@@ -35,6 +35,10 @@ with Registry(config["db_name"][0]).cursor() as cr:
                         "readonly": field.readonly,
                         "stored": field.store,
                         "groups": field.groups or None,
+                        "selection": field._description_selection(env)
+                        if field.type == "selection"
+                        else None,
+                        "help": field.help or None,
                     }
                     for key, field in sorted(model._fields.items())
                     if not key.startswith(("message_", "activity_"))
