@@ -215,3 +215,21 @@ records are explicitly DEMO-only workflow fixtures in isolated eq_visual_review.
   2026-12-11 20:48:49 UTC. Following counter/resource lock hardening: **3 focused
   meter/correction/maintenance tests passed**.
 - Evidence: evidence/completion-maintenance.log.gz and completion-meter-lock.log.gz.
+
+
+## Completion increment — EQ-SP07 rates, progressive shifts and rental settlement
+
+- Company/site/customer/category/date price rules apply snapshots of the price and
+  currency. Native currency conversion uses the approved log date. Contract period
+  units explicitly define operating hours per unit; calendar-month duration is not
+  assumed. Fractional or per-log rounded contract periods are configurable.
+- Approved later shifts can append to the same confirmed sale and generate only the
+  remaining native invoice quantities. Existing one-log/one-sale-line allocation
+  and fixed-work-order charge guards remain in place.
+- Independently approved rental-in agreements reject overlaps. Settlements clip
+  approved time segments to the exact contract boundary, apply included/overtime/
+  waiting/operator terms, and prepare one native RFQ idempotently.
+- **7 commercial tests passed**, 0 failures/errors, 2026-12-11 20:59:33 UTC.
+  Native vendor bill was posted for the 140 settlement; later service invoice was
+  posted for 100 after the original 200 invoice; no additional invoice remained.
+- Evidence: evidence/completion-commercial.log.gz.

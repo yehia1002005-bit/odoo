@@ -1,6 +1,7 @@
 from odoo import api, fields, models, _
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tools import float_compare
+from math import ceil
 
 
 BILLING_BASES = [
@@ -8,6 +9,12 @@ BILLING_BASES = [
     ("productive", "Productive Hours"),
     ("quantity", "Approved Output Quantity"),
     ("fixed", "Fixed Operation"),
+    ("trip", "Trips"),
+    ("shift", "Contract Shifts"),
+    ("day", "Contract Days"),
+    ("week", "Contract Weeks"),
+    ("month", "Contract Months"),
+    ("waiting", "Waiting Hours"),
 ]
 
 
@@ -31,9 +38,67 @@ class OperationLog(models.Model):
         readonly=True,
         groups="equipment_operations_commercial.group_commercial",
     )
+    rate_id = fields.Many2one(
+        "equipment.operation.rate",
+        check_company=True,
+        groups="equipment_operations_commercial.group_commercial",
+    )
+    billing_period_hours = fields.Float(
+        default=8, groups="equipment_operations_commercial.group_commercial"
+    )
+    billing_round_up = fields.Boolean(
+        groups="equipment_operations_commercial.group_commercial"
+    )
+    applied_rate_price = fields.Float(
+        digits="Product Price",
+        readonly=True,
+        copy=False,
+        groups="equipment_operations_commercial.group_commercial",
+    )
+    applied_rate_currency_id = fields.Many2one(
+        "res.currency",
+        readonly=True,
+        copy=False,
+        groups="equipment_operations_commercial.group_commercial",
+    )
+    rate_applied_at = fields.Datetime(
+        readonly=True,
+        copy=False,
+        groups="equipment_operations_commercial.group_commercial",
+    )
+    _billing_period = models.Constraint(
+        "CHECK(billing_period_hours > 0)", "Contract period hours must be positive."
+    )
+
+    @api.model
+    def _prepare_create_values(self, vals_list):
+        values = super()._prepare_create_values(vals_list)
+        if any(
+            set(vals)
+            & {"applied_rate_price", "applied_rate_currency_id", "rate_applied_at"}
+            for vals in values
+        ):
+            raise AccessError(
+                _("Applied rate snapshots are populated only by the rate action.")
+            )
+        return values
 
     def write(self, vals):
-        if set(vals) <= {"service_product_id", "billing_basis"}:
+        if set(vals) & {
+            "applied_rate_price",
+            "applied_rate_currency_id",
+            "rate_applied_at",
+        }:
+            raise AccessError(
+                _("Applied rate snapshots are populated only by the rate action.")
+            )
+        if set(vals) <= {
+            "service_product_id",
+            "billing_basis",
+            "rate_id",
+            "billing_period_hours",
+            "billing_round_up",
+        }:
             self._require_commercial()
             if any(log.sale_line_ids for log in self):
                 raise UserError(
@@ -67,7 +132,7 @@ class OperationLog(models.Model):
             self.uom_id
             if basis == "quantity"
             else self.env.ref("uom.product_uom_hour")
-            if basis in ("operating", "productive")
+            if basis in ("operating", "productive", "waiting")
             else product.uom_id
         )
         if product.uom_id != expected_uom:
@@ -79,7 +144,13 @@ class OperationLog(models.Model):
             "productive": self.productive_hours,
             "quantity": self.completed_quantity,
             "fixed": 1.0,
+            "trip": self.trips,
+            "waiting": self.waiting_hours,
         }.get(basis, 0)
+        if basis in ("shift", "day", "week", "month"):
+            qty = self.operating_hours / self.billing_period_hours
+            if self.billing_round_up:
+                qty = ceil(qty)
         if qty <= 0:
             raise ValidationError(_("Approved billable quantity must be positive."))
         return qty
@@ -87,6 +158,7 @@ class OperationLog(models.Model):
     def action_prepare_sale(self):
         self.ensure_one()
         self._require_commercial()
+        self.order_id._lock()
         self._lock()
         if self.sale_line_ids:
             sale = self.sale_line_ids.order_id
@@ -98,10 +170,24 @@ class OperationLog(models.Model):
                     )
                 )
             if not self.service_product_id:
+                self.action_apply_rate()
+            if not self.service_product_id:
                 raise UserError(_("Select the service product and billing basis."))
             quantity = self._billable_quantity(
                 self.service_product_id, self.billing_basis
             )
+            if self.billing_basis == "fixed" and self.env[
+                "sale.order.line"
+            ].sudo().search_count(
+                [
+                    ("equipment_operation_log_id.order_id", "=", self.order_id.id),
+                    ("equipment_billing_basis", "=", "fixed"),
+                ],
+                limit=1,
+            ):
+                raise UserError(
+                    _("A fixed work-order service has already been allocated.")
+                )
             self.order_id._lock()
             sale = self.env["sale.order"].search(
                 [("equipment_operation_order_id", "=", self.order_id.id)], limit=1
@@ -115,26 +201,88 @@ class OperationLog(models.Model):
                         "origin": self.order_id.name,
                     }
                 )
-            if sale.state not in ("draft", "sent"):
+            if sale.state not in ("draft", "sent", "sale"):
                 raise UserError(
-                    _("Prepare all billable logs before confirming the quotation.")
+                    _(
+                        "The service sale is cancelled. Review its native cancellation before rebilling."
+                    )
                 )
-            self.env["sale.order.line"].create(
-                {
-                    "order_id": sale.id,
-                    "product_id": self.service_product_id.id,
-                    "product_uom_qty": quantity,
-                    "product_uom_id": self.service_product_id.uom_id.id,
-                    "equipment_operation_log_id": self.id,
-                    "equipment_billing_basis": self.billing_basis,
-                }
-            )
+            vals = {
+                "order_id": sale.id,
+                "product_id": self.service_product_id.id,
+                "product_uom_qty": quantity,
+                "product_uom_id": self.service_product_id.uom_id.id,
+                "equipment_operation_log_id": self.id,
+                "equipment_billing_basis": self.billing_basis,
+            }
+            if self.rate_id:
+                self.rate_id._check_log(self)
+                if not self.rate_applied_at:
+                    raise UserError(
+                        _("Apply the selected rate before preparing its service sale.")
+                    )
+                vals["price_unit"] = self.applied_rate_currency_id._convert(
+                    self.applied_rate_price,
+                    sale.currency_id,
+                    sale.company_id,
+                    self.date,
+                )
+            self.env["sale.order.line"].create(vals)
         return {
             "type": "ir.actions.act_window",
             "res_model": "sale.order",
             "res_id": sale.id,
             "view_mode": "form",
         }
+
+    def action_apply_rate(self):
+        self.ensure_one()
+        self._require_commercial()
+        if self.sale_line_ids:
+            raise UserError(
+                _("Commercial source data is frozen after quotation creation.")
+            )
+        rates = self.env["equipment.operation.rate"].search(
+            [
+                ("company_id", "=", self.company_id.id),
+                ("active", "=", True),
+                ("valid_from", "<=", self.date),
+                ("valid_until", ">=", self.date),
+                "|",
+                ("category_id", "=", False),
+                ("category_id", "=", self.equipment_id.category_id.id),
+                "|",
+                ("customer_id", "=", False),
+                ("customer_id", "=", self.order_id.request_id.customer_id.id),
+                "|",
+                ("location_id", "=", False),
+                ("location_id", "=", self.location_id.id),
+                "|",
+                ("operation_type_id", "=", False),
+                ("operation_type_id", "=", self.order_id.operation_type_id.id),
+            ],
+            order="sequence, id",
+            limit=1,
+        )
+        if not rates:
+            raise UserError(
+                _(
+                    "Configure a matching service rate or select a service product manually."
+                )
+            )
+        rates._check_log(self)
+        return self._workflow_write(
+            {
+                "rate_id": rates.id,
+                "service_product_id": rates.product_id.id,
+                "billing_basis": rates.basis,
+                "billing_period_hours": rates.period_hours,
+                "billing_round_up": rates.round_up,
+                "applied_rate_price": rates.price_unit,
+                "applied_rate_currency_id": rates.currency_id.id,
+                "rate_applied_at": fields.Datetime.now(),
+            }
+        )
 
 
 class SaleOrder(models.Model):
@@ -170,10 +318,29 @@ class SaleOrderLine(models.Model):
         "UNIQUE(equipment_operation_log_id)",
         "This approved operating log has already been billed or quoted.",
     )
+    equipment_fixed_order_key = fields.Char(compute="_compute_fixed_key", store=True)
+    _fixed_order_unique = models.Constraint(
+        "UNIQUE(equipment_fixed_order_key)",
+        "A work order can have only one fixed service charge.",
+    )
+
+    @api.depends("equipment_operation_log_id", "equipment_billing_basis")
+    def _compute_fixed_key(self):
+        for line in self:
+            line.equipment_fixed_order_key = (
+                str(line.equipment_operation_log_id.order_id.id)
+                if line.equipment_operation_log_id
+                and line.equipment_billing_basis == "fixed"
+                else False
+            )
 
     @api.model
     def _prepare_create_values(self, vals_list):
         values = super()._prepare_create_values(vals_list)
+        if any("equipment_fixed_order_key" in vals for vals in values):
+            raise AccessError(
+                _("Fixed-service allocation identity is server-controlled.")
+            )
         if any(vals.get("equipment_operation_log_id") for vals in values):
             if not self.env.su and not self.env.user.has_group(
                 "equipment_operations_commercial.group_commercial"
@@ -218,6 +385,10 @@ class SaleOrderLine(models.Model):
                 )
 
     def write(self, vals):
+        if "equipment_fixed_order_key" in vals:
+            raise AccessError(
+                _("Fixed-service allocation identity is server-controlled.")
+            )
         if (
             vals.get("equipment_operation_log_id")
             and not self.env.su

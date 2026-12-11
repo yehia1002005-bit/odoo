@@ -47,3 +47,19 @@ controlled actions. Cross-midnight logs are attributed to their site's start dat
 full repair durations are attributed to completion date, not clipped to the window.
 Do not add case durations to operating-log downtime again. The dashboard counts
 case evidence, not the native Maintenance day-based MTBF/MTTR fields.
+
+
+### Contract period pricing and rental evidence
+
+Service shift/day/week/month quantities = approved operating hours in one log /
+configured contract-period hours. Optional round-up is per approved log, explicitly
+contractual; this is not elapsed calendar-day/month arithmetic. Trip service units
+use approved trips; fixed charges are capped once per work order. Native pricelists
+remain available when no explicit rate rule is applied. Price/currency snapshots
+persist when a rule is applied and native FX converts them on the log date.
+
+Rental settlement = base amount + max(0, operating hours - included hours) ×
+overhour rate + waiting hours × waiting rate + operator amount. Exact segment
+intersections with [contract start, contract end) determine hours, including
+cross-boundary shifts. Settlement is a contractual RFQ value; actual financial
+cost still comes from the native posted vendor-bill expense, not a duplicate journal.
