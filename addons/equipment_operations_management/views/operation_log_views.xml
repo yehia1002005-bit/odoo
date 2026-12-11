@@ -27,7 +27,8 @@
         <header>
           <button name="action_start" type="object" string="Start Operation" invisible="state not in ['draft']" groups="equipment_operations_management.group_operator"/>
           <button name="action_pause" type="object" string="Pause / Wait" invisible="state not in ['running']" groups="equipment_operations_management.group_operator"/>
-          <button name="action_resume" type="object" string="Resume" invisible="state not in ['paused']" groups="equipment_operations_management.group_operator"/>
+          <button name="action_resume" type="object" string="Productive Operation" invisible="state not in ['paused', 'running']" groups="equipment_operations_management.group_operator"/>
+          <button name="action_nonproductive" type="object" string="Nonproductive Operation" invisible="state not in ['running', 'paused']" groups="equipment_operations_management.group_operator"/>
           <button name="action_record_downtime" type="object" string="Record Downtime" invisible="state not in ['running', 'paused']" groups="equipment_operations_management.group_operator"/>
           <button name="action_finish" type="object" string="Finish Operation" invisible="state not in ['running', 'paused']" groups="equipment_operations_management.group_operator"/>
           <button name="action_submit" type="object" string="Submit for Approval" invisible="state not in ['finished']" groups="equipment_operations_management.group_operator"/>

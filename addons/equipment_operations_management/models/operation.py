@@ -505,7 +505,7 @@ class OperationAssignment(models.Model):
                 "disposed",
             ):
                 raise ValidationError(_("This equipment is not ready for operation."))
-            if equipment.category_id != order.request_id.category_id:
+            if equipment.category_id != order.operation_category_id:
                 raise ValidationError(
                     _("Equipment category does not match the request.")
                 )

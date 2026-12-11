@@ -160,3 +160,21 @@ All checks below ran locally on native Odoo 19, not licensed Enterprise/Odoo.sh.
 
 Actual screenshots and machine-readable results: evidence/visual-1.1/. Screenshot
 records are explicitly DEMO-only workflow fixtures in isolated eq_visual_review.
+
+
+## Completion increment — EQ-SP03/04 operational controls
+
+- Request category/output lines retain separate units and map work orders to the
+  approved source line. Submitted line edits and forged order dimensions are rejected.
+- Configurable company/site/type approval tiers snapshot on submission, retain prior
+  cycles and enforce sequential, different approvers. No client-side approval bypass.
+- Approved operator roster coverage is enforced when enabled on the operation type;
+  overlapping shifts and cancellation with active reservations are blocked.
+- Meter corrections retain raw immutable values and require a different manager;
+  effective readings remain between neighbors and future readings use those bounds.
+- Added nonproductive-operation controls and availability recommendations excluding
+  current reservations and open/overlapping native maintenance.
+- Focused new tests: **6 passed** within the full nine-addon regression suite:
+  **33 passed, 0 failed, 0 errors**, 2026-12-11 20:29:47 UTC, eq_clean.
+- Evidence: evidence/completion-planning.log.gz. Enterprise Planning/Gantt and
+  deployment acceptance remain outside this local result.

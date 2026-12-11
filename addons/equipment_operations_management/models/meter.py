@@ -44,7 +44,7 @@ class EquipmentMeter(models.Model):
     def _compute_current(self):
         latest = dict(
             self.env["equipment.operation.meter.reading"]._read_group(
-                [("meter_id", "in", self.ids)], ["meter_id"], ["value:max"]
+                [("meter_id", "in", self.ids)], ["meter_id"], ["effective_value:max"]
             )
         )
         for meter in self:
@@ -101,6 +101,23 @@ class EquipmentMeterReading(models.Model):
         default="manual",
     )
     note = fields.Text()
+    correction_ids = fields.One2many(
+        "equipment.operation.meter.correction", "reading_id", readonly=True
+    )
+    effective_value = fields.Float(
+        compute="_compute_effective", store=True, digits=(16, 3)
+    )
+
+    @api.depends("value", "correction_ids.state", "correction_ids.corrected_value")
+    def _compute_effective(self):
+        for reading in self:
+            correction = reading.correction_ids.filtered(
+                lambda item: item.state == "approved"
+            )
+            reading.effective_value = (
+                correction.corrected_value if correction else reading.value
+            )
+
     _date_unique = models.Constraint(
         "UNIQUE(meter_id, date)", "A meter reading already exists at that instant."
     )
@@ -110,6 +127,10 @@ class EquipmentMeterReading(models.Model):
 
     @api.model_create_multi
     def create(self, vals_list):
+        if any(set(vals) & {"effective_value", "correction_ids"} for vals in vals_list):
+            raise AccessError(
+                _("Effective readings are controlled by correction approval.")
+            )
         records = super().create(vals_list)
         records.meter_id._lock()
         for reading in records:
@@ -127,8 +148,8 @@ class EquipmentMeterReading(models.Model):
                 order="date, id",
                 limit=1,
             )
-            if (before and reading.value < before.value) or (
-                after and reading.value > after.value
+            if (before and reading.value < before.effective_value) or (
+                after and reading.value > after.effective_value
             ):
                 raise ValidationError(
                     _("Reading must be consistent with both neighboring readings.")

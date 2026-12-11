@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version='1.0' encoding='UTF-8'?>
 <odoo noupdate="1">
   <record id="sequence_request" model="ir.sequence">
     <field name="name">Equipment request</field>
@@ -27,4 +27,4 @@
     <field name="prefix">EQT/%(year)s/</field>
     <field name="padding">5</field>
   </record>
-</odoo>
+<record id="seq_operator_shift" model="ir.sequence"><field name="name">equipment.operation.operator.shift</field><field name="code">equipment.operation.operator.shift</field><field name="prefix">EQS/</field><field name="padding">6</field></record><record id="seq_meter_correction" model="ir.sequence"><field name="name">equipment.operation.meter.correction</field><field name="code">equipment.operation.meter.correction</field><field name="prefix">EQC/</field><field name="padding">6</field></record></odoo>
