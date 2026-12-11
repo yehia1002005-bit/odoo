@@ -122,7 +122,6 @@ class EquipmentDashboard(models.TransientModel):
             ("date", ">=", self.date_from),
             ("date", "<=", self.date_to),
             ("equipment_id.operation_enabled", "=", True),
-            ("equipment_id.active", "=", True),
         ]
         if self.location_id:
             domain.append(("location_id", "=", self.location_id.id))

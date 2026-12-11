@@ -12,6 +12,8 @@
         <field name="order_id"/>
         <field name="basis"/>
         <field name="kind"/>
+            <field name="cost_behavior"/>
+            <field name="allocation_nature"/>
         <field name="state"/>
         <field name="estimated_amount"/>
         <field name="actual_amount"/>
@@ -39,6 +41,8 @@
             <field name="order_id"/>
             <field name="basis"/>
             <field name="kind"/>
+            <field name="cost_behavior"/>
+            <field name="allocation_nature"/>
             <field name="source_line_id"/>
             <field name="allocation_ratio"/>
             <field name="estimated_amount"/>

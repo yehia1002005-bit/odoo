@@ -56,6 +56,16 @@ class EquipmentCost(models.Model):
         "account.move.line", check_company=True, ondelete="restrict", index=True
     )
     allocation_ratio = fields.Float(required=True, default=1, digits=(16, 6))
+    cost_behavior = fields.Selection(
+        [("variable", "Variable"), ("fixed", "Fixed")],
+        required=True,
+        default="variable",
+    )
+    allocation_nature = fields.Selection(
+        [("direct", "Direct"), ("indirect", "Indirect")],
+        required=True,
+        default="direct",
+    )
     actual_amount = fields.Monetary(
         compute="_compute_actual", store=True, currency_field="currency_id"
     )
@@ -88,6 +98,7 @@ class EquipmentCost(models.Model):
         "source_line_id",
         "source_line_id.balance",
         "source_line_id.parent_state",
+        "source_line_id.account_id.account_type",
         "basis",
         "allocation_ratio",
         "equipment_id",
@@ -99,6 +110,8 @@ class EquipmentCost(models.Model):
             posted = (
                 record.basis == "actual"
                 and record.source_line_id.parent_state == "posted"
+                and record.source_line_id.account_id.account_type
+                in ("expense", "expense_depreciation", "expense_direct_cost")
             )
             record.actual_amount = (
                 record.currency_id.round(
@@ -195,6 +208,7 @@ class EquipmentCost(models.Model):
         self._lock()
         self.source_line_id._lock_equipment_allocation()
         for record in self:
+            record._check_source()
             if record.state != "draft":
                 raise UserError(_("Only draft cost records can be approved."))
             if record.basis == "actual":
@@ -265,6 +279,15 @@ class AccountMoveLine(models.Model):
         "equipment.operation.order", check_company=True, ondelete="restrict", index=True
     )
     equipment_allocation_revision = fields.Integer(default=0, readonly=True, copy=False)
+    equipment_revenue_kind = fields.Selection(
+        [
+            ("service", "External Equipment Service"),
+            ("disposal", "Equipment Disposal"),
+            ("internal", "Internal Charge"),
+        ],
+        string="Equipment Revenue Classification",
+        copy=True,
+    )
 
     def _lock_equipment_allocation(self):
         if not self:

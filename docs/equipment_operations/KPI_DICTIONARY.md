@@ -63,3 +63,27 @@ overhour rate + waiting hours × waiting rate + operator amount. Exact segment
 intersections with [contract start, contract end) determine hours, including
 cross-boundary shifts. Settlement is a contractual RFQ value; actual financial
 cost still comes from the native posted vendor-bill expense, not a duplicate journal.
+
+
+### Certified financial measures
+
+All amounts use company-currency posted native sources; operational allocations do
+not create journals. Contribution = external service revenue - variable allocated
+cost; gross result = external service revenue - direct allocated cost; allocated
+operating result = revenue - all allocated posted costs. Capital is independently
+approved acquisition debit allocation from fixed/noncurrent asset journal lines; it
+is not an invented Enterprise asset-register book value. Cash flow is a separately
+approved allocation of actual posted cash-account lines, classified operating,
+investing or financing; invoice revenue is never substituted for collected cash.
+
+For one selected equipment and reporting scope, an independent completeness review
+attests cost/capital/cash coverage, rejects unallocated tagged posted sources and
+hashes the exact scope/evidence. Any later change invalidates the certified snapshot.
+ROI (%) = allocated operating result / positive invested capital × 100, with positive
+external service revenue and current certification. Revenue break-even = fixed
+allocated costs / (contribution / revenue), defined only at a positive contribution
+ratio and nonnegative fixed costs. Annualized cash payback (years) = invested capital
+/ positive period net operating cash flow × inclusive calendar days / 365, under an
+explicit constant historical run-rate assumption. These measures are undefined when
+coverage or denominators are missing; they are displayed as an em dash. Untagged
+shared expenses and cash classification require the independent human attestation.

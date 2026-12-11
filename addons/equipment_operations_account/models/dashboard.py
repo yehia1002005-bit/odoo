@@ -45,7 +45,37 @@ class EquipmentFinancialDashboard(models.TransientModel):
             ("state", "=", "approved"),
             ("basis", "=", "actual"),
             ("source_line_id.parent_state", "=", "posted"),
+            (
+                "source_line_id.account_id.account_type",
+                "in",
+                ["expense", "expense_depreciation", "expense_direct_cost"],
+            ),
         ]
+
+    def _revenue_domain(self):
+        self.ensure_one()
+        domain = [
+            ("company_id", "=", self.company_id.id),
+            ("date", ">=", self.date_from),
+            ("date", "<=", self.date_to),
+            ("parent_state", "=", "posted"),
+            ("move_id.move_type", "in", ["out_invoice", "out_refund"]),
+            ("account_id.account_type", "in", ["income", "income_other"]),
+            ("equipment_operation_equipment_id", "!=", False),
+            ("equipment_revenue_kind", "=", "service"),
+        ]
+        sites = self.env.user.sudo().equipment_location_ids.ids
+        if sites:
+            domain.append(("equipment_operation_order_id.location_id", "in", sites))
+        if self.location_id:
+            domain.append(
+                ("equipment_operation_order_id.location_id", "=", self.location_id.id)
+            )
+        if self.equipment_id:
+            domain.append(
+                ("equipment_operation_equipment_id", "=", self.equipment_id.id)
+            )
+        return domain
 
     @api.depends(
         "company_id",
@@ -68,40 +98,7 @@ class EquipmentFinancialDashboard(models.TransientModel):
                     )[0][0]
                     or 0
                 )
-                domain = [
-                    ("company_id", "=", dashboard.company_id.id),
-                    ("date", ">=", dashboard.date_from),
-                    ("date", "<=", dashboard.date_to),
-                    ("parent_state", "=", "posted"),
-                    ("move_id.move_type", "in", ["out_invoice", "out_refund"]),
-                    ("account_id.account_type", "in", ["income", "income_other"]),
-                    ("equipment_operation_equipment_id", "!=", False),
-                ]
-                permitted_sites = self.env.user.sudo().equipment_location_ids.ids
-                if permitted_sites:
-                    domain.append(
-                        (
-                            "equipment_operation_order_id.location_id",
-                            "in",
-                            permitted_sites,
-                        )
-                    )
-                if dashboard.location_id:
-                    domain.append(
-                        (
-                            "equipment_operation_order_id.location_id",
-                            "=",
-                            dashboard.location_id.id,
-                        )
-                    )
-                if dashboard.equipment_id:
-                    domain.append(
-                        (
-                            "equipment_operation_equipment_id",
-                            "=",
-                            dashboard.equipment_id.id,
-                        )
-                    )
+                domain = dashboard._revenue_domain()
                 revenue = -(
                     self.env["account.move.line"]._read_group(
                         domain, [], ["balance:sum"]

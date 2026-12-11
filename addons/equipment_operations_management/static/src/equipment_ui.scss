@@ -315,7 +315,8 @@
 .o_equipment_card_open {
     color: #385d78;
 }
-.o_equipment_finance {
+.o_equipment_finance,
+.o_equipment_data_panel {
     margin-block-start: 24px;
     padding: 22px;
     border: 1px solid #dfe7ef;
@@ -368,7 +369,8 @@
         flex-basis: 100%;
         width: 100%;
     }
-    .o_equipment_finance {
+    .o_equipment_finance,
+    .o_equipment_data_panel {
         padding: 16px;
     }
 }

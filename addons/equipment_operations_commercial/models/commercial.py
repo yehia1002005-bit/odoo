@@ -169,6 +169,8 @@ class OperationLog(models.Model):
                         "External services require a customer. Internal work is not external revenue."
                     )
                 )
+            if self.order_id.request_id.customer_id.commercial_partner_id == self.company_id.partner_id.commercial_partner_id:
+                raise UserError(_("Internal operations for the same company cannot create external service sales."))
             if not self.service_product_id:
                 self.action_apply_rate()
             if not self.service_product_id:
@@ -431,6 +433,7 @@ class SaleOrderLine(models.Model):
             vals.update(
                 equipment_operation_equipment_id=self.equipment_operation_log_id.equipment_id.id,
                 equipment_operation_order_id=self.equipment_operation_log_id.order_id.id,
+                equipment_revenue_kind="service",
             )
         return vals
 

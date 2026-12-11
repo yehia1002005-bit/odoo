@@ -233,3 +233,28 @@ records are explicitly DEMO-only workflow fixtures in isolated eq_visual_review.
   Native vendor bill was posted for the 140 settlement; later service invoice was
   posted for 100 after the original 200 invoice; no additional invoice remained.
 - Evidence: evidence/completion-commercial.log.gz.
+
+
+## Completion increment — EQ-SP08 actual allocation, capital and cash coverage
+
+- Configurable distributions use approved operating/productive hours, distinct work
+  orders, approved available capacity hours or explicit equal shares. Positive drivers
+  are required. Largest-remainder currency allocation reconciles the source total,
+  preserves analytic distribution and creates no additional journal entries.
+- Native float precision was exercised: excessively fine decimal metadata changed
+  1.0 to 1.0000000000000024. Dimensionless shares now retain raw double precision;
+  financial amounts round only in the native company currency and reconcile exactly.
+- Capital and cash allocations reference posted asset/cash journal lines, cap each
+  source and require independent financial approval. Reversal retains source evidence.
+- Contribution/gross/allocated results are distinct. ROI, revenue break-even and
+  annualized cash-flow payback require a matching independently attested financial
+  coverage snapshot. New/changed financial evidence invalidates certification.
+- Service revenue is explicitly classified, excludes disposal/internal charges, and
+  follows posted native invoices/credit notes. Posting validates source identity and
+  net approved quantity under resource locks, blocking duplicate native invoices.
+- Native journal/invoice forms expose equipment dimensions for financial users.
+- Full nine-addon regression: **51 passed, 0 failed, 0 errors**, eq_clean,
+  2026-12-11 21:30:15 UTC. Includes allocation rounding/reversal, zero drivers, native
+  invoice duplication/credit, capital/cash controls, coverage invalidation and ACLs.
+- Evidence: evidence/completion-finance.log.gz. Annualized payback is an explicit
+  historical cash run-rate estimate, not a forecast or proof of future collections.
