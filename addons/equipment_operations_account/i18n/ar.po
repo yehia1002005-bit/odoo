@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 15:50+0000\n"
-"PO-Revision-Date: 2026-12-11 15:50+0000\n"
+"POT-Creation-Date: 2026-12-11 22:17+0000\n"
+"PO-Revision-Date: 2026-12-11 22:17+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: ar_001\n"
@@ -17,27 +17,86 @@ msgstr ""
 "Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
 
 #. module: equipment_operations_account
+#: model_terms:ir.ui.view,arch_db:equipment_operations_account.view_advanced_financial_dashboard
+msgid "<span invisible=\"break_even_defined\">—</span>"
+msgstr ""
+
+#. module: equipment_operations_account
+#: model_terms:ir.ui.view,arch_db:equipment_operations_account.view_advanced_financial_dashboard
+msgid "<span invisible=\"payback_defined\">—</span>"
+msgstr ""
+
+#. module: equipment_operations_account
+#: model_terms:ir.ui.view,arch_db:equipment_operations_account.view_advanced_financial_dashboard
+msgid "<span invisible=\"roi_defined\">—</span>"
+msgstr ""
+
+#. module: equipment_operations_account
+#. odoo-python
+#: code:addons/equipment_operations_account/models/allocation.py:0
+msgid ""
+"A company-wide allocation rule requires company-wide equipment visibility."
+msgstr ""
+
+#. module: equipment_operations_account
+#. odoo-python
+#: code:addons/equipment_operations_account/models/investment.py:0
+msgid "A review across all sites requires company-wide equipment visibility."
+msgstr ""
+
+#. module: equipment_operations_account
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cashflow__message_needaction
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost__message_needaction
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_distribution__message_needaction
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_review__message_needaction
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_rule__message_needaction
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_investment__message_needaction
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_ledger_allocation__message_needaction
 msgid "Action Needed"
 msgstr "إجراء مطلوب"
 
 #. module: equipment_operations_account
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_rule__active
+msgid "Active"
+msgstr "نشط"
+
+#. module: equipment_operations_account
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cashflow__activity_ids
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost__activity_ids
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_distribution__activity_ids
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_review__activity_ids
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_investment__activity_ids
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_ledger_allocation__activity_ids
 msgid "Activities"
 msgstr "الأنشطة"
 
 #. module: equipment_operations_account
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cashflow__activity_exception_decoration
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost__activity_exception_decoration
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_distribution__activity_exception_decoration
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_review__activity_exception_decoration
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_investment__activity_exception_decoration
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_ledger_allocation__activity_exception_decoration
 msgid "Activity Exception Decoration"
 msgstr "زخرفة استثناء النشاط"
 
 #. module: equipment_operations_account
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cashflow__activity_state
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost__activity_state
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_distribution__activity_state
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_review__activity_state
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_investment__activity_state
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_ledger_allocation__activity_state
 msgid "Activity State"
 msgstr "حالة النشاط"
 
 #. module: equipment_operations_account
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cashflow__activity_type_icon
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost__activity_type_icon
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_distribution__activity_type_icon
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_review__activity_type_icon
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_investment__activity_type_icon
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_ledger_allocation__activity_type_icon
 msgid "Activity Type Icon"
 msgstr "أيقونة نوع النشاط"
 
@@ -73,6 +132,7 @@ msgstr "الهامش بعد التكاليف المخصصة (%)"
 
 #. module: equipment_operations_account
 #: model:ir.model.fields.selection,name:equipment_operations_account.selection__equipment_operation_cost__kind__overhead
+#: model:ir.model.fields.selection,name:equipment_operations_account.selection__equipment_operation_cost_rule__kind__overhead
 msgid "Allocated Overhead"
 msgstr "تكاليف غير مباشرة موزعة"
 
@@ -87,8 +147,20 @@ msgid "Allocated Result"
 msgstr "النتيجة بعد التكاليف المخصصة"
 
 #. module: equipment_operations_account
+#. odoo-python
+#: code:addons/equipment_operations_account/models/allocation.py:0
+msgid ""
+"Allocated currency amounts do not reconcile to the posted source share."
+msgstr ""
+
+#. module: equipment_operations_account
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost__allocation_key
 msgid "Allocation Key"
+msgstr ""
+
+#. module: equipment_operations_account
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost__allocation_nature
+msgid "Allocation Nature"
 msgstr ""
 
 #. module: equipment_operations_account
@@ -102,6 +174,13 @@ msgid "Allocation ratio must be greater than zero and at most one."
 msgstr ""
 
 #. module: equipment_operations_account
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cashflow__amount
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_investment__amount
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_ledger_allocation__amount
+msgid "Amount"
+msgstr "مبلغ"
+
+#. module: equipment_operations_account
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost__analytic_distribution
 msgid "Analytic Distribution"
 msgstr "التوزيع التحليلي"
@@ -112,14 +191,63 @@ msgid "Analytic Precision"
 msgstr "الدقة التحليلية"
 
 #. module: equipment_operations_account
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_dashboard__annualized_cash_payback_years
+msgid "Annualized Cash Payback Years"
+msgstr ""
+
+#. module: equipment_operations_account
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cashflow__approval_key
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_investment__approval_key
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_ledger_allocation__approval_key
+msgid "Approval Key"
+msgstr ""
+
+#. module: equipment_operations_account
 #: model_terms:ir.ui.view,arch_db:equipment_operations_account.view_costs_form
 msgid "Approve Allocation"
 msgstr "اعتماد تخصيص التكلفة"
 
 #. module: equipment_operations_account
+#: model_terms:ir.ui.view,arch_db:equipment_operations_account.view_investment_form
+msgid "Approve Capital Allocation"
+msgstr ""
+
+#. module: equipment_operations_account
+#: model_terms:ir.ui.view,arch_db:equipment_operations_account.view_cashflow_form
+msgid "Approve Cash Allocation"
+msgstr ""
+
+#. module: equipment_operations_account
+#: model:ir.model.fields.selection,name:equipment_operations_account.selection__equipment_operation_cashflow__state__approved
 #: model:ir.model.fields.selection,name:equipment_operations_account.selection__equipment_operation_cost__state__approved
+#: model:ir.model.fields.selection,name:equipment_operations_account.selection__equipment_operation_investment__state__approved
+#: model:ir.model.fields.selection,name:equipment_operations_account.selection__equipment_operation_ledger_allocation__state__approved
 msgid "Approved"
 msgstr "معتمد"
+
+#. module: equipment_operations_account
+#: model:ir.model.fields.selection,name:equipment_operations_account.selection__equipment_operation_cost_rule__driver__capacity
+msgid "Approved Available Capacity Hours"
+msgstr ""
+
+#. module: equipment_operations_account
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cashflow__approved_by_id
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_review__approved_by_id
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_investment__approved_by_id
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_ledger_allocation__approved_by_id
+msgid "Approved By"
+msgstr "اعتمد بواسطة"
+
+#. module: equipment_operations_account
+#: model:ir.model.fields.selection,name:equipment_operations_account.selection__equipment_operation_cost_rule__driver__operating
+msgid "Approved Operating Hours"
+msgstr "ساعات التشغيل المعتمدة"
+
+#. module: equipment_operations_account
+#. odoo-python
+#: code:addons/equipment_operations_account/models/investment.py:0
+msgid "Approved Posted Capital"
+msgstr ""
 
 #. module: equipment_operations_account
 #. odoo-python
@@ -129,9 +257,26 @@ msgid "Approved Posted Cost Allocations"
 msgstr "تخصيص المصروفات المرحلة المعتمدة"
 
 #. module: equipment_operations_account
+#: model:ir.model.fields.selection,name:equipment_operations_account.selection__equipment_operation_cost_rule__driver__productive
+msgid "Approved Productive Hours"
+msgstr ""
+
+#. module: equipment_operations_account
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cashflow__message_attachment_count
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost__message_attachment_count
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_distribution__message_attachment_count
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_review__message_attachment_count
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_rule__message_attachment_count
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_investment__message_attachment_count
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_ledger_allocation__message_attachment_count
 msgid "Attachment Count"
 msgstr "عدد المرفقات"
+
+#. module: equipment_operations_account
+#. odoo-python
+#: code:addons/equipment_operations_account/models/investment.py:0
+msgid "Attest complete financial coverage and obtain independent approval."
+msgstr ""
 
 #. module: equipment_operations_account
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost__basis
@@ -139,9 +284,109 @@ msgid "Basis"
 msgstr "أساس التكلفة"
 
 #. module: equipment_operations_account
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_dashboard__break_even_defined
+msgid "Break Even Defined"
+msgstr ""
+
+#. module: equipment_operations_account
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_dashboard__break_even_revenue
+msgid "Break Even Revenue"
+msgstr ""
+
+#. module: equipment_operations_account
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_dashboard__capital_invested
+msgid "Capital Invested"
+msgstr ""
+
+#. module: equipment_operations_account
+#: model:ir.actions.act_window,name:equipment_operations_account.action_investment
+#: model:ir.ui.menu,name:equipment_operations_account.menu_investment
+msgid "Capital Investment Allocations"
+msgstr ""
+
+#. module: equipment_operations_account
+#: model_terms:ir.ui.view,arch_db:equipment_operations_account.view_advanced_financial_dashboard
+msgid "Capital and Profitability"
+msgstr ""
+
+#. module: equipment_operations_account
+#. odoo-python
+#: code:addons/equipment_operations_account/models/investment.py:0
+msgid ""
+"Capital investment requires a positive posted asset acquisition amount."
+msgstr ""
+
+#. module: equipment_operations_account
+#: model:ir.actions.act_window,name:equipment_operations_account.action_cashflow
+#: model:ir.ui.menu,name:equipment_operations_account.menu_cashflow
+msgid "Cash Flow Allocations"
+msgstr ""
+
+#. module: equipment_operations_account
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_rule__category_id
+msgid "Category"
+msgstr "الفئة"
+
+#. module: equipment_operations_account
+#: model:ir.model.fields.selection,name:equipment_operations_account.selection__equipment_operation_cost_review__state__approved
+msgid "Certified Snapshot"
+msgstr ""
+
+#. module: equipment_operations_account
+#: model_terms:ir.ui.view,arch_db:equipment_operations_account.view_cost_review_form
+msgid "Certify Financial Coverage"
+msgstr ""
+
+#. module: equipment_operations_account
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cashflow__company_id
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost__company_id
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_distribution__company_id
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_review__company_id
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_rule__company_id
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_investment__company_id
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_ledger_allocation__company_id
 msgid "Company"
 msgstr "الشركة"
+
+#. module: equipment_operations_account
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_review__completeness_attested
+msgid "Complete Cost, Capital and Cash Coverage Reviewed"
+msgstr ""
+
+#. module: equipment_operations_account
+#. odoo-python
+#: code:addons/equipment_operations_account/models/investment.py:0
+msgid ""
+"Complete the allocation of tagged posted financial sources before "
+"certification."
+msgstr ""
+
+#. module: equipment_operations_account
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_dashboard__contribution
+msgid "Contribution"
+msgstr ""
+
+#. module: equipment_operations_account
+#: model:ir.model,name:equipment_operations_account.model_equipment_operation_ledger_allocation
+msgid "Controlled Equipment Capital and Cash Allocation"
+msgstr ""
+
+#. module: equipment_operations_account
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_distribution__cost_ids
+msgid "Cost"
+msgstr "التكلفة"
+
+#. module: equipment_operations_account
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost__cost_behavior
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_rule__cost_behavior
+msgid "Cost Behavior"
+msgstr ""
+
+#. module: equipment_operations_account
+#: model:ir.actions.act_window,name:equipment_operations_account.action_cost_rule
+#: model:ir.ui.menu,name:equipment_operations_account.menu_cost_rule
+msgid "Cost Distribution Rules"
+msgstr ""
 
 #. module: equipment_operations_account
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_dashboard__cost_per_hour_defined
@@ -159,37 +404,109 @@ msgid "Costs and Profitability"
 msgstr "التكاليف والربحية"
 
 #. module: equipment_operations_account
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cashflow__create_uid
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost__create_uid
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_distribution__create_uid
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_review__create_uid
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_rule__create_uid
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_investment__create_uid
 msgid "Created by"
 msgstr "أنشئ بواسطة"
 
 #. module: equipment_operations_account
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cashflow__create_date
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost__create_date
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_distribution__create_date
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_review__create_date
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_rule__create_date
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_investment__create_date
 msgid "Created on"
 msgstr "أنشئ في"
 
 #. module: equipment_operations_account
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cashflow__currency_id
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost__currency_id
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_dashboard__currency_id
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_investment__currency_id
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_ledger_allocation__currency_id
 msgid "Currency"
 msgstr "العملة"
 
 #. module: equipment_operations_account
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cashflow__date
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost__date
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_investment__date
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_ledger_allocation__date
 msgid "Date"
 msgstr "التاريخ"
 
 #. module: equipment_operations_account
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_distribution__date_from
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_review__date_from
+msgid "Date From"
+msgstr "من تاريخ"
+
+#. module: equipment_operations_account
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_distribution__date_to
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_review__date_to
+msgid "Date To"
+msgstr "إلى تاريخ"
+
+#. module: equipment_operations_account
 #: model:ir.model.fields.selection,name:equipment_operations_account.selection__equipment_operation_cost__kind__depreciation
+#: model:ir.model.fields.selection,name:equipment_operations_account.selection__equipment_operation_cost_rule__kind__depreciation
 msgid "Depreciation"
 msgstr "الإهلاك"
 
 #. module: equipment_operations_account
+#: model:ir.model.fields.selection,name:equipment_operations_account.selection__equipment_operation_cost__allocation_nature__direct
+msgid "Direct"
+msgstr ""
+
+#. module: equipment_operations_account
 #: model:ir.model.fields,field_description:equipment_operations_account.field_account_move_line__display_name
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cashflow__display_name
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost__display_name
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_distribution__display_name
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_review__display_name
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_rule__display_name
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_dashboard__display_name
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_investment__display_name
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_ledger_allocation__display_name
 msgid "Display Name"
 msgstr "اسم العرض"
+
+#. module: equipment_operations_account
+#: model:ir.model.fields.selection,name:equipment_operations_account.selection__equipment_operation_cost_rule__driver__operations
+msgid "Distinct Approved Work Orders"
+msgstr ""
+
+#. module: equipment_operations_account
+#: model_terms:ir.ui.view,arch_db:equipment_operations_account.view_cost_distribution_form
+msgid "Distribute / Open Costs"
+msgstr ""
+
+#. module: equipment_operations_account
+#. odoo-python
+#: code:addons/equipment_operations_account/models/allocation.py:0
+msgid "Distribute a draft batch using an active rule."
+msgstr ""
+
+#. module: equipment_operations_account
+#: model:ir.model.fields.selection,name:equipment_operations_account.selection__equipment_operation_cost_distribution__state__approved
+msgid "Distributed"
+msgstr ""
+
+#. module: equipment_operations_account
+#. odoo-python
+#: code:addons/equipment_operations_account/models/allocation.py:0
+msgid "Distributed Posted Costs"
+msgstr ""
+
+#. module: equipment_operations_account
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost__distribution_id
+msgid "Distribution"
+msgstr "التوزيع"
 
 #. module: equipment_operations_account
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost__distribution_analytic_account_ids
@@ -197,18 +514,76 @@ msgid "Distribution Analytic Account"
 msgstr "حساب التوزيع التحليلي"
 
 #. module: equipment_operations_account
+#. odoo-python
+#: code:addons/equipment_operations_account/models/allocation.py:0
+msgid "Distribution membership is assigned only by its batch action."
+msgstr ""
+
+#. module: equipment_operations_account
+#. odoo-python
+#: code:addons/equipment_operations_account/models/allocation.py:0
+msgid "Distribution membership is immutable."
+msgstr ""
+
+#. module: equipment_operations_account
+#. odoo-python
+#: code:addons/equipment_operations_account/models/allocation.py:0
+msgid "Distribution requires a nonzero posted expense journal line."
+msgstr ""
+
+#. module: equipment_operations_account
+#. odoo-python
+#: code:addons/equipment_operations_account/models/allocation.py:0
+msgid "Distribution results are server-controlled."
+msgstr ""
+
+#. module: equipment_operations_account
+#: model:ir.model.fields.selection,name:equipment_operations_account.selection__equipment_operation_cashflow__state__draft
 #: model:ir.model.fields.selection,name:equipment_operations_account.selection__equipment_operation_cost__state__draft
+#: model:ir.model.fields.selection,name:equipment_operations_account.selection__equipment_operation_cost_distribution__state__draft
+#: model:ir.model.fields.selection,name:equipment_operations_account.selection__equipment_operation_cost_review__state__draft
+#: model:ir.model.fields.selection,name:equipment_operations_account.selection__equipment_operation_investment__state__draft
+#: model:ir.model.fields.selection,name:equipment_operations_account.selection__equipment_operation_ledger_allocation__state__draft
 msgid "Draft"
 msgstr "مسودة"
 
 #. module: equipment_operations_account
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_rule__driver
+msgid "Driver"
+msgstr "السائق"
+
+#. module: equipment_operations_account
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_distribution__driver_snapshot
+msgid "Driver Snapshot"
+msgstr ""
+
+#. module: equipment_operations_account
+#: model:ir.model.fields.selection,name:equipment_operations_account.selection__equipment_operation_cost_rule__driver__equal
+msgid "Equal Equipment Shares"
+msgstr ""
+
+#. module: equipment_operations_account
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cashflow__equipment_id
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost__equipment_id
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_review__equipment_id
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_investment__equipment_id
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_ledger_allocation__equipment_id
 msgid "Equipment"
 msgstr "المعدات"
 
 #. module: equipment_operations_account
+#: model:res.groups,name:equipment_operations_account.group_accountant
+msgid "Equipment Accountant"
+msgstr ""
+
+#. module: equipment_operations_account
 #: model:ir.model.fields,field_description:equipment_operations_account.field_account_move_line__equipment_allocation_revision
 msgid "Equipment Allocation Revision"
+msgstr ""
+
+#. module: equipment_operations_account
+#: model:res.groups,name:equipment_operations_account.group_cfo
+msgid "Equipment Chief Financial Officer"
 msgstr ""
 
 #. module: equipment_operations_account
@@ -232,6 +607,16 @@ msgid "Equipment Costs"
 msgstr "تكاليف المعدات"
 
 #. module: equipment_operations_account
+#: model:ir.model.fields.selection,name:equipment_operations_account.selection__account_move_line__equipment_revenue_kind__disposal
+msgid "Equipment Disposal"
+msgstr ""
+
+#. module: equipment_operations_account
+#: model:res.groups,name:equipment_operations_account.group_finance_viewer
+msgid "Equipment Financial Viewer"
+msgstr ""
+
+#. module: equipment_operations_account
 #: model:ir.model.fields,field_description:equipment_operations_account.field_account_move_line__equipment_operation_equipment_id
 msgid "Equipment Operation Equipment"
 msgstr "المعدة التشغيلية"
@@ -240,6 +625,16 @@ msgstr "المعدة التشغيلية"
 #: model:ir.model.fields,field_description:equipment_operations_account.field_account_move_line__equipment_operation_order_id
 msgid "Equipment Operation Order"
 msgstr "أمر تشغيل المعدات"
+
+#. module: equipment_operations_account
+#: model:ir.model,name:equipment_operations_account.model_equipment_operation_cost_rule
+msgid "Equipment Posted Cost Distribution Rule"
+msgstr ""
+
+#. module: equipment_operations_account
+#: model:ir.model.fields,field_description:equipment_operations_account.field_account_move_line__equipment_revenue_kind
+msgid "Equipment Revenue Classification"
+msgstr ""
 
 #. module: equipment_operations_account
 #. odoo-python
@@ -263,23 +658,100 @@ msgid "Estimated cost cannot be negative."
 msgstr ""
 
 #. module: equipment_operations_account
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_review__evidence_signature
+msgid "Evidence Signature"
+msgstr ""
+
+#. module: equipment_operations_account
+#: model:ir.model.fields.selection,name:equipment_operations_account.selection__account_move_line__equipment_revenue_kind__service
+msgid "External Equipment Service"
+msgstr ""
+
+#. module: equipment_operations_account
 #. odoo-python
 #: code:addons/equipment_operations_account/models/cost.py:0
 msgid "Filter one currency or group by company/currency before summing costs."
 msgstr ""
 
 #. module: equipment_operations_account
+#: model:ir.actions.act_window,name:equipment_operations_account.action_dashboard_finance
+#: model:ir.ui.menu,name:equipment_operations_account.menu_dashboard_finance
+msgid "Finance Dashboard"
+msgstr ""
+
+#. module: equipment_operations_account
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_dashboard__financial_coverage_current
+msgid "Financial Coverage Current"
+msgstr ""
+
+#. module: equipment_operations_account
+#: model:ir.actions.act_window,name:equipment_operations_account.action_cost_review
+#: model:ir.ui.menu,name:equipment_operations_account.menu_cost_review
+msgid "Financial Coverage Reviews"
+msgstr ""
+
+#. module: equipment_operations_account
+#. odoo-python
+#: code:addons/equipment_operations_account/models/investment.py:0
+msgid "Financial coverage evidence is server-controlled."
+msgstr ""
+
+#. module: equipment_operations_account
+#. odoo-python
+#: code:addons/equipment_operations_account/models/investment.py:0
+msgid "Financial coverage review requires the cost accountant role."
+msgstr ""
+
+#. module: equipment_operations_account
+#: model:ir.model.constraint,message:equipment_operations_account.constraint_equipment_operation_cost_review_period
+msgid "Financial review end must not precede its start."
+msgstr ""
+
+#. module: equipment_operations_account
+#: model:ir.model.fields.selection,name:equipment_operations_account.selection__equipment_operation_cashflow__purpose__financing
+msgid "Financing"
+msgstr ""
+
+#. module: equipment_operations_account
+#: model:ir.model.fields.selection,name:equipment_operations_account.selection__equipment_operation_cost__cost_behavior__fixed
+#: model:ir.model.fields.selection,name:equipment_operations_account.selection__equipment_operation_cost_rule__cost_behavior__fixed
+msgid "Fixed"
+msgstr "ثابت"
+
+#. module: equipment_operations_account
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_dashboard__fixed_cost
+msgid "Fixed Cost"
+msgstr ""
+
+#. module: equipment_operations_account
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cashflow__message_follower_ids
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost__message_follower_ids
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_distribution__message_follower_ids
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_review__message_follower_ids
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_rule__message_follower_ids
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_investment__message_follower_ids
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_ledger_allocation__message_follower_ids
 msgid "Followers"
 msgstr "المتابعين"
 
 #. module: equipment_operations_account
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cashflow__message_partner_ids
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost__message_partner_ids
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_distribution__message_partner_ids
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_review__message_partner_ids
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_rule__message_partner_ids
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_investment__message_partner_ids
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_ledger_allocation__message_partner_ids
 msgid "Followers (Partners)"
 msgstr "المتابعين (الشركاء)"
 
 #. module: equipment_operations_account
+#: model:ir.model.fields,help:equipment_operations_account.field_equipment_operation_cashflow__activity_type_icon
 #: model:ir.model.fields,help:equipment_operations_account.field_equipment_operation_cost__activity_type_icon
+#: model:ir.model.fields,help:equipment_operations_account.field_equipment_operation_cost_distribution__activity_type_icon
+#: model:ir.model.fields,help:equipment_operations_account.field_equipment_operation_cost_review__activity_type_icon
+#: model:ir.model.fields,help:equipment_operations_account.field_equipment_operation_investment__activity_type_icon
+#: model:ir.model.fields,help:equipment_operations_account.field_equipment_operation_ledger_allocation__activity_type_icon
 msgid "Font awesome icon e.g. fa-tasks"
 msgstr "أيقونة من Font awesome مثال: fa-tasks"
 
@@ -289,45 +761,117 @@ msgid "Fuel / Energy"
 msgstr "الوقود والطاقة"
 
 #. module: equipment_operations_account
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_dashboard__gross_profit
+msgid "Gross Profit"
+msgstr ""
+
+#. module: equipment_operations_account
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cashflow__has_message
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost__has_message
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_distribution__has_message
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_review__has_message
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_rule__has_message
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_investment__has_message
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_ledger_allocation__has_message
 msgid "Has Message"
 msgstr "يحتوي على رسالة"
 
 #. module: equipment_operations_account
 #: model:ir.model.fields,field_description:equipment_operations_account.field_account_move_line__id
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cashflow__id
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost__id
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_distribution__id
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_review__id
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_rule__id
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_dashboard__id
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_investment__id
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_ledger_allocation__id
 msgid "ID"
 msgstr "المُعرف"
 
 #. module: equipment_operations_account
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cashflow__activity_exception_icon
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost__activity_exception_icon
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_distribution__activity_exception_icon
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_review__activity_exception_icon
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_investment__activity_exception_icon
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_ledger_allocation__activity_exception_icon
 msgid "Icon"
 msgstr "الأيقونة"
 
 #. module: equipment_operations_account
+#: model:ir.model.fields,help:equipment_operations_account.field_equipment_operation_cashflow__activity_exception_icon
 #: model:ir.model.fields,help:equipment_operations_account.field_equipment_operation_cost__activity_exception_icon
+#: model:ir.model.fields,help:equipment_operations_account.field_equipment_operation_cost_distribution__activity_exception_icon
+#: model:ir.model.fields,help:equipment_operations_account.field_equipment_operation_cost_review__activity_exception_icon
+#: model:ir.model.fields,help:equipment_operations_account.field_equipment_operation_investment__activity_exception_icon
+#: model:ir.model.fields,help:equipment_operations_account.field_equipment_operation_ledger_allocation__activity_exception_icon
 msgid "Icon to indicate an exception activity."
 msgstr "الأيقونة للإشارة إلى النشاط المستثنى."
 
 #. module: equipment_operations_account
+#: model:ir.model.fields,help:equipment_operations_account.field_equipment_operation_cashflow__message_needaction
 #: model:ir.model.fields,help:equipment_operations_account.field_equipment_operation_cost__message_needaction
+#: model:ir.model.fields,help:equipment_operations_account.field_equipment_operation_cost_distribution__message_needaction
+#: model:ir.model.fields,help:equipment_operations_account.field_equipment_operation_cost_review__message_needaction
+#: model:ir.model.fields,help:equipment_operations_account.field_equipment_operation_cost_rule__message_needaction
+#: model:ir.model.fields,help:equipment_operations_account.field_equipment_operation_investment__message_needaction
+#: model:ir.model.fields,help:equipment_operations_account.field_equipment_operation_ledger_allocation__message_needaction
 msgid "If checked, new messages require your attention."
 msgstr "إذا كان محددًا، فهناك رسائل جديدة عليك رؤيتها."
 
 #. module: equipment_operations_account
+#: model:ir.model.fields,help:equipment_operations_account.field_equipment_operation_cashflow__message_has_error
+#: model:ir.model.fields,help:equipment_operations_account.field_equipment_operation_cashflow__message_has_sms_error
 #: model:ir.model.fields,help:equipment_operations_account.field_equipment_operation_cost__message_has_error
 #: model:ir.model.fields,help:equipment_operations_account.field_equipment_operation_cost__message_has_sms_error
+#: model:ir.model.fields,help:equipment_operations_account.field_equipment_operation_cost_distribution__message_has_error
+#: model:ir.model.fields,help:equipment_operations_account.field_equipment_operation_cost_distribution__message_has_sms_error
+#: model:ir.model.fields,help:equipment_operations_account.field_equipment_operation_cost_review__message_has_error
+#: model:ir.model.fields,help:equipment_operations_account.field_equipment_operation_cost_review__message_has_sms_error
+#: model:ir.model.fields,help:equipment_operations_account.field_equipment_operation_cost_rule__message_has_error
+#: model:ir.model.fields,help:equipment_operations_account.field_equipment_operation_cost_rule__message_has_sms_error
+#: model:ir.model.fields,help:equipment_operations_account.field_equipment_operation_investment__message_has_error
+#: model:ir.model.fields,help:equipment_operations_account.field_equipment_operation_investment__message_has_sms_error
+#: model:ir.model.fields,help:equipment_operations_account.field_equipment_operation_ledger_allocation__message_has_error
+#: model:ir.model.fields,help:equipment_operations_account.field_equipment_operation_ledger_allocation__message_has_sms_error
 msgid "If checked, some messages have a delivery error."
 msgstr "إذا كان محددًا، فقد حدث خطأ في تسليم بعض الرسائل."
 
 #. module: equipment_operations_account
+#: model:ir.model,name:equipment_operations_account.model_equipment_operation_cost_review
+msgid "Independent Equipment Financial Coverage Review"
+msgstr ""
+
+#. module: equipment_operations_account
+#: model:ir.model.fields.selection,name:equipment_operations_account.selection__equipment_operation_cost__allocation_nature__indirect
+msgid "Indirect"
+msgstr ""
+
+#. module: equipment_operations_account
 #: model:ir.model.fields.selection,name:equipment_operations_account.selection__equipment_operation_cost__kind__insurance
+#: model:ir.model.fields.selection,name:equipment_operations_account.selection__equipment_operation_cost_rule__kind__insurance
 msgid "Insurance"
 msgstr "التأمين"
 
 #. module: equipment_operations_account
+#: model:ir.model.fields.selection,name:equipment_operations_account.selection__account_move_line__equipment_revenue_kind__internal
+msgid "Internal Charge"
+msgstr ""
+
+#. module: equipment_operations_account
+#: model:ir.model.fields.selection,name:equipment_operations_account.selection__equipment_operation_cashflow__purpose__investing
+msgid "Investing"
+msgstr ""
+
+#. module: equipment_operations_account
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cashflow__message_is_follower
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost__message_is_follower
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_distribution__message_is_follower
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_review__message_is_follower
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_rule__message_is_follower
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_investment__message_is_follower
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_ledger_allocation__message_is_follower
 msgid "Is Follower"
 msgstr "متابع"
 
@@ -338,23 +882,66 @@ msgstr "سطر القيد المحاسبي"
 
 #. module: equipment_operations_account
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost__kind
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_rule__kind
 msgid "Kind"
 msgstr "النوع"
 
 #. module: equipment_operations_account
 #: model:ir.model.fields.selection,name:equipment_operations_account.selection__equipment_operation_cost__kind__labor
+#: model:ir.model.fields.selection,name:equipment_operations_account.selection__equipment_operation_cost_rule__kind__labor
 msgid "Labor"
 msgstr "أجور العمالة"
 
 #. module: equipment_operations_account
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cashflow__write_uid
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost__write_uid
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_distribution__write_uid
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_review__write_uid
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_rule__write_uid
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_investment__write_uid
 msgid "Last Updated by"
 msgstr "آخر تحديث بواسطة"
 
 #. module: equipment_operations_account
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cashflow__write_date
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost__write_date
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_distribution__write_date
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_review__write_date
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_rule__write_date
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_investment__write_date
 msgid "Last Updated on"
 msgstr "آخر تحديث في"
+
+#. module: equipment_operations_account
+#: model:ir.model.constraint,message:equipment_operations_account.constraint_equipment_operation_cashflow_share
+#: model:ir.model.constraint,message:equipment_operations_account.constraint_equipment_operation_investment_share
+#: model:ir.model.constraint,message:equipment_operations_account.constraint_equipment_operation_ledger_allocation_share
+msgid "Ledger allocation share must be between zero and one."
+msgstr ""
+
+#. module: equipment_operations_account
+#. odoo-python
+#: code:addons/equipment_operations_account/models/investment.py:0
+msgid "Ledger allocation site must match its equipment."
+msgstr ""
+
+#. module: equipment_operations_account
+#. odoo-python
+#: code:addons/equipment_operations_account/models/investment.py:0
+msgid "Ledger allocations require independent financial approval."
+msgstr ""
+
+#. module: equipment_operations_account
+#. odoo-python
+#: code:addons/equipment_operations_account/models/investment.py:0
+msgid "Ledger allocations would exceed the posted source amount."
+msgstr ""
+
+#. module: equipment_operations_account
+#. odoo-python
+#: code:addons/equipment_operations_account/models/investment.py:0
+msgid "Ledger amounts and approval evidence are controlled by the server."
+msgstr ""
 
 #. module: equipment_operations_account
 #: model:ir.model,name:equipment_operations_account.model_equipment_operation_dashboard
@@ -362,12 +949,23 @@ msgid "Live Equipment Operations Overview"
 msgstr ""
 
 #. module: equipment_operations_account
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cashflow__location_id
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost__location_id
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_distribution__location_id
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_review__location_id
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_rule__location_id
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_investment__location_id
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_ledger_allocation__location_id
 msgid "Location"
 msgstr "الموقع"
 
 #. module: equipment_operations_account
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cashflow__lock_revision
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost__lock_revision
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_distribution__lock_revision
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_review__lock_revision
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_investment__lock_revision
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_ledger_allocation__lock_revision
 msgid "Lock Revision"
 msgstr ""
 
@@ -382,62 +980,135 @@ msgid "Margin Defined"
 msgstr "توافر بيانات الهامش"
 
 #. module: equipment_operations_account
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cashflow__message_has_error
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost__message_has_error
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_distribution__message_has_error
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_review__message_has_error
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_rule__message_has_error
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_investment__message_has_error
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_ledger_allocation__message_has_error
 msgid "Message Delivery error"
 msgstr "خطأ في تسليم الرسائل"
 
 #. module: equipment_operations_account
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cashflow__message_ids
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost__message_ids
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_distribution__message_ids
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_review__message_ids
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_rule__message_ids
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_investment__message_ids
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_ledger_allocation__message_ids
 msgid "Messages"
 msgstr "الرسائل"
 
 #. module: equipment_operations_account
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cashflow__my_activity_date_deadline
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost__my_activity_date_deadline
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_distribution__my_activity_date_deadline
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_review__my_activity_date_deadline
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_investment__my_activity_date_deadline
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_ledger_allocation__my_activity_date_deadline
 msgid "My Activity Deadline"
 msgstr "الموعد النهائي لنشاطاتي"
 
 #. module: equipment_operations_account
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cashflow__name
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost__name
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_distribution__name
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_review__name
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_rule__name
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_investment__name
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_ledger_allocation__name
 msgid "Name"
 msgstr "الاسم"
 
 #. module: equipment_operations_account
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cashflow__activity_date_deadline
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost__activity_date_deadline
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_distribution__activity_date_deadline
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_review__activity_date_deadline
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_investment__activity_date_deadline
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_ledger_allocation__activity_date_deadline
 msgid "Next Activity Deadline"
 msgstr "الموعد النهائي للنشاط التالي"
 
 #. module: equipment_operations_account
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cashflow__activity_summary
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost__activity_summary
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_distribution__activity_summary
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_review__activity_summary
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_investment__activity_summary
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_ledger_allocation__activity_summary
 msgid "Next Activity Summary"
 msgstr "ملخص النشاط التالي"
 
 #. module: equipment_operations_account
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cashflow__activity_type_id
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost__activity_type_id
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_distribution__activity_type_id
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_review__activity_type_id
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_investment__activity_type_id
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_ledger_allocation__activity_type_id
 msgid "Next Activity Type"
 msgstr "نوع النشاط التالي"
 
 #. module: equipment_operations_account
+#. odoo-python
+#: code:addons/equipment_operations_account/models/allocation.py:0
+msgid "No positive approved allocation drivers exist for this period."
+msgstr ""
+
+#. module: equipment_operations_account
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cashflow__note
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost__note
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_distribution__note
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_review__note
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_investment__note
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_ledger_allocation__note
 msgid "Note"
 msgstr "الملاحظات"
 
 #. module: equipment_operations_account
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cashflow__message_needaction_counter
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost__message_needaction_counter
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_distribution__message_needaction_counter
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_review__message_needaction_counter
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_rule__message_needaction_counter
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_investment__message_needaction_counter
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_ledger_allocation__message_needaction_counter
 msgid "Number of Actions"
 msgstr "عدد الإجراءات"
 
 #. module: equipment_operations_account
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cashflow__message_has_error_counter
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost__message_has_error_counter
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_distribution__message_has_error_counter
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_review__message_has_error_counter
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_rule__message_has_error_counter
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_investment__message_has_error_counter
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_ledger_allocation__message_has_error_counter
 msgid "Number of errors"
 msgstr "عدد الأخطاء"
 
 #. module: equipment_operations_account
+#: model:ir.model.fields,help:equipment_operations_account.field_equipment_operation_cashflow__message_needaction_counter
 #: model:ir.model.fields,help:equipment_operations_account.field_equipment_operation_cost__message_needaction_counter
+#: model:ir.model.fields,help:equipment_operations_account.field_equipment_operation_cost_distribution__message_needaction_counter
+#: model:ir.model.fields,help:equipment_operations_account.field_equipment_operation_cost_review__message_needaction_counter
+#: model:ir.model.fields,help:equipment_operations_account.field_equipment_operation_cost_rule__message_needaction_counter
+#: model:ir.model.fields,help:equipment_operations_account.field_equipment_operation_investment__message_needaction_counter
+#: model:ir.model.fields,help:equipment_operations_account.field_equipment_operation_ledger_allocation__message_needaction_counter
 msgid "Number of messages requiring action"
 msgstr "عدد الرسائل التي تتطلب اتخاذ إجراء"
 
 #. module: equipment_operations_account
+#: model:ir.model.fields,help:equipment_operations_account.field_equipment_operation_cashflow__message_has_error_counter
 #: model:ir.model.fields,help:equipment_operations_account.field_equipment_operation_cost__message_has_error_counter
+#: model:ir.model.fields,help:equipment_operations_account.field_equipment_operation_cost_distribution__message_has_error_counter
+#: model:ir.model.fields,help:equipment_operations_account.field_equipment_operation_cost_review__message_has_error_counter
+#: model:ir.model.fields,help:equipment_operations_account.field_equipment_operation_cost_rule__message_has_error_counter
+#: model:ir.model.fields,help:equipment_operations_account.field_equipment_operation_investment__message_has_error_counter
+#: model:ir.model.fields,help:equipment_operations_account.field_equipment_operation_ledger_allocation__message_has_error_counter
 msgid "Number of messages with delivery error"
 msgstr "عدد الرسائل الحادث بها خطأ في التسليم"
 
@@ -449,8 +1120,20 @@ msgstr ""
 
 #. module: equipment_operations_account
 #. odoo-python
+#: code:addons/equipment_operations_account/models/investment.py:0
+msgid "Only equipment cost accountants may approve ledger allocations."
+msgstr ""
+
+#. module: equipment_operations_account
+#. odoo-python
 #: code:addons/equipment_operations_account/models/cost.py:0
 msgid "Only equipment cost accountants may approve or reverse allocations."
+msgstr ""
+
+#. module: equipment_operations_account
+#. odoo-python
+#: code:addons/equipment_operations_account/models/allocation.py:0
+msgid "Only equipment cost accountants may distribute posted expenses."
 msgstr ""
 
 #. module: equipment_operations_account
@@ -461,9 +1144,24 @@ msgstr ""
 "تُعتمد القيود المحاسبية المُرحّلة فقط مصدراً للتكاليف المالية الفعلية."
 
 #. module: equipment_operations_account
+#: model_terms:ir.ui.view,arch_db:equipment_operations_account.view_advanced_financial_dashboard
+msgid "Open Capital Sources"
+msgstr ""
+
+#. module: equipment_operations_account
 #: model_terms:ir.ui.view,arch_db:equipment_operations_account.view_financial_dashboard
 msgid "Open Source Cost Allocations"
 msgstr "فتح تخصيصات التكاليف المصدرية"
+
+#. module: equipment_operations_account
+#: model:ir.model.fields.selection,name:equipment_operations_account.selection__equipment_operation_cashflow__purpose__operating
+msgid "Operating"
+msgstr "قيد التشغيل"
+
+#. module: equipment_operations_account
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_dashboard__operating_cashflow
+msgid "Operating Cashflow"
+msgstr ""
 
 #. module: equipment_operations_account
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost__order_id
@@ -472,8 +1170,14 @@ msgstr "أمر التشغيل"
 
 #. module: equipment_operations_account
 #: model:ir.model.fields.selection,name:equipment_operations_account.selection__equipment_operation_cost__kind__other
+#: model:ir.model.fields.selection,name:equipment_operations_account.selection__equipment_operation_cost_rule__kind__other
 msgid "Other"
 msgstr "غير ذلك"
+
+#. module: equipment_operations_account
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_dashboard__payback_defined
+msgid "Payback Defined"
+msgstr ""
 
 #. module: equipment_operations_account
 #: model:ir.model.fields.selection,name:equipment_operations_account.selection__equipment_operation_cost__basis__actual
@@ -486,6 +1190,27 @@ msgid "Posted Costs Analysis"
 msgstr "تحليل التكاليف المرحلة"
 
 #. module: equipment_operations_account
+#: model:ir.model,name:equipment_operations_account.model_equipment_operation_investment
+msgid "Posted Equipment Capital Investment"
+msgstr ""
+
+#. module: equipment_operations_account
+#: model:ir.model,name:equipment_operations_account.model_equipment_operation_cashflow
+msgid "Posted Equipment Cash Flow Allocation"
+msgstr ""
+
+#. module: equipment_operations_account
+#: model:ir.actions.act_window,name:equipment_operations_account.action_cost_distribution
+#: model:ir.ui.menu,name:equipment_operations_account.menu_cost_distribution
+msgid "Posted Expense Distribution"
+msgstr ""
+
+#. module: equipment_operations_account
+#: model:ir.model,name:equipment_operations_account.model_equipment_operation_cost_distribution
+msgid "Posted Expense Distribution Batch"
+msgstr ""
+
+#. module: equipment_operations_account
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_dashboard__posted_external_revenue
 msgid "Posted External Revenue"
 msgstr "الإيراد الخارجي المُرحّل"
@@ -496,9 +1221,32 @@ msgid "Posted Finance in Company Currency"
 msgstr "البيانات المالية المرحلة بعملة الشركة"
 
 #. module: equipment_operations_account
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cashflow__purpose
+msgid "Purpose"
+msgstr "الغرض من التشغيل"
+
+#. module: equipment_operations_account
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cashflow__rating_ids
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost__rating_ids
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_distribution__rating_ids
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_review__rating_ids
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_rule__rating_ids
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_investment__rating_ids
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_ledger_allocation__rating_ids
 msgid "Ratings"
 msgstr "التقييمات"
+
+#. module: equipment_operations_account
+#. odoo-python
+#: code:addons/equipment_operations_account/models/allocation.py:0
+msgid "Record a reason before reversing a distributed batch."
+msgstr ""
+
+#. module: equipment_operations_account
+#. odoo-python
+#: code:addons/equipment_operations_account/models/investment.py:0
+msgid "Record a reason before reversing an approved ledger allocation."
+msgstr ""
 
 #. module: equipment_operations_account
 #: model:ir.model.fields.selection,name:equipment_operations_account.selection__equipment_operation_cost__kind__rental
@@ -506,7 +1254,18 @@ msgid "Rental"
 msgstr "الاستئجار"
 
 #. module: equipment_operations_account
+#. odoo-python
+#: code:addons/equipment_operations_account/models/investment.py:0
+msgid "Respect the equipment dimension of the source journal line."
+msgstr ""
+
+#. module: equipment_operations_account
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cashflow__activity_user_id
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost__activity_user_id
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_distribution__activity_user_id
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_review__activity_user_id
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_investment__activity_user_id
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_ledger_allocation__activity_user_id
 msgid "Responsible User"
 msgstr "المستخدم المسؤول"
 
@@ -522,14 +1281,25 @@ msgstr ""
 "الخدمات الخارجية."
 
 #. module: equipment_operations_account
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cashflow__reversal_reason
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost__reversal_reason
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_distribution__reversal_reason
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_investment__reversal_reason
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_ledger_allocation__reversal_reason
 msgid "Reversal Reason"
 msgstr "سبب العكس"
 
 #. module: equipment_operations_account
+#: model_terms:ir.ui.view,arch_db:equipment_operations_account.view_cashflow_form
 #: model_terms:ir.ui.view,arch_db:equipment_operations_account.view_costs_form
+#: model_terms:ir.ui.view,arch_db:equipment_operations_account.view_investment_form
 msgid "Reverse Allocation"
 msgstr "عكس التخصيص"
+
+#. module: equipment_operations_account
+#: model_terms:ir.ui.view,arch_db:equipment_operations_account.view_cost_distribution_form
+msgid "Reverse Distribution"
+msgstr ""
 
 #. module: equipment_operations_account
 #. odoo-python
@@ -538,9 +1308,23 @@ msgid "Reverse an approved allocation with a documented reason."
 msgstr ""
 
 #. module: equipment_operations_account
+#: model:ir.model.fields.selection,name:equipment_operations_account.selection__equipment_operation_cashflow__state__reversed
 #: model:ir.model.fields.selection,name:equipment_operations_account.selection__equipment_operation_cost__state__reversed
+#: model:ir.model.fields.selection,name:equipment_operations_account.selection__equipment_operation_cost_distribution__state__reversed
+#: model:ir.model.fields.selection,name:equipment_operations_account.selection__equipment_operation_investment__state__reversed
+#: model:ir.model.fields.selection,name:equipment_operations_account.selection__equipment_operation_ledger_allocation__state__reversed
 msgid "Reversed"
 msgstr "معكوس"
+
+#. module: equipment_operations_account
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_dashboard__roi_defined
+msgid "Roi Defined"
+msgstr ""
+
+#. module: equipment_operations_account
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_dashboard__roi_percent
+msgid "Roi Percent"
+msgstr ""
 
 #. module: equipment_operations_account
 #. odoo-python
@@ -550,14 +1334,37 @@ msgid ""
 msgstr ""
 
 #. module: equipment_operations_account
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_distribution__rule_id
+msgid "Rule"
+msgstr "قاعدة"
+
+#. module: equipment_operations_account
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cashflow__message_has_sms_error
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost__message_has_sms_error
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_distribution__message_has_sms_error
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_review__message_has_sms_error
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_rule__message_has_sms_error
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_investment__message_has_sms_error
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_ledger_allocation__message_has_sms_error
 msgid "SMS Delivery error"
 msgstr "خطأ في تسليم الرسائل النصية القصيرة"
 
 #. module: equipment_operations_account
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cashflow__source_line_id
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost__source_line_id
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_distribution__source_line_id
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_investment__source_line_id
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_ledger_allocation__source_line_id
 msgid "Source Line"
 msgstr "سطر القيد المصدر"
+
+#. module: equipment_operations_account
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cashflow__source_share
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_distribution__source_share
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_investment__source_share
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_ledger_allocation__source_share
+msgid "Source Share"
+msgstr ""
 
 #. module: equipment_operations_account
 #: model:ir.model.fields.selection,name:equipment_operations_account.selection__equipment_operation_cost__basis__standard
@@ -565,12 +1372,22 @@ msgid "Standard"
 msgstr "قياسية"
 
 #. module: equipment_operations_account
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cashflow__state
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost__state
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_distribution__state
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_review__state
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_investment__state
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_ledger_allocation__state
 msgid "State"
 msgstr "الحالة"
 
 #. module: equipment_operations_account
+#: model:ir.model.fields,help:equipment_operations_account.field_equipment_operation_cashflow__activity_state
 #: model:ir.model.fields,help:equipment_operations_account.field_equipment_operation_cost__activity_state
+#: model:ir.model.fields,help:equipment_operations_account.field_equipment_operation_cost_distribution__activity_state
+#: model:ir.model.fields,help:equipment_operations_account.field_equipment_operation_cost_review__activity_state
+#: model:ir.model.fields,help:equipment_operations_account.field_equipment_operation_investment__activity_state
+#: model:ir.model.fields,help:equipment_operations_account.field_equipment_operation_ledger_allocation__activity_state
 msgid ""
 "Status based on activities\n"
 "Overdue: Due date is already passed\n"
@@ -583,8 +1400,33 @@ msgstr ""
 "المخطط: الأنشطة المستقبلية."
 
 #. module: equipment_operations_account
+#. odoo-python
+#: code:addons/equipment_operations_account/models/allocation.py:0
+msgid "The allocation amount is below the currency rounding unit."
+msgstr ""
+
+#. module: equipment_operations_account
+#. odoo-python
+#: code:addons/equipment_operations_account/models/allocation.py:0
+msgid "The distribution site must match its rule's site."
+msgstr ""
+
+#. module: equipment_operations_account
+#. odoo-python
+#: code:addons/equipment_operations_account/models/allocation.py:0
+msgid "This distribution would exceed the source expense's remaining share."
+msgstr ""
+
+#. module: equipment_operations_account
 #: model:ir.model.constraint,message:equipment_operations_account.constraint_equipment_operation_cost_allocation_unique
 msgid "This expense is already allocated to this equipment and order."
+msgstr ""
+
+#. module: equipment_operations_account
+#: model:ir.model.constraint,message:equipment_operations_account.constraint_equipment_operation_cashflow_key
+#: model:ir.model.constraint,message:equipment_operations_account.constraint_equipment_operation_investment_key
+#: model:ir.model.constraint,message:equipment_operations_account.constraint_equipment_operation_ledger_allocation_key
+msgid "This source is already allocated to this equipment and purpose."
 msgstr ""
 
 #. module: equipment_operations_account
@@ -599,16 +1441,63 @@ msgid "Transport"
 msgstr "النقل والتجهيز"
 
 #. module: equipment_operations_account
+#: model:ir.model.fields,help:equipment_operations_account.field_equipment_operation_cashflow__activity_exception_decoration
 #: model:ir.model.fields,help:equipment_operations_account.field_equipment_operation_cost__activity_exception_decoration
+#: model:ir.model.fields,help:equipment_operations_account.field_equipment_operation_cost_distribution__activity_exception_decoration
+#: model:ir.model.fields,help:equipment_operations_account.field_equipment_operation_cost_review__activity_exception_decoration
+#: model:ir.model.fields,help:equipment_operations_account.field_equipment_operation_investment__activity_exception_decoration
+#: model:ir.model.fields,help:equipment_operations_account.field_equipment_operation_ledger_allocation__activity_exception_decoration
 msgid "Type of the exception activity on record."
 msgstr "نوع النشاط المستثنى في السجل."
 
 #. module: equipment_operations_account
+#. odoo-python
+#: code:addons/equipment_operations_account/models/investment.py:0
+msgid ""
+"Use a nonzero posted journal line of the required capital or cash account "
+"type."
+msgstr ""
+
+#. module: equipment_operations_account
+#: model:ir.model.constraint,message:equipment_operations_account.constraint_equipment_operation_cost_distribution_period
+msgid "Use a valid period and a source share between zero and one."
+msgstr ""
+
+#. module: equipment_operations_account
+#: model:ir.model.fields.selection,name:equipment_operations_account.selection__equipment_operation_cost__cost_behavior__variable
+#: model:ir.model.fields.selection,name:equipment_operations_account.selection__equipment_operation_cost_rule__cost_behavior__variable
+msgid "Variable"
+msgstr ""
+
+#. module: equipment_operations_account
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_dashboard__variable_cost
+msgid "Variable Cost"
+msgstr ""
+
+#. module: equipment_operations_account
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cashflow__website_message_ids
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost__website_message_ids
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_distribution__website_message_ids
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_review__website_message_ids
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_rule__website_message_ids
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_investment__website_message_ids
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_ledger_allocation__website_message_ids
 msgid "Website Messages"
 msgstr "رسائل الموقع الإلكتروني"
 
 #. module: equipment_operations_account
+#: model:ir.model.fields,help:equipment_operations_account.field_equipment_operation_cashflow__website_message_ids
 #: model:ir.model.fields,help:equipment_operations_account.field_equipment_operation_cost__website_message_ids
+#: model:ir.model.fields,help:equipment_operations_account.field_equipment_operation_cost_distribution__website_message_ids
+#: model:ir.model.fields,help:equipment_operations_account.field_equipment_operation_cost_review__website_message_ids
+#: model:ir.model.fields,help:equipment_operations_account.field_equipment_operation_cost_rule__website_message_ids
+#: model:ir.model.fields,help:equipment_operations_account.field_equipment_operation_investment__website_message_ids
+#: model:ir.model.fields,help:equipment_operations_account.field_equipment_operation_ledger_allocation__website_message_ids
 msgid "Website communication history"
 msgstr "سجل تواصل الموقع الإلكتروني"
+
+#. module: equipment_operations_account
+#. odoo-python
+#: code:addons/equipment_operations_account/models/allocation.py:0
+msgid "distribution_id"
+msgstr ""

@@ -1,55 +1,249 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <templates xml:space="preserve">
-    <t t-name="equipment_operations_dashboard.Overview">
-        <div class="o_equipment_overview">
-            <section class="o_equipment_metrics" aria-label="Current equipment overview">
-                <t t-foreach="metrics()" t-as="metric" t-key="metric.key">
-                    <button type="button" t-attf-class="o_equipment_metric o_equipment_metric_#{metric.tone}" t-on-click="() => this.openRecords('equipment', metric.states)" t-att-disabled="state.busy">
-                        <div class="o_equipment_metric_top"><span t-out="metric.label"/><span t-attf-class="o_equipment_metric_icon o_equipment_tone_#{metric.tone}"><i t-attf-class="fa #{metric.icon}" role="img" aria-hidden="true"/></span></div>
-                        <strong class="o_equipment_metric_value" t-out="format(value(metric.key))"/>
-                        <div class="o_equipment_metric_bottom"><span t-out="metric.hint"/><i class="fa fa-angle-left o_equipment_directional" role="img" aria-hidden="true"/></div>
-                    </button>
-                </t>
-            </section>
-            <div class="o_equipment_signal_strip">
-                <span><span class="o_equipment_dot o_equipment_tone_red"/><span>Broken Count</span><strong t-out="format(value('broken_count'))"/></span>
-                <span><i class="fa fa-exchange" role="img" aria-hidden="true"/><span>Rented Count</span><strong t-out="format(value('rented_count'))"/></span>
-                <span class="o_equipment_update"><i class="fa fa-clock-o" role="img" aria-hidden="true"/><span>Updated At</span><span t-out="updatedAt()"/></span>
-            </div>
-            <div class="o_equipment_insight_grid">
-                <section class="o_equipment_panel o_equipment_status_panel">
-                    <div class="o_equipment_panel_heading"><div><span class="o_equipment_eyebrow">FLEET READINESS</span><h2>Equipment status distribution</h2></div><i class="fa fa-pie-chart" role="img" aria-hidden="true"/></div>
-                    <div class="o_equipment_status_content">
-                        <div class="o_equipment_donut" t-att-style="donutStyle()" role="img" aria-label="Equipment status distribution">
-                            <div class="o_equipment_donut_center"><strong t-out="format(value('equipment_count'))"/><span>Equipment</span></div>
-                        </div>
-                        <div class="o_equipment_legend">
-                            <t t-foreach="statuses()" t-as="status" t-key="status.key"><button type="button" t-on-click="() => this.openRecords('equipment', status.states)" t-att-disabled="state.busy"><span t-attf-class="o_equipment_dot o_equipment_tone_#{status.tone}"/><span t-out="status.label"/><strong t-out="format(status.value)"/></button></t>
-                        </div>
-                    </div>
-                    <p class="o_equipment_panel_note">Select a status to view its equipment.</p>
-                </section>
-                <section class="o_equipment_panel o_equipment_hours_panel">
-                    <div class="o_equipment_panel_heading"><div><span class="o_equipment_eyebrow">APPROVED EXECUTION</span><h2>Where operating time goes</h2></div><span class="o_equipment_unit">Hours</span></div>
-                    <div class="o_equipment_hours_total"><strong t-out="format(totalHours(), 1)"/><span>Recorded Hours (closed intervals)</span></div>
-                    <div class="o_equipment_hour_rows">
-                        <t t-foreach="hours()" t-as="row" t-key="row.key"><div class="o_equipment_hour_row"><div><span t-out="row.label"/><strong t-out="format(row.value, 1)"/></div><div class="o_equipment_bar_track"><span t-attf-class="o_equipment_bar_fill o_equipment_tone_#{row.tone}" t-att-style="'width:' + row.width + '%'"/></div></div></t>
-                    </div>
-                    <div class="o_equipment_empty_hint" t-if="!totalHours()"><i class="fa fa-info-circle" role="img" aria-hidden="true"/><span>No approved operating hours in this period.</span></div>
-                    <button type="button" class="o_equipment_text_action" t-on-click="() => this.openRecords('logs')" t-att-disabled="state.busy">Open Approved Logs<i class="fa fa-angle-left o_equipment_directional" role="img" aria-hidden="true"/></button>
-                </section>
-            </div>
-            <section class="o_equipment_capacity_panel">
-                <div class="o_equipment_capacity_intro"><span class="o_equipment_capacity_icon"><i class="fa fa-tachometer" role="img" aria-hidden="true"/></span><div><h2>Capacity and Ratios</h2><p t-if="props.record.data.capacity_complete">Approved capacity for the selected period.</p><p t-else="">Complete daily capacity plans to unlock reliable ratios.</p></div></div>
-                <div class="o_equipment_ratio"><span>Utilization</span><strong t-out="ratio('utilization')"/></div>
-                <div class="o_equipment_ratio"><span>Availability</span><strong t-out="ratio('availability')"/></div>
-                <button type="button" class="o_equipment_secondary_action" t-on-click="() => this.openAction('equipment_operations_dashboard.action_capacity')">Review capacity<i class="fa fa-angle-left o_equipment_directional" role="img" aria-hidden="true"/></button>
-            </section>
-            <section class="o_equipment_shortcuts" aria-label="Operations shortcuts">
-                <button type="button" t-on-click="() => this.openAction('equipment_operations_management.action_requests')"><i class="fa fa-file-text-o" role="img" aria-hidden="true"/><span>Operation Requests</span><i class="fa fa-angle-left o_equipment_directional" role="img" aria-hidden="true"/></button>
-                <button type="button" t-on-click="() => this.openAction('equipment_operations_management.action_work_orders')"><i class="fa fa-tasks" role="img" aria-hidden="true"/><span>Work Orders</span><i class="fa fa-angle-left o_equipment_directional" role="img" aria-hidden="true"/></button>
-                <button type="button" t-on-click="() => this.openAction('equipment_operations_management.action_assignments')"><i class="fa fa-calendar" role="img" aria-hidden="true"/><span>Scheduling and Assignments</span><i class="fa fa-angle-left o_equipment_directional" role="img" aria-hidden="true"/></button>
-            </section>
+  <t t-name="equipment_operations_dashboard.Overview">
+    <div class="o_equipment_overview">
+      <section class="o_equipment_panel" t-if="props.record.data.energy_rows &amp;&amp; props.record.data.perspective === 'fuel'">
+        <div class="o_equipment_panel_heading">
+          <div>
+            <span class="o_equipment_eyebrow">FUEL AND ENERGY</span>
+            <h2>Approved measured consumption</h2>
+          </div>
+          <i class="fa fa-bolt" role="img" aria-hidden="true"/>
         </div>
-    </t>
+        <div class="table-responsive">
+          <table class="table table-sm">
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Unit</th>
+                <th>Measured Quantity</th>
+                <th>Measurements</th>
+              </tr>
+            </thead>
+            <tbody>
+              <t t-foreach="props.record.data.energy_rows" t-as="row" t-key="row.key">
+                <tr>
+                  <td t-out="row.product"/>
+                  <td t-out="row.unit"/>
+                  <td t-out="format(row.quantity, 2)"/>
+                  <td t-out="format(row.measurements)"/>
+                </tr>
+              </t>
+            </tbody>
+          </table>
+        </div>
+        <p class="o_equipment_panel_note">Measured consumption is separate from fuel issued by Inventory. Products and units are never combined.</p>
+        <button class="btn btn-link" type="button" t-att-disabled="state.busy" t-on-click="() =&gt; this.openInsight('action_open_energy_measurements', [])">Open Measurements</button>
+      </section>
+      <section class="o_equipment_panel" t-if="['executive', 'dispatch', 'yard', 'operators', 'commercial'].includes(props.record.data.perspective)">
+        <div class="o_equipment_panel_heading">
+          <div>
+            <span class="o_equipment_eyebrow">DISPATCH CENTER</span>
+            <h2>Current service queues</h2>
+          </div>
+          <i class="fa fa-random" role="img" aria-hidden="true"/>
+        </div>
+        <div class="o_equipment_shortcuts">
+          <t t-foreach="queues()" t-as="queue" t-key="queue.key">
+            <button type="button" t-att-disabled="state.busy" t-on-click="() =&gt; this.openInsight('action_open_queue', [queue.key])">
+              <i t-attf-class="fa #{queue.icon}" role="img" aria-hidden="true"/>
+              <span t-out="queue.label"/>
+              <strong t-out="format(value(queue.field))"/>
+            </button>
+          </t>
+        </div>
+        <div class="o_equipment_signal_strip">
+          <span>
+            <span>Request completion</span>
+            <strong t-out="props.record.data.completion_defined ? format(value('request_completion'), 1) + '%' : '—'"/>
+          </span>
+          <span>
+            <span>Mean first response (hours)</span>
+            <strong t-out="props.record.data.response_defined ? format(value('response_hours'), 1) : '—'"/>
+          </span>
+          <span>
+            <span>On-time completion</span>
+            <strong t-out="props.record.data.adherence_defined ? format(value('schedule_adherence'), 1) + '%' : '—'"/>
+          </span>
+        </div>
+        <p class="o_equipment_panel_note">Queues show the current backlog. Service ratios use requests created and orders planned to start within the selected UTC dates; response excludes requests that have not started.</p>
+      </section>
+      <section class="o_equipment_metrics" aria-label="Current equipment overview">
+        <t t-foreach="metrics()" t-as="metric" t-key="metric.key">
+          <button type="button" t-attf-class="o_equipment_metric o_equipment_metric_#{metric.tone}" t-on-click="() =&gt; this.openRecords('equipment', metric.states)" t-att-disabled="state.busy">
+            <div class="o_equipment_metric_top">
+              <span t-out="metric.label"/>
+              <span t-attf-class="o_equipment_metric_icon o_equipment_tone_#{metric.tone}">
+                <i t-attf-class="fa #{metric.icon}" role="img" aria-hidden="true"/>
+              </span>
+            </div>
+            <strong class="o_equipment_metric_value" t-out="format(value(metric.key))"/>
+            <div class="o_equipment_metric_bottom">
+              <span t-out="metric.hint"/>
+              <i class="fa fa-angle-left o_equipment_directional" role="img" aria-hidden="true"/>
+            </div>
+          </button>
+        </t>
+      </section>
+      <div class="o_equipment_signal_strip">
+        <span>
+          <span class="o_equipment_dot o_equipment_tone_red"/>
+          <span>Broken Count</span>
+          <strong t-out="format(value('broken_count'))"/>
+        </span>
+        <span>
+          <i class="fa fa-exchange" role="img" aria-hidden="true"/>
+          <span>Rented Count</span>
+          <strong t-out="format(value('rented_count'))"/>
+        </span>
+        <span class="o_equipment_update">
+          <i class="fa fa-clock-o" role="img" aria-hidden="true"/>
+          <span>Updated At</span>
+          <span t-out="updatedAt()"/>
+        </span>
+      </div>
+      <div class="o_equipment_insight_grid">
+        <section class="o_equipment_panel o_equipment_status_panel">
+          <div class="o_equipment_panel_heading">
+            <div>
+              <span class="o_equipment_eyebrow">FLEET READINESS</span>
+              <h2>Equipment status distribution</h2>
+            </div>
+            <i class="fa fa-pie-chart" role="img" aria-hidden="true"/>
+          </div>
+          <div class="o_equipment_status_content">
+            <div class="o_equipment_donut" t-att-style="donutStyle()" role="img" aria-label="Equipment status distribution">
+              <div class="o_equipment_donut_center">
+                <strong t-out="format(value('equipment_count'))"/>
+                <span>Equipment</span>
+              </div>
+            </div>
+            <div class="o_equipment_legend">
+              <t t-foreach="statuses()" t-as="status" t-key="status.key">
+                <button type="button" t-on-click="() =&gt; this.openRecords('equipment', status.states)" t-att-disabled="state.busy">
+                  <span t-attf-class="o_equipment_dot o_equipment_tone_#{status.tone}"/>
+                  <span t-out="status.label"/>
+                  <strong t-out="format(status.value)"/>
+                </button>
+              </t>
+            </div>
+          </div>
+          <p class="o_equipment_panel_note">Select a status to view its equipment.</p>
+        </section>
+        <section class="o_equipment_panel o_equipment_hours_panel">
+          <div class="o_equipment_panel_heading">
+            <div>
+              <span class="o_equipment_eyebrow">APPROVED EXECUTION</span>
+              <h2>Where operating time goes</h2>
+            </div>
+            <span class="o_equipment_unit">Hours</span>
+          </div>
+          <div class="o_equipment_hours_total">
+            <strong t-out="format(totalHours(), 1)"/>
+            <span>Recorded Hours (closed intervals)</span>
+          </div>
+          <div class="o_equipment_hour_rows">
+            <t t-foreach="hours()" t-as="row" t-key="row.key">
+              <div class="o_equipment_hour_row">
+                <div>
+                  <span t-out="row.label"/>
+                  <strong t-out="format(row.value, 1)"/>
+                </div>
+                <div class="o_equipment_bar_track">
+                  <span t-attf-class="o_equipment_bar_fill o_equipment_tone_#{row.tone}" t-att-style="'width:' + row.width + '%'"/>
+                </div>
+              </div>
+            </t>
+          </div>
+          <div class="o_equipment_empty_hint" t-if="!totalHours()">
+            <i class="fa fa-info-circle" role="img" aria-hidden="true"/>
+            <span>No approved operating hours in this period.</span>
+          </div>
+          <button type="button" class="o_equipment_text_action" t-on-click="() =&gt; this.openRecords('logs')" t-att-disabled="state.busy">Open Approved Logs<i class="fa fa-angle-left o_equipment_directional" role="img" aria-hidden="true"/>
+          </button>
+        </section>
+      </div>
+      <section class="o_equipment_capacity_panel">
+        <div class="o_equipment_capacity_intro">
+          <span class="o_equipment_capacity_icon">
+            <i class="fa fa-tachometer" role="img" aria-hidden="true"/>
+          </span>
+          <div>
+            <h2>Capacity and Ratios</h2>
+            <p t-if="props.record.data.capacity_complete">Approved capacity for the selected period.</p>
+            <p t-else="">Complete daily capacity plans to unlock reliable ratios.</p>
+          </div>
+        </div>
+        <div class="o_equipment_ratio">
+          <span>Utilization</span>
+          <strong t-out="ratio('utilization')"/>
+        </div>
+        <div class="o_equipment_ratio">
+          <span>Availability</span>
+          <strong t-out="ratio('availability')"/>
+        </div>
+        <button type="button" class="o_equipment_secondary_action" t-on-click="() =&gt; this.openAction('equipment_operations_dashboard.action_capacity')">Review capacity<i class="fa fa-angle-left o_equipment_directional" role="img" aria-hidden="true"/>
+        </button>
+      </section>
+      <section class="o_equipment_shortcuts" aria-label="Operations shortcuts">
+        <button type="button" t-on-click="() =&gt; this.openAction('equipment_operations_management.action_requests')">
+          <i class="fa fa-file-text-o" role="img" aria-hidden="true"/>
+          <span>Operation Requests</span>
+          <i class="fa fa-angle-left o_equipment_directional" role="img" aria-hidden="true"/>
+        </button>
+        <button type="button" t-on-click="() =&gt; this.openAction('equipment_operations_management.action_work_orders')">
+          <i class="fa fa-tasks" role="img" aria-hidden="true"/>
+          <span>Work Orders</span>
+          <i class="fa fa-angle-left o_equipment_directional" role="img" aria-hidden="true"/>
+        </button>
+        <button type="button" t-on-click="() =&gt; this.openAction('equipment_operations_management.action_assignments')">
+          <i class="fa fa-calendar" role="img" aria-hidden="true"/>
+          <span>Scheduling and Assignments</span>
+          <i class="fa fa-angle-left o_equipment_directional" role="img" aria-hidden="true"/>
+        </button>
+      </section>
+      <section class="o_equipment_panel" t-if="['executive', 'equipment', 'yard', 'operators', 'commercial'].includes(props.record.data.perspective)">
+        <div class="o_equipment_panel_heading">
+          <div>
+            <span class="o_equipment_eyebrow">PRODUCTIVITY</span>
+            <h2>Output by equipment category and unit</h2>
+          </div>
+          <i class="fa fa-bar-chart" role="img" aria-hidden="true"/>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-sm">
+            <thead>
+              <tr>
+                <th>Equipment Category</th>
+                <th>Unit</th>
+                <th>Completed Quantity</th>
+                <th>Productive Hours</th>
+                <th>Quantity per Hour</th>
+                <th>Current Standard per Hour</th>
+                <th>Standard Attainment (%)</th>
+                <th>Source</th>
+              </tr>
+            </thead>
+            <tbody>
+              <t t-foreach="props.record.data.productivity_rows || []" t-as="row" t-key="row.key">
+                <tr>
+                  <td t-out="row.category"/>
+                  <td t-out="row.unit"/>
+                  <td t-out="format(row.quantity, 2)"/>
+                  <td t-out="format(row.hours, 2)"/>
+                  <td t-out="optionalNumber(row.productivity, 2)"/>
+                  <td t-out="optionalNumber(row.current_standard, 2)"/>
+                  <td t-out="optionalNumber(row.standard_attainment)"/>
+                  <td>
+                    <button class="btn btn-link" type="button" t-att-disabled="state.busy" t-on-click="() =&gt; this.openInsight('action_open_productivity', [row.category_id, row.unit_id])">Open Logs</button>
+                  </td>
+                </tr>
+              </t>
+            </tbody>
+          </table>
+        </div>
+        <p class="o_equipment_panel_note">Units are reported separately. Benchmarks use the current category standard in the same unit. A dash means the denominator or comparable standard is missing.</p>
+      </section>
+    </div>
+  </t>
 </templates>

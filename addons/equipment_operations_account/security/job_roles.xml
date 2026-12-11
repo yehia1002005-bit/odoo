@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version='1.0' encoding='utf-8'?>
 <odoo>
   <record id="group_finance_viewer" model="res.groups">
     <field name="name">Equipment Financial Viewer</field>

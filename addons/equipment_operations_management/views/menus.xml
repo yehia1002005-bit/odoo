@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version='1.0' encoding='utf-8'?>
 <odoo>
   <menuitem id="menu_root" name="Equipment Operations" sequence="25" groups="group_requester" web_icon="equipment_operations_management,static/description/icon.svg"/>
   <menuitem id="menu_equipment_root" name="Equipment" parent="menu_root" sequence="20"/>
@@ -8,8 +8,8 @@
   <menuitem id="menu_settings" name="Configuration" parent="menu_root" groups="equipment_operations_management.group_manager,equipment_operations_management.group_equipment_officer" sequence="90"/>
   <menuitem id="menu_locations" name="Operating Locations" parent="menu_settings" action="action_locations"/>
   <menuitem id="menu_types" name="Operation Types" parent="menu_settings" action="action_operation_types"/>
-  <menuitem id="menu_overview" name="Overview" parent="menu_root" sequence="10" groups="group_dispatcher"/>
-  <menuitem id="menu_dispatch" name="Dispatch Center" parent="menu_overview" action="action_dispatch"/>
+  <menuitem id="menu_overview" name="Overview" parent="menu_root" sequence="10" groups="group_requester"/>
+  <menuitem id="menu_dispatch" name="Dispatch Center" parent="menu_overview" action="action_dispatch" groups="group_dispatcher"/>
   <menuitem id="menu_operations" name="Operations" parent="menu_root" sequence="30"/>
   <menuitem id="menu_requests" name="Operation Requests" parent="menu_operations" action="action_requests"/>
   <menuitem id="menu_orders" name="Work Orders" parent="menu_operations" action="action_work_orders"/>

@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version='1.0' encoding='utf-8'?>
 <odoo>
   <record id="group_commercial" model="res.groups">
     <field name="name">Equipment Commercial Officer</field>
@@ -32,4 +32,9 @@
     <field name="perm_create" eval="False"/>
     <field name="perm_unlink" eval="False"/>
   </record>
-<record id="group_rental_officer" model="res.groups"><field name="name">Equipment Rental Officer</field><field name="privilege_id" ref="equipment_operations_management.privilege_equipment_operations"/><field name="implied_ids" eval="[Command.link(ref('group_commercial'))]"/></record></odoo>
+  <record id="group_rental_officer" model="res.groups">
+    <field name="name">Equipment Rental Officer</field>
+    <field name="privilege_id" ref="equipment_operations_management.privilege_equipment_operations"/>
+    <field name="implied_ids" eval="[Command.link(ref('group_commercial'))]"/>
+  </record>
+</odoo>

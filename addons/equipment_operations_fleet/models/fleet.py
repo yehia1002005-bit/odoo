@@ -11,8 +11,14 @@ class Equipment(models.Model):
         string="Native Fleet Vehicle",
         groups="fleet.fleet_group_user",
     )
-    operation_vehicle_odometer = fields.Float(related="operation_vehicle_id.odometer", string="Native Vehicle Odometer", groups="fleet.fleet_group_user")
-    operation_vehicle_odometer_unit = fields.Selection(related="operation_vehicle_id.odometer_unit", groups="fleet.fleet_group_user")
+    operation_vehicle_odometer = fields.Float(
+        related="operation_vehicle_id.odometer",
+        string="Native Vehicle Odometer",
+        groups="fleet.fleet_group_user",
+    )
+    operation_vehicle_odometer_unit = fields.Selection(
+        related="operation_vehicle_id.odometer_unit", groups="fleet.fleet_group_user"
+    )
     _operation_vehicle_unique = models.Constraint(
         "UNIQUE(operation_vehicle_id)",
         "This fleet vehicle is already linked to an equipment record.",

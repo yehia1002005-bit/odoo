@@ -110,7 +110,7 @@ class EquipmentDashboard(models.TransientModel):
             ("active", "=", True),
         ]
         if self.location_id:
-            domain.append(("operation_location_id", "=", self.location_id.id))
+            domain.append(("operation_location_id", "child_of", self.location_id.id))
         if self.equipment_id:
             domain.append(("id", "=", self.equipment_id.id))
         return domain
@@ -124,12 +124,20 @@ class EquipmentDashboard(models.TransientModel):
             ("equipment_id.operation_enabled", "=", True),
         ]
         if self.location_id:
-            domain.append(("location_id", "=", self.location_id.id))
+            domain.append(("location_id", "child_of", self.location_id.id))
         if self.equipment_id:
             domain.append(("equipment_id", "=", self.equipment_id.id))
         return domain
 
-    @api.depends("company_id", "location_id", "equipment_id", "date_from", "date_to")
+    @api.depends(
+        "company_id",
+        "location_id",
+        "equipment_id",
+        "date_from",
+        "date_to",
+        "operator_id",
+        "customer_id",
+    )
     def _compute_metrics(self):
         for dashboard in self:
             Equipment = self.env["maintenance.equipment"]
@@ -147,9 +155,8 @@ class EquipmentDashboard(models.TransientModel):
             dashboard.rented_count = Equipment.search_count(
                 domain + [("ownership", "=", "rented")]
             )
-            period = dashboard._period_domain()
             hours = self.env["equipment.operation.log"]._read_group(
-                period + [("state", "=", "approved")],
+                dashboard._log_period_domain() + [("state", "=", "approved")],
                 [],
                 [
                     "operating_hours:sum",
@@ -165,7 +172,7 @@ class EquipmentDashboard(models.TransientModel):
                 dashboard.downtime_hours,
             ) = (value or 0 for value in hours)
             capacities = self.env["equipment.operation.capacity"]._read_group(
-                period + [("state", "=", "approved")],
+                dashboard._capacity_period_domain() + [("state", "=", "approved")],
                 [],
                 ["available_hours:sum", "planned_hours:sum", "__count"],
             )[0]
@@ -177,7 +184,9 @@ class EquipmentDashboard(models.TransientModel):
                 (dashboard.date_to - dashboard.date_from).days + 1
             ) * dashboard.equipment_count
             dashboard.capacity_complete = (
-                expected_days > 0 and capacities[2] == expected_days
+                expected_days > 0
+                and capacities[2] == expected_days
+                and not dashboard._has_activity_filter()
             )
             dashboard.utilization_defined = (
                 dashboard.capacity_complete and dashboard.available_hours > 0
@@ -216,7 +225,7 @@ class EquipmentDashboard(models.TransientModel):
             "name": _("Approved Operating Logs"),
             "res_model": "equipment.operation.log",
             "view_mode": "list,form,pivot,graph",
-            "domain": self._period_domain() + [("state", "=", "approved")],
+            "domain": self._log_period_domain() + [("state", "=", "approved")],
         }
 
     def action_open_equipment(self):

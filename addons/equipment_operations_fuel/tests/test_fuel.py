@@ -46,6 +46,21 @@ class TestEquipmentFuel(TestEquipmentDispatch):
             }
         )
 
+    def test_inventory_handling_uses_native_transfer_reference(self):
+        picking = self.env["stock.picking"].create(
+            {
+                "picking_type_id": self.warehouse.int_type_id.id,
+                "location_id": self.warehouse.lot_stock_id.id,
+                "location_dest_id": self.tank.id,
+            }
+        )
+        request = self._request()
+        request.stock_picking_id = picking
+        action = picking.action_equipment_operation_requests()
+        self.assertIn(request, self.env[action["res_model"]].search(action["domain"]))
+        self.assertEqual(action["context"]["default_stock_picking_id"], picking.id)
+        self.assertFalse(picking.move_ids)
+
     def test_approved_fuel_issue_is_idempotent(self):
         request = self._fuel_request()
         with self.assertRaises(UserError):

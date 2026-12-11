@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version='1.0' encoding='utf-8'?>
 <odoo>
   <record id="view_cost_rule_list" model="ir.ui.view">
     <field name="name">equipment.operation.cost.rule.list</field>
@@ -249,7 +249,7 @@
     <field name="inherit_id" ref="equipment_operations_dashboard.view_dashboard_form"/>
     <field name="arch" type="xml">
       <xpath expr="//sheet" position="inside">
-        <group string="Capital and Profitability" col="4" groups="equipment_operations_account.group_finance_viewer" class="o_equipment_finance">
+        <group string="Capital and Profitability" col="4" groups="equipment_operations_account.group_finance_viewer" class="o_equipment_finance" invisible="activity_scope_filtered or perspective not in ('executive', 'finance', 'commercial')">
           <field name="variable_cost"/>
           <field name="fixed_cost"/>
           <field name="contribution"/>
@@ -280,4 +280,21 @@
       </xpath>
     </field>
   </record>
-<record id="view_native_move_equipment_dimensions" model="ir.ui.view"><field name="name">account.move.equipment.dimensions</field><field name="model">account.move</field><field name="inherit_id" ref="account.view_move_form"/><field name="arch" type="xml"><xpath expr="//field[@name='invoice_line_ids']/list" position="inside"><field name="equipment_operation_equipment_id" optional="hide" readonly="parent.state == 'posted'"/><field name="equipment_operation_order_id" optional="hide" readonly="parent.state == 'posted'"/><field name="equipment_revenue_kind" optional="hide" readonly="parent.state == 'posted'"/></xpath><xpath expr="//field[@name='line_ids']/list" position="inside"><field name="equipment_operation_equipment_id" optional="hide" readonly="parent.state == 'posted'"/><field name="equipment_operation_order_id" optional="hide" readonly="parent.state == 'posted'"/><field name="equipment_revenue_kind" optional="hide" readonly="parent.state == 'posted'"/></xpath></field></record></odoo>
+  <record id="view_native_move_equipment_dimensions" model="ir.ui.view">
+    <field name="name">account.move.equipment.dimensions</field>
+    <field name="model">account.move</field>
+    <field name="inherit_id" ref="account.view_move_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//field[@name='invoice_line_ids']/list" position="inside">
+        <field name="equipment_operation_equipment_id" optional="hide" readonly="parent.state == 'posted'"/>
+        <field name="equipment_operation_order_id" optional="hide" readonly="parent.state == 'posted'"/>
+        <field name="equipment_revenue_kind" optional="hide" readonly="parent.state == 'posted'"/>
+      </xpath>
+      <xpath expr="//field[@name='line_ids']/list" position="inside">
+        <field name="equipment_operation_equipment_id" optional="hide" readonly="parent.state == 'posted'"/>
+        <field name="equipment_operation_order_id" optional="hide" readonly="parent.state == 'posted'"/>
+        <field name="equipment_revenue_kind" optional="hide" readonly="parent.state == 'posted'"/>
+      </xpath>
+    </field>
+  </record>
+</odoo>

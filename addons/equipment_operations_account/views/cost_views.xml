@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version='1.0' encoding='utf-8'?>
 <odoo>
   <record id="view_costs_list" model="ir.ui.view">
     <field name="name">equipment.cost.list</field>
@@ -12,8 +12,8 @@
         <field name="order_id"/>
         <field name="basis"/>
         <field name="kind"/>
-            <field name="cost_behavior"/>
-            <field name="allocation_nature"/>
+        <field name="cost_behavior"/>
+        <field name="allocation_nature"/>
         <field name="state"/>
         <field name="estimated_amount"/>
         <field name="actual_amount"/>
@@ -90,7 +90,7 @@
     <field name="inherit_id" ref="equipment_operations_dashboard.view_dashboard_form"/>
     <field name="arch" type="xml">
       <xpath expr="//sheet" position="inside">
-        <group string="Posted Finance in Company Currency" groups="equipment_operations_account.group_finance_viewer" class="o_equipment_finance" col="4">
+        <group string="Posted Finance in Company Currency" groups="equipment_operations_account.group_finance_viewer" class="o_equipment_finance" invisible="activity_scope_filtered or perspective not in ('executive', 'finance', 'commercial')" col="4">
           <field name="currency_id"/>
           <field name="posted_external_revenue"/>
           <field name="allocated_posted_cost"/>
@@ -102,6 +102,23 @@
           <button name="action_open_posted_costs" type="object" string="Open Source Cost Allocations"/>
         </group>
         <div class="o_equipment_finance_note" groups="equipment_operations_account.group_finance_viewer" role="status">Result includes only approved allocations from posted expenses. Reconcile complete cost allocation before treating this as operating profit. Internal operations are excluded from external service revenue.</div>
+      </xpath>
+    </field>
+  </record>
+  <record id="action_dashboard_finance" model="ir.actions.act_window">
+    <field name="name">Finance Dashboard</field>
+    <field name="res_model">equipment.operation.dashboard</field>
+    <field name="view_mode">form</field>
+    <field name="context">{'default_perspective': 'finance'}</field>
+  </record>
+  <menuitem id="menu_dashboard_finance" name="Finance Dashboard" parent="equipment_operations_management.menu_overview" action="action_dashboard_finance" groups="equipment_operations_account.group_finance_viewer"/>
+  <record id="view_equipment_operational_links" model="ir.ui.view">
+    <field name="name">equipment_operations_account.equipment.links</field>
+    <field name="model">maintenance.equipment</field>
+    <field name="inherit_id" ref="equipment_operations_management.view_equipment_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//div[@name='button_box']" position="inside">
+        <button name="action_open_costs" type="object" string="Cost Allocations" class="oe_stat_button" icon="fa-calculator" groups="equipment_operations_account.group_finance_viewer"/>
       </xpath>
     </field>
   </record>

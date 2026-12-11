@@ -26,7 +26,7 @@ class ReliabilityDashboard(models.TransientModel):
         if repairs:
             domain.append(("repair_end", "!=", False))
         if self.location_id:
-            domain.append(("location_id", "=", self.location_id.id))
+            domain.append(("location_id", "child_of", self.location_id.id))
         if self.equipment_id:
             domain.append(("equipment_id", "=", self.equipment_id.id))
         return domain

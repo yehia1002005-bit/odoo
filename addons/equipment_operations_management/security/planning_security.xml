@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version='1.0' encoding='utf-8'?>
 <odoo>
   <record id="rule_planning_request_line_company" model="ir.rule">
     <field name="name">Equipment request_line: company scope</field>
@@ -8,7 +8,7 @@
   <record id="rule_planning_request_line_site" model="ir.rule">
     <field name="name">Equipment request_line: site scope</field>
     <field name="model_id" ref="model_equipment_operation_request_line"/>
-    <field name="domain_force">['|', ('location_id', '=', False), ('location_id', 'in', user.equipment_location_ids.ids)] if user.equipment_location_ids else [(1, '=', 1)]</field>
+    <field name="domain_force">['|', ('location_id', '=', False), ('location_id', 'child_of', user.equipment_location_ids.ids)] if user.equipment_location_ids else [(1, '=', 1)]</field>
   </record>
   <record id="rule_planning_request_line_requester" model="ir.rule">
     <field name="name">Equipment request_line: requester visibility</field>
@@ -36,7 +36,7 @@
   <record id="rule_planning_approval_rule_site" model="ir.rule">
     <field name="name">Equipment approval_rule: site scope</field>
     <field name="model_id" ref="model_equipment_operation_approval_rule"/>
-    <field name="domain_force">['|', ('location_id', '=', False), ('location_id', 'in', user.equipment_location_ids.ids)] if user.equipment_location_ids else [(1, '=', 1)]</field>
+    <field name="domain_force">['|', ('location_id', '=', False), ('location_id', 'child_of', user.equipment_location_ids.ids)] if user.equipment_location_ids else [(1, '=', 1)]</field>
   </record>
   <record id="rule_planning_request_approval_company" model="ir.rule">
     <field name="name">Equipment request_approval: company scope</field>
@@ -46,7 +46,7 @@
   <record id="rule_planning_request_approval_site" model="ir.rule">
     <field name="name">Equipment request_approval: site scope</field>
     <field name="model_id" ref="model_equipment_operation_request_approval"/>
-    <field name="domain_force">['|', ('location_id', '=', False), ('location_id', 'in', user.equipment_location_ids.ids)] if user.equipment_location_ids else [(1, '=', 1)]</field>
+    <field name="domain_force">['|', ('location_id', '=', False), ('location_id', 'child_of', user.equipment_location_ids.ids)] if user.equipment_location_ids else [(1, '=', 1)]</field>
   </record>
   <record id="rule_planning_request_approval_requester" model="ir.rule">
     <field name="name">Equipment request_approval: requester visibility</field>
@@ -74,7 +74,7 @@
   <record id="rule_planning_operator_shift_site" model="ir.rule">
     <field name="name">Equipment operator_shift: site scope</field>
     <field name="model_id" ref="model_equipment_operation_operator_shift"/>
-    <field name="domain_force">['|', ('location_id', '=', False), ('location_id', 'in', user.equipment_location_ids.ids)] if user.equipment_location_ids else [(1, '=', 1)]</field>
+    <field name="domain_force">['|', ('location_id', '=', False), ('location_id', 'child_of', user.equipment_location_ids.ids)] if user.equipment_location_ids else [(1, '=', 1)]</field>
   </record>
   <record id="rule_planning_operator_shift_requester" model="ir.rule">
     <field name="name">Equipment operator_shift: requester visibility</field>
@@ -102,6 +102,56 @@
   <record id="rule_planning_meter_correction_site" model="ir.rule">
     <field name="name">Equipment meter_correction: site scope</field>
     <field name="model_id" ref="model_equipment_operation_meter_correction"/>
-    <field name="domain_force">['|', ('location_id', '=', False), ('location_id', 'in', user.equipment_location_ids.ids)] if user.equipment_location_ids else [(1, '=', 1)]</field>
+    <field name="domain_force">['|', ('location_id', '=', False), ('location_id', 'child_of', user.equipment_location_ids.ids)] if user.equipment_location_ids else [(1, '=', 1)]</field>
   </record>
-<record id="rule_planning_request_tier" model="ir.rule"><field name="name">Designated tier reviewers see request approval scope</field><field name="model_id" ref="model_equipment_operation_request"/><field name="domain_force">[('approval_ids.group_id', 'in', user.all_group_ids.ids)]</field><field name="groups" eval="[Command.link(ref('group_requester'))]"/></record><record id="rule_planning_approval_tier" model="ir.rule"><field name="name">Designated tier reviewers see request approval scope</field><field name="model_id" ref="model_equipment_operation_request_approval"/><field name="domain_force">[('request_id.approval_ids.group_id', 'in', user.all_group_ids.ids)]</field><field name="groups" eval="[Command.link(ref('group_requester'))]"/></record><record id="rule_overtime_company" model="ir.rule"><field name="name">Equipment overtime: company</field><field name="model_id" ref="model_equipment_operation_execution_exception"/><field name="domain_force">[('company_id', 'in', company_ids)]</field></record><record id="rule_overtime_site" model="ir.rule"><field name="name">Equipment overtime: site</field><field name="model_id" ref="model_equipment_operation_execution_exception"/><field name="domain_force">[('location_id', 'in', user.equipment_location_ids.ids)] if user.equipment_location_ids else [(1, '=', 1)]</field></record><record id="rule_overtime_own" model="ir.rule"><field name="name">Equipment overtime: own</field><field name="model_id" ref="model_equipment_operation_execution_exception"/><field name="domain_force">['|', ('create_uid', '=', user.id), ('operator_id', '=', user.id)]</field><field name="groups" eval="[Command.link(ref('group_requester'))]"/></record><record id="rule_overtime_supervisor" model="ir.rule"><field name="name">Equipment overtime: supervisor</field><field name="model_id" ref="model_equipment_operation_execution_exception"/><field name="domain_force">[(1, '=', 1)]</field><field name="groups" eval="[Command.link(ref('group_supervisor'))]"/></record><record id="rule_overtime_audit" model="ir.rule"><field name="name">Equipment overtime: audit</field><field name="model_id" ref="model_equipment_operation_execution_exception"/><field name="domain_force">[(1, '=', 1)]</field><field name="groups" eval="[Command.link(ref('group_auditor'))]"/></record><record id="rule_meter_replacement_company" model="ir.rule"><field name="name">Meter replacement: company</field><field name="model_id" ref="model_equipment_operation_meter_replacement"/><field name="domain_force">[('company_id', 'in', company_ids)]</field></record><record id="rule_meter_replacement_site" model="ir.rule"><field name="name">Meter replacement: site</field><field name="model_id" ref="model_equipment_operation_meter_replacement"/><field name="domain_force">[('location_id', 'in', user.equipment_location_ids.ids)] if user.equipment_location_ids else [(1, '=', 1)]</field></record></odoo>
+  <record id="rule_planning_request_tier" model="ir.rule">
+    <field name="name">Designated tier reviewers see request approval scope</field>
+    <field name="model_id" ref="model_equipment_operation_request"/>
+    <field name="domain_force">[('approval_ids.group_id', 'in', user.all_group_ids.ids)]</field>
+    <field name="groups" eval="[Command.link(ref('group_requester'))]"/>
+  </record>
+  <record id="rule_planning_approval_tier" model="ir.rule">
+    <field name="name">Designated tier reviewers see request approval scope</field>
+    <field name="model_id" ref="model_equipment_operation_request_approval"/>
+    <field name="domain_force">[('request_id.approval_ids.group_id', 'in', user.all_group_ids.ids)]</field>
+    <field name="groups" eval="[Command.link(ref('group_requester'))]"/>
+  </record>
+  <record id="rule_overtime_company" model="ir.rule">
+    <field name="name">Equipment overtime: company</field>
+    <field name="model_id" ref="model_equipment_operation_execution_exception"/>
+    <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+  </record>
+  <record id="rule_overtime_site" model="ir.rule">
+    <field name="name">Equipment overtime: site</field>
+    <field name="model_id" ref="model_equipment_operation_execution_exception"/>
+    <field name="domain_force">[('location_id', 'child_of', user.equipment_location_ids.ids)] if user.equipment_location_ids else [(1, '=', 1)]</field>
+  </record>
+  <record id="rule_overtime_own" model="ir.rule">
+    <field name="name">Equipment overtime: own</field>
+    <field name="model_id" ref="model_equipment_operation_execution_exception"/>
+    <field name="domain_force">['|', ('create_uid', '=', user.id), ('operator_id', '=', user.id)]</field>
+    <field name="groups" eval="[Command.link(ref('group_requester'))]"/>
+  </record>
+  <record id="rule_overtime_supervisor" model="ir.rule">
+    <field name="name">Equipment overtime: supervisor</field>
+    <field name="model_id" ref="model_equipment_operation_execution_exception"/>
+    <field name="domain_force">[(1, '=', 1)]</field>
+    <field name="groups" eval="[Command.link(ref('group_supervisor'))]"/>
+  </record>
+  <record id="rule_overtime_audit" model="ir.rule">
+    <field name="name">Equipment overtime: audit</field>
+    <field name="model_id" ref="model_equipment_operation_execution_exception"/>
+    <field name="domain_force">[(1, '=', 1)]</field>
+    <field name="groups" eval="[Command.link(ref('group_auditor'))]"/>
+  </record>
+  <record id="rule_meter_replacement_company" model="ir.rule">
+    <field name="name">Meter replacement: company</field>
+    <field name="model_id" ref="model_equipment_operation_meter_replacement"/>
+    <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+  </record>
+  <record id="rule_meter_replacement_site" model="ir.rule">
+    <field name="name">Meter replacement: site</field>
+    <field name="model_id" ref="model_equipment_operation_meter_replacement"/>
+    <field name="domain_force">[('location_id', 'child_of', user.equipment_location_ids.ids)] if user.equipment_location_ids else [(1, '=', 1)]</field>
+  </record>
+</odoo>

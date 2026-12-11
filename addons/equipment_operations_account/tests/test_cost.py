@@ -76,3 +76,5 @@ class TestEquipmentCost(TestEquipmentFoundation, AccountTestInvoicingCommon):
         self.env.invalidate_all()
         with self.assertRaises(AccessError):
             self.env["equipment.operation.cost"].with_user(self.requester).search([])
+        with self.assertRaises(AccessError):
+            self.equipment.with_user(self.requester).action_open_costs()

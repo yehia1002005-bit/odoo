@@ -22,7 +22,12 @@ with Registry(config["db_name"][0]).cursor() as cr:
     env = api.Environment(cr, SUPERUSER_ID, {})
     dictionary = {}
     for name in sorted(env.registry.models):
-        if name.startswith("equipment.operation."):
+        if name.startswith("equipment.operation.") or name in {
+            "maintenance.equipment", "maintenance.equipment.category", "maintenance.request",
+            "fleet.vehicle", "hr.employee", "res.users", "stock.picking", "stock.move",
+            "sale.order", "sale.order.line", "purchase.order", "purchase.order.line",
+            "account.move.line", "account.analytic.line",
+        }:
             model = env[name]
             dictionary[name] = {
                 "description": model._description,
@@ -42,6 +47,9 @@ with Registry(config["db_name"][0]).cursor() as cr:
                     }
                     for key, field in sorted(model._fields.items())
                     if not key.startswith(("message_", "activity_"))
+                    and (name.startswith("equipment.operation.") or any(
+                        module.startswith("equipment_operations_") for module in field._modules
+                    ))
                 },
             }
     (root / "docs/equipment_operations/DATA_DICTIONARY.json").write_text(

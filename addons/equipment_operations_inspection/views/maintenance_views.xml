@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version='1.0' encoding='utf-8'?>
 <odoo>
   <record id="view_advanced_maintenance_plan_list" model="ir.ui.view">
     <field name="name">equipment.operation.maintenance.plan.list</field>
@@ -246,4 +246,50 @@
       </xpath>
     </field>
   </record>
-<record id="view_reliability_dashboard" model="ir.ui.view"><field name="name">equipment.reliability.dashboard</field><field name="model">equipment.operation.dashboard</field><field name="inherit_id" ref="equipment_operations_dashboard.view_dashboard_form"/><field name="arch" type="xml"><xpath expr="//sheet" position="inside"><group string="Equipment Reliability" col="4" class="o_equipment_data_panel"><field name="failure_count"/><field name="completed_repair_count"/><field name="recorded_repair_hours"/><field name="mtbf_defined" invisible="1"/><label for="mtbf_hours"/><div><field name="mtbf_hours" invisible="not mtbf_defined"/><span invisible="mtbf_defined">—</span></div><field name="mttr_defined" invisible="1"/><label for="mttr_hours"/><div><field name="mttr_hours" invisible="not mttr_defined"/><span invisible="mttr_defined">—</span></div><button name="action_open_failures" string="Open Approved Failures" type="object"/></group></xpath></field></record></odoo>
+  <record id="view_reliability_dashboard" model="ir.ui.view">
+    <field name="name">equipment.reliability.dashboard</field>
+    <field name="model">equipment.operation.dashboard</field>
+    <field name="inherit_id" ref="equipment_operations_dashboard.view_dashboard_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet" position="inside">
+        <group string="Equipment Reliability" col="4" class="o_equipment_data_panel" invisible="activity_scope_filtered or perspective not in ('executive', 'maintenance')">
+          <field name="failure_count"/>
+          <field name="completed_repair_count"/>
+          <field name="recorded_repair_hours"/>
+          <field name="mtbf_defined" invisible="1"/>
+          <label for="mtbf_hours"/>
+          <div>
+            <field name="mtbf_hours" invisible="not mtbf_defined"/>
+            <span invisible="mtbf_defined">—</span>
+          </div>
+          <field name="mttr_defined" invisible="1"/>
+          <label for="mttr_hours"/>
+          <div>
+            <field name="mttr_hours" invisible="not mttr_defined"/>
+            <span invisible="mttr_defined">—</span>
+          </div>
+          <button name="action_open_failures" string="Open Approved Failures" type="object"/>
+        </group>
+      </xpath>
+    </field>
+  </record>
+  <record id="action_dashboard_maintenance" model="ir.actions.act_window">
+    <field name="name">Maintenance Dashboard</field>
+    <field name="res_model">equipment.operation.dashboard</field>
+    <field name="view_mode">form</field>
+    <field name="context">{'default_perspective': 'maintenance'}</field>
+  </record>
+  <menuitem id="menu_dashboard_maintenance" name="Maintenance Dashboard" parent="equipment_operations_management.menu_overview" action="action_dashboard_maintenance" groups="equipment_operations_inspection.group_maintenance"/>
+  <record id="view_equipment_operational_links" model="ir.ui.view">
+    <field name="name">equipment_operations_inspection.equipment.links</field>
+    <field name="model">maintenance.equipment</field>
+    <field name="inherit_id" ref="equipment_operations_management.view_equipment_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//div[@name='button_box']" position="inside">
+        <button name="action_open_inspections" type="object" string="Inspections" class="oe_stat_button" icon="fa-check-square-o"/>
+        <button name="action_open_failures" type="object" string="Failures and Downtime" class="oe_stat_button" icon="fa-warning"/>
+        <button name="action_open_maintenance" type="object" string="Maintenance" class="oe_stat_button" icon="fa-wrench"/>
+      </xpath>
+    </field>
+  </record>
+</odoo>

@@ -15,9 +15,9 @@
         <field name="uom_id"/>
         <field name="quantity"/>
         <field name="meter_reading_id"/>
-            <field name="issued_quantity"/>
-            <field name="returned_quantity"/>
-            <field name="net_issued_quantity"/>
+        <field name="issued_quantity"/>
+        <field name="returned_quantity"/>
+        <field name="net_issued_quantity"/>
         <field name="requester_id"/>
         <field name="approver_id"/>
         <field name="picking_type_id"/>
@@ -90,8 +90,8 @@
         <field name="measured_at"/>
         <field name="rate"/>
         <field name="rate_defined"/>
-            <field name="variance_percent"/>
-            <field name="excess_consumption"/>
+        <field name="variance_percent"/>
+        <field name="excess_consumption"/>
       </list>
     </field>
   </record>

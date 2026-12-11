@@ -23,6 +23,9 @@ class EquipmentLocation(models.Model):
     _inherit = ["equipment.operation.mixin"]
     _description = "Equipment Operating Location"
     _order = "name, id"
+    _parent_store = True
+
+    parent_path = fields.Char(index=True)
 
     name = fields.Char(required=True, translate=True)
     code = fields.Char(required=True)
@@ -32,6 +35,10 @@ class EquipmentLocation(models.Model):
     )
     kind = fields.Selection(
         [
+            ("branch", "Branch"),
+            ("port", "Port"),
+            ("factory", "Factory"),
+            ("temporary", "Temporary Storage"),
             ("warehouse", "Warehouse"),
             ("yard", "Yard"),
             ("project", "Project"),
@@ -148,6 +155,44 @@ class Equipment(models.Model):
     operation_qr_url = fields.Char(
         compute="_compute_qr_url", string="Equipment QR Link"
     )
+    approved_operating_hours = fields.Float(
+        compute="_compute_operation_summary",
+        string="Approved Operating Hours",
+        groups="equipment_operations_management.group_requester",
+    )
+    active_operation_order_id = fields.Many2one(
+        "equipment.operation.order",
+        compute="_compute_operation_summary",
+        string="Active Work Order",
+        groups="equipment_operations_management.group_requester",
+    )
+    current_operation_operator_id = fields.Many2one(
+        "res.users",
+        compute="_compute_operation_summary",
+        string="Current Operator",
+        groups="equipment_operations_management.group_requester",
+    )
+
+    def _compute_operation_summary(self):
+        totals = dict(
+            self.env["equipment.operation.log"]._read_group(
+                [("equipment_id", "in", self.ids), ("state", "=", "approved")],
+                ["equipment_id"],
+                ["operating_hours:sum"],
+            )
+        )
+        active = self.env["equipment.operation.log"].search(
+            [("equipment_id", "in", self.ids), ("state", "in", ["running", "paused"])],
+            order="actual_start desc, id desc",
+        )
+        by_equipment = {}
+        for log in active:
+            by_equipment.setdefault(log.equipment_id.id, log)
+        for equipment in self:
+            log = by_equipment.get(equipment.id)
+            equipment.approved_operating_hours = totals.get(equipment, 0)
+            equipment.active_operation_order_id = log.order_id if log else False
+            equipment.current_operation_operator_id = log.operator_id if log else False
 
     def _compute_qr_url(self):
         action = self.env.ref("equipment_operations_management.action_equipment")
@@ -283,13 +328,8 @@ class Equipment(models.Model):
     def _open_operation_records(self, model):
         self.ensure_one()
         self.check_access("read")
-        links = {
-            "equipment.operation.order": "assignment_ids.equipment_id",
-            "equipment.operation.log": "equipment_id",
-            "equipment.operation.meter": "equipment_id",
-            "equipment.operation.transfer": "equipment_id",
-        }
-        if model not in links:
+        links = self._operation_record_links()
+        if model not in links or model not in self.env:
             raise AccessError(_("Unsupported equipment operation link."))
         self.env[model].check_access("read")
         return {
@@ -297,6 +337,14 @@ class Equipment(models.Model):
             "res_model": model,
             "view_mode": "list,form",
             "domain": [(links[model], "=", self.id)],
+        }
+
+    def _operation_record_links(self):
+        return {
+            "equipment.operation.order": "assignment_ids.equipment_id",
+            "equipment.operation.log": "equipment_id",
+            "equipment.operation.meter": "equipment_id",
+            "equipment.operation.transfer": "equipment_id",
         }
 
     def action_open_orders(self):

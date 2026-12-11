@@ -13,7 +13,7 @@
   <record id="rule_cost_site" model="ir.rule">
     <field name="name">Equipment costs: site scope</field>
     <field name="model_id" ref="model_equipment_operation_cost"/>
-    <field name="domain_force">[('location_id', 'in', user.equipment_location_ids.ids)] if user.equipment_location_ids else [(1, '=', 1)]</field>
+    <field name="domain_force">[('location_id', 'child_of', user.equipment_location_ids.ids)] if user.equipment_location_ids else [(1, '=', 1)]</field>
   </record>
   <record id="sequence_cost" model="ir.sequence">
     <field name="name">Equipment Cost</field>

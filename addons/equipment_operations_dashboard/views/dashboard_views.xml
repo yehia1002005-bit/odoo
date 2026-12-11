@@ -65,10 +65,12 @@
                 <p>Live availability, approved work, and equipment readiness.</p>
               </div>
             </div>
-            <span class="o_equipment_hero_badge"><i class="fa fa-shield" role="img" aria-hidden="true"/>Your authorized operating scope</span>
+            <span class="o_equipment_hero_badge">
+              <i class="fa fa-shield" role="img" aria-hidden="true"/>Your authorized operating scope</span>
           </div>
           <group class="o_equipment_scope">
             <group>
+              <field name="perspective"/>
               <field name="company_id"/>
               <field name="location_id" placeholder="All operating sites"/>
               <field name="equipment_id" placeholder="All equipment"/>
@@ -77,8 +79,12 @@
               <field name="date_from"/>
               <field name="date_to"/>
               <field name="updated_at" readonly="1"/>
+              <field name="operator_id"/>
+              <field name="customer_id"/>
             </group>
           </group>
+          <field name="activity_scope_filtered" invisible="1"/>
+          <p class="o_equipment_panel_note" invisible="not activity_scope_filtered">Activity filters apply to approved logs, productivity and service queues. Equipment counts remain current. Equipment capacity ratios, reliability and financial totals require an unfiltered equipment scope.</p>
           <field name="equipment_count" widget="equipment_operations_overview" nolabel="1" class="o_equipment_overview_field"/>
           <group invisible="1">
             <field name="available_count"/>
@@ -97,6 +103,18 @@
             <field name="utilization"/>
             <field name="availability_defined"/>
             <field name="availability"/>
+            <field name="productivity_rows"/>
+            <field name="pending_request_count"/>
+            <field name="unallocated_request_count"/>
+            <field name="active_order_count"/>
+            <field name="overdue_order_count"/>
+            <field name="request_cohort_count"/>
+            <field name="request_completion"/>
+            <field name="completion_defined"/>
+            <field name="response_hours"/>
+            <field name="response_defined"/>
+            <field name="schedule_adherence"/>
+            <field name="adherence_defined"/>
           </group>
         </sheet>
       </form>
@@ -110,4 +128,25 @@
   </record>
   <menuitem id="menu_dashboard" name="Dashboard" parent="equipment_operations_management.menu_overview" action="action_dashboard" sequence="1"/>
   <menuitem id="menu_capacity" name="Daily Capacity Calendar" parent="equipment_operations_management.menu_operations" action="action_capacity" groups="equipment_operations_management.group_manager"/>
+  <record id="action_dashboard_dispatch" model="ir.actions.act_window">
+    <field name="name">Dispatch Control</field>
+    <field name="res_model">equipment.operation.dashboard</field>
+    <field name="view_mode">form</field>
+    <field name="context">{'default_perspective': 'dispatch'}</field>
+  </record>
+  <menuitem id="menu_dashboard_dispatch" name="Dispatch Control" parent="equipment_operations_management.menu_overview" action="action_dashboard_dispatch" groups="equipment_operations_management.group_dispatcher"/>
+  <record id="action_dashboard_equipment" model="ir.actions.act_window">
+    <field name="name">Equipment Management</field>
+    <field name="res_model">equipment.operation.dashboard</field>
+    <field name="view_mode">form</field>
+    <field name="context">{'default_perspective': 'equipment'}</field>
+  </record>
+  <menuitem id="menu_dashboard_equipment" name="Equipment Management" parent="equipment_operations_management.menu_overview" action="action_dashboard_equipment" groups="equipment_operations_management.group_equipment_officer"/>
+  <record id="action_dashboard_operators" model="ir.actions.act_window">
+    <field name="name">Operator Performance</field>
+    <field name="res_model">equipment.operation.dashboard</field>
+    <field name="view_mode">form</field>
+    <field name="context">{'default_perspective': 'operators'}</field>
+  </record>
+  <menuitem id="menu_dashboard_operators" name="Operator Performance" parent="equipment_operations_management.menu_overview" action="action_dashboard_operators" groups="equipment_operations_management.group_supervisor"/>
 </odoo>

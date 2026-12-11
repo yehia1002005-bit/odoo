@@ -8,7 +8,7 @@
   <record id="rule_location_site" model="ir.rule">
     <field name="name">Equipment location: assigned sites</field>
     <field name="model_id" ref="model_equipment_operation_location"/>
-    <field name="domain_force">[('id', 'in', user.equipment_location_ids.ids)] if user.equipment_location_ids else [(1, '=', 1)]</field>
+    <field name="domain_force">[('id', 'child_of', user.equipment_location_ids.ids)] if user.equipment_location_ids else [(1, '=', 1)]</field>
   </record>
   <record id="rule_type_company" model="ir.rule">
     <field name="name">Equipment type: allowed companies</field>
@@ -23,7 +23,7 @@
   <record id="rule_meter_site" model="ir.rule">
     <field name="name">Equipment meter: assigned sites</field>
     <field name="model_id" ref="model_equipment_operation_meter"/>
-    <field name="domain_force">[('location_id', 'in', user.equipment_location_ids.ids)] if user.equipment_location_ids else [(1, '=', 1)]</field>
+    <field name="domain_force">[('location_id', 'child_of', user.equipment_location_ids.ids)] if user.equipment_location_ids else [(1, '=', 1)]</field>
   </record>
   <record id="rule_meter_reading_company" model="ir.rule">
     <field name="name">Equipment meter.reading: allowed companies</field>
@@ -33,17 +33,17 @@
   <record id="rule_meter_reading_site" model="ir.rule">
     <field name="name">Equipment meter.reading: assigned sites</field>
     <field name="model_id" ref="model_equipment_operation_meter_reading"/>
-    <field name="domain_force">[('location_id', 'in', user.equipment_location_ids.ids)] if user.equipment_location_ids else [(1, '=', 1)]</field>
+    <field name="domain_force">[('location_id', 'child_of', user.equipment_location_ids.ids)] if user.equipment_location_ids else [(1, '=', 1)]</field>
   </record>
   <record id="rule_maintenance_equipment_site" model="ir.rule">
     <field name="name">Operations equipment site scope</field>
     <field name="model_id" ref="maintenance.model_maintenance_equipment"/>
-    <field name="domain_force">['|', ('operation_enabled', '=', False), ('operation_location_id', 'in', user.equipment_location_ids.ids)] if user.equipment_location_ids else [(1, '=', 1)]</field>
+    <field name="domain_force">['|', ('operation_enabled', '=', False), ('operation_location_id', 'child_of', user.equipment_location_ids.ids)] if user.equipment_location_ids else [(1, '=', 1)]</field>
   </record>
   <record id="rule_maintenance_request_site" model="ir.rule">
     <field name="name">Operations equipment site scope</field>
     <field name="model_id" ref="maintenance.model_maintenance_request"/>
-    <field name="domain_force">['|', ('equipment_id.operation_enabled', '=', False), ('equipment_id.operation_location_id', 'in', user.equipment_location_ids.ids)] if user.equipment_location_ids else [(1, '=', 1)]</field>
+    <field name="domain_force">['|', ('equipment_id.operation_enabled', '=', False), ('equipment_id.operation_location_id', 'child_of', user.equipment_location_ids.ids)] if user.equipment_location_ids else [(1, '=', 1)]</field>
   </record>
   <record id="rule_equipment_operations_read" model="ir.rule">
     <field name="name">Operations users read managed equipment</field>
@@ -62,7 +62,7 @@
   <record id="rule_request_site" model="ir.rule">
     <field name="name">Operations request: site scope</field>
     <field name="model_id" ref="model_equipment_operation_request"/>
-    <field name="domain_force">[('location_id', 'in', user.equipment_location_ids.ids)] if user.equipment_location_ids else [(1, '=', 1)]</field>
+    <field name="domain_force">[('location_id', 'child_of', user.equipment_location_ids.ids)] if user.equipment_location_ids else [(1, '=', 1)]</field>
   </record>
   <record id="rule_request_own" model="ir.rule">
     <field name="name">Operations own request</field>
@@ -84,7 +84,7 @@
   <record id="rule_order_site" model="ir.rule">
     <field name="name">Operations order: site scope</field>
     <field name="model_id" ref="model_equipment_operation_order"/>
-    <field name="domain_force">[('location_id', 'in', user.equipment_location_ids.ids)] if user.equipment_location_ids else [(1, '=', 1)]</field>
+    <field name="domain_force">[('location_id', 'child_of', user.equipment_location_ids.ids)] if user.equipment_location_ids else [(1, '=', 1)]</field>
   </record>
   <record id="rule_order_own" model="ir.rule">
     <field name="name">Operations own order</field>
@@ -106,7 +106,7 @@
   <record id="rule_assignment_site" model="ir.rule">
     <field name="name">Operations assignment: site scope</field>
     <field name="model_id" ref="model_equipment_operation_assignment"/>
-    <field name="domain_force">[('location_id', 'in', user.equipment_location_ids.ids)] if user.equipment_location_ids else [(1, '=', 1)]</field>
+    <field name="domain_force">[('location_id', 'child_of', user.equipment_location_ids.ids)] if user.equipment_location_ids else [(1, '=', 1)]</field>
   </record>
   <record id="rule_assignment_own" model="ir.rule">
     <field name="name">Operations own assignment</field>
@@ -145,7 +145,7 @@
   <record id="rule_log_site" model="ir.rule">
     <field name="name">Operating log site</field>
     <field name="model_id" ref="model_equipment_operation_log"/>
-    <field name="domain_force">[('location_id', 'in', user.equipment_location_ids.ids)] if user.equipment_location_ids else [(1, '=', 1)]</field>
+    <field name="domain_force">[('location_id', 'child_of', user.equipment_location_ids.ids)] if user.equipment_location_ids else [(1, '=', 1)]</field>
   </record>
   <record id="rule_log_own" model="ir.rule">
     <field name="name">Operating log own</field>
@@ -173,7 +173,7 @@
   <record id="rule_time_segment_site" model="ir.rule">
     <field name="name">Operating time_segment site</field>
     <field name="model_id" ref="model_equipment_operation_time_segment"/>
-    <field name="domain_force">[('location_id', 'in', user.equipment_location_ids.ids)] if user.equipment_location_ids else [(1, '=', 1)]</field>
+    <field name="domain_force">[('location_id', 'child_of', user.equipment_location_ids.ids)] if user.equipment_location_ids else [(1, '=', 1)]</field>
   </record>
   <record id="rule_time_segment_own" model="ir.rule">
     <field name="name">Operating time_segment own</field>
@@ -210,6 +210,6 @@
   <record id="rule_transfer_site" model="ir.rule">
     <field name="name">Transfer site scope</field>
     <field name="model_id" ref="model_equipment_operation_transfer"/>
-    <field name="domain_force">['|', ('location_id', 'in', user.equipment_location_ids.ids), ('destination_id', 'in', user.equipment_location_ids.ids)] if user.equipment_location_ids else [(1, '=', 1)]</field>
+    <field name="domain_force">['|', ('location_id', 'child_of', user.equipment_location_ids.ids), ('destination_id', 'child_of', user.equipment_location_ids.ids)] if user.equipment_location_ids else [(1, '=', 1)]</field>
   </record>
 </odoo>

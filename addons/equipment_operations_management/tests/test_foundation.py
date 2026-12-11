@@ -127,3 +127,25 @@ class TestEquipmentFoundation(TransactionCase):
             self.equipment,
             self.env["maintenance.equipment"].with_user(self.requester).search([]),
         )
+
+    def test_branch_location_scope_includes_descendants_only(self):
+        branch = self.env["equipment.operation.location"].create(
+            {"name": "Northern Branch", "code": "BR-N", "kind": "branch"}
+        )
+        self.location.parent_id = branch
+        other = self.env["equipment.operation.location"].create(
+            {"name": "Unrelated Yard", "code": "BR-X"}
+        )
+        self.requester.equipment_location_ids = branch
+        sites = (
+            self.env["equipment.operation.location"]
+            .with_user(self.requester)
+            .search([])
+        )
+        self.assertIn(branch, sites)
+        self.assertIn(self.location, sites)
+        self.assertNotIn(other, sites)
+        self.assertIn(
+            self.equipment,
+            self.env["maintenance.equipment"].with_user(self.requester).search([]),
+        )

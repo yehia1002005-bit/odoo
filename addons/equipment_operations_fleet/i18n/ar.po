@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 15:50+0000\n"
-"PO-Revision-Date: 2026-12-11 15:50+0000\n"
+"POT-Creation-Date: 2026-12-11 22:17+0000\n"
+"PO-Revision-Date: 2026-12-11 22:17+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: ar_001\n"
@@ -37,6 +37,21 @@ msgstr "معدات الصيانة"
 #: model:ir.model.fields,field_description:equipment_operations_fleet.field_maintenance_equipment__operation_vehicle_id
 msgid "Native Fleet Vehicle"
 msgstr "مركبة الأسطول المرتبطة"
+
+#. module: equipment_operations_fleet
+#: model:ir.model.fields,field_description:equipment_operations_fleet.field_maintenance_equipment__operation_vehicle_odometer
+msgid "Native Vehicle Odometer"
+msgstr ""
+
+#. module: equipment_operations_fleet
+#: model:ir.model.fields,field_description:equipment_operations_fleet.field_maintenance_equipment__operation_vehicle_odometer_unit
+msgid "Odometer Unit"
+msgstr "وحدة عداد المسافات"
+
+#. module: equipment_operations_fleet
+#: model:ir.model.fields,help:equipment_operations_fleet.field_maintenance_equipment__operation_vehicle_odometer
+msgid "Odometer measure of the vehicle at the moment of this log"
+msgstr "قيمة عداد مسافات المركبة عند في هذا السجل"
 
 #. module: equipment_operations_fleet
 #: model:ir.model.fields,field_description:equipment_operations_fleet.field_fleet_vehicle__operation_equipment_ids

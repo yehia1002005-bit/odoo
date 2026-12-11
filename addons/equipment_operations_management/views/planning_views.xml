@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version='1.0' encoding='utf-8'?>
 <odoo>
   <record id="view_request_planning" model="ir.ui.view">
     <field name="name">equipment.request.planning</field>
@@ -9,7 +9,9 @@
         <attribute name="groups"/>
         <attribute name="invisible">state != 'submitted' or not can_approve</attribute>
       </xpath>
-      <xpath expr="//sheet" position="inside"><field name="can_approve" invisible="1"/></xpath>
+      <xpath expr="//sheet" position="inside">
+        <field name="can_approve" invisible="1"/>
+      </xpath>
       <xpath expr="//notebook" position="inside">
         <page string="Equipment Requirements">
           <field name="line_ids" readonly="state != 'draft'">
@@ -48,13 +50,26 @@
         <field name="operation_category_id"/>
         <field name="operation_uom_id"/>
       </xpath>
-    <xpath expr="//header" position="inside"><button name="action_suggest_equipment" type="object" string="Suggest Equipment" groups="equipment_operations_management.group_dispatcher"/></xpath></field>
+      <xpath expr="//header" position="inside">
+        <button name="action_suggest_equipment" type="object" string="Suggest Equipment" groups="equipment_operations_management.group_dispatcher"/>
+      </xpath>
+    </field>
   </record>
   <record id="view_shift_list" model="ir.ui.view">
     <field name="name">equipment.operator.shift.list</field>
     <field name="model">equipment.operation.operator.shift</field>
     <field name="arch" type="xml">
-      <list class="o_equipment_workspace"><field name="name"/><field name="operator_id"/><field name="company_id"/><field name="location_id"/><field name="start"/><field name="end"/><field name="overtime"/><field name="approver_id"/><field name="state" widget="badge"/></list>
+      <list class="o_equipment_workspace">
+        <field name="name"/>
+        <field name="operator_id"/>
+        <field name="company_id"/>
+        <field name="location_id"/>
+        <field name="start"/>
+        <field name="end"/>
+        <field name="overtime"/>
+        <field name="approver_id"/>
+        <field name="state" widget="badge"/>
+      </list>
     </field>
   </record>
   <record id="view_shift_form" model="ir.ui.view">
@@ -62,36 +77,257 @@
     <field name="model">equipment.operation.operator.shift</field>
     <field name="arch" type="xml">
       <form class="o_equipment_workspace">
-        <header><button name="action_approve" type="object" string="Approve Shift" invisible="state != 'draft'" groups="equipment_operations_management.group_supervisor"/><button name="action_cancel" type="object" string="Cancel" invisible="state == 'cancelled'" groups="equipment_operations_management.group_supervisor"/><field name="state" widget="statusbar" readonly="1"/></header>
-        <sheet><group><field name="name"/><field name="company_id"/><field name="location_id"/><field name="operator_id"/><field name="start"/><field name="end"/><field name="overtime"/><field name="approver_id"/></group><field name="note"/></sheet><chatter/>
+        <header>
+          <button name="action_approve" type="object" string="Approve Shift" invisible="state != 'draft'" groups="equipment_operations_management.group_supervisor"/>
+          <button name="action_cancel" type="object" string="Cancel" invisible="state == 'cancelled'" groups="equipment_operations_management.group_supervisor"/>
+          <field name="state" widget="statusbar" readonly="1"/>
+        </header>
+        <sheet>
+          <group>
+            <field name="name"/>
+            <field name="company_id"/>
+            <field name="location_id"/>
+            <field name="operator_id"/>
+            <field name="start"/>
+            <field name="end"/>
+            <field name="overtime"/>
+            <field name="approver_id"/>
+          </group>
+          <field name="note"/>
+        </sheet>
+        <chatter/>
       </form>
     </field>
   </record>
   <record id="view_shift_calendar" model="ir.ui.view">
-    <field name="name">equipment.operator.shift.calendar</field><field name="model">equipment.operation.operator.shift</field>
-    <field name="arch" type="xml"><calendar date_start="start" date_stop="end" color="operator_id" create="false" quick_create="false"><field name="operator_id"/><field name="location_id"/><field name="state"/></calendar></field>
+    <field name="name">equipment.operator.shift.calendar</field>
+    <field name="model">equipment.operation.operator.shift</field>
+    <field name="arch" type="xml">
+      <calendar date_start="start" date_stop="end" color="operator_id" create="false" quick_create="false">
+        <field name="operator_id"/>
+        <field name="location_id"/>
+        <field name="state"/>
+      </calendar>
+    </field>
   </record>
-  <record id="action_shifts" model="ir.actions.act_window"><field name="name">Operator Shifts</field><field name="res_model">equipment.operation.operator.shift</field><field name="view_mode">calendar,list,form</field></record>
+  <record id="action_shifts" model="ir.actions.act_window">
+    <field name="name">Operator Shifts</field>
+    <field name="res_model">equipment.operation.operator.shift</field>
+    <field name="view_mode">calendar,list,form</field>
+  </record>
   <menuitem id="menu_shifts" name="Operator Shifts" parent="menu_operations" action="action_shifts"/>
   <record id="view_approval_rule_list" model="ir.ui.view">
-    <field name="name">equipment.approval.rule.list</field><field name="model">equipment.operation.approval.rule</field>
-    <field name="arch" type="xml"><list editable="bottom" class="o_equipment_workspace"><field name="sequence" widget="handle"/><field name="name"/><field name="company_id"/><field name="location_id"/><field name="operation_type_id"/><field name="minimum_hours"/><field name="minimum_equipment_count"/><field name="group_id" options="{'no_create': True}"/><field name="active"/></list></field>
+    <field name="name">equipment.approval.rule.list</field>
+    <field name="model">equipment.operation.approval.rule</field>
+    <field name="arch" type="xml">
+      <list editable="bottom" class="o_equipment_workspace">
+        <field name="sequence" widget="handle"/>
+        <field name="name"/>
+        <field name="company_id"/>
+        <field name="location_id"/>
+        <field name="operation_type_id"/>
+        <field name="minimum_hours"/>
+        <field name="minimum_equipment_count"/>
+        <field name="group_id" options="{'no_create': True}"/>
+        <field name="active"/>
+      </list>
+    </field>
   </record>
-  <record id="action_approval_rules" model="ir.actions.act_window"><field name="name">Approval Tiers</field><field name="res_model">equipment.operation.approval.rule</field><field name="view_mode">list</field></record>
+  <record id="action_approval_rules" model="ir.actions.act_window">
+    <field name="name">Approval Tiers</field>
+    <field name="res_model">equipment.operation.approval.rule</field>
+    <field name="view_mode">list</field>
+  </record>
   <menuitem id="menu_approval_rules" name="Approval Tiers" parent="menu_settings" action="action_approval_rules" groups="equipment_operations_management.group_policy_manager"/>
   <record id="view_type_roster" model="ir.ui.view">
-    <field name="name">equipment.type.roster.policy</field><field name="model">equipment.operation.type</field><field name="inherit_id" ref="view_operation_types_form"/>
-    <field name="arch" type="xml"><xpath expr="//field[@name='qualification_required']" position="after"><field name="roster_required"/></xpath></field>
+    <field name="name">equipment.type.roster.policy</field>
+    <field name="model">equipment.operation.type</field>
+    <field name="inherit_id" ref="view_operation_types_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//field[@name='qualification_required']" position="after">
+        <field name="roster_required"/>
+      </xpath>
+    </field>
   </record>
   <record id="view_correction_list" model="ir.ui.view">
-    <field name="name">equipment.meter.correction.list</field><field name="model">equipment.operation.meter.correction</field>
-    <field name="arch" type="xml"><list class="o_equipment_workspace"><field name="name"/><field name="reading_id"/><field name="meter_id"/><field name="corrected_value"/><field name="reason"/><field name="approver_id"/><field name="state" widget="badge"/></list></field>
+    <field name="name">equipment.meter.correction.list</field>
+    <field name="model">equipment.operation.meter.correction</field>
+    <field name="arch" type="xml">
+      <list class="o_equipment_workspace">
+        <field name="name"/>
+        <field name="reading_id"/>
+        <field name="meter_id"/>
+        <field name="corrected_value"/>
+        <field name="reason"/>
+        <field name="approver_id"/>
+        <field name="state" widget="badge"/>
+      </list>
+    </field>
   </record>
   <record id="view_correction_form" model="ir.ui.view">
-    <field name="name">equipment.meter.correction.form</field><field name="model">equipment.operation.meter.correction</field>
-    <field name="arch" type="xml"><form class="o_equipment_workspace"><header><button name="action_submit" type="object" string="Submit Correction" invisible="state != 'draft'"/><button name="action_approve" type="object" string="Approve Correction" invisible="state != 'submitted'"/><button name="action_reject" type="object" string="Reject" invisible="state != 'submitted'"/><field name="state" widget="statusbar" readonly="1"/></header><sheet><group><field name="name"/><field name="company_id"/><field name="location_id"/><field name="reading_id"/><field name="meter_id"/><field name="corrected_value"/><field name="reason"/><field name="approver_id"/><field name="approved_at"/></group></sheet><chatter/></form></field>
+    <field name="name">equipment.meter.correction.form</field>
+    <field name="model">equipment.operation.meter.correction</field>
+    <field name="arch" type="xml">
+      <form class="o_equipment_workspace">
+        <header>
+          <button name="action_submit" type="object" string="Submit Correction" invisible="state != 'draft'"/>
+          <button name="action_approve" type="object" string="Approve Correction" invisible="state != 'submitted'"/>
+          <button name="action_reject" type="object" string="Reject" invisible="state != 'submitted'"/>
+          <field name="state" widget="statusbar" readonly="1"/>
+        </header>
+        <sheet>
+          <group>
+            <field name="name"/>
+            <field name="company_id"/>
+            <field name="location_id"/>
+            <field name="reading_id"/>
+            <field name="meter_id"/>
+            <field name="corrected_value"/>
+            <field name="reason"/>
+            <field name="approver_id"/>
+            <field name="approved_at"/>
+          </group>
+        </sheet>
+        <chatter/>
+      </form>
+    </field>
   </record>
-  <record id="action_corrections" model="ir.actions.act_window"><field name="name">Meter Corrections</field><field name="res_model">equipment.operation.meter.correction</field><field name="view_mode">list,form</field></record>
+  <record id="action_corrections" model="ir.actions.act_window">
+    <field name="name">Meter Corrections</field>
+    <field name="res_model">equipment.operation.meter.correction</field>
+    <field name="view_mode">list,form</field>
+  </record>
   <menuitem id="menu_corrections" name="Meter Corrections" parent="menu_equipment_root" action="action_corrections" groups="equipment_operations_management.group_manager,equipment_operations_management.group_equipment_officer"/>
-  <record id="view_effective_reading" model="ir.ui.view"><field name="name">equipment.reading.effective</field><field name="model">equipment.operation.meter.reading</field><field name="inherit_id" ref="view_readings_list"/><field name="arch" type="xml"><xpath expr="//field[@name='value']" position="after"><field name="effective_value"/></xpath></field></record>
-<record id="view_overtime_list" model="ir.ui.view"><field name="name">equipment.overtime.list</field><field name="model">equipment.operation.execution.exception</field><field name="arch" type="xml"><list class="o_equipment_workspace"><field name="name"/><field name="company_id"/><field name="location_id"/><field name="log_id"/><field name="equipment_id"/><field name="operator_id"/><field name="reason"/><field name="approved_by_id"/><field name="approved_at"/></list></field></record><record id="view_overtime_form" model="ir.ui.view"><field name="name">equipment.overtime.form</field><field name="model">equipment.operation.execution.exception</field><field name="arch" type="xml"><form class="o_equipment_workspace"><header><button name="action_submit" type="object" string="Submit" invisible="state != 'draft'" groups="equipment_operations_management.group_requester"/><button name="action_approve" type="object" string="Approve Overtime" invisible="state != 'submitted'" groups="equipment_operations_management.group_supervisor"/><button name="action_reject" type="object" string="Reject" invisible="state != 'submitted'" groups="equipment_operations_management.group_supervisor"/><button name="action_return" type="object" string="Revise Request" invisible="state != 'rejected'" groups="equipment_operations_management.group_requester"/><field name="state" widget="statusbar" readonly="1"/></header><sheet><group><field name="name"/><field name="company_id"/><field name="location_id"/><field name="log_id"/><field name="equipment_id"/><field name="operator_id"/><field name="reason"/><field name="approved_by_id"/><field name="approved_at"/></group></sheet><chatter/></form></field></record><record id="action_overtime" model="ir.actions.act_window"><field name="name">Overtime Authorizations</field><field name="res_model">equipment.operation.execution.exception</field><field name="view_mode">list,form</field></record><menuitem id="menu_overtime" name="Overtime Authorizations" parent="menu_operations" action="action_overtime"/><record id="view_log_overtime" model="ir.ui.view"><field name="name">equipment.log.overtime</field><field name="model">equipment.operation.log</field><field name="inherit_id" ref="view_logs_form"/><field name="arch" type="xml"><xpath expr="//header" position="inside"><button name="action_request_overtime" string="Request Overtime Authorization" type="object" invisible="state != 'finished' or not overtime_hours" groups="equipment_operations_management.group_operator"/></xpath><xpath expr="//field[@name='elapsed_hours']" position="after"><field name="overtime_hours"/></xpath></field></record><record id="view_meter_replacement_list" model="ir.ui.view"><field name="name">equipment.meter.replacement.list</field><field name="model">equipment.operation.meter.replacement</field><field name="arch" type="xml"><list class="o_equipment_workspace"><field name="name"/><field name="company_id"/><field name="location_id"/><field name="equipment_id"/><field name="meter_id"/><field name="new_meter_name"/><field name="closing_value"/><field name="initial_value"/><field name="reason"/><field name="new_meter_id"/><field name="approved_by_id"/><field name="replaced_at"/></list></field></record><record id="view_meter_replacement_form" model="ir.ui.view"><field name="name">equipment.meter.replacement.form</field><field name="model">equipment.operation.meter.replacement</field><field name="arch" type="xml"><form class="o_equipment_workspace"><header><button name="action_submit" type="object" string="Submit" invisible="state != 'draft'"/><button name="action_approve" type="object" string="Approve Replacement" invisible="state != 'submitted'"/><button name="action_return" type="object" string="Return for Amendment" invisible="state != 'submitted'"/><field name="state" widget="statusbar" readonly="1"/></header><sheet><group><field name="name"/><field name="company_id"/><field name="location_id"/><field name="equipment_id"/><field name="meter_id"/><field name="new_meter_name"/><field name="closing_value"/><field name="initial_value"/><field name="reason"/><field name="new_meter_id"/><field name="approved_by_id"/><field name="replaced_at"/></group></sheet><chatter/></form></field></record><record id="action_meter_replacements" model="ir.actions.act_window"><field name="name">Meter Replacements</field><field name="res_model">equipment.operation.meter.replacement</field><field name="view_mode">list,form</field></record><menuitem id="menu_meter_replacements" name="Meter Replacements" parent="menu_equipment_root" action="action_meter_replacements" groups="equipment_operations_management.group_equipment_officer,equipment_operations_management.group_manager"/></odoo>
+  <record id="view_effective_reading" model="ir.ui.view">
+    <field name="name">equipment.reading.effective</field>
+    <field name="model">equipment.operation.meter.reading</field>
+    <field name="inherit_id" ref="view_readings_list"/>
+    <field name="arch" type="xml">
+      <xpath expr="//field[@name='value']" position="after">
+        <field name="effective_value"/>
+      </xpath>
+    </field>
+  </record>
+  <record id="view_overtime_list" model="ir.ui.view">
+    <field name="name">equipment.overtime.list</field>
+    <field name="model">equipment.operation.execution.exception</field>
+    <field name="arch" type="xml">
+      <list class="o_equipment_workspace">
+        <field name="name"/>
+        <field name="company_id"/>
+        <field name="location_id"/>
+        <field name="log_id"/>
+        <field name="equipment_id"/>
+        <field name="operator_id"/>
+        <field name="reason"/>
+        <field name="approved_by_id"/>
+        <field name="approved_at"/>
+      </list>
+    </field>
+  </record>
+  <record id="view_overtime_form" model="ir.ui.view">
+    <field name="name">equipment.overtime.form</field>
+    <field name="model">equipment.operation.execution.exception</field>
+    <field name="arch" type="xml">
+      <form class="o_equipment_workspace">
+        <header>
+          <button name="action_submit" type="object" string="Submit" invisible="state != 'draft'" groups="equipment_operations_management.group_requester"/>
+          <button name="action_approve" type="object" string="Approve Overtime" invisible="state != 'submitted'" groups="equipment_operations_management.group_supervisor"/>
+          <button name="action_reject" type="object" string="Reject" invisible="state != 'submitted'" groups="equipment_operations_management.group_supervisor"/>
+          <button name="action_return" type="object" string="Revise Request" invisible="state != 'rejected'" groups="equipment_operations_management.group_requester"/>
+          <field name="state" widget="statusbar" readonly="1"/>
+        </header>
+        <sheet>
+          <group>
+            <field name="name"/>
+            <field name="company_id"/>
+            <field name="location_id"/>
+            <field name="log_id"/>
+            <field name="equipment_id"/>
+            <field name="operator_id"/>
+            <field name="reason"/>
+            <field name="approved_by_id"/>
+            <field name="approved_at"/>
+          </group>
+        </sheet>
+        <chatter/>
+      </form>
+    </field>
+  </record>
+  <record id="action_overtime" model="ir.actions.act_window">
+    <field name="name">Overtime Authorizations</field>
+    <field name="res_model">equipment.operation.execution.exception</field>
+    <field name="view_mode">list,form</field>
+  </record>
+  <menuitem id="menu_overtime" name="Overtime Authorizations" parent="menu_operations" action="action_overtime"/>
+  <record id="view_log_overtime" model="ir.ui.view">
+    <field name="name">equipment.log.overtime</field>
+    <field name="model">equipment.operation.log</field>
+    <field name="inherit_id" ref="view_logs_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//header" position="inside">
+        <button name="action_request_overtime" string="Request Overtime Authorization" type="object" invisible="state != 'finished' or not overtime_hours" groups="equipment_operations_management.group_operator"/>
+      </xpath>
+      <xpath expr="//field[@name='elapsed_hours']" position="after">
+        <field name="overtime_hours"/>
+      </xpath>
+    </field>
+  </record>
+  <record id="view_meter_replacement_list" model="ir.ui.view">
+    <field name="name">equipment.meter.replacement.list</field>
+    <field name="model">equipment.operation.meter.replacement</field>
+    <field name="arch" type="xml">
+      <list class="o_equipment_workspace">
+        <field name="name"/>
+        <field name="company_id"/>
+        <field name="location_id"/>
+        <field name="equipment_id"/>
+        <field name="meter_id"/>
+        <field name="new_meter_name"/>
+        <field name="closing_value"/>
+        <field name="initial_value"/>
+        <field name="reason"/>
+        <field name="new_meter_id"/>
+        <field name="approved_by_id"/>
+        <field name="replaced_at"/>
+      </list>
+    </field>
+  </record>
+  <record id="view_meter_replacement_form" model="ir.ui.view">
+    <field name="name">equipment.meter.replacement.form</field>
+    <field name="model">equipment.operation.meter.replacement</field>
+    <field name="arch" type="xml">
+      <form class="o_equipment_workspace">
+        <header>
+          <button name="action_submit" type="object" string="Submit" invisible="state != 'draft'"/>
+          <button name="action_approve" type="object" string="Approve Replacement" invisible="state != 'submitted'"/>
+          <button name="action_return" type="object" string="Return for Amendment" invisible="state != 'submitted'"/>
+          <field name="state" widget="statusbar" readonly="1"/>
+        </header>
+        <sheet>
+          <group>
+            <field name="name"/>
+            <field name="company_id"/>
+            <field name="location_id"/>
+            <field name="equipment_id"/>
+            <field name="meter_id"/>
+            <field name="new_meter_name"/>
+            <field name="closing_value"/>
+            <field name="initial_value"/>
+            <field name="reason"/>
+            <field name="new_meter_id"/>
+            <field name="approved_by_id"/>
+            <field name="replaced_at"/>
+          </group>
+        </sheet>
+        <chatter/>
+      </form>
+    </field>
+  </record>
+  <record id="action_meter_replacements" model="ir.actions.act_window">
+    <field name="name">Meter Replacements</field>
+    <field name="res_model">equipment.operation.meter.replacement</field>
+    <field name="view_mode">list,form</field>
+  </record>
+  <menuitem id="menu_meter_replacements" name="Meter Replacements" parent="menu_equipment_root" action="action_meter_replacements" groups="equipment_operations_management.group_equipment_officer,equipment_operations_management.group_manager"/>
+</odoo>

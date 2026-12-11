@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 15:50+0000\n"
-"PO-Revision-Date: 2026-12-11 15:50+0000\n"
+"POT-Creation-Date: 2026-12-11 22:17+0000\n"
+"PO-Revision-Date: 2026-12-11 22:17+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -16,14 +16,117 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: equipment_operations_commercial
+#. odoo-python
+#: code:addons/equipment_operations_commercial/models/commercial.py:0
+msgid "A fixed work-order service has already been allocated."
+msgstr ""
+
+#. module: equipment_operations_commercial
 #: model:ir.model.constraint,message:equipment_operations_commercial.constraint_sale_order_equipment_order_unique
 msgid "A work order already has a service quotation."
 msgstr ""
 
 #. module: equipment_operations_commercial
+#: model:ir.model.constraint,message:equipment_operations_commercial.constraint_sale_order_line_fixed_order_unique
+msgid "A work order can have only one fixed service charge."
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rate__message_needaction
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rental__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rate__active
+msgid "Active"
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rental__activity_ids
+msgid "Activities"
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rental__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rental__activity_state
+msgid "Activity State"
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rental__activity_type_icon
+msgid "Activity Type Icon"
+msgstr ""
+
+#. module: equipment_operations_commercial
+#. odoo-python
+#: code:addons/equipment_operations_commercial/models/rental.py:0
+msgid "An approved rental contract already covers this equipment period."
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_log__applied_rate_currency_id
+msgid "Applied Rate Currency"
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_log__applied_rate_price
+msgid "Applied Rate Price"
+msgstr ""
+
+#. module: equipment_operations_commercial
+#. odoo-python
+#: code:addons/equipment_operations_commercial/models/commercial.py:0
+msgid "Applied rate snapshots are populated only by the rate action."
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model_terms:ir.ui.view,arch_db:equipment_operations_commercial.view_service_rate_log
+msgid "Apply Matching Price Rule"
+msgstr ""
+
+#. module: equipment_operations_commercial
+#. odoo-python
+#: code:addons/equipment_operations_commercial/models/commercial.py:0
+msgid "Apply the selected rate before preparing its service sale."
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model_terms:ir.ui.view,arch_db:equipment_operations_commercial.view_rental_form
+msgid "Approve Contract"
+msgstr ""
+
+#. module: equipment_operations_commercial
+#. odoo-python
+#: code:addons/equipment_operations_commercial/models/rental.py:0
+msgid "Approve all rental-period logs before settlement."
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rental__approved_by_id
+msgid "Approved By"
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.model.fields.selection,name:equipment_operations_commercial.selection__equipment_operation_rental__state__active
+msgid "Approved Contract"
+msgstr ""
+
+#. module: equipment_operations_commercial
 #: model:ir.model.fields.selection,name:equipment_operations_commercial.selection__equipment_operation_log__billing_basis__quantity
+#: model:ir.model.fields.selection,name:equipment_operations_commercial.selection__equipment_operation_rate__basis__quantity
 #: model:ir.model.fields.selection,name:equipment_operations_commercial.selection__sale_order_line__equipment_billing_basis__quantity
 msgid "Approved Output Quantity"
+msgstr ""
+
+#. module: equipment_operations_commercial
+#. odoo-python
+#: code:addons/equipment_operations_commercial/models/dashboard.py:0
+msgid "Approved Services Awaiting Quotation"
 msgstr ""
 
 #. module: equipment_operations_commercial
@@ -33,8 +136,63 @@ msgid "Approved billable quantity must be positive."
 msgstr ""
 
 #. module: equipment_operations_commercial
+#: model:ir.model.fields,help:equipment_operations_commercial.field_equipment_operation_rate__period_hours
+msgid ""
+"Approved operating hours per contractual shift/day/week/month. This is a "
+"contract unit, not a calendar-month calculation."
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rate__message_attachment_count
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rental__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rental__base_amount
+msgid "Base Amount"
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rate__basis
+msgid "Basis"
+msgstr ""
+
+#. module: equipment_operations_commercial
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_log__billing_basis
 msgid "Billing Basis"
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_log__billing_period_hours
+msgid "Billing Period Hours"
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_log__billing_round_up
+msgid "Billing Round Up"
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rate__category_id
+msgid "Category"
+msgstr ""
+
+#. module: equipment_operations_commercial
+#. odoo-python
+#: code:addons/equipment_operations_commercial/models/rental.py:0
+msgid "Close all operating segments before rental settlement."
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model_terms:ir.ui.view,arch_db:equipment_operations_commercial.view_dashboard_commercial
+msgid "Commercial Service Queue"
+msgstr ""
+
+#. module: equipment_operations_commercial
+#. odoo-python
+#: code:addons/equipment_operations_commercial/models/dashboard.py:0
+msgid "Commercial authorization is required."
 msgstr ""
 
 #. module: equipment_operations_commercial
@@ -44,9 +202,82 @@ msgid "Commercial source data is frozen after quotation creation."
 msgstr ""
 
 #. module: equipment_operations_commercial
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rate__company_id
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rental__company_id
+#: model:ir.model.fields.selection,name:equipment_operations_commercial.selection__equipment_operation_rental__fuel_responsibility__company
+#: model:ir.model.fields.selection,name:equipment_operations_commercial.selection__equipment_operation_rental__maintenance_responsibility__company
 #: model:ir.model.fields.selection,name:equipment_operations_commercial.selection__purchase_order_line__equipment_fuel_responsibility__company
 #: model:ir.model.fields.selection,name:equipment_operations_commercial.selection__purchase_order_line__equipment_maintenance_responsibility__company
 msgid "Company"
+msgstr ""
+
+#. module: equipment_operations_commercial
+#. odoo-python
+#: code:addons/equipment_operations_commercial/models/commercial.py:0
+msgid ""
+"Configure a matching service rate or select a service product manually."
+msgstr ""
+
+#. module: equipment_operations_commercial
+#. odoo-python
+#: code:addons/equipment_operations_commercial/models/invoice_control.py:0
+msgid "Confirm the service sale before posting its equipment invoice."
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.model.fields.selection,name:equipment_operations_commercial.selection__equipment_operation_log__billing_basis__day
+#: model:ir.model.fields.selection,name:equipment_operations_commercial.selection__equipment_operation_rate__basis__day
+#: model:ir.model.fields.selection,name:equipment_operations_commercial.selection__sale_order_line__equipment_billing_basis__day
+msgid "Contract Days"
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.model.fields.selection,name:equipment_operations_commercial.selection__equipment_operation_log__billing_basis__month
+#: model:ir.model.fields.selection,name:equipment_operations_commercial.selection__equipment_operation_rate__basis__month
+#: model:ir.model.fields.selection,name:equipment_operations_commercial.selection__sale_order_line__equipment_billing_basis__month
+msgid "Contract Months"
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.model.fields.selection,name:equipment_operations_commercial.selection__equipment_operation_log__billing_basis__shift
+#: model:ir.model.fields.selection,name:equipment_operations_commercial.selection__equipment_operation_rate__basis__shift
+#: model:ir.model.fields.selection,name:equipment_operations_commercial.selection__sale_order_line__equipment_billing_basis__shift
+msgid "Contract Shifts"
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.model.fields.selection,name:equipment_operations_commercial.selection__equipment_operation_log__billing_basis__week
+#: model:ir.model.fields.selection,name:equipment_operations_commercial.selection__equipment_operation_rate__basis__week
+#: model:ir.model.fields.selection,name:equipment_operations_commercial.selection__sale_order_line__equipment_billing_basis__week
+msgid "Contract Weeks"
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.model.constraint,message:equipment_operations_commercial.constraint_equipment_operation_log_billing_period
+msgid "Contract period hours must be positive."
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rate__create_uid
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rental__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rate__create_date
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rental__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rate__currency_id
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rental__currency_id
+msgid "Currency"
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rate__customer_id
+msgid "Customer"
 msgstr ""
 
 #. module: equipment_operations_commercial
@@ -55,7 +286,12 @@ msgid "Customer Service Sales"
 msgstr ""
 
 #. module: equipment_operations_commercial
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_account_move__display_name
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_account_move_line__display_name
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_dashboard__display_name
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_log__display_name
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rate__display_name
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rental__display_name
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_purchase_order_line__display_name
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_sale_order__display_name
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_sale_order_line__display_name
@@ -71,6 +307,26 @@ msgid ""
 msgstr ""
 
 #. module: equipment_operations_commercial
+#: model:ir.model.fields.selection,name:equipment_operations_commercial.selection__equipment_operation_rental__state__draft
+msgid "Draft"
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_dashboard__due_rental_count
+msgid "Due Rental Count"
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rental__end
+msgid "End"
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rental__equipment_id
+msgid "Equipment"
+msgstr ""
+
+#. module: equipment_operations_commercial
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_sale_order_line__equipment_billing_basis
 msgid "Equipment Billing Basis"
 msgstr ""
@@ -78,6 +334,11 @@ msgstr ""
 #. module: equipment_operations_commercial
 #: model:res.groups,name:equipment_operations_commercial.group_commercial
 msgid "Equipment Commercial Officer"
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_sale_order_line__equipment_fixed_order_key
+msgid "Equipment Fixed Order Key"
 msgstr ""
 
 #. module: equipment_operations_commercial
@@ -121,6 +382,16 @@ msgid "Equipment Rental End"
 msgstr ""
 
 #. module: equipment_operations_commercial
+#: model:ir.model,name:equipment_operations_commercial.model_equipment_operation_rental
+msgid "Equipment Rental In Contract"
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:res.groups,name:equipment_operations_commercial.group_rental_officer
+msgid "Equipment Rental Officer"
+msgstr ""
+
+#. module: equipment_operations_commercial
 #: model:ir.actions.act_window,name:equipment_operations_commercial.action_equipment_rentals
 #: model:ir.ui.menu,name:equipment_operations_commercial.menu_rentals
 msgid "Equipment Rental Purchases"
@@ -132,8 +403,21 @@ msgid "Equipment Rental Start"
 msgstr ""
 
 #. module: equipment_operations_commercial
+#: model:ir.model,name:equipment_operations_commercial.model_equipment_operation_rate
+msgid "Equipment Service Price Rule"
+msgstr ""
+
+#. module: equipment_operations_commercial
 #: model:ir.actions.act_window,name:equipment_operations_commercial.action_equipment_sales
 msgid "Equipment Service Sales"
+msgstr ""
+
+#. module: equipment_operations_commercial
+#. odoo-python
+#: code:addons/equipment_operations_commercial/models/invoice_control.py:0
+msgid ""
+"Equipment service invoice dimensions and customer must match the approved "
+"source log."
 msgstr ""
 
 #. module: equipment_operations_commercial
@@ -149,13 +433,58 @@ msgid ""
 msgstr ""
 
 #. module: equipment_operations_commercial
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rental__extra_hours
+msgid "Extra Hours"
+msgstr ""
+
+#. module: equipment_operations_commercial
 #: model:ir.model.fields.selection,name:equipment_operations_commercial.selection__equipment_operation_log__billing_basis__fixed
+#: model:ir.model.fields.selection,name:equipment_operations_commercial.selection__equipment_operation_rate__basis__fixed
 #: model:ir.model.fields.selection,name:equipment_operations_commercial.selection__sale_order_line__equipment_billing_basis__fixed
 msgid "Fixed Operation"
 msgstr ""
 
 #. module: equipment_operations_commercial
+#. odoo-python
+#: code:addons/equipment_operations_commercial/models/commercial.py:0
+msgid "Fixed-service allocation identity is server-controlled."
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rate__message_follower_ids
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rental__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rate__message_partner_ids
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rental__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.model.fields,help:equipment_operations_commercial.field_equipment_operation_rental__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rental__fuel_responsibility
+msgid "Fuel Responsibility"
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rate__has_message
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rental__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_account_move__id
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_account_move_line__id
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_dashboard__id
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_log__id
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rate__id
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rental__id
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_purchase_order_line__id
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_sale_order__id
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_sale_order_line__id
@@ -163,8 +492,169 @@ msgid "ID"
 msgstr ""
 
 #. module: equipment_operations_commercial
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rental__activity_exception_icon
+msgid "Icon"
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.model.fields,help:equipment_operations_commercial.field_equipment_operation_rental__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.model.fields,help:equipment_operations_commercial.field_equipment_operation_rate__message_needaction
+#: model:ir.model.fields,help:equipment_operations_commercial.field_equipment_operation_rental__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.model.fields,help:equipment_operations_commercial.field_equipment_operation_rate__message_has_error
+#: model:ir.model.fields,help:equipment_operations_commercial.field_equipment_operation_rate__message_has_sms_error
+#: model:ir.model.fields,help:equipment_operations_commercial.field_equipment_operation_rental__message_has_error
+#: model:ir.model.fields,help:equipment_operations_commercial.field_equipment_operation_rental__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rental__included_hours
+msgid "Included Hours"
+msgstr ""
+
+#. module: equipment_operations_commercial
+#. odoo-python
+#: code:addons/equipment_operations_commercial/models/commercial.py:0
+msgid ""
+"Internal operations for the same company cannot create external service "
+"sales."
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rate__message_is_follower
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rental__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.model,name:equipment_operations_commercial.model_account_move
+msgid "Journal Entry"
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.model,name:equipment_operations_commercial.model_account_move_line
+msgid "Journal Item"
+msgstr ""
+
+#. module: equipment_operations_commercial
+#. odoo-python
+#: code:addons/equipment_operations_commercial/models/invoice_control.py:0
+msgid ""
+"Keep a positive, separate invoice line linked to each approved equipment "
+"operating log."
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rate__write_uid
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rental__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rate__write_date
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rental__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.model,name:equipment_operations_commercial.model_equipment_operation_dashboard
+msgid "Live Equipment Operations Overview"
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rate__location_id
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rental__location_id
+msgid "Location"
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rental__lock_revision
+msgid "Lock Revision"
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rental__maintenance_responsibility
+msgid "Maintenance Responsibility"
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rate__message_has_error
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rental__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rate__message_ids
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rental__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: equipment_operations_commercial
 #: model:ir.model.constraint,message:equipment_operations_commercial.constraint_purchase_order_line_equipment_minimum_hours
 msgid "Minimum rental hours cannot be negative."
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rental__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rate__name
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rental__name
+msgid "Name"
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rental__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rental__activity_summary
+msgid "Next Activity Summary"
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rental__activity_type_id
+msgid "Next Activity Type"
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rental__note
+msgid "Note"
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rate__message_needaction_counter
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rental__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rate__message_has_error_counter
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rental__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.model.fields,help:equipment_operations_commercial.field_equipment_operation_rate__message_needaction_counter
+#: model:ir.model.fields,help:equipment_operations_commercial.field_equipment_operation_rental__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.model.fields,help:equipment_operations_commercial.field_equipment_operation_rate__message_has_error_counter
+#: model:ir.model.fields,help:equipment_operations_commercial.field_equipment_operation_rental__message_has_error_counter
+msgid "Number of messages with delivery error"
 msgstr ""
 
 #. module: equipment_operations_commercial
@@ -180,9 +670,60 @@ msgid "Only equipment commercial officers can prepare billable services."
 msgstr ""
 
 #. module: equipment_operations_commercial
+#. odoo-python
+#: code:addons/equipment_operations_commercial/models/rental.py:0
+msgid "Only equipment commercial officers may manage rental settlements."
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model_terms:ir.ui.view,arch_db:equipment_operations_commercial.view_dashboard_commercial
+msgid "Open Rental Settlements"
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model_terms:ir.ui.view,arch_db:equipment_operations_commercial.view_dashboard_commercial
+msgid "Open Services Awaiting Quotation"
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rental__operating_hours
 #: model:ir.model.fields.selection,name:equipment_operations_commercial.selection__equipment_operation_log__billing_basis__operating
+#: model:ir.model.fields.selection,name:equipment_operations_commercial.selection__equipment_operation_rate__basis__operating
 #: model:ir.model.fields.selection,name:equipment_operations_commercial.selection__sale_order_line__equipment_billing_basis__operating
 msgid "Operating Hours"
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rate__operation_type_id
+msgid "Operation Type"
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rental__operator_amount
+msgid "Operator Amount"
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rental__overtime_rate
+msgid "Overtime Rate"
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rate__period_hours
+msgid "Period Hours"
+msgstr ""
+
+#. module: equipment_operations_commercial
+#. odoo-python
+#: code:addons/equipment_operations_commercial/models/invoice_control.py:0
+msgid ""
+"Posted net service quantity would exceed approved operating evidence or "
+"refund more than was billed."
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model_terms:ir.ui.view,arch_db:equipment_operations_commercial.view_rental_form
+msgid "Prepare / Open Rental Settlement"
 msgstr ""
 
 #. module: equipment_operations_commercial
@@ -191,15 +732,26 @@ msgid "Prepare / Open Service Sale"
 msgstr ""
 
 #. module: equipment_operations_commercial
-#. odoo-python
-#: code:addons/equipment_operations_commercial/models/commercial.py:0
-msgid "Prepare all billable logs before confirming the quotation."
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rate__price_unit
+msgid "Price Unit"
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rate__product_id
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rental__product_id
+msgid "Product"
 msgstr ""
 
 #. module: equipment_operations_commercial
 #: model:ir.model.fields.selection,name:equipment_operations_commercial.selection__equipment_operation_log__billing_basis__productive
+#: model:ir.model.fields.selection,name:equipment_operations_commercial.selection__equipment_operation_rate__basis__productive
 #: model:ir.model.fields.selection,name:equipment_operations_commercial.selection__sale_order_line__equipment_billing_basis__productive
 msgid "Productive Hours"
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rental__purchase_id
+msgid "Purchase"
 msgstr ""
 
 #. module: equipment_operations_commercial
@@ -208,8 +760,58 @@ msgid "Purchase Order Line"
 msgstr ""
 
 #. module: equipment_operations_commercial
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_log__rate_id
+msgid "Rate"
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_log__rate_applied_at
+msgid "Rate Applied At"
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.model.constraint,message:equipment_operations_commercial.constraint_equipment_operation_rate_period
+msgid "Rate dates, period hours and price must be valid."
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rate__rating_ids
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rental__rating_ids
+msgid "Ratings"
+msgstr ""
+
+#. module: equipment_operations_commercial
+#. odoo-python
+#: code:addons/equipment_operations_commercial/models/dashboard.py:0
+msgid "Rental Contracts Due for Settlement"
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.actions.act_window,name:equipment_operations_commercial.action_rental
+#: model:ir.ui.menu,name:equipment_operations_commercial.menu_rental
+msgid "Rental In Contracts"
+msgstr ""
+
+#. module: equipment_operations_commercial
 #: model:ir.ui.menu,name:equipment_operations_commercial.menu_commercial
 msgid "Rental and Services"
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.actions.act_window,name:equipment_operations_commercial.action_dashboard_commercial
+#: model:ir.ui.menu,name:equipment_operations_commercial.menu_dashboard_commercial
+msgid "Rental and Services Dashboard"
+msgstr ""
+
+#. module: equipment_operations_commercial
+#. odoo-python
+#: code:addons/equipment_operations_commercial/models/rental.py:0
+msgid "Rental contracts require independent commercial approval."
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.model.constraint,message:equipment_operations_commercial.constraint_equipment_operation_rental_period
+msgid "Rental end must follow its start."
 msgstr ""
 
 #. module: equipment_operations_commercial
@@ -218,11 +820,46 @@ msgid "Rental end must follow rental start."
 msgstr ""
 
 #. module: equipment_operations_commercial
+#: model:ir.model.constraint,message:equipment_operations_commercial.constraint_equipment_operation_rental_positive
+msgid "Rental quantities and charges cannot be negative."
+msgstr ""
+
+#. module: equipment_operations_commercial
+#. odoo-python
+#: code:addons/equipment_operations_commercial/models/rental.py:0
+msgid "Rental settlement evidence is action-controlled."
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rental__activity_user_id
+msgid "Responsible User"
+msgstr ""
+
+#. module: equipment_operations_commercial
 #. odoo-python
 #: code:addons/equipment_operations_commercial/models/commercial.py:0
 msgid ""
 "Retain operating billing allocations for audit. Cancel the quotation "
 "instead."
+msgstr ""
+
+#. module: equipment_operations_commercial
+#. odoo-python
+#: code:addons/equipment_operations_commercial/models/invoice_control.py:0
+msgid ""
+"Retain posted equipment service evidence; correct it through a native credit"
+" note."
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rate__round_up
+msgid "Round Contract Periods Up"
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rate__message_has_sms_error
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rental__message_has_sms_error
+msgid "SMS Delivery error"
 msgstr ""
 
 #. module: equipment_operations_commercial
@@ -253,6 +890,17 @@ msgid "Select the service product and billing basis."
 msgstr ""
 
 #. module: equipment_operations_commercial
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rate__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.actions.act_window,name:equipment_operations_commercial.action_rate
+#: model:ir.ui.menu,name:equipment_operations_commercial.menu_rate
+msgid "Service Price Rules"
+msgstr ""
+
+#. module: equipment_operations_commercial
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_log__service_product_id
 msgid "Service Product"
 msgstr ""
@@ -270,9 +918,68 @@ msgid "Service unit must match the approved billing basis."
 msgstr ""
 
 #. module: equipment_operations_commercial
+#. odoo-python
+#: code:addons/equipment_operations_commercial/models/rental.py:0
+msgid "Settle an approved rental after the contract period has ended."
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rental__settlement_amount
+msgid "Settlement Amount"
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.model.fields.selection,name:equipment_operations_commercial.selection__equipment_operation_rental__state__settled
+msgid "Settlement Prepared"
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rental__source_log_ids
+msgid "Source Log"
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rental__start
+msgid "Start"
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rental__state
+msgid "State"
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.model.fields,help:equipment_operations_commercial.field_equipment_operation_rental__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rental__supplier_id
+#: model:ir.model.fields.selection,name:equipment_operations_commercial.selection__equipment_operation_rental__fuel_responsibility__supplier
+#: model:ir.model.fields.selection,name:equipment_operations_commercial.selection__equipment_operation_rental__maintenance_responsibility__supplier
 #: model:ir.model.fields.selection,name:equipment_operations_commercial.selection__purchase_order_line__equipment_fuel_responsibility__supplier
 #: model:ir.model.fields.selection,name:equipment_operations_commercial.selection__purchase_order_line__equipment_maintenance_responsibility__supplier
 msgid "Supplier"
+msgstr ""
+
+#. module: equipment_operations_commercial
+#. odoo-python
+#: code:addons/equipment_operations_commercial/models/rental.py:0
+msgid ""
+"The service rate does not match the approved log's company, customer, site, "
+"category or date."
+msgstr ""
+
+#. module: equipment_operations_commercial
+#. odoo-python
+#: code:addons/equipment_operations_commercial/models/commercial.py:0
+msgid ""
+"The service sale is cancelled. Review its native cancellation before "
+"rebilling."
 msgstr ""
 
 #. module: equipment_operations_commercial
@@ -281,7 +988,71 @@ msgid "This approved operating log has already been billed or quoted."
 msgstr ""
 
 #. module: equipment_operations_commercial
+#: model:ir.model.fields.selection,name:equipment_operations_commercial.selection__equipment_operation_log__billing_basis__trip
+#: model:ir.model.fields.selection,name:equipment_operations_commercial.selection__equipment_operation_rate__basis__trip
+#: model:ir.model.fields.selection,name:equipment_operations_commercial.selection__sale_order_line__equipment_billing_basis__trip
+msgid "Trips"
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.model.fields,help:equipment_operations_commercial.field_equipment_operation_rental__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_dashboard__unbilled_log_count
+msgid "Unbilled Log Count"
+msgstr ""
+
+#. module: equipment_operations_commercial
 #. odoo-python
 #: code:addons/equipment_operations_commercial/models/commercial.py:0
 msgid "Use an approved log and an ordered-quantity invoiced service product."
+msgstr ""
+
+#. module: equipment_operations_commercial
+#. odoo-python
+#: code:addons/equipment_operations_commercial/models/rental.py:0
+msgid "Use ordered-quantity invoiced service products for equipment rates."
+msgstr ""
+
+#. module: equipment_operations_commercial
+#. odoo-python
+#: code:addons/equipment_operations_commercial/models/rental.py:0
+msgid "Use rented equipment at this site and a rental service product."
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rate__valid_from
+msgid "Valid From"
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rate__valid_until
+msgid "Valid Until"
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rental__waiting_hours
+#: model:ir.model.fields.selection,name:equipment_operations_commercial.selection__equipment_operation_log__billing_basis__waiting
+#: model:ir.model.fields.selection,name:equipment_operations_commercial.selection__equipment_operation_rate__basis__waiting
+#: model:ir.model.fields.selection,name:equipment_operations_commercial.selection__sale_order_line__equipment_billing_basis__waiting
+msgid "Waiting Hours"
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rental__waiting_rate
+msgid "Waiting Rate"
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rate__website_message_ids
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rental__website_message_ids
+msgid "Website Messages"
+msgstr ""
+
+#. module: equipment_operations_commercial
+#: model:ir.model.fields,help:equipment_operations_commercial.field_equipment_operation_rate__website_message_ids
+#: model:ir.model.fields,help:equipment_operations_commercial.field_equipment_operation_rental__website_message_ids
+msgid "Website communication history"
 msgstr ""

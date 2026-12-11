@@ -41,6 +41,7 @@ class OperationLog(models.Model):
     )
     completed_quantity = fields.Float(tracking=True, aggregator=False)
     uom_id = fields.Many2one(related="order_id.operation_uom_id", store=True)
+    category_id = fields.Many2one(related="order_id.operation_category_id", store=True)
     trips = fields.Integer()
     downtime_reason = fields.Selection(
         [

@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version='1.0' encoding='utf-8'?>
 <odoo>
   <record id="rule_cost_rule_company" model="ir.rule">
     <field name="name">Equipment cost_rule: company</field>
@@ -8,7 +8,7 @@
   <record id="rule_cost_rule_site" model="ir.rule">
     <field name="name">Equipment cost_rule: site</field>
     <field name="model_id" ref="model_equipment_operation_cost_rule"/>
-    <field name="domain_force">['|', ('location_id', '=', False), ('location_id', 'in', user.equipment_location_ids.ids)] if user.equipment_location_ids else [(1, '=', 1)]</field>
+    <field name="domain_force">['|', ('location_id', '=', False), ('location_id', 'child_of', user.equipment_location_ids.ids)] if user.equipment_location_ids else [(1, '=', 1)]</field>
   </record>
   <record id="rule_cost_distribution_company" model="ir.rule">
     <field name="name">Equipment cost_distribution: company</field>
@@ -18,7 +18,7 @@
   <record id="rule_cost_distribution_site" model="ir.rule">
     <field name="name">Equipment cost_distribution: site</field>
     <field name="model_id" ref="model_equipment_operation_cost_distribution"/>
-    <field name="domain_force">['|', ('location_id', '=', False), ('location_id', 'in', user.equipment_location_ids.ids)] if user.equipment_location_ids else [(1, '=', 1)]</field>
+    <field name="domain_force">['|', ('location_id', '=', False), ('location_id', 'child_of', user.equipment_location_ids.ids)] if user.equipment_location_ids else [(1, '=', 1)]</field>
   </record>
   <record id="seq_cost_distribution" model="ir.sequence">
     <field name="name">equipment.operation.cost.distribution</field>
@@ -34,7 +34,7 @@
   <record id="rule_investment_site" model="ir.rule">
     <field name="name">Equipment investment: site</field>
     <field name="model_id" ref="model_equipment_operation_investment"/>
-    <field name="domain_force">['|', ('location_id', '=', False), ('location_id', 'in', user.equipment_location_ids.ids)] if user.equipment_location_ids else [(1, '=', 1)]</field>
+    <field name="domain_force">['|', ('location_id', '=', False), ('location_id', 'child_of', user.equipment_location_ids.ids)] if user.equipment_location_ids else [(1, '=', 1)]</field>
   </record>
   <record id="seq_investment" model="ir.sequence">
     <field name="name">equipment.operation.investment</field>
@@ -50,7 +50,7 @@
   <record id="rule_cashflow_site" model="ir.rule">
     <field name="name">Equipment cashflow: site</field>
     <field name="model_id" ref="model_equipment_operation_cashflow"/>
-    <field name="domain_force">['|', ('location_id', '=', False), ('location_id', 'in', user.equipment_location_ids.ids)] if user.equipment_location_ids else [(1, '=', 1)]</field>
+    <field name="domain_force">['|', ('location_id', '=', False), ('location_id', 'child_of', user.equipment_location_ids.ids)] if user.equipment_location_ids else [(1, '=', 1)]</field>
   </record>
   <record id="seq_cashflow" model="ir.sequence">
     <field name="name">equipment.operation.cashflow</field>
@@ -66,7 +66,7 @@
   <record id="rule_cost_review_site" model="ir.rule">
     <field name="name">Equipment cost_review: site</field>
     <field name="model_id" ref="model_equipment_operation_cost_review"/>
-    <field name="domain_force">['|', ('location_id', '=', False), ('location_id', 'in', user.equipment_location_ids.ids)] if user.equipment_location_ids else [(1, '=', 1)]</field>
+    <field name="domain_force">['|', ('location_id', '=', False), ('location_id', 'child_of', user.equipment_location_ids.ids)] if user.equipment_location_ids else [(1, '=', 1)]</field>
   </record>
   <record id="seq_cost_review" model="ir.sequence">
     <field name="name">equipment.operation.cost.review</field>

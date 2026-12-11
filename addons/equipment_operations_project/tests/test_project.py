@@ -26,3 +26,12 @@ class TestOperationProject(TestEquipmentDispatch):
                 [("equipment_operation_order_id", "!=", False)]
             )
         )
+        dashboard = self.env["equipment.operation.dashboard"].create(
+            {"project_id": project.id}
+        )
+        self.assertTrue(dashboard.activity_scope_filtered)
+        self.assertIn(
+            ("order_id.request_id.project_id", "=", project.id),
+            dashboard._log_period_domain(),
+        )
+        self.assertFalse(dashboard.utilization_defined)

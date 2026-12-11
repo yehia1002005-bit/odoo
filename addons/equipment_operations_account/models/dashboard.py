@@ -66,10 +66,16 @@ class EquipmentFinancialDashboard(models.TransientModel):
         ]
         sites = self.env.user.sudo().equipment_location_ids.ids
         if sites:
-            domain.append(("equipment_operation_order_id.location_id", "in", sites))
+            domain.append(
+                ("equipment_operation_order_id.location_id", "child_of", sites)
+            )
         if self.location_id:
             domain.append(
-                ("equipment_operation_order_id.location_id", "=", self.location_id.id)
+                (
+                    "equipment_operation_order_id.location_id",
+                    "child_of",
+                    self.location_id.id,
+                )
             )
         if self.equipment_id:
             domain.append(

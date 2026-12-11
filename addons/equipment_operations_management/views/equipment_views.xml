@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version='1.0' encoding='utf-8'?>
 <odoo>
   <record id="view_equipment_list" model="ir.ui.view">
     <field name="name">operations.equipment.list</field>
@@ -49,7 +49,14 @@
               <field name="category_id"/>
               <field name="operation_location_id"/>
               <field name="ownership"/>
-              <field name="operation_use"/><field name="primary_operation_meter_id" domain="[('equipment_id', '=', id), ('active', '=', True)]"/><field name="primary_operation_meter_value"/><field name="primary_operation_meter_uom_id"/><field name="owner_user_id"/>
+              <field name="operation_use"/>
+              <field name="primary_operation_meter_id" domain="[('equipment_id', '=', id), ('active', '=', True)]"/>
+              <field name="primary_operation_meter_value"/>
+              <field name="current_operation_operator_id"/>
+              <field name="active_operation_order_id"/>
+              <field name="approved_operating_hours"/>
+              <field name="primary_operation_meter_uom_id"/>
+              <field name="owner_user_id"/>
             </group>
             <group string="Technical specifications">
               <field name="manufacturer_id"/>
@@ -132,7 +139,8 @@
                     <i class="fa fa-tag" role="img" aria-hidden="true" title="Ownership"/>
                     <field name="ownership"/>
                   </span>
-                  <span class="o_equipment_card_open">Equipment profile<i class="fa fa-angle-left o_equipment_directional" role="img" aria-hidden="true"/></span>
+                  <span class="o_equipment_card_open">Equipment profile<i class="fa fa-angle-left o_equipment_directional" role="img" aria-hidden="true"/>
+                  </span>
                 </div>
               </div>
             </div>

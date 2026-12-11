@@ -1,0 +1,59 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+  <record id="view_request_stock" model="ir.ui.view">
+    <field name="name">equipment.request.inventory.handling</field>
+    <field name="model">equipment.operation.request</field>
+    <field name="inherit_id" ref="equipment_operations_management.view_requests_form"/>
+    <field name="arch" type="xml">
+      <field name="purpose" position="after">
+        <field name="stock_picking_id"/>
+      </field>
+    </field>
+  </record>
+  <record id="view_stock_equipment" model="ir.ui.view">
+    <field name="name">stock.picking.equipment.handling</field>
+    <field name="model">stock.picking</field>
+    <field name="inherit_id" ref="stock.view_picking_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//div[@name='button_box']" position="inside">
+        <button name="action_equipment_operation_requests" type="object" class="oe_stat_button" icon="fa-cubes" groups="equipment_operations_management.group_requester">
+          <span class="o_stat_text">Equipment Handling</span>
+        </button>
+      </xpath>
+    </field>
+  </record>
+  <record id="view_dashboard_energy" model="ir.ui.view">
+    <field name="name">equipment.dashboard.energy</field>
+    <field name="model">equipment.operation.dashboard</field>
+    <field name="inherit_id" ref="equipment_operations_dashboard.view_dashboard_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//group[@invisible='1']" position="inside">
+        <field name="energy_rows"/>
+      </xpath>
+    </field>
+  </record>
+  <record id="action_dashboard_fuel" model="ir.actions.act_window">
+    <field name="name">Fuel and Energy Dashboard</field>
+    <field name="res_model">equipment.operation.dashboard</field>
+    <field name="view_mode">form</field>
+    <field name="context">{'default_perspective': 'fuel'}</field>
+  </record>
+  <menuitem id="menu_dashboard_fuel" name="Fuel and Energy Dashboard" parent="equipment_operations_management.menu_overview" action="action_dashboard_fuel" groups="equipment_operations_fuel.group_fuel_officer"/>
+  <record id="action_dashboard_yard" model="ir.actions.act_window">
+    <field name="name">Warehouse and Yard Dashboard</field>
+    <field name="res_model">equipment.operation.dashboard</field>
+    <field name="view_mode">form</field>
+    <field name="context">{'default_perspective': 'yard'}</field>
+  </record>
+  <menuitem id="menu_dashboard_yard" name="Warehouse and Yard Dashboard" parent="equipment_operations_management.menu_overview" action="action_dashboard_yard" groups="equipment_operations_fuel.group_warehouse_officer"/>
+  <record id="view_equipment_operational_links" model="ir.ui.view">
+    <field name="name">equipment_operations_fuel.equipment.links</field>
+    <field name="model">maintenance.equipment</field>
+    <field name="inherit_id" ref="equipment_operations_management.view_equipment_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//div[@name='button_box']" position="inside">
+        <button name="action_open_fuel" type="object" string="Measured Consumption" class="oe_stat_button" icon="fa-tint"/>
+      </xpath>
+    </field>
+  </record>
+</odoo>
