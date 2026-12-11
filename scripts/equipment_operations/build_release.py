@@ -22,6 +22,9 @@ for pattern in (
     for file in root.glob(pattern):
         if file.is_file() and "__pycache__" not in file.parts and file.suffix != ".pyc":
             files[str(file.relative_to(root))] = file.read_bytes()
+files["requirements.txt"] = (
+    root / "requirements-equipment-operations.txt"
+).read_bytes()
 files["README.md"] = (root / "EQUIPMENT_OPERATIONS_README.md").read_bytes()
 files["LICENSE"] = (root / "LICENSE").read_bytes()
 files["COPYRIGHT"] = (

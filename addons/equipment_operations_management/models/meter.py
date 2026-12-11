@@ -1,6 +1,8 @@
 from odoo import api, fields, models, _
 from odoo.exceptions import AccessError, ValidationError, UserError
 
+_REPLACEMENT_TOKEN = object()
+
 
 class EquipmentMeter(models.Model):
     _name = "equipment.operation.meter"
@@ -41,6 +43,24 @@ class EquipmentMeter(models.Model):
     reading_ids = fields.One2many("equipment.operation.meter.reading", "meter_id")
     current_value = fields.Float(compute="_compute_current")
 
+    @api.model
+    def _prepare_create_values(self, vals_list):
+        values = super()._prepare_create_values(vals_list)
+        if (
+            any(vals.get("replaces_id") for vals in values)
+            and self.env.context.get("_equipment_meter_replacement")
+            is not _REPLACEMENT_TOKEN
+        ):
+            raise AccessError(
+                _(
+                    "Replace a meter through an independently approved replacement document."
+                )
+            )
+        return values
+
+    def _after_replacement(self, new_meter, document):
+        return True
+
     def _compute_current(self):
         latest = dict(
             self.env["equipment.operation.meter.reading"]._read_group(
@@ -66,6 +86,14 @@ class EquipmentMeter(models.Model):
                 )
 
     def write(self, vals):
+        if vals.get("active") is False and any(
+            meter.equipment_id.primary_operation_meter_id == meter for meter in self
+        ):
+            raise UserError(
+                _(
+                    "Choose a new primary meter or approve its replacement before archiving it."
+                )
+            )
         if set(vals) & {"equipment_id", "company_id", "uom_id", "kind", "replaces_id"}:
             if self.env["equipment.operation.meter.reading"].search_count(
                 [("meter_id", "in", self.ids)], limit=1

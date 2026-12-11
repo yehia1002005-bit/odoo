@@ -122,6 +122,53 @@ class Equipment(models.Model):
     standard_daily_hours = fields.Float(default=8)
     lock_revision = fields.Integer(default=0, readonly=True, copy=False)
     meter_ids = fields.One2many("equipment.operation.meter", "equipment_id")
+    primary_operation_meter_id = fields.Many2one(
+        "equipment.operation.meter",
+        check_company=True,
+        string="Primary Operating Meter",
+        ondelete="restrict",
+    )
+    primary_operation_meter_value = fields.Float(
+        related="primary_operation_meter_id.current_value",
+        string="Primary Meter Reading",
+    )
+    primary_operation_meter_uom_id = fields.Many2one(
+        related="primary_operation_meter_id.uom_id", string="Meter Unit"
+    )
+    operation_use = fields.Selection(
+        [
+            ("internal", "Internal Use"),
+            ("service", "Customer Services"),
+            ("rental_out", "Rented Out"),
+        ],
+        default="internal",
+        required=True,
+        tracking=True,
+    )
+    operation_qr_url = fields.Char(
+        compute="_compute_qr_url", string="Equipment QR Link"
+    )
+
+    def _compute_qr_url(self):
+        action = self.env.ref("equipment_operations_management.action_equipment")
+        for equipment in self:
+            equipment.operation_qr_url = (
+                f"{equipment.get_base_url()}/odoo/action-{action.id}/{equipment.id}"
+                if equipment.operation_enabled and equipment.id
+                else False
+            )
+
+    @api.constrains("primary_operation_meter_id")
+    def _check_primary_meter(self):
+        for equipment in self:
+            if (
+                equipment.primary_operation_meter_id
+                and equipment.primary_operation_meter_id.equipment_id != equipment
+            ):
+                raise ValidationError(
+                    _("The primary meter must belong to this equipment.")
+                )
+
     _code_unique = models.Constraint(
         "UNIQUE(company_id, operation_code)",
         "Equipment code must be unique per company.",

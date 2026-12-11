@@ -226,3 +226,36 @@ class TestEquipmentMaintenance(TestEquipmentExecution):
         )
         self.assertEqual(len(following), 1)
         self.assertEqual(following.schedule_date.month, 2)
+
+    def test_replacement_preserves_remaining_maintenance_interval(self):
+        plan = self.env["equipment.operation.maintenance.plan"].create(
+            {
+                "name": "100 hour interval",
+                "equipment_id": self.equipment.id,
+                "meter_id": self.meter.id,
+                "interval": 100,
+            }
+        )
+        self.env["equipment.operation.meter.reading"].create(
+            {"meter_id": self.meter.id, "date": self.start, "value": 80}
+        )
+        replacement = self.env["equipment.operation.meter.replacement"].create(
+            {
+                "meter_id": self.meter.id,
+                "new_meter_name": "New hour counter",
+                "closing_value": 80,
+                "initial_value": 10,
+                "reason": "Counter replacement retaining service history",
+            }
+        )
+        replacement.action_submit()
+        with freeze_time(self.start + timedelta(hours=1)):
+            replacement.with_user(self.reviewer).action_approve()
+        self.assertFalse(plan.active)
+        new = self.env["equipment.operation.maintenance.plan"].search(
+            [("replaces_plan_id", "=", plan.id)]
+        )
+        self.assertEqual(len(new), 1)
+        self.assertEqual(new.meter_id, replacement.new_meter_id)
+        self.assertEqual(new.next_due_value, 30)
+        self.assertEqual(new.replacement_document_id, replacement)

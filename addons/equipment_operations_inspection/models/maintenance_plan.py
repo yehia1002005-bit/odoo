@@ -33,6 +33,20 @@ class MeterMaintenancePlan(models.Model):
         copy=False,
         ondelete="restrict",
     )
+    replaces_plan_id = fields.Many2one(
+        "equipment.operation.maintenance.plan",
+        check_company=True,
+        readonly=True,
+        copy=False,
+        ondelete="restrict",
+    )
+    replacement_document_id = fields.Many2one(
+        "equipment.operation.meter.replacement",
+        check_company=True,
+        readonly=True,
+        copy=False,
+        ondelete="restrict",
+    )
     completed_request_id = fields.Many2one(
         "maintenance.request", readonly=True, copy=False, ondelete="restrict"
     )
@@ -47,6 +61,8 @@ class MeterMaintenancePlan(models.Model):
         values = super()._prepare_create_values(vals_list)
         for vals in values:
             if set(vals) & {
+                "replaces_plan_id",
+                "replacement_document_id",
                 "next_due_value",
                 "last_request_id",
                 "completed_request_id",
@@ -69,6 +85,8 @@ class MeterMaintenancePlan(models.Model):
 
     def write(self, vals):
         if set(vals) & {
+            "replaces_plan_id",
+            "replacement_document_id",
             "next_due_value",
             "last_request_id",
             "completed_request_id",
@@ -85,6 +103,7 @@ class MeterMaintenancePlan(models.Model):
         return super().write(vals)
 
     def _service_completed(self):
+        self.equipment_id._lock()
         self._lock()
         for plan in self:
             if (
@@ -106,8 +125,8 @@ class MeterMaintenancePlan(models.Model):
             raise AccessError(
                 _("Only equipment maintenance officers can run service plans.")
             )
-        self._lock()
         self.equipment_id._lock()
+        self._lock()
         self._service_completed()
         for plan in self:
             if (
@@ -517,3 +536,54 @@ class Equipment(models.Model):
                 limit=1,
             )
         )
+
+
+class MeterReplacementMaintenance(models.Model):
+    _inherit = "equipment.operation.meter"
+
+    def _after_replacement(self, new_meter, document):
+        result = super()._after_replacement(new_meter, document)
+        self.ensure_one()
+        plans = (
+            self.env["equipment.operation.maintenance.plan"]
+            .sudo()
+            .search([("meter_id", "=", self.id), ("active", "=", True)])
+        )
+        plans._lock()
+        for plan in plans:
+            remaining = max(0, plan.next_due_value - document.closing_value)
+            replacement = (
+                self.env["equipment.operation.maintenance.plan"]
+                .sudo()
+                .create(
+                    {
+                        "name": plan.name + " / " + new_meter.name,
+                        "company_id": plan.company_id.id,
+                        "equipment_id": plan.equipment_id.id,
+                        "meter_id": new_meter.id,
+                        "interval": plan.interval,
+                        "block_when_due": plan.block_when_due,
+                        "duration": plan.duration,
+                    }
+                )
+            )
+            values = {
+                "next_due_value": document.initial_value + remaining,
+                "replaces_plan_id": plan.id,
+                "replacement_document_id": document.id,
+            }
+            if (
+                plan.last_request_id
+                and not plan.last_request_id.stage_id.done
+                and not plan.last_request_id.archive
+            ):
+                values["last_request_id"] = plan.last_request_id.id
+            super(MeterMaintenancePlan, replacement).write(values)
+            plan.write({"active": False})
+            replacement.message_post(
+                body=_(
+                    "Meter replacement %s preserved the remaining service interval.",
+                    document.name,
+                )
+            )
+        return result

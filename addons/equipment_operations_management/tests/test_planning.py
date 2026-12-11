@@ -276,3 +276,58 @@ class TestEquipmentPlanning(TestEquipmentExecution):
         self.assertEqual(log.operating_hours, 5)
         with self.assertRaises(AccessError):
             log.write({"overtime_hours": 0})
+
+    def test_meter_replacement_is_independent_and_preserves_raw_counter_history(self):
+        self.equipment.primary_operation_meter_id = self.meter
+        self.env["equipment.operation.meter.reading"].create(
+            {"meter_id": self.meter.id, "date": self.start, "value": 80}
+        )
+        replacement = self.env["equipment.operation.meter.replacement"].create(
+            {
+                "meter_id": self.meter.id,
+                "new_meter_name": "Replacement engine meter",
+                "closing_value": 80,
+                "initial_value": 10,
+                "reason": "Certified counter hardware replacement",
+            }
+        )
+        replacement.action_submit()
+        with self.assertRaises(UserError):
+            replacement.action_approve()
+        with freeze_time(self.start + timedelta(hours=1)):
+            replacement.with_user(self.second_manager).action_approve()
+        self.assertFalse(self.meter.active)
+        self.assertEqual(self.meter.current_value, 80)
+        self.assertEqual(replacement.new_meter_id.current_value, 10)
+        self.assertEqual(replacement.new_meter_id.replaces_id, self.meter)
+        self.assertEqual(
+            self.equipment.primary_operation_meter_id, replacement.new_meter_id
+        )
+        with self.assertRaises(AccessError):
+            self.env["equipment.operation.meter"].create(
+                {
+                    "name": "Unapproved swap",
+                    "equipment_id": self.equipment.id,
+                    "uom_id": self.meter.uom_id.id,
+                    "replaces_id": replacement.new_meter_id.id,
+                    "replacement_reason": "Attempt to bypass approval",
+                }
+            )
+
+    def test_equipment_qr_report_renders_native_barcode_with_record_access(self):
+        action = self.env.ref(
+            "equipment_operations_management.action_report_equipment_identity"
+        )
+        html, kind = action._render_qweb_html(action.report_name, self.equipment.ids)
+        self.assertEqual(kind, "html")
+        self.assertIn(b"data:image/png;base64,", html)
+        self.assertIn(self.equipment.operation_code.encode(), html)
+        self.assertIn(str(self.equipment.id), self.equipment.operation_qr_url)
+        hidden = self.env["res.company"].create({"name": "Foreign report company"})
+        hidden_equipment = self.env["maintenance.equipment"].create(
+            {"name": "Foreign report asset", "company_id": hidden.id}
+        )
+        with self.assertRaises(AccessError):
+            self.env[
+                "report.equipment_operations_management.equipment_identity"
+            ].with_user(self.requester)._get_report_values(hidden_equipment.ids)

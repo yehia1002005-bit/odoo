@@ -7,6 +7,8 @@
     <field name="arch" type="xml">
       <field name="ownership" position="after">
         <field name="operation_vehicle_id"/>
+        <field name="operation_vehicle_odometer" readonly="1"/>
+        <field name="operation_vehicle_odometer_unit" readonly="1"/>
       </field>
     </field>
   </record>

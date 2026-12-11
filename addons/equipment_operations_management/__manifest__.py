@@ -20,6 +20,7 @@
         "views/transfer_views.xml",
         "views/menus.xml",
         "views/planning_views.xml",
+        "report/equipment_reports.xml",
     ],
     "application": True,
     "installable": True,
