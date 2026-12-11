@@ -1,0 +1,36 @@
+# KPI dictionary and reporting rules
+
+Owner is the accountable role, not a hardcoded user. Period filters are inclusive
+reporting dates; currency is the selected company currency. Logs are attributed to
+the shift-start local date, not split automatically across midnight. Current equipment
+counts are snapshots, independent of period totals. Refresh timestamp is displayed.
+Targets and alert thresholds require business configuration; none are invented.
+
+| KPI | Exact formula / source | Unit; owner | Missing-data behavior |
+|---|---|---|---|
+| Equipment counts | ORM count of managed active native equipment by current state/company/site | equipment; Operations Manager | Zero is a real count within permitted scope |
+| Operating hours | Sum approved closed productive + nonproductive time segments | h; Supervisor | Unapproved/open segments excluded |
+| Productive hours | Sum productive closed segments of approved logs | h; Supervisor | No manual hours inferred |
+| Waiting / downtime | Separate sums of their closed segment types on approved logs | h; Supervisor | Not treated as productive hours |
+| Utilization | Approved operating hours / approved available daily capacity × 100 | %; Operations Manager | Undefined if any selected equipment/day capacity is missing or denominator zero |
+| Availability | Approved available daily capacity / planned daily capacity × 100 | %; Operations Manager | Same complete-calendar rule; available cannot exceed planned |
+| Productivity (individual log) | Completed quantity / productive hours | request unit/h; Supervisor | `productivity_defined=False` at zero productive hours; no mixed-unit aggregate |
+| Fulfilled output | Sum approved log quantities inside one request/order with one fixed output unit | request unit; Supervisor | Not a cross-UoM executive grand total |
+| Measured fuel/energy rate | Approved measured quantity / related approved operating hours | product stock unit/h; Fuel Officer | Undefined at zero hours; issue quantity is not substituted for burn |
+| Fuel variance | (measured rate / category standard rate − 1) × 100 | %; Fuel Officer | Only same standard product/unit and positive standard; alert activity on excess |
+| Allocated posted cost | Sum approved actual allocation shares of posted expense balance | company currency; Cost Accountant | Draft/reversed/unposted sources excluded |
+| Cost per operating hour | Allocated posted cost / approved operating hours | company currency/h; Cost Accountant | `cost_per_hour_defined=False` at zero hours; completeness of allocation must be reviewed |
+| External revenue | Negative balance sum of posted income lines on customer invoices/refunds tagged to equipment | company currency; Accountant | Internal operational value is excluded |
+| Allocated result | External posted revenue − approved allocated posted cost | company currency; Cost Accountant | A partial-allocation result, not automatically a complete net operating profit |
+| Allocated margin | Allocated result / positive external posted revenue × 100 | %; Cost Accountant | Undefined with zero/negative revenue |
+
+The native Maintenance MTBF/MTTR fields use native calendar-day definitions and are
+not relabeled as operating-hour MTBF/MTTR. The requested operating-hour versions,
+ROI, payback, break-even and response/schedule service metrics are not implemented
+without the required failure/repair/capital/availability definitions. They are open
+requirements, not zeros on a dashboard. See SCOPE_AND_RISKS.md.
+
+Numeric productivity and quantity aggregation is disabled on heterogeneous report
+fields. Cost aggregation rejects mixed currencies without currency/company grouping.
+Financial source dates are accounting dates; cost record operational date is separate.
+Approved daily capacity is an explicit source plan, never equipment count × guessed hours.
