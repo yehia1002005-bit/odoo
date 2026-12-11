@@ -14,7 +14,10 @@
         <field name="product_id"/>
         <field name="uom_id"/>
         <field name="quantity"/>
-        <field name="issued_quantity"/>
+        <field name="meter_reading_id"/>
+            <field name="issued_quantity"/>
+            <field name="returned_quantity"/>
+            <field name="net_issued_quantity"/>
         <field name="requester_id"/>
         <field name="approver_id"/>
         <field name="picking_type_id"/>
@@ -46,7 +49,10 @@
             <field name="product_id"/>
             <field name="uom_id"/>
             <field name="quantity"/>
+            <field name="meter_reading_id"/>
             <field name="issued_quantity"/>
+            <field name="returned_quantity"/>
+            <field name="net_issued_quantity"/>
             <field name="requester_id"/>
             <field name="approver_id"/>
             <field name="picking_type_id"/>
@@ -84,6 +90,8 @@
         <field name="measured_at"/>
         <field name="rate"/>
         <field name="rate_defined"/>
+            <field name="variance_percent"/>
+            <field name="excess_consumption"/>
       </list>
     </field>
   </record>
@@ -111,6 +119,8 @@
             <field name="measured_at"/>
             <field name="rate"/>
             <field name="rate_defined"/>
+            <field name="variance_percent"/>
+            <field name="excess_consumption"/>
           </group>
           <field name="note"/>
         </sheet>
@@ -133,6 +143,7 @@
     <field name="arch" type="xml">
       <field name="standard_fuel_rate" position="after">
         <field name="standard_fuel_product_id"/>
+        <field name="fuel_variance_threshold"/>
       </field>
     </field>
   </record>

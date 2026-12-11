@@ -10,6 +10,13 @@ class FuelCategory(models.Model):
         check_company=True,
         help="Standard rate uses this product stock unit per operating hour.",
     )
+    fuel_variance_threshold = fields.Float(
+        string="Fuel Variance Alert Threshold (%)", default=0
+    )
+    _variance_threshold = models.Constraint(
+        "CHECK(fuel_variance_threshold >= 0)",
+        "Fuel variance threshold cannot be negative.",
+    )
 
 
 class FuelRequest(models.Model):
@@ -43,7 +50,10 @@ class FuelRequest(models.Model):
         "product.product", required=True, check_company=True, ondelete="restrict"
     )
     uom_id = fields.Many2one(related="product_id.uom_id", store=True)
-    quantity = fields.Float(required=True)
+    quantity = fields.Float(required=True, aggregator=False)
+    meter_reading_id = fields.Many2one(
+        "equipment.operation.meter.reading", check_company=True, ondelete="restrict"
+    )
     requester_id = fields.Many2one(
         "res.users", required=True, default=lambda self: self.env.user, readonly=True
     )
@@ -60,7 +70,18 @@ class FuelRequest(models.Model):
     picking_id = fields.Many2one(
         "stock.picking", readonly=True, copy=False, check_company=True
     )
-    issued_quantity = fields.Float(compute="_compute_issued", store=True)
+    issued_quantity = fields.Float(
+        compute="_compute_issued", store=True, aggregator=False
+    )
+    returned_quantity = fields.Float(
+        compute="_compute_issued", store=True, aggregator=False
+    )
+    net_issued_quantity = fields.Float(
+        compute="_compute_issued", store=True, aggregator=False
+    )
+    fuel_move_ids = fields.One2many(
+        "stock.move", "equipment_fuel_root_request_id", readonly=True
+    )
     _quantity = models.Constraint(
         "CHECK(quantity > 0)", "Fuel quantity must be positive."
     )
@@ -82,16 +103,30 @@ class FuelRequest(models.Model):
         return values
 
     @api.depends(
-        "picking_id.move_ids.state",
-        "picking_id.move_ids.quantity",
-        "picking_id.move_ids.product_uom",
+        "fuel_move_ids.state",
+        "fuel_move_ids.quantity",
+        "fuel_move_ids.product_uom",
+        "fuel_move_ids.equipment_fuel_direction",
     )
     def _compute_issued(self):
         for request in self:
+            moves = request.fuel_move_ids.filtered(
+                lambda move: (
+                    move.state == "done" and move.product_id == request.product_id
+                )
+            )
             request.issued_quantity = sum(
                 move.product_uom._compute_quantity(move.quantity, request.uom_id)
-                for move in request.picking_id.move_ids
-                if move.state == "done" and move.product_id == request.product_id
+                for move in moves
+                if move.equipment_fuel_direction == 1
+            )
+            request.returned_quantity = sum(
+                move.product_uom._compute_quantity(move.quantity, request.uom_id)
+                for move in moves
+                if move.equipment_fuel_direction == -1
+            )
+            request.net_issued_quantity = (
+                request.issued_quantity - request.returned_quantity
             )
 
     @api.constrains(
@@ -101,9 +136,18 @@ class FuelRequest(models.Model):
         "product_id",
         "source_location_id",
         "destination_location_id",
+        "meter_reading_id",
     )
     def _check_reference(self):
         for request in self:
+            if (
+                request.meter_reading_id
+                and request.meter_reading_id.meter_id.equipment_id
+                != request.equipment_id
+            ):
+                raise ValidationError(
+                    _("Fuel meter evidence must belong to the authorized equipment.")
+                )
             if (
                 request.order_id.state == "cancelled"
                 or request.equipment_id
@@ -257,6 +301,7 @@ class FuelConsumption(models.Model):
         "product_id",
         "equipment_id.category_id.standard_fuel_product_id",
         "equipment_id.category_id.standard_fuel_rate",
+        "equipment_id.category_id.fuel_variance_threshold",
     )
     def _compute_rate(self):
         for record in self:
@@ -277,7 +322,10 @@ class FuelConsumption(models.Model):
                 if comparable
                 else 0
             )
-            record.excess_consumption = comparable and record.variance_percent > 0
+            record.excess_consumption = (
+                comparable
+                and record.variance_percent > category.fuel_variance_threshold
+            )
 
     @api.constrains("operation_log_id", "location_id")
     def _check_log(self):
@@ -313,6 +361,91 @@ class StockMove(models.Model):
         copy=False,
         index=True,
     )
+    equipment_fuel_root_request_id = fields.Many2one(
+        "equipment.operation.fuel.request",
+        compute="_compute_fuel_root",
+        store=True,
+        recursive=True,
+        index=True,
+    )
+    equipment_fuel_direction = fields.Integer(
+        compute="_compute_fuel_root", store=True, recursive=True
+    )
+
+    @api.depends(
+        "equipment_fuel_request_id",
+        "origin_returned_move_id.equipment_fuel_root_request_id",
+        "origin_returned_move_id.equipment_fuel_direction",
+    )
+    def _compute_fuel_root(self):
+        for move in self:
+            move.equipment_fuel_root_request_id = (
+                move.equipment_fuel_request_id
+                or move.origin_returned_move_id.equipment_fuel_root_request_id
+            )
+            move.equipment_fuel_direction = (
+                1
+                if move.equipment_fuel_request_id
+                else -move.origin_returned_move_id.equipment_fuel_direction
+                if move.origin_returned_move_id
+                else 0
+            )
+
+    @api.model
+    def _prepare_create_values(self, vals_list):
+        values = super()._prepare_create_values(vals_list)
+        for vals in values:
+            if set(vals) & {
+                "equipment_fuel_root_request_id",
+                "equipment_fuel_direction",
+            }:
+                raise AccessError(
+                    _("Fuel movement lineage is derived from native stock returns.")
+                )
+            if (
+                vals.get("equipment_fuel_request_id")
+                and not self.env.su
+                and not self.env.user.has_group(
+                    "equipment_operations_fuel.group_fuel_officer"
+                )
+            ):
+                raise AccessError(
+                    _("Only fuel officers can attach fuel stock authorizations.")
+                )
+        return values
+
+    def write(self, vals):
+        if set(vals) & {"equipment_fuel_root_request_id", "equipment_fuel_direction"}:
+            raise AccessError(
+                _("Fuel movement lineage is derived from native stock returns.")
+            )
+        if "equipment_fuel_request_id" in vals and any(
+            move.equipment_fuel_request_id for move in self
+        ):
+            raise AccessError(_("Retain the original fuel stock authorization."))
+        if "origin_returned_move_id" in vals and self.filtered(
+            "equipment_fuel_root_request_id"
+        ):
+            raise AccessError(_("Retain native fuel return lineage."))
+        return super().write(vals)
+
+    def _prepare_move_split_vals(self, qty):
+        vals = super()._prepare_move_split_vals(qty)
+        if self.equipment_fuel_request_id:
+            vals["equipment_fuel_request_id"] = self.equipment_fuel_request_id.id
+        return vals
+
+    def _prepare_merge_moves_distinct_fields(self):
+        return super()._prepare_merge_moves_distinct_fields() + [
+            "equipment_fuel_request_id"
+        ]
+
+    def _fuel_picking_belongs(self, request):
+        self.ensure_one()
+        picking = self.picking_id
+        while picking and picking != request.picking_id:
+            picking = picking.backorder_id
+        return bool(picking)
 
     @api.constrains(
         "equipment_fuel_request_id",
@@ -339,25 +472,60 @@ class StockMove(models.Model):
             if (
                 move.state != "cancel"
                 and request.picking_id
-                and move.picking_id != request.picking_id
+                and not move._fuel_picking_belongs(request)
             ):
                 raise ValidationError(_("Fuel movement belongs to another transfer."))
 
     def _action_done(self, cancel_backorder=False):
-        requests = self.equipment_fuel_request_id
+        requests = self.equipment_fuel_root_request_id
         if not requests:
             return super()._action_done(cancel_backorder=cancel_backorder)
         requests._lock()
         for move in self.filtered("equipment_fuel_request_id"):
             request = move.equipment_fuel_request_id
-            if request.state != "transfer" or move.picking_id != request.picking_id:
+            if request.state != "transfer" or not move._fuel_picking_belongs(request):
                 raise ValidationError(
                     _("Fuel movement requires its authorized transfer.")
                 )
-        result = super()._action_done(cancel_backorder=cancel_backorder)
-        for request in requests:
-            if request.issued_quantity > request.quantity + request.uom_id.rounding / 2:
+        for move in self.filtered(
+            lambda item: (
+                item.equipment_fuel_root_request_id and item.origin_returned_move_id
+            )
+        ):
+            origin = move.origin_returned_move_id
+            if (
+                origin.state != "done"
+                or move.product_id != origin.product_id
+                or move.location_id != origin.location_dest_id
+                or move.location_dest_id != origin.location_id
+            ):
                 raise ValidationError(
-                    _("Actual fuel issue exceeds the approved quantity.")
+                    _(
+                        "Fuel returns must reverse the completed source movement's product and locations."
+                    )
+                )
+        result = super()._action_done(cancel_backorder=cancel_backorder)
+        for origin in self.filtered(
+            "equipment_fuel_root_request_id"
+        ).origin_returned_move_id:
+            returned = sum(
+                move.product_uom._compute_quantity(move.quantity, origin.product_uom)
+                for move in origin.returned_move_ids
+                if move.state == "done"
+            )
+            if returned > origin.quantity + origin.product_uom.rounding / 2:
+                raise ValidationError(
+                    _("Fuel returns cannot exceed the completed source quantity.")
+                )
+        for request in requests:
+            if (
+                request.net_issued_quantity
+                > request.quantity + request.uom_id.rounding / 2
+                or request.net_issued_quantity < -request.uom_id.rounding / 2
+            ):
+                raise ValidationError(
+                    _(
+                        "Net fuel issue must remain between zero and the approved quantity."
+                    )
                 )
         return result

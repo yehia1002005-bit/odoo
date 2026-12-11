@@ -178,3 +178,16 @@ records are explicitly DEMO-only workflow fixtures in isolated eq_visual_review.
   **33 passed, 0 failed, 0 errors**, 2026-12-11 20:29:47 UTC, eq_clean.
 - Evidence: evidence/completion-planning.log.gz. Enterprise Planning/Gantt and
   deployment acceptance remain outside this local result.
+
+
+## Completion increment — EQ-SP05 native fuel returns
+
+- Actual native stock returns, returns-of-returns and split backorders retain
+  authorization lineage. Gross issue, gross return and net delivery are separate;
+  measured consumption is never inferred from any of these quantities.
+- Source movement return caps, authorization caps and lineage edit protection are
+  validated on completion. Category alert thresholds and meter evidence are configurable.
+- **5 fuel tests passed, 0 failures, 0 errors**, eq_clean, 2026-12-11. Includes a
+  20 L issue / 6 L return / 3 L return-of-return = 17 L net, rejected 21 L overreturn,
+  and native 12 + 8 L backorder completion.
+- Evidence: evidence/completion-fuel.log.gz.
