@@ -12,7 +12,7 @@ boundaries rather than an assertion that the complete master scope is finished.
 | Arabic user guide | [USER_GUIDE_AR.md](USER_GUIDE_AR.md) |
 | Administration guide | [ADMIN_GUIDE_AR.md](ADMIN_GUIDE_AR.md) |
 | Technical/developer guide and architecture diagram | [ARCHITECTURE.md](ARCHITECTURE.md) |
-| ERD and process flow | [01_analysis.md](01_analysis.md) |
+| ERD and process flow | [ERD.md](ERD.md), [PROCESS_FLOWS.md](PROCESS_FLOWS.md) |
 | Permission matrix | [SECURITY_MATRIX.md](SECURITY_MATRIX.md) |
 | Native integration matrix | [INTEGRATION_MATRIX.md](INTEGRATION_MATRIX.md) |
 | Data dictionary from actual registry | [DATA_DICTIONARY.json](DATA_DICTIONARY.json) |

@@ -103,3 +103,12 @@ erDiagram
 EQ-SP01 source and architecture review: completed with unavailable Enterprise and
 rental reference explicitly recorded. EQ-SP02 onward must be validated in order.
 No phase is accepted on the strength of a manifest or syntax check alone.
+
+## Upstream synchronization before delivery
+
+While development was in progress, remote 19.0 advanced to
+`811ff755efe4ff55081259dea4964c379bad2012`. The feature commits were rebased onto that
+revision without conflicts. No native files are changed relative to that base. All
+110 installed native/custom modules were then upgraded and the 27 equipment tests
+passed again, with persisted fixture identity/readings retained. The initial SHA above
+is the historical audit/test starting point, not a claim that it remains remote HEAD.
