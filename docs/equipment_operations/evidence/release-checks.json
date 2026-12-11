@@ -1,0 +1,16 @@
+{
+  "odoo_series": "19.0",
+  "native_base_sha": "811ff755efe4ff55081259dea4964c379bad2012",
+  "addons": 9,
+  "executed_tests": 27,
+  "failures": 0,
+  "errors": 0,
+  "clean_install": "PASS",
+  "persisted_upgrade": "PASS",
+  "extracted_zip_install": "PASS",
+  "equipment_race": "PASS",
+  "operator_race": "PASS",
+  "arabic_rtl_phone": "PASS",
+  "enterprise_odoo_sh": "NOT_EXECUTED",
+  "full_master_scope": "NOT_COMPLETE"
+}

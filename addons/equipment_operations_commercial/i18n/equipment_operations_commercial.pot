@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 15:41+0000\n"
-"PO-Revision-Date: 2026-12-11 15:41+0000\n"
+"POT-Creation-Date: 2026-12-11 15:50+0000\n"
+"PO-Revision-Date: 2026-12-11 15:50+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -165,6 +165,12 @@ msgstr ""
 #. module: equipment_operations_commercial
 #: model:ir.model.constraint,message:equipment_operations_commercial.constraint_purchase_order_line_equipment_minimum_hours
 msgid "Minimum rental hours cannot be negative."
+msgstr ""
+
+#. module: equipment_operations_commercial
+#. odoo-python
+#: code:addons/equipment_operations_commercial/models/commercial.py:0
+msgid "Only equipment commercial officers can allocate approved log billing."
 msgstr ""
 
 #. module: equipment_operations_commercial

@@ -97,3 +97,43 @@ Enterprise sources are not installed. This is NOT an Enterprise/Odoo.sh certific
   grouped by currency/company; currency rounding cannot overallocate a source.
 - Log: /workspace/eq-phase8-final.log. Enterprise asset book values and automated
   payroll/overhead allocation policies remain deployment-specific extensions.
+
+## EQ-SP09 and native resource bridges
+
+- Full nine-addon suite: **0 failed, 0 errors of 27 tests** at 15:25:29 UTC.
+- Dashboard validates real approved 2-hour execution against approved capacity:
+  50% utilization/availability; without a complete capacity calendar ratios are undefined.
+- HR policy checks active public employee/user/company identity. Project/task mismatch
+  is rejected and no human timesheet is fabricated from machine hours. Fleet links
+  canonical native records. Native hr_maintenance/stock_maintenance auto-installs coexist.
+- Posted invoice line revenue reaches the company-currency financial dashboard.
+  Finance uses posted external invoice/refund income and approved expense allocations.
+
+## EQ-SP10 — executed release checks (partial master acceptance)
+
+| Check | Actual result / evidence |
+|---|---|
+| Clean Odoo 19 DB eq_clean, all nine addons | **27 passed, 0 failed, 0 errors**, 2026-12-11 15:29:46 UTC |
+| Upgrade with persisted equipment/site/meter/reading | **27 passed** at 15:40:05; fixture IDs and value 123.125 retained |
+| Direct native sale-line role / computed-cost injection hardening | Focused accounting/commercial **4 passed**, 15:43:49 |
+| ZIP extracted into separate custom addon path on fresh eq_zip | **27 passed**, 15:48:12; installed paths reference extracted addons |
+| Latest remote 19.0 base 811ff755efe4ff55081259dea4964c379bad2012 | All 110 installed modules upgraded; **27 passed**, 15:50:36; persisted fixture retained |
+| Two independent equipment-reservation transactions | **PASS**: one commit, other serialization retry then overlap rejection |
+| Two independent operator-only transactions, different equipment | **PASS**: one commit, other serialization retry then overlap rejection |
+| Arabic desktop/phone browser | **PASS**, RTL, 1440×1080 / 390×844, no root horizontal overflow, no browser exceptions; server-backed broken/available actions verified |
+| Synthetic 5,000-equipment register baseline | Batch 2.511 s, dashboard read 0.011 s, count 5,001 verified; one session, not sustained-load SLA |
+| Python / manifest / XML / PO / whitespace | Compile, Ruff F checks, nine manifest/dependency data files, XML parsing, duplicate PO validation and git diff check passed |
+| ZIP read-back | Nine manifests; CRC and per-file SHA-256 validated; native/Enterprise source excluded |
+| GitHub Actions run 48817348089 | **SUCCESS**, source commit 924ee6d1be0b5f6a23b692ee5bb10884551b9396; includes independent transaction check |
+
+Browser screenshots and machine-readable results are in evidence/. Compressed full
+logs are retained there; expected serialization errors in race logs are the retry
+mechanism, not an unhandled test failure. Arabic KPI card text is separately checked
+for its positive translation as well as RTL direction. Production KPIs have no embedded
+sample numbers; demo equipment is isolated to the explicit review/demo database.
+
+Local runtime: native Odoo 19.0, Python 3.12.14, PostgreSQL 16.2. Tests on original
+82f6b4675db56be3328e5450885d823023339017 and synchronized 811ff755efe4ff55081259dea4964c379bad2012
+are distinguished above. Hosted licensed Enterprise/Odoo.sh was **not executed**.
+The complete original acceptance list has **not** passed: outstanding features and
+unexecuted scenarios are listed in SCOPE_AND_RISKS.md. The agent did not invoke a merge/deployment. Initial PR #1 was merged externally at 15:47:22 UTC into 19.0 (45e1163bbe3689808f370f104d8516d073cc9c4e); final documentation/localization is delivered on a separate follow-up branch.

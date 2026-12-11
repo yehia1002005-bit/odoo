@@ -1,0 +1,26 @@
+# Dependencies and licensing
+
+Custom addons: LGPL-3 (see packaged LICENSE). Author: Equipment Operations Project.
+No code from the five reference repositories was copied or bundled. Manifest-level
+reference licenses and exact hashes are recorded in 01_analysis.md, including mixed
+LGPL/AGPL OCA modules. No AGPL external dependency is installed by these addons.
+
+Runtime dependencies are native Odoo 19 addons from each manifest. The core requires
+Maintenance, Mail and UoM; optional bridges introduce Stock, Accounting/Analytic,
+Sales/Purchase, HR, Project/Human Timesheets and Fleet. Native auto-install modules
+are allowed and tested; no Enterprise source is redistributed in the ZIP.
+
+Arabic catalog generation reuses terminology from native Odoo `ar.po` catalogs
+(base, mail, web, maintenance, stock, sale, purchase, account, hr, project,
+hr_timesheet, fleet, uom, analytic), under their LGPL-3 source licensing. Project-specific
+Arabic terms are in scripts/equipment_operations/ar_terms.json. No external fonts,
+icons, scripts or remote CDN resources are loaded by the custom addons.
+
+Developer-only Cloud verification uses pgserver 0.1.4 (bundled PostgreSQL 16.2),
+psycopg2-binary 2.9.9 in lieu of a local libpq build, Playwright with installed Chromium,
+rtlcss in a user-owned Node directory, and Odoo's pinned requirements. These are not
+new manifest runtime dependencies on Odoo.sh. Python-ldap was omitted locally because
+LDAP authentication is outside the tested app flows; CI installs native build packages
+and the full repository requirements.
+
+Enterprise edition/module licensing and Odoo.sh subscriptions remain those of Odoo.
