@@ -210,3 +210,69 @@ class TestEquipmentPlanning(TestEquipmentExecution):
         self.assertNotIn(
             self.equipment, self.env[action["res_model"]].search(action["domain"])
         )
+
+    def test_approved_request_quantity_caps_peak_assignments_across_orders(self):
+        request = self._request()
+        request.action_submit()
+        request.action_approve()
+        first = self.env["equipment.operation.order"].browse(
+            request.action_create_order()["res_id"]
+        )
+        self._assign(first, planned_end=self.start + timedelta(hours=2))
+        second = self.env["equipment.operation.order"].browse(
+            request.action_create_order()["res_id"]
+        )
+        other = self.equipment.copy(
+            {"operation_code": "LIMIT-OTHER", "serial_no": False}
+        )
+        self.env["equipment.operation.operator.qualification"].create(
+            {
+                "operator_id": self.second_manager.id,
+                "category_id": self.category.id,
+                "certificate": "Second resource qualification",
+                "valid_from": "2026-01-01",
+                "valid_until": "2028-12-31",
+            }
+        )
+        with self.assertRaises(ValidationError), self.cr.savepoint():
+            self._assign(
+                second,
+                equipment_id=other.id,
+                operator_id=self.second_manager.id,
+                planned_start=self.start + timedelta(hours=1),
+            )
+        self._assign(
+            second,
+            equipment_id=other.id,
+            operator_id=self.second_manager.id,
+            planned_start=self.start + timedelta(hours=2),
+        )
+
+    def test_actual_overtime_is_retained_but_requires_independent_authorization(self):
+        order, log = self._running_order_log()
+        with freeze_time(self.start):
+            log.action_start()
+        with freeze_time(self.end + timedelta(hours=1)):
+            log.action_finish()
+        self.assertEqual(log.overtime_hours, 1)
+        with self.assertRaises(UserError):
+            log.action_submit()
+        exception = (
+            self.env["equipment.operation.execution.exception"]
+            .with_user(self.operator)
+            .create(
+                {
+                    "log_id": log.id,
+                    "reason": "Customer clearance delayed equipment release",
+                }
+            )
+        )
+        exception.action_submit()
+        with self.assertRaises(AccessError):
+            exception.action_approve()
+        exception.with_user(self.env.user).action_approve()
+        log.action_submit()
+        log.with_user(self.env.user).action_approve()
+        self.assertEqual(log.operating_hours, 5)
+        with self.assertRaises(AccessError):
+            log.write({"overtime_hours": 0})

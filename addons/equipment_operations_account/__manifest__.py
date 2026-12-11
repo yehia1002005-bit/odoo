@@ -6,6 +6,7 @@
     "depends": ["equipment_operations_dashboard", "account"],
     "data": [
         "security/security.xml",
+        "security/job_roles.xml",
         "security/ir.model.access.csv",
         "security/allocation_security.xml",
         "views/cost_views.xml",

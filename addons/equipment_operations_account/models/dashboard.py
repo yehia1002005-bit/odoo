@@ -7,31 +7,31 @@ class EquipmentFinancialDashboard(models.TransientModel):
     currency_id = fields.Many2one(related="company_id.currency_id")
     posted_external_revenue = fields.Monetary(
         compute="_compute_financial",
-        groups="equipment_operations_account.group_finance",
+        groups="equipment_operations_account.group_finance_viewer",
     )
     allocated_posted_cost = fields.Monetary(
         compute="_compute_financial",
-        groups="equipment_operations_account.group_finance",
+        groups="equipment_operations_account.group_finance_viewer",
     )
     allocated_result = fields.Monetary(
         compute="_compute_financial",
-        groups="equipment_operations_account.group_finance",
+        groups="equipment_operations_account.group_finance_viewer",
     )
     cost_per_operating_hour = fields.Monetary(
         compute="_compute_financial",
-        groups="equipment_operations_account.group_finance",
+        groups="equipment_operations_account.group_finance_viewer",
     )
     cost_per_hour_defined = fields.Boolean(
         compute="_compute_financial",
-        groups="equipment_operations_account.group_finance",
+        groups="equipment_operations_account.group_finance_viewer",
     )
     allocated_margin = fields.Float(
         compute="_compute_financial",
-        groups="equipment_operations_account.group_finance",
+        groups="equipment_operations_account.group_finance_viewer",
     )
     margin_defined = fields.Boolean(
         compute="_compute_financial",
-        groups="equipment_operations_account.group_finance",
+        groups="equipment_operations_account.group_finance_viewer",
     )
 
     def _cost_domain(self):
@@ -87,7 +87,7 @@ class EquipmentFinancialDashboard(models.TransientModel):
     )
     def _compute_financial(self):
         permitted = self.env.su or self.env.user.has_group(
-            "equipment_operations_account.group_finance"
+            "equipment_operations_account.group_finance_viewer"
         )
         for dashboard in self:
             cost = revenue = 0

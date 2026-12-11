@@ -560,8 +560,36 @@ class Assignment(models.Model):
     _inherit = "equipment.operation.assignment"
 
     def _validate_reservation(self):
+        self.order_id.request_id._lock()
         result = super()._validate_reservation()
         for assignment in self:
+            request = assignment.order_id.request_id
+            line = assignment.order_id.request_line_id
+            limit = line.equipment_count if line else request.requested_equipment_count
+            reservations = self.sudo().search(
+                [
+                    ("order_id.request_id", "=", request.id),
+                    ("order_id.request_line_id", "=", line.id),
+                    ("state", "=", "reserved"),
+                    ("planned_start", "<", assignment.planned_end),
+                    ("planned_end", ">", assignment.planned_start),
+                ]
+            )
+            events = []
+            for reservation in reservations:
+                events += [
+                    (max(reservation.planned_start, assignment.planned_start), 1),
+                    (min(reservation.planned_end, assignment.planned_end), -1),
+                ]
+            count = 0
+            for instant, delta in sorted(events):
+                count += delta
+                if count > limit:
+                    raise ValidationError(
+                        _(
+                            "Concurrent equipment assignments exceed the approved request quantity."
+                        )
+                    )
             if assignment.order_id.operation_type_id.roster_required and not self.env[
                 "equipment.operation.operator.shift"
             ].sudo().search_count(

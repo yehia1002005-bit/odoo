@@ -30,3 +30,33 @@ The original 18 job titles can be mapped administratively to these capability gr
 18 independently configurable approval tiers and monetary approval limits are not
 implemented in this release. Warehouse, Maintenance and Accounting retain their native
 Odoo groups. A configurable multi-tier approval matrix is an open item, not claimed.
+
+
+## Explicit job-role mapping (completion update)
+
+| Job | Group / capability | Boundary |
+|---|---|---|
+| Requester | core.group_requester | Own requests; no approval |
+| Operator | core.group_operator | Assigned execution; cannot self-approve |
+| Supervisor | core.group_supervisor | Request/log/roster/exception review |
+| Dispatcher | core.group_dispatcher | Reservations and planning |
+| Equipment officer | core.group_equipment_officer | Equipment/meters/transfers; no finance grant |
+| Fuel officer | fuel.group_fuel_officer | Native authorized stock issue |
+| Maintenance officer | inspection.group_maintenance | Managed repair stages and plans |
+| Safety officer | inspection.group_safety | Inspections, certificates and incident review |
+| Warehouse officer | fuel.group_warehouse_officer | Fuel capability and native Stock user |
+| Rental officer | commercial.group_rental_officer | Contracts/service sales, not journal posting |
+| Cost accountant | account.group_finance | Approve/reverse operational ledger allocations |
+| Accountant | account.group_accountant | Native invoicing and financial viewing |
+| Branch manager | core.group_branch_manager | Supervisor within company/site record rules |
+| Operations director | core.group_operations_director | Operational management |
+| CFO | account.group_cfo | Native accounting manager, cost and approval-policy capability |
+| Executive | core.group_executive | Operational/financial read; no cost approval |
+| Internal auditor | core.group_internal_auditor | Operational/financial read |
+| Application administrator | core.group_application_admin | App configuration and policy editing; financial read |
+
+Prefixes: core=equipment_operations_management, fuel=equipment_operations_fuel,
+inspection=equipment_operations_inspection, commercial=equipment_operations_commercial,
+account=equipment_operations_account. Technical capability groups remain reusable.
+No job role grants the native system-administrator group automatically. Native system
+administrators assign allowed companies/sites. Optional bridges add their own roles.

@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version='1.0' encoding='UTF-8'?>
 <odoo>
   <record id="view_equipment_list" model="ir.ui.view">
     <field name="name">operations.equipment.list</field>
@@ -21,8 +21,8 @@
     <field name="arch" type="xml">
       <form class="o_equipment_workspace">
         <header>
-          <button name="action_mark_available" type="object" string="Mark Available" groups="equipment_operations_management.group_manager"/>
-          <button name="action_mark_broken" type="object" string="Mark Broken" groups="equipment_operations_management.group_manager"/>
+          <button name="action_mark_available" type="object" string="Mark Available" groups="equipment_operations_management.group_manager,equipment_operations_management.group_equipment_officer"/>
+          <button name="action_mark_broken" type="object" string="Mark Broken" groups="equipment_operations_management.group_manager,equipment_operations_management.group_equipment_officer"/>
           <field name="operation_state" widget="statusbar" statusbar_visible="available,operating,maintenance,broken" readonly="1"/>
         </header>
         <sheet>

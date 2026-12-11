@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version='1.0' encoding='UTF-8'?>
 <odoo>
   <record id="view_costs_list" model="ir.ui.view">
     <field name="name">equipment.cost.list</field>
@@ -27,8 +27,8 @@
     <field name="arch" type="xml">
       <form class="o_equipment_workspace">
         <header>
-          <button name="action_approve" type="object" string="Approve Allocation" invisible="state != 'draft'"/>
-          <button name="action_reverse" type="object" string="Reverse Allocation" invisible="state != 'approved'"/>
+          <button name="action_approve" type="object" string="Approve Allocation" invisible="state != 'draft'" groups="equipment_operations_account.group_finance"/>
+          <button name="action_reverse" type="object" string="Reverse Allocation" invisible="state != 'approved'" groups="equipment_operations_account.group_finance"/>
           <field name="state" widget="statusbar" readonly="1"/>
         </header>
         <sheet>
@@ -81,7 +81,7 @@
     <field name="view_mode">pivot,list,form</field>
     <field name="domain">[('basis', '=', 'actual'), ('state', '=', 'approved'), ('source_line_id.parent_state', '=', 'posted')]</field>
   </record>
-  <menuitem id="menu_costs" name="Costs and Profitability" parent="equipment_operations_management.menu_root" groups="group_finance" sequence="70"/>
+  <menuitem id="menu_costs" name="Costs and Profitability" parent="equipment_operations_management.menu_root" groups="group_finance_viewer" sequence="70"/>
   <menuitem id="menu_cost_records" name="Equipment Cost Allocations" parent="menu_costs" action="action_costs"/>
   <menuitem id="menu_actual_costs" name="Posted Costs Analysis" parent="menu_costs" action="action_actual_costs"/>
   <record id="view_financial_dashboard" model="ir.ui.view">
@@ -90,7 +90,7 @@
     <field name="inherit_id" ref="equipment_operations_dashboard.view_dashboard_form"/>
     <field name="arch" type="xml">
       <xpath expr="//sheet" position="inside">
-        <group string="Posted Finance in Company Currency" groups="equipment_operations_account.group_finance" class="o_equipment_finance" col="4">
+        <group string="Posted Finance in Company Currency" groups="equipment_operations_account.group_finance_viewer" class="o_equipment_finance" col="4">
           <field name="currency_id"/>
           <field name="posted_external_revenue"/>
           <field name="allocated_posted_cost"/>
@@ -101,7 +101,7 @@
           <field name="allocated_margin" invisible="not margin_defined"/>
           <button name="action_open_posted_costs" type="object" string="Open Source Cost Allocations"/>
         </group>
-        <div class="o_equipment_finance_note" groups="equipment_operations_account.group_finance" role="status">Result includes only approved allocations from posted expenses. Reconcile complete cost allocation before treating this as operating profit. Internal operations are excluded from external service revenue.</div>
+        <div class="o_equipment_finance_note" groups="equipment_operations_account.group_finance_viewer" role="status">Result includes only approved allocations from posted expenses. Reconcile complete cost allocation before treating this as operating profit. Internal operations are excluded from external service revenue.</div>
       </xpath>
     </field>
   </record>

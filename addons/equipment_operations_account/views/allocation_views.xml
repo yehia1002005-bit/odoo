@@ -63,8 +63,8 @@
     <field name="arch" type="xml">
       <form class="o_equipment_workspace">
         <header>
-          <button name="action_distribute" string="Distribute / Open Costs" type="object" invisible="state == 'reversed'"/>
-          <button name="action_reverse" string="Reverse Distribution" type="object" invisible="state != 'approved'"/>
+          <button name="action_distribute" string="Distribute / Open Costs" type="object" invisible="state == 'reversed'" groups="equipment_operations_account.group_finance"/>
+          <button name="action_reverse" string="Reverse Distribution" type="object" invisible="state != 'approved'" groups="equipment_operations_account.group_finance"/>
           <field name="state" widget="statusbar" readonly="1"/>
         </header>
         <sheet>
@@ -113,8 +113,8 @@
     <field name="arch" type="xml">
       <form class="o_equipment_workspace">
         <header>
-          <button name="action_approve" string="Approve Capital Allocation" type="object" invisible="state != 'draft'"/>
-          <button name="action_reverse" string="Reverse Allocation" type="object" invisible="state != 'approved'"/>
+          <button name="action_approve" string="Approve Capital Allocation" type="object" invisible="state != 'draft'" groups="equipment_operations_account.group_finance"/>
+          <button name="action_reverse" string="Reverse Allocation" type="object" invisible="state != 'approved'" groups="equipment_operations_account.group_finance"/>
           <field name="state" widget="statusbar" readonly="1"/>
         </header>
         <sheet>
@@ -165,8 +165,8 @@
     <field name="arch" type="xml">
       <form class="o_equipment_workspace">
         <header>
-          <button name="action_approve" string="Approve Cash Allocation" type="object" invisible="state != 'draft'"/>
-          <button name="action_reverse" string="Reverse Allocation" type="object" invisible="state != 'approved'"/>
+          <button name="action_approve" string="Approve Cash Allocation" type="object" invisible="state != 'draft'" groups="equipment_operations_account.group_finance"/>
+          <button name="action_reverse" string="Reverse Allocation" type="object" invisible="state != 'approved'" groups="equipment_operations_account.group_finance"/>
           <field name="state" widget="statusbar" readonly="1"/>
         </header>
         <sheet>
@@ -216,7 +216,7 @@
     <field name="arch" type="xml">
       <form class="o_equipment_workspace">
         <header>
-          <button name="action_approve" string="Certify Financial Coverage" type="object" invisible="state != 'draft'"/>
+          <button name="action_approve" string="Certify Financial Coverage" type="object" invisible="state != 'draft'" groups="equipment_operations_account.group_finance"/>
           <field name="state" widget="statusbar" readonly="1"/>
         </header>
         <sheet>
@@ -249,7 +249,7 @@
     <field name="inherit_id" ref="equipment_operations_dashboard.view_dashboard_form"/>
     <field name="arch" type="xml">
       <xpath expr="//sheet" position="inside">
-        <group string="Capital and Profitability" col="4" groups="equipment_operations_account.group_finance" class="o_equipment_finance">
+        <group string="Capital and Profitability" col="4" groups="equipment_operations_account.group_finance_viewer" class="o_equipment_finance">
           <field name="variable_cost"/>
           <field name="fixed_cost"/>
           <field name="contribution"/>

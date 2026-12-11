@@ -264,6 +264,8 @@ class OperationLog(models.Model):
     def _change_segment(self, kind, target):
         self._check_operator()
         self._lock()
+        self.order_id.request_id._lock()
+        self.equipment_id._lock()
         if any(log.state not in ("running", "paused") for log in self):
             raise UserError(_("This operating log is not active."))
         now = fields.Datetime.now()
@@ -303,6 +305,7 @@ class OperationLog(models.Model):
     def action_finish(self):
         self._check_operator()
         self._lock()
+        self.order_id.request_id._lock()
         self.equipment_id._lock()
         if any(log.state not in ("running", "paused") for log in self):
             raise UserError(_("Only active logs can be finished."))
@@ -427,6 +430,7 @@ class OrderLogIntegration(models.Model):
 
     def action_complete(self):
         self._require_group("group_supervisor")
+        self.request_id._lock()
         self._lock()
         for order in self:
             assignments = order.assignment_ids.filtered(lambda a: a.state == "reserved")

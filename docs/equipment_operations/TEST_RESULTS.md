@@ -258,3 +258,22 @@ records are explicitly DEMO-only workflow fixtures in isolated eq_visual_review.
   invoice duplication/credit, capital/cash controls, coverage invalidation and ACLs.
 - Evidence: evidence/completion-finance.log.gz. Annualized payback is an explicit
   historical cash run-rate estimate, not a forecast or proof of future collections.
+
+
+## Completion increment — role separation and execution authority
+
+- Added explicit job roles for equipment/branch/operations leadership, executive,
+  internal audit, app/policy administration, warehouse, rental, accountant and CFO,
+  alongside the existing requester/operator/dispatcher/supervisor/fuel/safety/repair
+  and cost roles. Executive financial viewing does not confer allocation approval.
+- Approval policy editing is a separate capability; asset officers can manage asset
+  records and meters without inheriting financial or commercial approval authority.
+- Approved request quantities cap peak simultaneous assignments across work orders.
+  Half-open adjacent periods remain valid. Request/resource lock ordering is consistent
+  across reservation, timer changes and completion.
+- Actual overtime is recorded, while submission and log approval require a separately
+  approved exception. No timestamps are fabricated or discarded to fit the plan.
+- **55 tests passed**, 0 failures/errors, nine-addon suite, 2026-12-11 21:43:50 UTC.
+  Includes a real executive user with financial read/no cost write and a native
+  accountant with no equipment role posting an unrelated invoice successfully.
+- Evidence: evidence/completion-authority.log.gz.

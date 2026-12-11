@@ -308,6 +308,7 @@ class OperationOrder(models.Model):
 
     def action_schedule(self):
         self._require_group("group_dispatcher")
+        self.request_id._lock()
         self._lock()
         if any(
             not order.assignment_ids.filtered(lambda a: a.state == "reserved")
@@ -327,6 +328,7 @@ class OperationOrder(models.Model):
 
     def action_start(self):
         self._require_group("group_supervisor")
+        self.request_id._lock()
         self._lock()
         self.assignment_ids.filtered(
             lambda a: a.state == "reserved"
@@ -338,6 +340,7 @@ class OperationOrder(models.Model):
 
     def action_cancel(self):
         self._require_group("group_dispatcher")
+        self.request_id._lock()
         self._lock()
         self._transition("cancelled", {"draft", "scheduled"}, "group_dispatcher")
         self.assignment_ids._release("cancelled")

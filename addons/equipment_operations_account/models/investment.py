@@ -354,55 +354,55 @@ class FinancialDashboard(models.TransientModel):
 
     variable_cost = fields.Monetary(
         compute="_compute_advanced_finance",
-        groups="equipment_operations_account.group_finance",
+        groups="equipment_operations_account.group_finance_viewer",
     )
     fixed_cost = fields.Monetary(
         compute="_compute_advanced_finance",
-        groups="equipment_operations_account.group_finance",
+        groups="equipment_operations_account.group_finance_viewer",
     )
     contribution = fields.Monetary(
         compute="_compute_advanced_finance",
-        groups="equipment_operations_account.group_finance",
+        groups="equipment_operations_account.group_finance_viewer",
     )
     gross_profit = fields.Monetary(
         compute="_compute_advanced_finance",
-        groups="equipment_operations_account.group_finance",
+        groups="equipment_operations_account.group_finance_viewer",
     )
     capital_invested = fields.Monetary(
         compute="_compute_advanced_finance",
-        groups="equipment_operations_account.group_finance",
+        groups="equipment_operations_account.group_finance_viewer",
     )
     operating_cashflow = fields.Monetary(
         compute="_compute_advanced_finance",
-        groups="equipment_operations_account.group_finance",
+        groups="equipment_operations_account.group_finance_viewer",
     )
     financial_coverage_current = fields.Boolean(
         compute="_compute_advanced_finance",
-        groups="equipment_operations_account.group_finance",
+        groups="equipment_operations_account.group_finance_viewer",
     )
     roi_defined = fields.Boolean(
         compute="_compute_advanced_finance",
-        groups="equipment_operations_account.group_finance",
+        groups="equipment_operations_account.group_finance_viewer",
     )
     roi_percent = fields.Float(
         compute="_compute_advanced_finance",
-        groups="equipment_operations_account.group_finance",
+        groups="equipment_operations_account.group_finance_viewer",
     )
     payback_defined = fields.Boolean(
         compute="_compute_advanced_finance",
-        groups="equipment_operations_account.group_finance",
+        groups="equipment_operations_account.group_finance_viewer",
     )
     annualized_cash_payback_years = fields.Float(
         compute="_compute_advanced_finance",
-        groups="equipment_operations_account.group_finance",
+        groups="equipment_operations_account.group_finance_viewer",
     )
     break_even_defined = fields.Boolean(
         compute="_compute_advanced_finance",
-        groups="equipment_operations_account.group_finance",
+        groups="equipment_operations_account.group_finance_viewer",
     )
     break_even_revenue = fields.Monetary(
         compute="_compute_advanced_finance",
-        groups="equipment_operations_account.group_finance",
+        groups="equipment_operations_account.group_finance_viewer",
     )
 
     @api.depends(
@@ -416,7 +416,7 @@ class FinancialDashboard(models.TransientModel):
     )
     def _compute_advanced_finance(self):
         permitted = self.env.su or self.env.user.has_group(
-            "equipment_operations_account.group_finance"
+            "equipment_operations_account.group_finance_viewer"
         )
         for dashboard in self:
             costs = (

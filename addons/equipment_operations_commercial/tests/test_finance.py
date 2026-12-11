@@ -141,7 +141,9 @@ class TestEquipmentFinance(TestEquipmentCommercial):
         dashboard.invalidate_recordset()
         self.assertTrue(dashboard.financial_coverage_current)
         self.assertEqual(dashboard.roi_percent, 10)
-        self.assertEqual(dashboard.break_even_revenue, self.company.currency_id.round(40 / 0.7))
+        self.assertEqual(
+            dashboard.break_even_revenue, self.company.currency_id.round(40 / 0.7)
+        )
         self.assertAlmostEqual(dashboard.annualized_cash_payback_years, 20 / 365)
         # A later posted tagged cost invalidates the exact certified evidence snapshot.
         self._posted_source(
@@ -201,3 +203,82 @@ class TestEquipmentFinance(TestEquipmentCommercial):
             invoice.invoice_line_ids.filtered(
                 "equipment_operation_equipment_id"
             ).quantity = 3
+
+    def test_executive_financial_read_has_no_cost_approval_permission(self):
+        invoice, log = self._service_invoice()
+        executive = self.env["res.users"].create(
+            {
+                "name": "Equipment Executive",
+                "login": "eq-executive-test",
+                "company_id": self.company.id,
+                "company_ids": [Command.set(self.company.ids)],
+                "group_ids": [
+                    Command.set(
+                        self.env.ref(
+                            "equipment_operations_management.group_executive"
+                        ).ids
+                    )
+                ],
+            }
+        )
+        dashboard = (
+            self.env["equipment.operation.dashboard"]
+            .with_user(executive)
+            .create(
+                {
+                    "equipment_id": self.equipment.id,
+                    "date_from": invoice.invoice_date,
+                    "date_to": invoice.invoice_date,
+                }
+            )
+        )
+        self.assertEqual(
+            dashboard.read(["posted_external_revenue"])[0]["posted_external_revenue"],
+            200,
+        )
+        self.assertFalse(
+            executive.has_group("equipment_operations_account.group_finance")
+        )
+        with self.assertRaises(AccessError):
+            self.env["equipment.operation.cost.rule"].with_user(executive).create(
+                {"name": "Forbidden executive allocation rule"}
+            )
+
+    def test_native_accountant_without_equipment_role_can_post_unrelated_invoice(self):
+        accountant = self.env["res.users"].create(
+            {
+                "name": "Native Accountant",
+                "login": "eq-native-accountant-test",
+                "company_id": self.company.id,
+                "company_ids": [Command.set(self.company.ids)],
+                "group_ids": [
+                    Command.set(self.env.ref("account.group_account_invoice").ids)
+                ],
+            }
+        )
+        partner = self.env["res.partner"].create({"name": "Unrelated Native Customer"})
+        invoice = self.env["account.move"].create(
+            {
+                "move_type": "out_invoice",
+                "partner_id": partner.id,
+                "invoice_date": fields.Date.today(),
+                "invoice_line_ids": [
+                    Command.create(
+                        {
+                            "name": "Ordinary native service",
+                            "account_id": self.company_data[
+                                "default_account_revenue"
+                            ].id,
+                            "quantity": 1,
+                            "price_unit": 10,
+                            "tax_ids": [Command.clear()],
+                        }
+                    )
+                ],
+            }
+        )
+        invoice.with_user(accountant).action_post()
+        self.assertEqual(invoice.state, "posted")
+        self.assertFalse(
+            accountant.has_group("equipment_operations_management.group_requester")
+        )

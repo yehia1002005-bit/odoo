@@ -7,6 +7,7 @@
     "depends": ["maintenance", "uom"],
     "data": [
         "security/groups.xml",
+        "security/job_roles.xml",
         "security/ir.model.access.csv",
         "security/rules.xml",
         "security/planning_security.xml",
