@@ -1,5 +1,6 @@
 from odoo import api, fields, models, _
 from odoo.exceptions import AccessError, UserError, ValidationError
+import pytz
 
 
 EQUIPMENT_STATES = [
@@ -42,6 +43,7 @@ class EquipmentLocation(models.Model):
         default="yard",
     )
     responsible_id = fields.Many2one("res.users", check_company=True)
+    timezone = fields.Selection([(zone, zone) for zone in pytz.all_timezones], required=True, default="UTC")
     _code_unique = models.Constraint(
         "UNIQUE(company_id, code)", "Location code must be unique per company."
     )

@@ -248,7 +248,9 @@ class OperationLog(models.Model):
                 {
                     "state": "running",
                     "actual_start": now,
-                    "date": fields.Datetime.context_timestamp(log, now).date(),
+                    "date": fields.Datetime.context_timestamp(
+                        log.with_context(tz=log.location_id.timezone), now
+                    ).date(),
                 }
             )
             log._record_meter(now, log.start_value)

@@ -132,6 +132,7 @@ class EquipmentMeterReading(models.Model):
                 _("Effective readings are controlled by correction approval.")
             )
         records = super().create(vals_list)
+        records.meter_id.equipment_id._lock()
         records.meter_id._lock()
         for reading in records:
             if not reading.meter_id.active:

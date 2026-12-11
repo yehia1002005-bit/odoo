@@ -191,3 +191,27 @@ records are explicitly DEMO-only workflow fixtures in isolated eq_visual_review.
   20 L issue / 6 L return / 3 L return-of-return = 17 L net, rejected 21 L overreturn,
   and native 12 + 8 L backorder completion.
 - Evidence: evidence/completion-fuel.log.gz.
+
+
+## Completion increment — EQ-SP06 maintenance, safety and reliability
+
+- Meter thresholds create one native preventive request and advance only when its
+  linked native job is completed. Native recurring calendar maintenance remains
+  authoritative; its monthly continuation was exercised, not rebuilt.
+- Verified insurance/inspection/license requirements cover the complete assignment
+  in the site's configured timezone. Renewal activity creation is idempotent.
+- Operators report documented failures; repair time, restoration and independent
+  recovery approval are separate. Critical incidents block dispatch until safety
+  review. Injury details are restricted to safety officers.
+- Managed native maintenance stage/archive changes require the maintenance role.
+  HR Maintenance's computed ownership required fixed-value elevated fault creation
+  after operator/source validation; the reporting operator follows that native job.
+- Reliability metrics use approved failure/repair evidence and approved operating
+  hours. MTBF is undefined without positive evidenced operating hours/failures;
+  MTTR uses completed recorded repairs. Source drill-down was checked.
+- Initial install/test attempts exposed an overlong M2M relation name, security file
+  ordering and native HR ownership rules; corrected and re-run before phase sign-off.
+- Full nine-addon suite: **41 passed, 0 failed, 0 errors**, eq_clean,
+  2026-12-11 20:48:49 UTC. Following counter/resource lock hardening: **3 focused
+  meter/correction/maintenance tests passed**.
+- Evidence: evidence/completion-maintenance.log.gz and completion-meter-lock.log.gz.

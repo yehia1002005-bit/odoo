@@ -84,6 +84,7 @@ class MeterCorrection(models.Model):
     def action_approve(self):
         self._require_group("group_manager")
         self._lock()
+        self.meter_id.equipment_id._lock()
         self.meter_id._lock()
         for correction in self:
             if (

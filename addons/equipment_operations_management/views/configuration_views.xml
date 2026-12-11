@@ -11,6 +11,7 @@
         <field name="parent_id"/>
         <field name="kind"/>
         <field name="responsible_id"/>
+            <field name="timezone"/>
       </list>
     </field>
   </record>
@@ -27,6 +28,7 @@
             <field name="parent_id"/>
             <field name="kind"/>
             <field name="responsible_id"/>
+            <field name="timezone"/>
           </group>
         </sheet>
       </form>

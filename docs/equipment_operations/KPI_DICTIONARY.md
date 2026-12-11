@@ -34,3 +34,16 @@ Numeric productivity and quantity aggregation is disabled on heterogeneous repor
 fields. Cost aggregation rejects mixed currencies without currency/company grouping.
 Financial source dates are accounting dates; cost record operational date is separate.
 Approved daily capacity is an explicit source plan, never equipment count × guessed hours.
+
+
+### Implemented operating-hour reliability measures
+
+MTBF = approved operating hours / approved technical failure cases whose local
+start date is within the period. It is undefined without positive evidenced hours
+and at least one failure. MTTR = full recorded repair hours / completed approved
+technical repairs whose local completion date is within the period; zero completed
+repairs makes it undefined. Site-local start/completion dates are captured at the
+controlled actions. Cross-midnight logs are attributed to their site's start date;
+full repair durations are attributed to completion date, not clipped to the window.
+Do not add case durations to operating-log downtime again. The dashboard counts
+case evidence, not the native Maintenance day-based MTBF/MTTR fields.

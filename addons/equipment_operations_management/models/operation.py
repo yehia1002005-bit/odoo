@@ -575,6 +575,13 @@ class OperationAssignment(models.Model):
                     )
                 )
             if order.operation_type_id.qualification_required:
+                local = assignment.with_context(tz=assignment.location_id.timezone)
+                first_date = fields.Datetime.context_timestamp(
+                    local, assignment.planned_start
+                ).date()
+                last_date = fields.Datetime.context_timestamp(
+                    local, assignment.planned_end
+                ).date()
                 qualified = self.env[
                     "equipment.operation.operator.qualification"
                 ].search_count(
@@ -583,8 +590,8 @@ class OperationAssignment(models.Model):
                         ("company_id", "=", assignment.company_id.id),
                         ("category_id", "=", equipment.category_id.id),
                         ("active", "=", True),
-                        ("valid_from", "<=", assignment.planned_start.date()),
-                        ("valid_until", ">=", assignment.planned_end.date()),
+                        ("valid_from", "<=", first_date),
+                        ("valid_until", ">=", last_date),
                     ],
                     limit=1,
                 )
