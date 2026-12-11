@@ -1,5 +1,6 @@
 """Build and read back a custom-addon-only development release ZIP."""
 
+import ast
 import hashlib
 import json
 import zipfile
@@ -8,7 +9,10 @@ from pathlib import Path
 root = Path(__file__).resolve().parents[2]
 output = Path("/workspace/releases")
 output.mkdir(exist_ok=True)
-archive = output / "equipment-operations-19.0.1.0.0-dev.zip"
+version = ast.literal_eval(
+    (root / "addons/equipment_operations_management/__manifest__.py").read_text()
+)["version"]
+archive = output / f"equipment-operations-{version}-dev.zip"
 files = {}
 for pattern in (
     "addons/equipment_operations_*/**/*",

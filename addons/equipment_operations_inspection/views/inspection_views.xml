@@ -4,7 +4,7 @@
     <field name="name">equipment.operation.inspection.template.list</field>
     <field name="model">equipment.operation.inspection.template</field>
     <field name="arch" type="xml">
-      <list>
+      <list class="o_equipment_workspace">
         <field name="name"/>
         <field name="company_id"/>
         <field name="category_id"/>
@@ -16,7 +16,7 @@
     <field name="name">equipment.operation.inspection.template.form</field>
     <field name="model">equipment.operation.inspection.template</field>
     <field name="arch" type="xml">
-      <form>
+      <form class="o_equipment_workspace">
         <header/>
         <sheet>
           <group>
@@ -45,7 +45,7 @@
     <field name="name">equipment.operation.inspection.list</field>
     <field name="model">equipment.operation.inspection</field>
     <field name="arch" type="xml">
-      <list>
+      <list class="o_equipment_workspace">
         <field name="name"/>
         <field name="state"/>
         <field name="company_id"/>
@@ -67,7 +67,7 @@
     <field name="name">equipment.operation.inspection.form</field>
     <field name="model">equipment.operation.inspection</field>
     <field name="arch" type="xml">
-      <form>
+      <form class="o_equipment_workspace">
         <header>
           <button name="action_submit" string="Submit" type="object" invisible="state not in ['draft']"/>
           <button name="action_approve" string="Review" type="object" invisible="state not in ['submitted']"/>
@@ -77,7 +77,7 @@
         <sheet>
           <group>
             <field name="name"/>
-            <field name="state"/>
+            <field name="state" readonly="1"/>
             <field name="company_id"/>
             <field name="location_id"/>
             <field name="equipment_id"/>

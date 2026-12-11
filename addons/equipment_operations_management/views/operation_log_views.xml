@@ -4,7 +4,7 @@
     <field name="name">equipment.log.list</field>
     <field name="model">equipment.operation.log</field>
     <field name="arch" type="xml">
-      <list>
+      <list class="o_equipment_workspace">
         <field name="name"/>
         <field name="date"/>
         <field name="equipment_id"/>
@@ -23,7 +23,7 @@
     <field name="name">equipment.log.form</field>
     <field name="model">equipment.operation.log</field>
     <field name="arch" type="xml">
-      <form>
+      <form class="o_equipment_workspace">
         <header>
           <button name="action_start" type="object" string="Start Operation" invisible="state not in ['draft']" groups="equipment_operations_management.group_operator"/>
           <button name="action_pause" type="object" string="Pause / Wait" invisible="state not in ['running']" groups="equipment_operations_management.group_operator"/>
@@ -32,7 +32,7 @@
           <button name="action_finish" type="object" string="Finish Operation" invisible="state not in ['running', 'paused']" groups="equipment_operations_management.group_operator"/>
           <button name="action_submit" type="object" string="Submit for Approval" invisible="state not in ['finished']" groups="equipment_operations_management.group_operator"/>
           <button name="action_approve" type="object" string="Approve Log" invisible="state not in ['submitted']" groups="equipment_operations_management.group_supervisor"/>
-          <field name="state" widget="statusbar" statusbar_visible="draft,running,finished,submitted,approved"/>
+          <field name="state" widget="statusbar" statusbar_visible="draft,running,finished,submitted,approved" readonly="1"/>
         </header>
         <sheet>
           <div class="oe_title">

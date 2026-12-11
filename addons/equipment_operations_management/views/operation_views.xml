@@ -4,7 +4,7 @@
     <field name="name">equipment.operation.request.list</field>
     <field name="model">equipment.operation.request</field>
     <field name="arch" type="xml">
-      <list>
+      <list class="o_equipment_workspace">
         <field name="name"/>
         <field name="company_id"/>
         <field name="location_id"/>
@@ -30,7 +30,7 @@
     <field name="name">equipment.operation.request.form</field>
     <field name="model">equipment.operation.request</field>
     <field name="arch" type="xml">
-      <form>
+      <form class="o_equipment_workspace">
         <header>
           <button name="action_submit" type="object" string="Submit" invisible="state not in ['draft']" groups="equipment_operations_management.group_requester"/>
           <button name="action_approve" type="object" string="Approve" invisible="state not in ['submitted']" groups="equipment_operations_management.group_supervisor"/>
@@ -59,7 +59,7 @@
             <field name="approver_id"/>
             <field name="approved_at"/>
             <field name="decision_reason"/>
-            <field name="state"/>
+            <field name="state" readonly="1"/>
           </group>
           <notebook>
             <page string="Work Orders">
@@ -83,7 +83,7 @@
     <field name="name">equipment.operation.order.list</field>
     <field name="model">equipment.operation.order</field>
     <field name="arch" type="xml">
-      <list>
+      <list class="o_equipment_workspace">
         <field name="name"/>
         <field name="company_id"/>
         <field name="request_id"/>
@@ -102,7 +102,7 @@
     <field name="name">equipment.operation.order.form</field>
     <field name="model">equipment.operation.order</field>
     <field name="arch" type="xml">
-      <form>
+      <form class="o_equipment_workspace">
         <header>
           <button name="action_schedule" type="object" string="Schedule" invisible="state not in ['draft']" groups="equipment_operations_management.group_dispatcher"/>
           <button name="action_start" type="object" string="Start" invisible="state not in ['scheduled']" groups="equipment_operations_management.group_supervisor"/>
@@ -120,7 +120,7 @@
             <field name="actual_start"/>
             <field name="actual_end"/>
             <field name="supervisor_id"/>
-            <field name="state"/>
+            <field name="state" readonly="1"/>
           </group>
           <field name="assignment_ids" context="{'default_company_id': company_id, 'default_planned_start': planned_start, 'default_planned_end': planned_end}">
             <list editable="bottom">
@@ -129,7 +129,7 @@
               <field name="operator_id"/>
               <field name="planned_start"/>
               <field name="planned_end"/>
-              <field name="state"/>
+              <field name="state" readonly="1"/>
             </list>
           </field>
         </sheet>
@@ -146,7 +146,7 @@
     <field name="name">equipment.operation.assignment.list</field>
     <field name="model">equipment.operation.assignment</field>
     <field name="arch" type="xml">
-      <list>
+      <list class="o_equipment_workspace">
         <field name="order_id"/>
         <field name="company_id"/>
         <field name="equipment_id"/>
@@ -162,7 +162,7 @@
     <field name="name">equipment.operation.assignment.form</field>
     <field name="model">equipment.operation.assignment</field>
     <field name="arch" type="xml">
-      <form>
+      <form class="o_equipment_workspace">
         <header>
           <button name="action_cancel" type="object" string="Cancel" invisible="state not in ['reserved']" groups="equipment_operations_management.group_dispatcher"/>
         </header>
@@ -175,7 +175,7 @@
             <field name="location_id"/>
             <field name="planned_start"/>
             <field name="planned_end"/>
-            <field name="state"/>
+            <field name="state" readonly="1"/>
           </group>
         </sheet>
         <chatter/>
@@ -202,7 +202,7 @@
     <field name="name">equipment.operation.operator.qualification.list</field>
     <field name="model">equipment.operation.operator.qualification</field>
     <field name="arch" type="xml">
-      <list>
+      <list class="o_equipment_workspace">
         <field name="operator_id"/>
         <field name="company_id"/>
         <field name="category_id"/>
@@ -217,7 +217,7 @@
     <field name="name">equipment.operation.operator.qualification.form</field>
     <field name="model">equipment.operation.operator.qualification</field>
     <field name="arch" type="xml">
-      <form>
+      <form class="o_equipment_workspace">
         <header/>
         <sheet>
           <group>

@@ -1,7 +1,7 @@
 {
   "equipment_operations_management": {
-    "translated": 248,
-    "total": 358
+    "translated": 255,
+    "total": 373
   },
   "equipment_operations_account": {
     "translated": 95,
@@ -12,8 +12,8 @@
     "total": 115
   },
   "equipment_operations_dashboard": {
-    "translated": 92,
-    "total": 100
+    "translated": 111,
+    "total": 119
   },
   "equipment_operations_commercial": {
     "translated": 30,

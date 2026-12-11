@@ -228,5 +228,25 @@ class EquipmentDashboard(models.TransientModel):
             "name": _("Equipment Register"),
             "res_model": "maintenance.equipment",
             "view_mode": "list,kanban,form",
+            "views": [
+                (
+                    self.env.ref(
+                        "equipment_operations_management.view_equipment_list"
+                    ).id,
+                    "list",
+                ),
+                (
+                    self.env.ref(
+                        "equipment_operations_management.view_equipment_kanban"
+                    ).id,
+                    "kanban",
+                ),
+                (
+                    self.env.ref(
+                        "equipment_operations_management.view_equipment_form"
+                    ).id,
+                    "form",
+                ),
+            ],
             "domain": self._equipment_domain(),
         }

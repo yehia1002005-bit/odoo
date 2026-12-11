@@ -29,6 +29,9 @@ jobs:
         with:
           python-version: '3.12'
           cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - name: Install native and Python requirements
         run: |
           sudo apt-get update -qq
@@ -38,6 +41,9 @@ jobs:
         run: |
           python -c "from odoo.release import series; assert series == '19.0', series"
           python -m compileall -q addons/equipment_operations_*
+          python -c "from pathlib import Path; from lxml import etree; [etree.parse(str(p)) for p in Path('addons').glob('equipment_operations_*/**/*.xml')]"
+          node --input-type=module --check < addons/equipment_operations_dashboard/static/src/overview/overview.js
+          node --check scripts/equipment_operations/visual_smoke.cjs
       - name: Install and test all equipment addons
         run: |
           modules=$(find addons -maxdepth 2 -path '*/equipment_operations_*/__manifest__.py' -printf '%h\n' | sed 's|addons/||' | sort | paste -sd,)

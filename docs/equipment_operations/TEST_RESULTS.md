@@ -137,3 +137,26 @@ Local runtime: native Odoo 19.0, Python 3.12.14, PostgreSQL 16.2. Tests on origi
 are distinguished above. Hosted licensed Enterprise/Odoo.sh was **not executed**.
 The complete original acceptance list has **not** passed: outstanding features and
 unexecuted scenarios are listed in SCOPE_AND_RISKS.md. The agent did not invoke a merge/deployment. Initial PR #1 was merged externally at 15:47:22 UTC into 19.0 (45e1163bbe3689808f370f104d8516d073cc9c4e); final documentation/localization is delivered on a separate follow-up branch.
+
+
+## 19.0.1.1.0 — visual update regression
+
+Base: remote 19.0 merge commit 486a3879d881311012c9a6333811cfffca34789e.
+All checks below ran locally on native Odoo 19, not licensed Enterprise/Odoo.sh.
+
+- Existing complete nine-addon regression suite on eq_clean: **27 passed, 0 failed,
+  0 errors**, 2026-12-11 16:16:55 UTC. Focused dashboard drill-down regression after
+  routing to the custom views: **1 passed** at 16:21:42.
+- Review database addon upgrade and Arabic catalog overwrite: **PASS**, 16:27:02.
+- Chromium/Playwright integration: **PASS** on 1440×1080, 834×1194 and 390×844;
+  Arabic RTL and English LTR, live ORM counts, native equipment onchange filtering,
+  source-record drill-down, equipment cards/profile and no root horizontal overflow.
+- Keyboard Enter drill-down, reduced-motion styling, empty approved-hours state and
+  undefined capacity ratios: **PASS**. Critical dashboard text and displayed equipment
+  state badge contrast each exceeded 4.5:1. This is not a comprehensive WCAG audit.
+- Native Contacts screen restores its own theme; restricted operator sees no financial
+  section. **0 browser exceptions**. No hardcoded production KPI values were introduced.
+- Python/Ruff F, JavaScript syntax, XML/PO parsing and whitespace checks: **PASS**.
+
+Actual screenshots and machine-readable results: evidence/visual-1.1/. Screenshot
+records are explicitly DEMO-only workflow fixtures in isolated eq_visual_review.

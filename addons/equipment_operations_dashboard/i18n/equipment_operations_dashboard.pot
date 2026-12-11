@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 15:50+0000\n"
-"PO-Revision-Date: 2026-12-11 15:50+0000\n"
+"POT-Creation-Date: 2026-12-11 16:26+0000\n"
+"PO-Revision-Date: 2026-12-11 16:26+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -17,52 +17,20 @@ msgstr ""
 
 #. module: equipment_operations_dashboard
 #: model_terms:ir.ui.view,arch_db:equipment_operations_dashboard.view_dashboard_form
-msgid "<span class=\"o_equipment_kpi_label\">Available Count</span>"
+msgid ""
+"<span class=\"o_equipment_hero_badge\"><i class=\"fa fa-shield\" "
+"role=\"img\" aria-hidden=\"true\"/>Your authorized operating scope</span>"
 msgstr ""
 
 #. module: equipment_operations_dashboard
 #: model_terms:ir.ui.view,arch_db:equipment_operations_dashboard.view_dashboard_form
-msgid "<span class=\"o_equipment_kpi_label\">Broken Count</span>"
+msgid "<span class=\"o_equipment_hero_eyebrow\">EQUIPMENT OPERATIONS</span>"
 msgstr ""
 
 #. module: equipment_operations_dashboard
-#: model_terms:ir.ui.view,arch_db:equipment_operations_dashboard.view_dashboard_form
-msgid "<span class=\"o_equipment_kpi_label\">Downtime Hours</span>"
-msgstr ""
-
-#. module: equipment_operations_dashboard
-#: model_terms:ir.ui.view,arch_db:equipment_operations_dashboard.view_dashboard_form
-msgid "<span class=\"o_equipment_kpi_label\">Equipment Count</span>"
-msgstr ""
-
-#. module: equipment_operations_dashboard
-#: model_terms:ir.ui.view,arch_db:equipment_operations_dashboard.view_dashboard_form
-msgid "<span class=\"o_equipment_kpi_label\">Maintenance Count</span>"
-msgstr ""
-
-#. module: equipment_operations_dashboard
-#: model_terms:ir.ui.view,arch_db:equipment_operations_dashboard.view_dashboard_form
-msgid "<span class=\"o_equipment_kpi_label\">Operating Count</span>"
-msgstr ""
-
-#. module: equipment_operations_dashboard
-#: model_terms:ir.ui.view,arch_db:equipment_operations_dashboard.view_dashboard_form
-msgid "<span class=\"o_equipment_kpi_label\">Operating Hours</span>"
-msgstr ""
-
-#. module: equipment_operations_dashboard
-#: model_terms:ir.ui.view,arch_db:equipment_operations_dashboard.view_dashboard_form
-msgid "<span class=\"o_equipment_kpi_label\">Productive Hours</span>"
-msgstr ""
-
-#. module: equipment_operations_dashboard
-#: model_terms:ir.ui.view,arch_db:equipment_operations_dashboard.view_dashboard_form
-msgid "<span class=\"o_equipment_kpi_label\">Rented Count</span>"
-msgstr ""
-
-#. module: equipment_operations_dashboard
-#: model_terms:ir.ui.view,arch_db:equipment_operations_dashboard.view_dashboard_form
-msgid "<span class=\"o_equipment_kpi_label\">Waiting Hours</span>"
+#. odoo-javascript
+#: code:addons/equipment_operations_dashboard/static/src/overview/overview.xml:0
+msgid "APPROVED EXECUTION"
 msgstr ""
 
 #. module: equipment_operations_dashboard
@@ -91,15 +59,18 @@ msgid "Activity Type Icon"
 msgstr ""
 
 #. module: equipment_operations_dashboard
-#: model_terms:ir.ui.view,arch_db:equipment_operations_dashboard.view_capacity_form
-msgid "Approve Daily Capacity"
+#: model_terms:ir.ui.view,arch_db:equipment_operations_dashboard.view_dashboard_form
+msgid "All equipment"
 msgstr ""
 
 #. module: equipment_operations_dashboard
 #: model_terms:ir.ui.view,arch_db:equipment_operations_dashboard.view_dashboard_form
-msgid ""
-"Approve capacity for every selected equipment/day before interpreting "
-"utilization or availability. Missing capacity is not treated as zero."
+msgid "All operating sites"
+msgstr ""
+
+#. module: equipment_operations_dashboard
+#: model_terms:ir.ui.view,arch_db:equipment_operations_dashboard.view_capacity_form
+msgid "Approve Daily Capacity"
 msgstr ""
 
 #. module: equipment_operations_dashboard
@@ -119,11 +90,19 @@ msgid "Approved Operating Logs"
 msgstr ""
 
 #. module: equipment_operations_dashboard
+#. odoo-javascript
+#: code:addons/equipment_operations_dashboard/static/src/overview/overview.xml:0
+msgid "Approved capacity for the selected period."
+msgstr ""
+
+#. module: equipment_operations_dashboard
 #: model:ir.model.fields,field_description:equipment_operations_dashboard.field_equipment_operation_capacity__message_attachment_count
 msgid "Attachment Count"
 msgstr ""
 
 #. module: equipment_operations_dashboard
+#. odoo-javascript
+#: code:addons/equipment_operations_dashboard/static/src/overview/overview.xml:0
 #: model:ir.model.fields,field_description:equipment_operations_dashboard.field_equipment_operation_dashboard__availability
 msgid "Availability"
 msgstr ""
@@ -134,6 +113,14 @@ msgid "Availability Defined"
 msgstr ""
 
 #. module: equipment_operations_dashboard
+#. odoo-javascript
+#: code:addons/equipment_operations_dashboard/static/src/overview/overview.js:0
+msgid "Available"
+msgstr ""
+
+#. module: equipment_operations_dashboard
+#. odoo-javascript
+#: code:addons/equipment_operations_dashboard/static/src/overview/overview.js:0
 #: model:ir.model.fields,field_description:equipment_operations_dashboard.field_equipment_operation_dashboard__available_count
 msgid "Available Count"
 msgstr ""
@@ -145,8 +132,22 @@ msgid "Available Hours"
 msgstr ""
 
 #. module: equipment_operations_dashboard
+#. odoo-javascript
+#: code:addons/equipment_operations_dashboard/static/src/overview/overview.js:0
+msgid "Awaiting data"
+msgstr ""
+
+#. module: equipment_operations_dashboard
+#. odoo-javascript
+#: code:addons/equipment_operations_dashboard/static/src/overview/overview.xml:0
 #: model:ir.model.fields,field_description:equipment_operations_dashboard.field_equipment_operation_dashboard__broken_count
 msgid "Broken Count"
+msgstr ""
+
+#. module: equipment_operations_dashboard
+#. odoo-javascript
+#: code:addons/equipment_operations_dashboard/static/src/overview/overview.js:0
+msgid "Broken Down"
 msgstr ""
 
 #. module: equipment_operations_dashboard
@@ -155,7 +156,8 @@ msgid "Capacity Complete"
 msgstr ""
 
 #. module: equipment_operations_dashboard
-#: model_terms:ir.ui.view,arch_db:equipment_operations_dashboard.view_dashboard_form
+#. odoo-javascript
+#: code:addons/equipment_operations_dashboard/static/src/overview/overview.xml:0
 msgid "Capacity and Ratios"
 msgstr ""
 
@@ -173,6 +175,12 @@ msgid "Company"
 msgstr ""
 
 #. module: equipment_operations_dashboard
+#. odoo-javascript
+#: code:addons/equipment_operations_dashboard/static/src/overview/overview.xml:0
+msgid "Complete daily capacity plans to unlock reliable ratios."
+msgstr ""
+
+#. module: equipment_operations_dashboard
 #: model:ir.model.fields,field_description:equipment_operations_dashboard.field_equipment_operation_capacity__create_uid
 #: model:ir.model.fields,field_description:equipment_operations_dashboard.field_equipment_operation_dashboard__create_uid
 msgid "Created by"
@@ -182,6 +190,18 @@ msgstr ""
 #: model:ir.model.fields,field_description:equipment_operations_dashboard.field_equipment_operation_capacity__create_date
 #: model:ir.model.fields,field_description:equipment_operations_dashboard.field_equipment_operation_dashboard__create_date
 msgid "Created on"
+msgstr ""
+
+#. module: equipment_operations_dashboard
+#. odoo-javascript
+#: code:addons/equipment_operations_dashboard/static/src/overview/overview.xml:0
+msgid "Current equipment overview"
+msgstr ""
+
+#. module: equipment_operations_dashboard
+#. odoo-javascript
+#: code:addons/equipment_operations_dashboard/static/src/overview/overview.js:0
+msgid "Currently in operation"
 msgstr ""
 
 #. module: equipment_operations_dashboard
@@ -234,6 +254,8 @@ msgid "Display Name"
 msgstr ""
 
 #. module: equipment_operations_dashboard
+#. odoo-javascript
+#: code:addons/equipment_operations_dashboard/static/src/overview/overview.js:0
 #: model:ir.model.fields,field_description:equipment_operations_dashboard.field_equipment_operation_dashboard__downtime_hours
 msgid "Downtime Hours"
 msgstr ""
@@ -244,12 +266,16 @@ msgid "Draft"
 msgstr ""
 
 #. module: equipment_operations_dashboard
+#. odoo-javascript
+#: code:addons/equipment_operations_dashboard/static/src/overview/overview.xml:0
 #: model:ir.model.fields,field_description:equipment_operations_dashboard.field_equipment_operation_capacity__equipment_id
 #: model:ir.model.fields,field_description:equipment_operations_dashboard.field_equipment_operation_dashboard__equipment_id
 msgid "Equipment"
 msgstr ""
 
 #. module: equipment_operations_dashboard
+#. odoo-javascript
+#: code:addons/equipment_operations_dashboard/static/src/overview/overview.js:0
 #: model:ir.model.fields,field_description:equipment_operations_dashboard.field_equipment_operation_dashboard__equipment_count
 msgid "Equipment Count"
 msgstr ""
@@ -278,6 +304,18 @@ msgid "Equipment Register"
 msgstr ""
 
 #. module: equipment_operations_dashboard
+#. odoo-javascript
+#: code:addons/equipment_operations_dashboard/static/src/overview/overview.xml:0
+msgid "Equipment status distribution"
+msgstr ""
+
+#. module: equipment_operations_dashboard
+#. odoo-javascript
+#: code:addons/equipment_operations_dashboard/static/src/overview/overview.xml:0
+msgid "FLEET READINESS"
+msgstr ""
+
+#. module: equipment_operations_dashboard
 #: model:ir.model.fields,field_description:equipment_operations_dashboard.field_equipment_operation_capacity__message_follower_ids
 msgid "Followers"
 msgstr ""
@@ -295,6 +333,12 @@ msgstr ""
 #. module: equipment_operations_dashboard
 #: model:ir.model.fields,field_description:equipment_operations_dashboard.field_equipment_operation_capacity__has_message
 msgid "Has Message"
+msgstr ""
+
+#. module: equipment_operations_dashboard
+#. odoo-javascript
+#: code:addons/equipment_operations_dashboard/static/src/overview/overview.xml:0
+msgid "Hours"
 msgstr ""
 
 #. module: equipment_operations_dashboard
@@ -348,7 +392,7 @@ msgstr ""
 
 #. module: equipment_operations_dashboard
 #: model_terms:ir.ui.view,arch_db:equipment_operations_dashboard.view_dashboard_form
-msgid "Live operational records within your company and site permissions"
+msgid "Live availability, approved work, and equipment readiness."
 msgstr ""
 
 #. module: equipment_operations_dashboard
@@ -363,8 +407,16 @@ msgid "Lock Revision"
 msgstr ""
 
 #. module: equipment_operations_dashboard
+#. odoo-javascript
+#: code:addons/equipment_operations_dashboard/static/src/overview/overview.js:0
 #: model:ir.model.fields,field_description:equipment_operations_dashboard.field_equipment_operation_dashboard__maintenance_count
 msgid "Maintenance Count"
+msgstr ""
+
+#. module: equipment_operations_dashboard
+#. odoo-javascript
+#: code:addons/equipment_operations_dashboard/static/src/overview/overview.js:0
+msgid "Maintenance and inspection"
 msgstr ""
 
 #. module: equipment_operations_dashboard
@@ -404,6 +456,18 @@ msgid "Next Activity Type"
 msgstr ""
 
 #. module: equipment_operations_dashboard
+#. odoo-javascript
+#: code:addons/equipment_operations_dashboard/static/src/overview/overview.xml:0
+msgid "No approved operating hours in this period."
+msgstr ""
+
+#. module: equipment_operations_dashboard
+#. odoo-javascript
+#: code:addons/equipment_operations_dashboard/static/src/overview/overview.js:0
+msgid "Nonproductive Hours"
+msgstr ""
+
+#. module: equipment_operations_dashboard
 #: model:ir.model.fields,field_description:equipment_operations_dashboard.field_equipment_operation_capacity__note
 msgid "Note"
 msgstr ""
@@ -434,6 +498,8 @@ msgid "Only one capacity plan is allowed per equipment and day."
 msgstr ""
 
 #. module: equipment_operations_dashboard
+#. odoo-javascript
+#: code:addons/equipment_operations_dashboard/static/src/overview/overview.xml:0
 #: model_terms:ir.ui.view,arch_db:equipment_operations_dashboard.view_dashboard_form
 msgid "Open Approved Logs"
 msgstr ""
@@ -444,6 +510,14 @@ msgid "Open Equipment"
 msgstr ""
 
 #. module: equipment_operations_dashboard
+#. odoo-javascript
+#: code:addons/equipment_operations_dashboard/static/src/overview/overview.js:0
+msgid "Operating"
+msgstr ""
+
+#. module: equipment_operations_dashboard
+#. odoo-javascript
+#: code:addons/equipment_operations_dashboard/static/src/overview/overview.js:0
 #: model:ir.model.fields,field_description:equipment_operations_dashboard.field_equipment_operation_dashboard__operating_count
 msgid "Operating Count"
 msgstr ""
@@ -454,12 +528,32 @@ msgid "Operating Hours"
 msgstr ""
 
 #. module: equipment_operations_dashboard
+#. odoo-javascript
+#: code:addons/equipment_operations_dashboard/static/src/overview/overview.xml:0
+msgid "Operation Requests"
+msgstr ""
+
+#. module: equipment_operations_dashboard
+#. odoo-javascript
+#: code:addons/equipment_operations_dashboard/static/src/overview/overview.xml:0
+msgid "Operations shortcuts"
+msgstr ""
+
+#. module: equipment_operations_dashboard
+#. odoo-javascript
+#: code:addons/equipment_operations_dashboard/static/src/overview/overview.js:0
+msgid "Other states"
+msgstr ""
+
+#. module: equipment_operations_dashboard
 #: model:ir.model.fields,field_description:equipment_operations_dashboard.field_equipment_operation_capacity__planned_hours
 #: model:ir.model.fields,field_description:equipment_operations_dashboard.field_equipment_operation_dashboard__planned_hours
 msgid "Planned Hours"
 msgstr ""
 
 #. module: equipment_operations_dashboard
+#. odoo-javascript
+#: code:addons/equipment_operations_dashboard/static/src/overview/overview.js:0
 #: model:ir.model.fields,field_description:equipment_operations_dashboard.field_equipment_operation_dashboard__productive_hours
 msgid "Productive Hours"
 msgstr ""
@@ -470,11 +564,25 @@ msgid "Ratings"
 msgstr ""
 
 #. module: equipment_operations_dashboard
+#. odoo-javascript
+#: code:addons/equipment_operations_dashboard/static/src/overview/overview.xml:0
+msgid "Recorded Hours (closed intervals)"
+msgstr ""
+
+#. module: equipment_operations_dashboard
 #: model_terms:ir.ui.view,arch_db:equipment_operations_dashboard.view_dashboard_form
 msgid "Refresh"
 msgstr ""
 
 #. module: equipment_operations_dashboard
+#. odoo-javascript
+#: code:addons/equipment_operations_dashboard/static/src/overview/overview.js:0
+msgid "Registered as available"
+msgstr ""
+
+#. module: equipment_operations_dashboard
+#. odoo-javascript
+#: code:addons/equipment_operations_dashboard/static/src/overview/overview.xml:0
 #: model:ir.model.fields,field_description:equipment_operations_dashboard.field_equipment_operation_dashboard__rented_count
 msgid "Rented Count"
 msgstr ""
@@ -485,8 +593,26 @@ msgid "Responsible User"
 msgstr ""
 
 #. module: equipment_operations_dashboard
+#. odoo-javascript
+#: code:addons/equipment_operations_dashboard/static/src/overview/overview.xml:0
+msgid "Review capacity"
+msgstr ""
+
+#. module: equipment_operations_dashboard
 #: model:ir.model.fields,field_description:equipment_operations_dashboard.field_equipment_operation_capacity__message_has_sms_error
 msgid "SMS Delivery error"
+msgstr ""
+
+#. module: equipment_operations_dashboard
+#. odoo-javascript
+#: code:addons/equipment_operations_dashboard/static/src/overview/overview.xml:0
+msgid "Scheduling and Assignments"
+msgstr ""
+
+#. module: equipment_operations_dashboard
+#. odoo-javascript
+#: code:addons/equipment_operations_dashboard/static/src/overview/overview.xml:0
+msgid "Select a status to view its equipment."
 msgstr ""
 
 #. module: equipment_operations_dashboard
@@ -509,6 +635,8 @@ msgid "Type of the exception activity on record."
 msgstr ""
 
 #. module: equipment_operations_dashboard
+#. odoo-javascript
+#: code:addons/equipment_operations_dashboard/static/src/overview/overview.xml:0
 #: model:ir.model.fields,field_description:equipment_operations_dashboard.field_equipment_operation_dashboard__updated_at
 msgid "Updated At"
 msgstr ""
@@ -520,6 +648,8 @@ msgid "Use a reporting period of at most 367 calendar days."
 msgstr ""
 
 #. module: equipment_operations_dashboard
+#. odoo-javascript
+#: code:addons/equipment_operations_dashboard/static/src/overview/overview.xml:0
 #: model:ir.model.fields,field_description:equipment_operations_dashboard.field_equipment_operation_dashboard__utilization
 msgid "Utilization"
 msgstr ""
@@ -530,6 +660,8 @@ msgid "Utilization Defined"
 msgstr ""
 
 #. module: equipment_operations_dashboard
+#. odoo-javascript
+#: code:addons/equipment_operations_dashboard/static/src/overview/overview.js:0
 #: model:ir.model.fields,field_description:equipment_operations_dashboard.field_equipment_operation_dashboard__waiting_hours
 msgid "Waiting Hours"
 msgstr ""
@@ -542,4 +674,22 @@ msgstr ""
 #. module: equipment_operations_dashboard
 #: model:ir.model.fields,help:equipment_operations_dashboard.field_equipment_operation_capacity__website_message_ids
 msgid "Website communication history"
+msgstr ""
+
+#. module: equipment_operations_dashboard
+#. odoo-javascript
+#: code:addons/equipment_operations_dashboard/static/src/overview/overview.xml:0
+msgid "Where operating time goes"
+msgstr ""
+
+#. module: equipment_operations_dashboard
+#. odoo-javascript
+#: code:addons/equipment_operations_dashboard/static/src/overview/overview.js:0
+msgid "Within the selected scope"
+msgstr ""
+
+#. module: equipment_operations_dashboard
+#. odoo-javascript
+#: code:addons/equipment_operations_dashboard/static/src/overview/overview.xml:0
+msgid "Work Orders"
 msgstr ""

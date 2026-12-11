@@ -4,13 +4,13 @@
     <field name="name">operations.equipment.list</field>
     <field name="model">maintenance.equipment</field>
     <field name="arch" type="xml">
-      <list>
+      <list class="o_equipment_workspace">
         <field name="operation_code"/>
         <field name="name"/>
         <field name="category_id"/>
         <field name="company_id" groups="base.group_multi_company"/>
         <field name="operation_location_id"/>
-        <field name="operation_state" widget="badge"/>
+        <field name="operation_state" widget="badge" decoration-success="operation_state == 'available'" decoration-warning="operation_state in ['operating', 'reserved', 'preparing', 'standby', 'paused']" decoration-danger="operation_state in ['broken', 'out_of_service', 'disposed']" decoration-info="operation_state in ['inspection', 'maintenance']"/>
         <field name="ownership"/>
       </list>
     </field>
@@ -19,7 +19,7 @@
     <field name="name">operations.equipment.form</field>
     <field name="model">maintenance.equipment</field>
     <field name="arch" type="xml">
-      <form>
+      <form class="o_equipment_workspace">
         <header>
           <button name="action_mark_available" type="object" string="Mark Available" groups="equipment_operations_management.group_manager"/>
           <button name="action_mark_broken" type="object" string="Mark Broken" groups="equipment_operations_management.group_manager"/>
@@ -32,14 +32,17 @@
             <button name="action_open_meters" type="object" string="Meters" class="oe_stat_button" icon="fa-tachometer"/>
             <button name="action_open_transfers" type="object" string="Site Transfers" class="oe_stat_button" icon="fa-exchange"/>
           </div>
-          <field name="operation_image" widget="image" class="oe_avatar"/>
-          <div class="oe_title">
-            <h1>
-              <field name="name"/>
-            </h1>
+          <div class="o_equipment_identity">
+            <field name="operation_image" widget="image" class="oe_avatar"/>
+            <div class="oe_title">
+              <span class="o_equipment_eyebrow">EQUIPMENT PROFILE</span>
+              <h1>
+                <field name="name"/>
+              </h1>
+            </div>
           </div>
           <group>
-            <group>
+            <group string="Operational identity">
               <field name="operation_enabled"/>
               <field name="operation_code"/>
               <field name="company_id"/>
@@ -48,7 +51,7 @@
               <field name="ownership"/>
               <field name="owner_user_id"/>
             </group>
-            <group>
+            <group string="Technical specifications">
               <field name="manufacturer_id"/>
               <field name="model"/>
               <field name="serial_no"/>
@@ -82,27 +85,80 @@
     <field name="name">operations.equipment.kanban</field>
     <field name="model">maintenance.equipment</field>
     <field name="arch" type="xml">
-      <kanban default_group_by="operation_state">
+      <kanban class="o_equipment_workspace o_equipment_kanban" default_order="operation_code, id">
+        <field name="operation_image"/>
+        <field name="operation_state"/>
+        <field name="operation_code"/>
+        <field name="name"/>
+        <field name="category_id"/>
+        <field name="operation_location_id"/>
+        <field name="ownership"/>
+        <field name="model"/>
         <templates>
           <t t-name="card">
-            <div class="d-flex gap-3">
-              <field name="operation_image" widget="image" options="{'size': [64, 64]}"/>
-              <div>
-                <strong>
-                  <field name="name"/>
-                </strong>
-                <div>
-                  <field name="operation_code"/>
+            <div class="o_equipment_asset_card">
+              <div class="o_equipment_card_media">
+                <div class="o_equipment_card_top">
+                  <span class="o_equipment_code">
+                    <field name="operation_code"/>
+                  </span>
+                  <span t-attf-class="o_equipment_state o_equipment_state_#{record.operation_state.raw_value}">
+                    <span class="o_equipment_status_dot"/>
+                    <field name="operation_state"/>
+                  </span>
                 </div>
-                <div>
+                <div class="o_equipment_card_image">
+                  <t t-if="record.operation_image.raw_value">
+                    <field name="operation_image" widget="image" options="{'size': [260, 130]}"/>
+                  </t>
+                  <t t-else="">
+                    <img src="/equipment_operations_management/static/img/equipment-illustration.svg" alt="Equipment illustration" loading="lazy"/>
+                  </t>
+                </div>
+              </div>
+              <div class="o_equipment_card_body">
+                <div class="o_equipment_card_category">
+                  <field name="category_id"/>
+                </div>
+                <h3>
+                  <field name="name"/>
+                </h3>
+                <div class="o_equipment_card_location">
+                  <i class="fa fa-map-marker" role="img" aria-hidden="true" title="Location"/>
                   <field name="operation_location_id"/>
                 </div>
-                <field name="operation_state" widget="badge"/>
+                <div class="o_equipment_card_footer">
+                  <span>
+                    <i class="fa fa-tag" role="img" aria-hidden="true" title="Ownership"/>
+                    <field name="ownership"/>
+                  </span>
+                  <span class="o_equipment_card_open">Equipment profile<i class="fa fa-angle-left o_equipment_directional" role="img" aria-hidden="true"/></span>
+                </div>
               </div>
             </div>
           </t>
         </templates>
       </kanban>
+    </field>
+  </record>
+  <record id="view_equipment_search" model="ir.ui.view">
+    <field name="name">operations.equipment.search</field>
+    <field name="model">maintenance.equipment</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="name"/>
+        <field name="operation_code"/>
+        <field name="category_id"/>
+        <field name="operation_location_id"/>
+        <filter name="available" string="Available" domain="[('operation_state', '=', 'available')]"/>
+        <filter name="operating" string="Operating" domain="[('operation_state', '=', 'operating')]"/>
+        <filter name="maintenance" string="Maintenance and inspection" domain="[('operation_state', 'in', ['maintenance', 'inspection'])]"/>
+        <filter name="broken" string="Broken Down" domain="[('operation_state', '=', 'broken')]"/>
+        <separator/>
+        <filter name="group_state" string="Equipment status" context="{'group_by': 'operation_state'}"/>
+        <filter name="group_category" string="Category" context="{'group_by': 'category_id'}"/>
+        <filter name="group_site" string="Location" context="{'group_by': 'operation_location_id'}"/>
+      </search>
     </field>
   </record>
   <record id="action_equipment" model="ir.actions.act_window">
@@ -111,6 +167,7 @@
     <field name="view_mode">kanban,list,form</field>
     <field name="domain">[('operation_enabled', '=', True)]</field>
     <field name="context">{'default_operation_enabled': True}</field>
+    <field name="search_view_id" ref="view_equipment_search"/>
   </record>
   <record id="action_equipment_kanban" model="ir.actions.act_window.view">
     <field name="act_window_id" ref="action_equipment"/>

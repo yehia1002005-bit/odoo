@@ -1,7 +1,7 @@
 {
     "name": "Equipment Operations Management",
     "summary": "Equipment register, dispatch, operating logs and control",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.1.0",
     "category": "Services/Equipment Operations",
     "license": "LGPL-3",
     "depends": ["maintenance", "uom"],
@@ -22,4 +22,9 @@
     "installable": True,
     "author": "Equipment Operations Project",
     "demo": ["demo/equipment_demo.xml"],
+    "assets": {
+        "web.assets_backend": [
+            "equipment_operations_management/static/src/equipment_ui.scss"
+        ]
+    },
 }

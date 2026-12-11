@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 15:50+0000\n"
-"PO-Revision-Date: 2026-12-11 15:50+0000\n"
+"POT-Creation-Date: 2026-12-11 16:26+0000\n"
+"PO-Revision-Date: 2026-12-11 16:26+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: ar_001\n"
@@ -15,6 +15,31 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
+
+#. module: equipment_operations_management
+#: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_equipment_kanban
+msgid "<i class=\"fa fa-map-marker\" role=\"img\" aria-hidden=\"true\" title=\"Location\"/>"
+msgstr ""
+
+#. module: equipment_operations_management
+#: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_equipment_kanban
+msgid "<i class=\"fa fa-tag\" role=\"img\" aria-hidden=\"true\" title=\"Ownership\"/>"
+msgstr ""
+
+#. module: equipment_operations_management
+#: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_equipment_kanban
+msgid ""
+"<span class=\"o_equipment_card_open\">Equipment profile<i class=\"fa fa-"
+"angle-left o_equipment_directional\" role=\"img\" aria-"
+"hidden=\"true\"/></span>"
+msgstr ""
+"<span class=\"o_equipment_card_open\">بطاقة المعدة<i class=\"fa fa-angle-"
+"left o_equipment_directional\" role=\"img\" aria-hidden=\"true\"/></span>"
+
+#. module: equipment_operations_management
+#: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_equipment_form
+msgid "<span class=\"o_equipment_eyebrow\">EQUIPMENT PROFILE</span>"
+msgstr "<span class=\"o_equipment_eyebrow\">بطاقة المعدة</span>"
 
 #. module: equipment_operations_management
 #: model:ir.model.constraint,message:equipment_operations_management.constraint_equipment_operation_meter_reading_date_unique
@@ -254,11 +279,13 @@ msgstr "عدد المرفقات"
 
 #. module: equipment_operations_management
 #: model:ir.model.fields.selection,name:equipment_operations_management.selection__maintenance_equipment__operation_state__available
+#: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_equipment_search
 msgid "Available"
 msgstr "متاحة"
 
 #. module: equipment_operations_management
 #: model:ir.model.fields.selection,name:equipment_operations_management.selection__maintenance_equipment__operation_state__broken
+#: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_equipment_search
 msgid "Broken Down"
 msgstr "معطلة"
 
@@ -306,6 +333,7 @@ msgstr "ملغى"
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_operator_qualification__category_id
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request__category_id
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_type__category_ids
+#: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_equipment_search
 msgid "Category"
 msgstr "الفئة"
 
@@ -765,6 +793,11 @@ msgid "Equipment handover evidence is action-controlled."
 msgstr ""
 
 #. module: equipment_operations_management
+#: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_equipment_kanban
+msgid "Equipment illustration"
+msgstr "رسم توضيحي للمعدات"
+
+#. module: equipment_operations_management
 #. odoo-python
 #: code:addons/equipment_operations_management/models/operation.py:0
 msgid "Equipment must be managed, active and present at the operating site."
@@ -781,6 +814,11 @@ msgstr "يوجد سجل تشغيل متداخل للمعدة أو المشغل."
 #: code:addons/equipment_operations_management/models/operation.py:0
 msgid "Equipment or operator is already reserved during this period."
 msgstr "المعدة أو المشغل محجوز بالفعل خلال هذه الفترة."
+
+#. module: equipment_operations_management
+#: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_equipment_search
+msgid "Equipment status"
+msgstr "حالة المعدة"
 
 #. module: equipment_operations_management
 #. odoo-python
@@ -1003,6 +1041,11 @@ msgid "Last Updated on"
 msgstr "آخر تحديث في"
 
 #. module: equipment_operations_management
+#: model:equipment.operation.type,name:equipment_operations_management.demo_operation_loading
+msgid "Loading / تحميل البضائع"
+msgstr ""
+
+#. module: equipment_operations_management
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_assignment__location_id
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_document__location_id
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_log__location_id
@@ -1010,6 +1053,7 @@ msgstr "آخر تحديث في"
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request__location_id
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_time_segment__location_id
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_transfer__location_id
+#: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_equipment_search
 msgid "Location"
 msgstr "الموقع"
 
@@ -1050,6 +1094,11 @@ msgstr "معدات الصيانة"
 #: model:ir.model,name:equipment_operations_management.model_maintenance_equipment_category
 msgid "Maintenance Equipment Category"
 msgstr "فئة معدات الصيانة"
+
+#. module: equipment_operations_management
+#: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_equipment_search
+msgid "Maintenance and inspection"
+msgstr "الصيانة والفحص"
 
 #. module: equipment_operations_management
 #. odoo-python
@@ -1376,6 +1425,7 @@ msgstr ""
 
 #. module: equipment_operations_management
 #: model:ir.model.fields.selection,name:equipment_operations_management.selection__maintenance_equipment__operation_state__operating
+#: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_equipment_search
 msgid "Operating"
 msgstr "قيد التشغيل"
 
@@ -1487,6 +1537,11 @@ msgstr "أنواع العمليات"
 #: code:addons/equipment_operations_management/models/operation_log.py:0
 msgid "Operation must start within the authorized assignment period."
 msgstr ""
+
+#. module: equipment_operations_management
+#: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_equipment_form
+msgid "Operational identity"
+msgstr "البيانات التشغيلية"
 
 #. module: equipment_operations_management
 #: model:ir.ui.menu,name:equipment_operations_management.menu_operations
@@ -2010,6 +2065,11 @@ msgid "Technical Properties"
 msgstr "الخصائص الفنية"
 
 #. module: equipment_operations_management
+#: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_equipment_form
+msgid "Technical specifications"
+msgstr "المواصفات الفنية"
+
+#. module: equipment_operations_management
 #. odoo-python
 #: code:addons/equipment_operations_management/models/operation_log.py:0
 msgid "The assignment is no longer active."
@@ -2260,4 +2320,29 @@ msgstr "ساحة"
 #. odoo-python
 #: code:addons/equipment_operations_management/models/common.py:0
 msgid "Your equipment operations role does not permit this action."
+msgstr ""
+
+#. module: equipment_operations_management
+#: model:maintenance.equipment.category,name:equipment_operations_management.demo_category_forklift
+msgid "الرافعات الشوكية"
+msgstr ""
+
+#. module: equipment_operations_management
+#: model:maintenance.equipment.category,name:equipment_operations_management.demo_category_crane
+msgid "الرافعات المتحركة"
+msgstr ""
+
+#. module: equipment_operations_management
+#: model:equipment.operation.location,name:equipment_operations_management.demo_location_yard
+msgid "تجريبي · الساحة المركزية"
+msgstr ""
+
+#. module: equipment_operations_management
+#: model:maintenance.equipment,name:equipment_operations_management.demo_equipment_forklift
+msgid "تجريبي · رافعة شوكية 5 طن"
+msgstr ""
+
+#. module: equipment_operations_management
+#: model:maintenance.equipment,name:equipment_operations_management.demo_equipment_crane
+msgid "تجريبي · رافعة متحركة 50 طن"
 msgstr ""

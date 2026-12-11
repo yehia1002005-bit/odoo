@@ -4,7 +4,7 @@
     <field name="name">equipment.cost.list</field>
     <field name="model">equipment.operation.cost</field>
     <field name="arch" type="xml">
-      <list>
+      <list class="o_equipment_workspace">
         <field name="name"/>
         <field name="date"/>
         <field name="company_id"/>
@@ -23,11 +23,11 @@
     <field name="name">equipment.cost.form</field>
     <field name="model">equipment.operation.cost</field>
     <field name="arch" type="xml">
-      <form>
+      <form class="o_equipment_workspace">
         <header>
           <button name="action_approve" type="object" string="Approve Allocation" invisible="state != 'draft'"/>
           <button name="action_reverse" type="object" string="Reverse Allocation" invisible="state != 'approved'"/>
-          <field name="state" widget="statusbar"/>
+          <field name="state" widget="statusbar" readonly="1"/>
         </header>
         <sheet>
           <group>
@@ -86,7 +86,7 @@
     <field name="inherit_id" ref="equipment_operations_dashboard.view_dashboard_form"/>
     <field name="arch" type="xml">
       <xpath expr="//sheet" position="inside">
-        <group string="Posted Finance in Company Currency" groups="equipment_operations_account.group_finance">
+        <group string="Posted Finance in Company Currency" groups="equipment_operations_account.group_finance" class="o_equipment_finance" col="4">
           <field name="currency_id"/>
           <field name="posted_external_revenue"/>
           <field name="allocated_posted_cost"/>
@@ -97,7 +97,7 @@
           <field name="allocated_margin" invisible="not margin_defined"/>
           <button name="action_open_posted_costs" type="object" string="Open Source Cost Allocations"/>
         </group>
-        <div class="alert alert-warning" groups="equipment_operations_account.group_finance">Result includes only approved allocations from posted expenses. Reconcile complete cost allocation before treating this as operating profit. Internal operations are excluded from external service revenue.</div>
+        <div class="o_equipment_finance_note" groups="equipment_operations_account.group_finance" role="status">Result includes only approved allocations from posted expenses. Reconcile complete cost allocation before treating this as operating profit. Internal operations are excluded from external service revenue.</div>
       </xpath>
     </field>
   </record>

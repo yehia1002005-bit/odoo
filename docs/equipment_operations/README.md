@@ -25,6 +25,7 @@ boundaries rather than an assertion that the complete master scope is finished.
 | Dependencies/licenses/reference audit | [DEPENDENCIES_AND_LICENSES.md](DEPENDENCIES_AND_LICENSES.md), [01_analysis.md](01_analysis.md) |
 | Remaining risks and complete-scope gaps | [SCOPE_AND_RISKS.md](SCOPE_AND_RISKS.md) |
 | Security review | [SECURITY_REVIEW.md](SECURITY_REVIEW.md) |
+| Visual identity, responsive design and actual screenshots | [VISUAL_DESIGN.md](VISUAL_DESIGN.md), `evidence/visual-1.1/` |
 
 The original Odoo README and native code remain unchanged. Linked Mermaid diagrams
 render on GitHub. JSON dictionaries contain schema/coverage, not live personal data.

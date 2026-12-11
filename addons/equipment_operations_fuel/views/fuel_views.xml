@@ -4,7 +4,7 @@
     <field name="name">equipment.operation.fuel.request.list</field>
     <field name="model">equipment.operation.fuel.request</field>
     <field name="arch" type="xml">
-      <list>
+      <list class="o_equipment_workspace">
         <field name="name"/>
         <field name="state"/>
         <field name="company_id"/>
@@ -28,7 +28,7 @@
     <field name="name">equipment.operation.fuel.request.form</field>
     <field name="model">equipment.operation.fuel.request</field>
     <field name="arch" type="xml">
-      <form>
+      <form class="o_equipment_workspace">
         <header>
           <button name="action_submit" type="object" string="Submit" invisible="state not in ['draft']"/>
           <button name="action_approve" type="object" string="Approve" invisible="state not in ['submitted']"/>
@@ -38,7 +38,7 @@
         <sheet>
           <group>
             <field name="name"/>
-            <field name="state"/>
+            <field name="state" readonly="1"/>
             <field name="company_id"/>
             <field name="location_id"/>
             <field name="order_id"/>
@@ -69,7 +69,7 @@
     <field name="name">equipment.operation.fuel.log.list</field>
     <field name="model">equipment.operation.fuel.log</field>
     <field name="arch" type="xml">
-      <list>
+      <list class="o_equipment_workspace">
         <field name="name"/>
         <field name="state"/>
         <field name="company_id"/>
@@ -91,14 +91,14 @@
     <field name="name">equipment.operation.fuel.log.form</field>
     <field name="model">equipment.operation.fuel.log</field>
     <field name="arch" type="xml">
-      <form>
+      <form class="o_equipment_workspace">
         <header>
           <button name="action_approve" type="object" string="Approve Measurement" invisible="state not in ['draft']"/>
         </header>
         <sheet>
           <group>
             <field name="name"/>
-            <field name="state"/>
+            <field name="state" readonly="1"/>
             <field name="company_id"/>
             <field name="location_id"/>
             <field name="operation_log_id"/>

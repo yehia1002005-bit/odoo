@@ -4,7 +4,7 @@
     <field name="name">equipment.operation.meter.list</field>
     <field name="model">equipment.operation.meter</field>
     <field name="arch" type="xml">
-      <list>
+      <list class="o_equipment_workspace">
         <field name="name"/>
         <field name="company_id"/>
         <field name="equipment_id"/>
@@ -18,7 +18,7 @@
     <field name="name">equipment.operation.meter.form</field>
     <field name="model">equipment.operation.meter</field>
     <field name="arch" type="xml">
-      <form>
+      <form class="o_equipment_workspace">
         <sheet>
           <group>
             <field name="name"/>
@@ -44,7 +44,7 @@
     <field name="name">equipment.operation.meter.reading.list</field>
     <field name="model">equipment.operation.meter.reading</field>
     <field name="arch" type="xml">
-      <list>
+      <list class="o_equipment_workspace">
         <field name="meter_id"/>
         <field name="company_id"/>
         <field name="date"/>
@@ -58,7 +58,7 @@
     <field name="name">equipment.operation.meter.reading.form</field>
     <field name="model">equipment.operation.meter.reading</field>
     <field name="arch" type="xml">
-      <form>
+      <form class="o_equipment_workspace">
         <sheet>
           <group>
             <field name="meter_id"/>
