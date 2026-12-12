@@ -330,4 +330,4 @@
     <field name="view_mode">list,form</field>
   </record>
   <menuitem id="menu_meter_replacements" name="Meter Replacements" parent="menu_equipment_root" action="action_meter_replacements" groups="equipment_operations_management.group_equipment_officer,equipment_operations_management.group_manager"/>
-</odoo>
+<record id="view_ranked_suggestions" model="ir.ui.view"><field name="name">equipment.operation.recommendation.list</field><field name="model">equipment.operation.recommendation</field><field name="arch" type="xml"><list create="false" edit="false" delete="false"><field name="rank"/><field name="equipment_id"/><field name="location_id"/><field name="capacity"/><field name="cost_known"/><field name="estimated_cost" invisible="not cost_known"/><field name="currency_id"/></list></field></record></odoo>

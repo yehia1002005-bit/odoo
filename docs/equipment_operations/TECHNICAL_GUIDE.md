@@ -48,7 +48,7 @@ KPI_DICTIONARY.md defines periods, denominators and undefined cases.
 ## Verification and packaging
 
 GitHub CI installs full requirements on Python 3.12/PostgreSQL 16, installs/tests all
-nine addons and rejects missing summaries or fewer than 63 tests. Independent cursor
+nine addons and rejects missing summaries or fewer than 72 tests. Independent cursor
 races cover equipment, operator and request quotas. Use `assert_test_result.py`, not
 only a process exit code.
 
@@ -68,3 +68,10 @@ On custom-only Odoo.sh, copy addon folders and ZIP requirements, not the native 
 tree. Verify actual licensed model/field names before Enterprise Assets/Planning/Gantt/
 Approvals/Documents/Spreadsheet bridges. Complete staging acceptance before any
 explicitly authorized production merge/deployment.
+
+The 1.3 recommendation rows are temporary ranked suggestions; final reservation
+checks remain authoritative. Partial billing holds the parent order/log revisions,
+uses native sale/invoice preparation and records its generated invoice id for
+idempotency. Cancelled quotations are restored only with a reason and without live
+invoices; source allocations are retained. Local calendar bases and contract-hour
+bases are distinct. The native Spreadsheet workbook uses approved-log data only.

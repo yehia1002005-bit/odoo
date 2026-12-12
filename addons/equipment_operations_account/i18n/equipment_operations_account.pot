@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 22:22+0000\n"
-"PO-Revision-Date: 2026-12-11 22:22+0000\n"
+"POT-Creation-Date: 2026-12-12 15:00+0000\n"
+"PO-Revision-Date: 2026-12-12 15:00+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -622,6 +622,11 @@ msgid "Equipment Financial Viewer"
 msgstr ""
 
 #. module: equipment_operations_account
+#: model:ir.model.fields,field_description:equipment_operations_account.field_account_move_line__equipment_maintenance_request_id
+msgid "Equipment Maintenance Job"
+msgstr ""
+
+#. module: equipment_operations_account
 #: model:ir.model.fields,field_description:equipment_operations_account.field_account_move_line__equipment_operation_equipment_id
 msgid "Equipment Operation Equipment"
 msgstr ""
@@ -986,6 +991,12 @@ msgid "Maintenance Equipment"
 msgstr ""
 
 #. module: equipment_operations_account
+#. odoo-python
+#: code:addons/equipment_operations_account/models/cost.py:0
+msgid "Maintenance journal equipment must match its native maintenance job."
+msgstr ""
+
+#. module: equipment_operations_account
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_dashboard__margin_defined
 msgid "Margin Defined"
 msgstr ""
@@ -1285,6 +1296,13 @@ msgid ""
 "Result includes only approved allocations from posted expenses. Reconcile "
 "complete cost allocation before treating this as operating profit. Internal "
 "operations are excluded from external service revenue."
+msgstr ""
+
+#. module: equipment_operations_account
+#. odoo-python
+#: code:addons/equipment_operations_account/models/cost.py:0
+msgid ""
+"Retain posted maintenance source identity; use native reversal procedures."
 msgstr ""
 
 #. module: equipment_operations_account

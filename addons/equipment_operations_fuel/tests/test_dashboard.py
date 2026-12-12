@@ -8,6 +8,43 @@ from odoo.addons.equipment_operations_management.tests.test_execution import (
 
 @tagged("post_install", "-at_install")
 class TestEnergyDashboard(TestEquipmentExecution):
+    def test_operator_records_only_assigned_energy_and_cannot_approve(self):
+        from odoo import Command
+        from odoo.exceptions import AccessError
+
+        order, log = self._running_order_log()
+        product = self.env["product.product"].create(
+            {
+                "name": "Operator diesel",
+                "uom_id": self.env.ref("uom.product_uom_litre").id,
+            }
+        )
+        measurement = (
+            self.env["equipment.operation.fuel.log"]
+            .with_user(self.operator)
+            .create(
+                {
+                    "operation_log_id": log.id,
+                    "location_id": self.location.id,
+                    "product_id": product.id,
+                    "measured_quantity": 5,
+                    "evidence_reference": "OPERATOR-ENERGY-OWN",
+                }
+            )
+        )
+        measurement.measured_quantity = 6
+        self.assertEqual(measurement.measured_quantity, 6)
+        with self.assertRaises(AccessError):
+            measurement.action_approve()
+        self.requester.group_ids = [
+            Command.link(
+                self.env.ref("equipment_operations_management.group_operator").id
+            )
+        ]
+        with self.assertRaises(AccessError):
+            measurement.with_user(self.requester).write({"measured_quantity": 99})
+        self.assertEqual(measurement.measured_quantity, 6)
+
     def test_measured_energy_keeps_products_and_units_separate(self):
         order, log = self._running_order_log()
         with freeze_time(self.start):

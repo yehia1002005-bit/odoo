@@ -8,6 +8,144 @@ from .test_commercial import TestEquipmentCommercial
 
 @tagged("post_install", "-at_install")
 class TestEquipmentRental(TestEquipmentCommercial):
+    def test_fractional_calendar_billing_uses_accounting_quantity_precision(self):
+        order, log = self._customer_log()
+        log.service_product_id.uom_id = self.env.ref("uom.product_uom_unit")
+        log.billing_basis = "calendar_day"
+        log.action_prepare_sale()
+        sale = log.sale_line_ids.order_id
+        sale.action_confirm()
+        invoice = sale._create_invoices()
+        source = invoice.invoice_line_ids.filtered("equipment_operation_equipment_id")
+        source.quantity = 0.4
+        with self.assertRaises(ValidationError):
+            invoice.action_post()
+
+    def test_native_external_maintenance_bill_preserves_job_and_equipment(self):
+        rental = self._rental()
+        team = self.env["maintenance.team"].create(
+            {
+                "name": "External service team",
+                "company_id": self.equipment.company_id.id,
+            }
+        )
+        job = self.env["maintenance.request"].create(
+            {
+                "name": "External maintenance",
+                "equipment_id": self.equipment.id,
+                "maintenance_team_id": team.id,
+                "company_id": self.equipment.company_id.id,
+            }
+        )
+        purchase = self.env["purchase.order"].create(
+            {
+                "partner_id": rental.supplier_id.id,
+                "order_line": [
+                    Command.create(
+                        {
+                            "product_id": rental.product_id.id,
+                            "product_qty": 1,
+                            "price_unit": 100,
+                            "equipment_maintenance_request_id": job.id,
+                            "equipment_operation_equipment_id": self.equipment.id,
+                        }
+                    )
+                ],
+            }
+        )
+        purchase.button_confirm()
+        purchase.action_create_invoice()
+        bill = purchase.invoice_ids
+        bill.invoice_date = fields.Date.today()
+        bill.action_post()
+        source = bill.invoice_line_ids.filtered(
+            lambda line: line.equipment_maintenance_request_id
+        )
+        self.assertEqual(source.equipment_maintenance_request_id, job)
+        self.assertEqual(source.equipment_operation_equipment_id, self.equipment)
+        self.assertEqual(bill.amount_untaxed, 100)
+
+    def test_calendar_pricing_respects_month_lengths_and_dst(self):
+        from datetime import datetime
+        from ..models.calendar_pricing import calendar_quantity
+
+        self.assertEqual(
+            calendar_quantity(
+                datetime(2028, 2, 1), datetime(2028, 3, 1), "UTC", "month"
+            ),
+            1,
+        )
+        self.assertEqual(
+            calendar_quantity(
+                datetime(2027, 2, 1), datetime(2027, 3, 1), "UTC", "month"
+            ),
+            1,
+        )
+        self.assertEqual(
+            calendar_quantity(
+                datetime(2027, 3, 1), datetime(2027, 4, 1), "UTC", "month"
+            ),
+            1,
+        )
+        # New York midnight-to-midnight spans 23 actual hours on spring-forward day.
+        self.assertEqual(
+            calendar_quantity(
+                datetime(2027, 3, 14, 5),
+                datetime(2027, 3, 15, 4),
+                "America/New_York",
+                "day",
+            ),
+            1,
+        )
+
+    def test_partial_invoices_reserve_draft_quantity_and_post_remaining_once(self):
+        order, log = self._customer_log()
+        log.action_prepare_sale()
+        sale = log.sale_line_ids.order_id
+        sale.action_confirm()
+        wizard = self.env["equipment.operation.billing.wizard"].create(
+            {"log_id": log.id, "quantity": 0.5}
+        )
+        first = self.env["account.move"].browse(wizard.action_invoice()["res_id"])
+        self.assertEqual(first.amount_untaxed, 50)
+        self.assertEqual(wizard.action_invoice()["res_id"], first.id)
+        wizard = self.env["equipment.operation.billing.wizard"].create(
+            {"log_id": log.id, "quantity": 2}
+        )
+        with self.assertRaises(ValidationError):
+            wizard.action_invoice()
+        first.action_post()
+        wizard.quantity = 1.5
+        second = self.env["account.move"].browse(wizard.action_invoice()["res_id"])
+        second.action_post()
+        self.assertEqual(second.amount_untaxed, 150)
+        wizard = self.env["equipment.operation.billing.wizard"].create(
+            {"log_id": log.id, "quantity": 1}
+        )
+        with self.assertRaises(ValidationError):
+            wizard.action_invoice()
+
+    def test_cancelled_quotation_recovery_preserves_original_allocation(self):
+        order, log = self._customer_log()
+        log.action_prepare_sale()
+        line = log.sale_line_ids
+        sale = line.order_id
+        sale._action_cancel()
+        wizard = self.env["equipment.operation.billing.wizard"].create(
+            {"log_id": log.id}
+        )
+        with self.assertRaises(ValidationError):
+            wizard.action_restore_sale()
+        wizard.reason = "Customer reconfirmed the original service scope"
+        self.assertEqual(wizard.action_restore_sale()["res_id"], sale.id)
+        self.assertEqual(sale.state, "draft")
+        self.assertEqual(log.sale_line_ids, line)
+        sale.action_confirm()
+        sale._create_invoices().action_post()
+        sale._action_cancel()
+        with self.assertRaises(UserError):
+            wizard.action_restore_sale()
+
     @classmethod
     def setUpClass(cls):
         super().setUpClass()

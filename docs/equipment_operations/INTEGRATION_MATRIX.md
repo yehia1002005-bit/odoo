@@ -13,7 +13,8 @@
 | Project | Request project/task consistency and activity filters | Standard project security; activity filters do not invent equipment capacity denominators |
 | Timesheets | Human analytic line can reference order; project must match | Machine hours never auto-create human hours |
 | Planning/Gantt | Not declared | Licensed runtime validation needed before implementing native fields/views |
-| Documents/Approvals/Enterprise Spreadsheet | Not declared | Chatter attachments, native workflow and Pivot/Graph provide current core paths |
+| Spreadsheet | Native spreadsheet.dashboard with approved-log pivots and period filter | Actual browser and data-query checks passed; no sample/fake metrics |
+| Documents/Approvals | Chatter attachments and controlled internal approvals remain the current core paths | Licensed interfaces require actual runtime verification |
 
 The source audit was performed on actual 19.0 checkout, including discovery/testing
 of the auto-installed stock_maintenance field collision. See 01_analysis.md for hashes,

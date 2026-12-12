@@ -190,14 +190,17 @@ class TestEquipmentPlanning(TestEquipmentExecution):
         order = self._order()
         action = order.action_suggest_equipment()
         self.assertIn(
-            self.equipment, self.env[action["res_model"]].search(action["domain"])
+            self.equipment,
+            self.env[action["res_model"]].search(action["domain"]).equipment_id,
         )
         self._assign(order)
         second = self._order()
         action = second.action_suggest_equipment()
         self.assertNotIn(
-            self.equipment, self.env[action["res_model"]].search(action["domain"])
+            self.equipment,
+            self.env[action["res_model"]].search(action["domain"]).equipment_id,
         )
+
         order.action_cancel()
         self.env["maintenance.request"].create(
             {
@@ -208,8 +211,44 @@ class TestEquipmentPlanning(TestEquipmentExecution):
         )
         action = second.action_suggest_equipment()
         self.assertNotIn(
-            self.equipment, self.env[action["res_model"]].search(action["domain"])
+            self.equipment,
+            self.env[action["res_model"]].search(action["domain"]).equipment_id,
         )
+
+    def test_ranked_suggestions_apply_capacity_and_cost_preference(self):
+        order = self._order()
+        self.equipment.write(
+            {
+                "operating_capacity": 10,
+                "dispatch_hour_cost": 100,
+                "dispatch_cost_known": True,
+            }
+        )
+        cheaper = self.equipment.copy(
+            {
+                "operation_code": "CHEAPER",
+                "serial_no": False,
+                "operating_capacity": 12,
+                "dispatch_hour_cost": 50,
+            }
+        )
+        order.write(
+            {"required_operating_capacity": 9, "dispatch_preference": "capacity"}
+        )
+        action = order.action_suggest_equipment()
+        self.assertEqual(
+            self.env[action["res_model"]].search(action["domain"])[0].equipment_id,
+            self.equipment,
+        )
+        order.dispatch_preference = "cost"
+        action = order.action_suggest_equipment()
+        self.assertEqual(
+            self.env[action["res_model"]].search(action["domain"])[0].equipment_id,
+            cheaper,
+        )
+        order.required_operating_capacity = 13
+        action = order.action_suggest_equipment()
+        self.assertFalse(self.env[action["res_model"]].search(action["domain"]))
 
     def test_approved_request_quantity_caps_peak_assignments_across_orders(self):
         request = self._request()

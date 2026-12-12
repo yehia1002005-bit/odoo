@@ -67,7 +67,7 @@
               <field name="commissioning_date"/>
               <field name="standard_daily_hours"/>
             </group>
-          </group>
+          <field name="dispatch_cost_known"/><field name="dispatch_hour_cost"/></group>
           <notebook>
             <page string="Technical Properties">
               <field name="equipment_properties" columns="2"/>

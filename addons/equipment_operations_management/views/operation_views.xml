@@ -121,7 +121,7 @@
             <field name="actual_end"/>
             <field name="supervisor_id"/>
             <field name="state" readonly="1"/>
-          </group>
+          <field name="required_operating_capacity"/><field name="dispatch_preference"/></group>
           <field name="assignment_ids" context="{'default_company_id': company_id, 'default_planned_start': planned_start, 'default_planned_end': planned_end}">
             <list editable="bottom">
               <field name="company_id" column_invisible="True"/>

@@ -113,3 +113,16 @@ Business targets are configured as request-line output, category productivity/fu
 standards, fuel variance thresholds and contractual planned end dates. There is no
 invented universal MTBF/ROI/service target. Alerts use those approved/configured
 sources; organization-specific executive target thresholds require business UAT.
+
+### Calendar hire and dispatch estimates (1.3)
+
+Calendar day/week/month billing sums elapsed interval intersections divided by each
+local calendar period's actual UTC duration. Weeks begin Monday. Month lengths,
+leap years and DST are respected. This measures elapsed hire, including pauses and
+waiting inside a log, separately from contractual operating-hour units. Approved
+logs must describe nonoverlapping hire intervals. Ranked dispatch uses available,
+category/site-compatible assets meeting required capacity. Capacity-fit order uses
+smallest excess capacity then estimated cost; cost preference uses known lower cost
+then capacity fit. Unknown costs sort after known values and are not shown as zero.
+These estimates never create accounting entries. Final reservation validation remains
+mandatory, including operator qualifications, certificates and due maintenance.

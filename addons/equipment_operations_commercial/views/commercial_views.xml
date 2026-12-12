@@ -6,6 +6,7 @@
     <field name="inherit_id" ref="equipment_operations_management.view_logs_form"/>
     <field name="arch" type="xml">
       <xpath expr="//header" position="inside">
+        <button name="action_open_billing" type="object" string="Partial Billing / Quotation Recovery" invisible="state != 'approved'" groups="equipment_operations_commercial.group_commercial"/>
         <button name="action_prepare_sale" type="object" string="Prepare / Open Service Sale" invisible="state != 'approved'" groups="equipment_operations_commercial.group_commercial"/>
       </xpath>
       <xpath expr="//sheet" position="inside">
@@ -24,7 +25,7 @@
     <field name="arch" type="xml">
       <xpath expr="//field[@name='order_line']/list" position="inside">
         <field name="equipment_operation_equipment_id" optional="hide"/>
-        <field name="equipment_rental_start" optional="hide"/>
+        <field name="equipment_maintenance_request_id" optional="hide"/><field name="equipment_rental_start" optional="hide"/>
         <field name="equipment_rental_end" optional="hide"/>
         <field name="equipment_minimum_hours" optional="hide"/>
         <field name="equipment_fuel_responsibility" optional="hide"/>
@@ -47,4 +48,4 @@
   <menuitem id="menu_commercial" name="Rental and Services" parent="equipment_operations_management.menu_root" groups="group_commercial" sequence="60"/>
   <menuitem id="menu_sales" name="Customer Service Sales" parent="menu_commercial" action="action_equipment_sales"/>
   <menuitem id="menu_rentals" name="Equipment Rental Purchases" parent="menu_commercial" action="action_equipment_rentals"/>
-</odoo>
+<record id="view_billing_wizard" model="ir.ui.view"><field name="name">equipment.operation.billing.wizard.form</field><field name="model">equipment.operation.billing.wizard</field><field name="arch" type="xml"><form string="Partial Billing / Quotation Recovery" class="o_equipment_workspace"><group><field name="log_id"/><field name="quantity"/><field name="uom_id"/><field name="reason"/></group><footer><button name="action_invoice" type="object" string="Create Partial Invoice"/><button name="action_restore_sale" type="object" string="Restore Cancelled Quotation"/><button special="cancel" string="Cancel"/></footer></form></field></record></odoo>

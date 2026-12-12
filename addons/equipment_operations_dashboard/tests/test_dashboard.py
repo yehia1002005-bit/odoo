@@ -8,6 +8,21 @@ from odoo.addons.equipment_operations_management.tests.test_execution import (
 
 @tagged("post_install", "-at_install")
 class TestEquipmentDashboard(TestEquipmentExecution):
+    def test_native_spreadsheet_has_live_approved_sources_without_sample_data(self):
+        import json
+
+        dashboard = self.env.ref(
+            "equipment_operations_dashboard.operations_spreadsheet"
+        )
+        snapshot = json.loads(dashboard._get_serialized_readonly_dashboard())[
+            "snapshot"
+        ]
+        pivot = snapshot["pivots"]["1"]
+        self.assertEqual(pivot["model"], "equipment.operation.log")
+        self.assertEqual(pivot["domain"], [["state", "=", "approved"]])
+        self.assertFalse(dashboard.sample_dashboard_file_path)
+        self.assertIn("PIVOT.VALUE", snapshot["sheets"][0]["cells"]["B3"])
+
     def test_live_capacity_based_utilization_and_drill_down(self):
         order, log = self._running_order_log()
         with freeze_time(self.start):

@@ -1,6 +1,6 @@
 {
     "name": "Equipment Operations - Inspection and Safety",
-    "version": "19.0.1.2.0",
+    "version": "19.0.1.3.0",
     "author": "Equipment Operations Project",
     "license": "LGPL-3",
     "depends": ["equipment_operations_management", "equipment_operations_dashboard"],
