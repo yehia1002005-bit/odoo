@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 22:22+0000\n"
-"PO-Revision-Date: 2026-12-11 22:22+0000\n"
+"POT-Creation-Date: 2026-12-12 15:00+0000\n"
+"PO-Revision-Date: 2026-12-12 15:00+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -159,9 +159,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_dashboard__display_name
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_fuel_log__display_name
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_fuel_request__display_name
+#: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_log__display_name
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_request__display_name
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_maintenance_equipment__display_name
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_maintenance_equipment_category__display_name
+#: model:ir.model.fields,field_description:equipment_operations_fuel.field_maintenance_request__display_name
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_stock_move__display_name
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_stock_picking__display_name
 msgid "Display Name"
@@ -223,6 +225,16 @@ msgstr ""
 #. odoo-python
 #: code:addons/equipment_operations_fuel/models/inventory.py:0
 msgid "Equipment Handling Requests"
+msgstr ""
+
+#. module: equipment_operations_fuel
+#: model:ir.model.fields,field_description:equipment_operations_fuel.field_stock_picking__equipment_maintenance_request_id
+msgid "Equipment Maintenance Job"
+msgstr ""
+
+#. module: equipment_operations_fuel
+#: model:ir.model,name:equipment_operations_fuel.model_equipment_operation_log
+msgid "Equipment Operating Shift Log"
 msgstr ""
 
 #. module: equipment_operations_fuel
@@ -411,9 +423,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_dashboard__id
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_fuel_log__id
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_fuel_request__id
+#: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_log__id
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_request__id
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_maintenance_equipment__id
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_maintenance_equipment_category__id
+#: model:ir.model.fields,field_description:equipment_operations_fuel.field_maintenance_request__id
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_stock_move__id
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_stock_picking__id
 msgid "ID"
@@ -503,6 +517,17 @@ msgid "Maintenance Equipment Category"
 msgstr ""
 
 #. module: equipment_operations_fuel
+#: model:ir.model,name:equipment_operations_fuel.model_maintenance_request
+msgid "Maintenance Request"
+msgstr ""
+
+#. module: equipment_operations_fuel
+#. odoo-python
+#: code:addons/equipment_operations_fuel/models/inventory.py:0
+msgid "Maintenance Spare Transfers"
+msgstr ""
+
+#. module: equipment_operations_fuel
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_fuel_log__measured_at
 msgid "Measured At"
 msgstr ""
@@ -511,6 +536,12 @@ msgstr ""
 #: model:ir.ui.menu,name:equipment_operations_fuel.menu_consumption
 #: model_terms:ir.ui.view,arch_db:equipment_operations_fuel.view_equipment_operational_links
 msgid "Measured Consumption"
+msgstr ""
+
+#. module: equipment_operations_fuel
+#. odoo-python
+#: code:addons/equipment_operations_fuel/models/inventory.py:0
+msgid "Measured Fuel / Energy"
 msgstr ""
 
 #. module: equipment_operations_fuel
@@ -681,6 +712,17 @@ msgid "Ratings"
 msgstr ""
 
 #. module: equipment_operations_fuel
+#: model_terms:ir.ui.view,arch_db:equipment_operations_fuel.view_operator_energy_entry
+msgid "Record Fuel / Energy"
+msgstr ""
+
+#. module: equipment_operations_fuel
+#. odoo-python
+#: code:addons/equipment_operations_fuel/models/fuel.py:0
+msgid "Record energy only for your assigned operating log."
+msgstr ""
+
+#. module: equipment_operations_fuel
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_fuel_request__requester_id
 msgid "Requester"
 msgstr ""
@@ -723,6 +765,12 @@ msgstr ""
 #. module: equipment_operations_fuel
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_fuel_request__source_location_id
 msgid "Source Location"
+msgstr ""
+
+#. module: equipment_operations_fuel
+#: model:ir.model.fields,field_description:equipment_operations_fuel.field_maintenance_request__equipment_spare_picking_ids
+#: model_terms:ir.ui.view,arch_db:equipment_operations_fuel.view_maintenance_spare_links
+msgid "Spare Part Transfers"
 msgstr ""
 
 #. module: equipment_operations_fuel
@@ -821,6 +869,18 @@ msgstr ""
 #: model:ir.model.fields,help:equipment_operations_fuel.field_equipment_operation_fuel_log__website_message_ids
 #: model:ir.model.fields,help:equipment_operations_fuel.field_equipment_operation_fuel_request__website_message_ids
 msgid "Website communication history"
+msgstr ""
+
+#. module: equipment_operations_fuel
+#. odoo-python
+#: code:addons/equipment_operations_fuel/models/inventory.py:0
+msgid "equipment_maintenance_request_id"
+msgstr ""
+
+#. module: equipment_operations_fuel
+#. odoo-python
+#: code:addons/equipment_operations_fuel/models/inventory.py:0
+msgid "operation_log_id"
 msgstr ""
 
 #. module: equipment_operations_fuel

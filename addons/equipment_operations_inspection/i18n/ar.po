@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 22:22+0000\n"
-"PO-Revision-Date: 2026-12-11 22:22+0000\n"
+"POT-Creation-Date: 2026-12-12 15:00+0000\n"
+"PO-Revision-Date: 2026-12-12 15:00+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: ar_001\n"
@@ -399,6 +399,7 @@ msgstr "الوصف"
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_inspection_template_line__display_name
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_maintenance_plan__display_name
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_meter__display_name
+#: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_order__display_name
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_maintenance_equipment__display_name
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_maintenance_equipment_category__display_name
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_maintenance_request__display_name
@@ -522,6 +523,11 @@ msgid "Equipment Safety Officer"
 msgstr "مسؤول السلامة"
 
 #. module: equipment_operations_inspection
+#: model:ir.model,name:equipment_operations_inspection.model_equipment_operation_order
+msgid "Equipment Work Order"
+msgstr "أمر تشغيل المعدات"
+
+#. module: equipment_operations_inspection
 #: model:ir.model,name:equipment_operations_inspection.model_equipment_operation_assignment
 msgid "Equipment and Operator Reservation"
 msgstr "حجز المعدة والمشغل"
@@ -622,6 +628,7 @@ msgstr "عالية"
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_inspection_template_line__id
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_maintenance_plan__id
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_meter__id
+#: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_order__id
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_maintenance_equipment__id
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_maintenance_equipment_category__id
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_maintenance_request__id

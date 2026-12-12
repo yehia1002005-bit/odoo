@@ -1,6 +1,34 @@
 from odoo import models
 
 
+class OrderReadiness(models.Model):
+    _inherit = "equipment.operation.order"
+
+    def _filter_dispatch_candidates(self, candidates):
+        candidates = super()._filter_dispatch_candidates(candidates)
+        plans = (
+            self.env["equipment.operation.maintenance.plan"]
+            .sudo()
+            .search(
+                [
+                    ("equipment_id", "in", candidates.ids),
+                    ("active", "=", True),
+                    ("block_when_due", "=", True),
+                ]
+            )
+        )
+        due = plans.filtered(
+            lambda plan: plan.meter_id.current_value >= plan.next_due_value
+        ).equipment_id
+        return candidates.filtered(
+            lambda equipment: (
+                equipment not in due
+                and not equipment._has_critical_defect()
+                and equipment._certificates_cover(self.planned_start, self.planned_end)
+            )
+        )
+
+
 class EquipmentLinks(models.Model):
     _inherit = "maintenance.equipment"
 

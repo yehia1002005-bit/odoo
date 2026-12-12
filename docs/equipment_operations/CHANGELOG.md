@@ -1,5 +1,15 @@
 # Changelog
 
+## 19.0.1.3.0 — remaining functional gaps, 2026-12-12
+
+- Added partial service invoicing with native draft quantity reservations and idempotent billing requests.
+- Added documented native cancelled quotation recovery without deleting source allocations.
+- Added local calendar hire periods with actual month/leap-year/DST boundaries.
+- Added ranked equipment suggestions with capacity thresholds and estimated cost preferences.
+- Integrated native Spreadsheet approved-hour pivots and a real period filter.
+- Added ten-user 5,000-equipment HTTP workload and database/filestore restore evidence.
+
+
 ## 19.0.1.2.0 — operational completion increment, 2026-12-11
 
 - Added multi-category request lines, sequential approval policies, peak concurrent

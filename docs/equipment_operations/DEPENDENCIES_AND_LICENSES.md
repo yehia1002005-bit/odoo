@@ -35,3 +35,9 @@ Actual local PDF checks used upstream **wkhtmltox 0.12.6.1-3 bookworm amd64**, p
 Qt, unpacked in a task-owned directory (LGPL-3, not bundled). Odoo.sh supplies native
 PDF infrastructure. QR decode used developer-only zxing-cpp 2.3.0 (Apache-2.0),
 NumPy 2.2.6 (BSD-3-Clause) and installed Pillow; none is an app runtime dependency.
+
+Version 1.3 additionally uses the native LGPL-3 spreadsheet_dashboard/spreadsheet
+addons for the actual approved-log workbook. No external spreadsheet library or
+Enterprise source was imported. Calendar pricing uses Odoo's existing pytz and
+python-dateutil dependencies. Load/restore tooling is developer-only and runs solely
+against temporary eq_* databases; it does not alter runtime dependencies.
