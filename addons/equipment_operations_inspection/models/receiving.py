@@ -54,6 +54,14 @@ class EquipmentReceipt(models.Model):
                 raise ValidationError(_('Use a new handover inspection for this equipment at its confirmed destination.'))
 
     def action_dispatch(self):
+        self._require_group('group_manager')
+        self._lock()
+        self.equipment_id._lock()
+        # Lock the asset before looking for an open receipt so a second transfer
+        # cannot escape the hold after a technical safety release.
+        if self.env['equipment.operation.transfer'].sudo().search_count([
+                ('equipment_id', 'in', self.equipment_id.ids), ('state', '=', 'arrived')], limit=1):
+            raise UserError(_('Complete the pending equipment receipt before starting another transfer.'))
         result = super().action_dispatch()
         for transfer in self:
             transfer._workflow_write({'requires_receipt_inspection':

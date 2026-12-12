@@ -82,3 +82,24 @@ flowchart LR
   V --> M[Conditional ROI / break-even / historical cash payback]
   M --> X[Changed evidence invalidates certification]
 ```
+
+## Version 1.5 handover and service coverage
+
+```mermaid
+flowchart LR
+    D[Draft transfer] --> S[Dispatch: snapshot category receipt requirement]
+    S --> A[Independent arrival: confirm physical destination]
+    A --> I[Create transfer-linked handover inspection]
+    I --> R[Independent review and critical-defect clearance]
+    R --> C[Independent receipt confirmation]
+    A --> H[Hold equipment assignments and further transfers]
+    C --> E[Release receiving hold; retain business and safety controls]
+```
+
+Legacy transfers without the requirement retain the original independent receive
+path. A later technical safety release does not complete receiving or permit a new
+transfer. Warranty/maintenance agreements follow draft → independent activation →
+reason-required closure; renewal creates a linked new draft for a subsequent period.
+Native maintenance links require active matching coverage and a maintenance officer;
+completed job references remain frozen. No financial posting occurs from agreement
+activation or receipt confirmation.

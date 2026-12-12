@@ -30,7 +30,7 @@ and the [requirements comparison](docs/equipment_operations/MASTER_REQUIREMENTS_
 | equipment_operations_project | Projects/tasks, human timesheets and activity filters |
 | equipment_operations_fleet | Canonical vehicle association and native odometer display |
 
-Fresh installation on the verified Odoo 19 base passed **90 automated tests**.
+Fresh installation on the verified Odoo 19 base passed **91 automated tests**.
 Arabic RTL desktop/mobile browser checks passed on isolated DEMO workflows.
 Exact current and historical validation boundaries are in
 [TEST_RESULTS_1_5.md](docs/equipment_operations/TEST_RESULTS_1_5.md).

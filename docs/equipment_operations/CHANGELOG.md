@@ -81,3 +81,6 @@ that are not yet implemented or have not received final enterprise acceptance.
 - Supplier/equipment warranty and maintenance agreements with independent activation, frozen terms, native job coverage, closure and traceable renewal.
 - Category receiving-inspection snapshots and independent physical arrival/inspection/receipt, with server-side dispatch gates.
 - Arabic catalogs, company/site rules, auditor permissions and context-injection regression tests.
+
+1.5 final review: block second physical transfers until pending receipt is complete;
+91-test clean-install suite and matching Arabic warning added.

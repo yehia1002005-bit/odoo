@@ -82,3 +82,17 @@ class TestReceivingInspection(TransactionCase):
                 'planned_start': order.planned_start, 'planned_end': order.planned_end})
         with self.assertRaises(AccessError):
             transfer.write({'requires_receipt_inspection': False})
+
+    def test_pending_receipt_blocks_a_second_transfer_after_technical_release(self):
+        first = self.transfer()
+        first.action_dispatch()
+        first.with_user(self.receiver).action_arrive()
+        self.equipment._set_operation_state('available')
+        second = self.env['equipment.operation.transfer'].create({
+            'equipment_id': self.equipment.id, 'location_id': self.destination.id,
+            'destination_id': self.source.id})
+        with self.assertRaisesRegex(UserError, 'pending equipment receipt'), self.cr.savepoint():
+            second.with_context(lang='en_US').action_dispatch()
+        self.assertEqual(second.state, 'draft')
+        self.assertEqual(first.state, 'arrived')
+        self.assertEqual(self.equipment.operation_location_id, self.destination)
