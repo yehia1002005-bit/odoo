@@ -75,3 +75,26 @@ erDiagram
 There is no duplicate equipment, employee, vehicle, invoice, purchase order or posted
 journal model. Approved expense allocations point to originals rather than generating
 second journals. Human timesheets and equipment time segments are distinct entities.
+
+## Version 1.5 controlled evidence
+
+```mermaid
+erDiagram
+    EQUIPMENT_STATUS_POLICY o|--o{ MAINTENANCE_EQUIPMENT : current_business_status
+    EQUIPMENT_STATUS_POLICY }o--o{ EQUIPMENT_STATUS_POLICY : allowed_next
+    MAINTENANCE_EQUIPMENT ||--o{ EQUIPMENT_STATUS_EVENT : immutable_history
+    MAINTENANCE_EQUIPMENT ||--o{ SERVICE_AGREEMENT : covered_by
+    RES_PARTNER ||--o{ SERVICE_AGREEMENT : supplier
+    SERVICE_AGREEMENT o|--o{ SERVICE_AGREEMENT : renewed_from
+    SERVICE_AGREEMENT o|--o{ MAINTENANCE_REQUEST : native_coverage
+    MAINTENANCE_EQUIPMENT ||--o{ EQUIPMENT_TRANSFER : moves
+    EQUIPMENT_TRANSFER o|--o{ EQUIPMENT_INSPECTION : immutable_origin
+    EQUIPMENT_TRANSFER o|--o| EQUIPMENT_INSPECTION : accepted_receipt_evidence
+```
+
+Names above are diagram labels. Actual technical names and fields are in
+DATA_DICTIONARY.json. The transfer may have several candidate inspections, but
+only one selected receipt inspection; the selected inspection is unique across
+transfers. Status events snapshot translated labels and source model/ID, not an
+editable foreign key to arbitrary operational documents. Company/site constraints
+and native maintenance identity remain authoritative.

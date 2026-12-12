@@ -1953,3 +1953,9 @@ msgstr "لا يمكن تغيير حركة الاستلام المرجعية لل
 #: code:addons/equipment_operations_inspection/models/service_agreement.py:0
 msgid "Only maintenance officers may change service agreement associations."
 msgstr "يقتصر تغيير ارتباطات اتفاقيات الخدمة على مسؤولي الصيانة."
+
+#. module: equipment_operations_inspection
+#: code:addons/equipment_operations_inspection/models/receiving.py:0
+msgid ""
+"Complete the pending equipment receipt before starting another transfer."
+msgstr "أكمل استلام المعدة المعلّق قبل بدء حركة نقل أخرى."

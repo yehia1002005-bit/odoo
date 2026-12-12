@@ -2021,3 +2021,9 @@ msgstr ""
 #: model:ir.model.fields,help:equipment_operations_inspection.field_equipment_operation_service_agreement__website_message_ids
 msgid "Website communication history"
 msgstr ""
+
+#. module: equipment_operations_inspection
+#: code:addons/equipment_operations_inspection/models/receiving.py:0
+msgid ""
+"Complete the pending equipment receipt before starting another transfer."
+msgstr ""

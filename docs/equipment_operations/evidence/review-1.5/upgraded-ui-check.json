@@ -1,0 +1,11 @@
+{
+  "login": "passed",
+  "arabic_dashboard": "passed",
+  "direction": "rtl",
+  "desktop": "1440x1080",
+  "mobile": "390x844",
+  "horizontal_overflow": false,
+  "equipment_register": "passed",
+  "native_qr_rendering": "passed",
+  "browser_errors": []
+}

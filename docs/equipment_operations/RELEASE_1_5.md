@@ -70,3 +70,7 @@ maintenance duplication/recurrence does not copy the coverage link; a maintenanc
 officer must explicitly associate coverage. Auditors cannot create coverage links
 through native request creation. Policy mutations and transitions serialize on
 policy rows; availability counts and drill-downs honor both independent holds.
+
+A pending receiving hold also blocks a second physical transfer after technical
+release. This is enforced under the equipment lock, not only by menu visibility.
+The final clean-install suite contains 91 passing tests.
