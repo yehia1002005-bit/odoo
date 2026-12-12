@@ -1538,3 +1538,21 @@ msgstr "سجل تواصل الموقع الإلكتروني"
 #: code:addons/equipment_operations_account/models/allocation.py:0
 msgid "distribution_id"
 msgstr "دفعة التوزيع"
+
+#. module: equipment_operations_account
+#: model:ir.actions.report,name:equipment_operations_account.action_report_equipment_cost
+#: model_terms:ir.ui.view,arch_db:equipment_operations_account.equipment_cost
+msgid "Equipment Cost Statement"
+msgstr "كشف تكاليف المعدات"
+
+#. module: equipment_operations_account
+#: model:ir.actions.report,name:equipment_operations_account.action_report_profitability
+#: model_terms:ir.ui.view,arch_db:equipment_operations_account.profitability
+msgid "Equipment Profitability Report"
+msgstr "تقرير ربحية المعدات"
+
+#: model:ir.actions.act_window,name:equipment_operations_account.action_dashboard_cost
+#: model:ir.ui.menu,name:equipment_operations_account.menu_dashboard_cost
+#: model:ir.model.fields.selection,name:equipment_operations_account.selection__equipment_operation_dashboard__perspective__cost
+msgid "Cost Accounting"
+msgstr "محاسبة التكاليف"

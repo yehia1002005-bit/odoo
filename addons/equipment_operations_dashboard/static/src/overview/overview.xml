@@ -35,7 +35,7 @@
         <p class="o_equipment_panel_note">Measured consumption is separate from fuel issued by Inventory. Products and units are never combined.</p>
         <button class="btn btn-link" type="button" t-att-disabled="state.busy" t-on-click="() =&gt; this.openInsight('action_open_energy_measurements', [])">Open Measurements</button>
       </section>
-      <section class="o_equipment_panel" t-if="['executive', 'dispatch', 'yard', 'operators', 'commercial'].includes(props.record.data.perspective)">
+      <section class="o_equipment_panel" t-if="['executive', 'operations', 'dispatch', 'yard', 'operators', 'commercial'].includes(props.record.data.perspective)">
         <div class="o_equipment_panel_heading">
           <div>
             <span class="o_equipment_eyebrow">DISPATCH CENTER</span>
@@ -202,7 +202,7 @@
           <i class="fa fa-angle-left o_equipment_directional" role="img" aria-hidden="true"/>
         </button>
       </section>
-      <section class="o_equipment_panel" t-if="['executive', 'equipment', 'yard', 'operators', 'commercial'].includes(props.record.data.perspective)">
+      <section class="o_equipment_panel" t-if="['executive', 'operations', 'equipment', 'yard', 'operators', 'commercial'].includes(props.record.data.perspective)">
         <div class="o_equipment_panel_heading">
           <div>
             <span class="o_equipment_eyebrow">PRODUCTIVITY</span>

@@ -1,6 +1,16 @@
-# Equipment Operations Management — إدارة وتشغيل المعدات
+# Equipment Operations Management / إدارة وتشغيل المعدات
 
-Odoo **19.0.1.3.0** development release: nine installable addons for equipment
+Development release **19.0.1.4.0**, based on Odoo 19. Contains nine optional bridge/core addons.
+
+This increment adds eleven controlled native reports (thirteen total), operations/cost
+perspectives and qualification renewal activities. See
+[the master requirements review](docs/equipment_operations/MASTER_REQUIREMENTS_REVIEW_AR.md)
+for implemented, partial and blocked requirements, and
+[release notes](docs/equipment_operations/RELEASE_1_4.md) for behavior and upgrade details.
+This is not complete Enterprise/Odoo.sh acceptance or permission to deploy production.
+
+
+Odoo **19.0.1.4.0** development release: nine installable addons for equipment
 operations, native integrations, cost accounting and Arabic/English analytics.
 Use **codex/equipment-operations-gap-closure**, based on **19.0**. The repository
 default branch targets Odoo 20.
@@ -25,7 +35,7 @@ perspectives using authorized source records.
 | equipment_operations_project | Projects/tasks, human timesheets and activity filters |
 | equipment_operations_fleet | Canonical vehicle association and native odometer display |
 
-Fresh installation passed **72 automated tests**. Actual supplementary evidence covers
+The 1.3 baseline passed **72 automated tests**; current results and exact execution limits are in TEST_RESULTS_1_4.md. Actual supplementary evidence covers
 retained-data upgrade, independent transaction races, RTL/LTR desktop/tablet/phone,
 native PDF generation and QR decoding/navigation. See the exact
 [test results](docs/equipment_operations/TEST_RESULTS.md).

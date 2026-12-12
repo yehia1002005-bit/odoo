@@ -1579,3 +1579,15 @@ msgstr "رسائل الموقع الإلكتروني"
 #: model:ir.model.fields,help:equipment_operations_inspection.field_equipment_operation_maintenance_plan__website_message_ids
 msgid "Website communication history"
 msgstr "سجل تواصل الموقع الإلكتروني"
+
+#. module: equipment_operations_inspection
+#: model:ir.actions.report,name:equipment_operations_inspection.action_report_inspection
+#: model_terms:ir.ui.view,arch_db:equipment_operations_inspection.inspection
+msgid "Equipment Inspection Report"
+msgstr "تقرير فحص المعدات"
+
+#. module: equipment_operations_inspection
+#: model:ir.actions.report,name:equipment_operations_inspection.action_report_downtime
+#: model_terms:ir.ui.view,arch_db:equipment_operations_inspection.downtime
+msgid "Breakdown and Downtime Report"
+msgstr "تقرير الأعطال والتوقفات"

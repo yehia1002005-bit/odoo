@@ -11,6 +11,7 @@ class EquipmentOperationalInsights(models.TransientModel):
         [
             ("executive", "Executive Overview"),
             ("dispatch", "Dispatch Center"),
+            ("operations", "Operations Management"),
             ("equipment", "Equipment Management"),
             ("maintenance", "Maintenance"),
             ("yard", "Warehouses and Yards"),

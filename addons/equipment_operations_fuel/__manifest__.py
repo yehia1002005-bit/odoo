@@ -1,14 +1,11 @@
-{
-    "name": "Equipment Operations - Fuel and Energy",
-    "version": "19.0.1.3.0",
-    "author": "Equipment Operations Project",
-    "license": "LGPL-3",
-    "depends": ["equipment_operations_dashboard", "stock"],
-    "data": [
-        "security/security.xml",
-        "security/ir.model.access.csv",
-        "views/fuel_views.xml",
-        "views/inventory_views.xml",
-    ],
-    "installable": True,
-}
+{'name': 'Equipment Operations - Fuel and Energy',
+ 'version': '19.0.1.4.0',
+ 'author': 'Equipment Operations Project',
+ 'license': 'LGPL-3',
+ 'depends': ['equipment_operations_dashboard', 'stock'],
+ 'data': ['security/security.xml',
+          'security/ir.model.access.csv',
+          'views/fuel_views.xml',
+          'views/inventory_views.xml',
+          'report/document_reports.xml'],
+ 'installable': True}

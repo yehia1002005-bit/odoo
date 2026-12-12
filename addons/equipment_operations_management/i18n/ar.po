@@ -3108,6 +3108,8 @@ msgstr "سجل مناوبة تشغيل المعدات"
 
 #. module: equipment_operations_management
 #: model:ir.model,name:equipment_operations_management.model_equipment_operation_request
+#: model:ir.actions.report,name:equipment_operations_management.action_report_operation_request
+#: model_terms:ir.ui.view,arch_db:equipment_operations_management.operation_request
 msgid "Equipment Operation Request"
 msgstr "طلب تشغيل المعدات"
 
@@ -6397,3 +6399,50 @@ msgstr "Zulu"
 #: code:addons/equipment_operations_management/models/recommendation.py:0
 msgid "id"
 msgstr "المعرف"
+
+#. module: equipment_operations_management
+#: model:ir.actions.report,name:equipment_operations_management.action_report_daily_log
+#: model_terms:ir.ui.view,arch_db:equipment_operations_management.daily_log
+msgid "Daily Equipment Operation Log"
+msgstr "سجل التشغيل اليومي"
+
+#. module: equipment_operations_management
+#: model:ir.actions.report,name:equipment_operations_management.action_report_productivity
+#: model_terms:ir.ui.view,arch_db:equipment_operations_management.productivity
+msgid "Equipment Productivity Report"
+msgstr "تقرير إنتاجية المعدات"
+
+#. module: equipment_operations_management
+#: model:ir.actions.report,name:equipment_operations_management.action_report_transfer
+#: model_terms:ir.ui.view,arch_db:equipment_operations_management.transfer
+msgid "Equipment Transfer Report"
+msgstr "تقرير حركة المعدات"
+
+#. module: equipment_operations_management
+#: model_terms:ir.ui.view,arch_db:equipment_operations_management.controlled_document_layout
+msgid "Document: "
+msgstr "المستند: "
+
+#. module: equipment_operations_management
+#: model_terms:ir.ui.view,arch_db:equipment_operations_management.controlled_document_layout
+msgid ""
+"Values reflect the selected records and their current approval state. "
+"Undefined indicators are shown as a dash. Quantities and currencies are not "
+"combined."
+msgstr ""
+"تعكس القيم السجلات المحددة وحالة اعتمادها الحالية. تُعرض المؤشرات غير "
+"المتاحة بشرطة، ولا تُجمع كميات الوحدات أو العملات المختلفة."
+
+#. module: equipment_operations_management
+#: code:addons/equipment_operations_management/models/operation.py:0
+msgid "Renew operator qualification"
+msgstr "تجديد مؤهل المشغّل"
+
+#. module: equipment_operations_management
+#: model:ir.cron,name:equipment_operations_management.cron_qualification_renewal
+msgid "Operator qualification renewal reminders"
+msgstr "تذكيرات تجديد مؤهلات المشغّلين"
+
+#: model_terms:ir.ui.view,arch_db:equipment_operations_management.controlled_document_layout
+msgid "<strong>Document: </strong>"
+msgstr "<strong>المستند: </strong>"

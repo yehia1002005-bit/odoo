@@ -1,0 +1,6 @@
+<odoo>
+<record id="action_report_inspection" model="ir.actions.report"><field name="name">Equipment Inspection Report</field><field name="model">equipment.operation.inspection</field><field name="report_type">qweb-pdf</field><field name="report_name">equipment_operations_inspection.inspection</field><field name="binding_model_id" ref="equipment_operations_inspection.model_equipment_operation_inspection"/><field name="binding_type">report</field><field name="group_ids" eval="[Command.link(ref('equipment_operations_management.group_requester'))]"/></record>
+<template id="inspection"><t t-call="equipment_operations_management.controlled_document_layout"/></template>
+<record id="action_report_downtime" model="ir.actions.report"><field name="name">Breakdown and Downtime Report</field><field name="model">equipment.operation.downtime</field><field name="report_type">qweb-pdf</field><field name="report_name">equipment_operations_inspection.downtime</field><field name="binding_model_id" ref="equipment_operations_inspection.model_equipment_operation_downtime"/><field name="binding_type">report</field><field name="group_ids" eval="[Command.link(ref('equipment_operations_management.group_requester'))]"/></record>
+<template id="downtime"><t t-call="equipment_operations_management.controlled_document_layout"/></template>
+</odoo>

@@ -1,0 +1,6 @@
+<odoo>
+<record id="action_report_fuel_issue" model="ir.actions.report"><field name="name">Fuel Issue Voucher</field><field name="model">equipment.operation.fuel.request</field><field name="report_type">qweb-pdf</field><field name="report_name">equipment_operations_fuel.fuel_issue</field><field name="binding_model_id" ref="equipment_operations_fuel.model_equipment_operation_fuel_request"/><field name="binding_type">report</field><field name="group_ids" eval="[Command.link(ref('equipment_operations_management.group_requester'))]"/></record>
+<template id="fuel_issue"><t t-call="equipment_operations_management.controlled_document_layout"/></template>
+<record id="action_report_fuel_consumption" model="ir.actions.report"><field name="name">Fuel and Energy Consumption Report</field><field name="model">equipment.operation.fuel.log</field><field name="report_type">qweb-pdf</field><field name="report_name">equipment_operations_fuel.fuel_consumption</field><field name="binding_model_id" ref="equipment_operations_fuel.model_equipment_operation_fuel_log"/><field name="binding_type">report</field><field name="group_ids" eval="[Command.link(ref('equipment_operations_management.group_requester'))]"/></record>
+<template id="fuel_consumption"><t t-call="equipment_operations_management.controlled_document_layout"/></template>
+</odoo>

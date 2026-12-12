@@ -64,3 +64,13 @@
 
 This is an initial development baseline. See SCOPE_AND_RISKS.md for requirements
 that are not yet implemented or have not received final enterprise acceptance.
+
+## 19.0.1.4.0 — requirements review and controlled reporting
+
+- Added eleven QWeb print actions, bringing the document/report total to thirteen.
+- Enforced record and field permissions in the shared print service; undefined ratios remain undefined.
+- Added native-currency formatting, Arabic report titles and controlled report data contracts.
+- Added operations-management and cost-accounting perspectives with restricted finance navigation.
+- Added idempotent qualification-expiry activities; inactive operators are excluded.
+- Added requirement-by-requirement comparison and explicit Odoo.sh rollback runbook.
+- Enterprise bridges, configurable state-transition design and full maintenance-contract lifecycle remain open.

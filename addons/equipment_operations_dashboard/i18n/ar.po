@@ -1055,3 +1055,15 @@ msgstr "ضمن النطاق المحدد"
 #: code:addons/equipment_operations_dashboard/static/src/overview/overview.xml:0
 msgid "Work Orders"
 msgstr "أوامر التشغيل"
+
+#. module: equipment_operations_dashboard
+#: model:ir.actions.report,name:equipment_operations_dashboard.action_report_executive
+#: model_terms:ir.ui.view,arch_db:equipment_operations_dashboard.executive
+msgid "Executive Equipment Performance Report"
+msgstr "التقرير التنفيذي لأداء المعدات"
+
+#: model:ir.actions.act_window,name:equipment_operations_dashboard.action_dashboard_operations
+#: model:ir.ui.menu,name:equipment_operations_dashboard.menu_dashboard_operations
+#: model:ir.model.fields.selection,name:equipment_operations_dashboard.selection__equipment_operation_dashboard__perspective__operations
+msgid "Operations Management"
+msgstr "إدارة العمليات"

@@ -349,7 +349,7 @@ class OperationOrder(models.Model):
 
 class OperatorQualification(models.Model):
     _name = "equipment.operation.operator.qualification"
-    _inherit = ["equipment.operation.mixin", "mail.thread"]
+    _inherit = ["equipment.operation.mixin", "mail.thread", "mail.activity.mixin"]
     _description = "Operator Category Qualification"
     _order = "valid_until, id"
 
@@ -372,9 +372,35 @@ class OperatorQualification(models.Model):
     )
 
 
+    @api.model
+    def _cron_qualification_renewal(self):
+        from datetime import timedelta
+        deadline = fields.Date.today() + timedelta(days=30)
+        qualifications = self.search([("active", "=", True), ("valid_until", "<=", deadline)])
+        todo = self.env.ref("mail.mail_activity_data_todo")
+        created = 0
+        for qualification in qualifications:
+            if not qualification.operator_id.active:
+                continue
+            pending = qualification.activity_ids.filtered(
+                lambda activity: activity.activity_type_id == todo
+                and activity.user_id == qualification.operator_id
+                and activity.date_deadline == qualification.valid_until
+            )
+            if not pending:
+                qualification.activity_schedule(
+                    "mail.mail_activity_data_todo",
+                    user_id=qualification.operator_id.id,
+                    date_deadline=qualification.valid_until,
+                    summary=_("Renew operator qualification"),
+                )
+                created += 1
+        return created
+
+
 class OperationAssignment(models.Model):
     _name = "equipment.operation.assignment"
-    _inherit = ["equipment.operation.mixin", "mail.thread"]
+    _inherit = ["equipment.operation.mixin", "mail.thread", "mail.activity.mixin"]
     _description = "Equipment and Operator Reservation"
     _order = "planned_start, id"
     _rec_name = "order_id"
