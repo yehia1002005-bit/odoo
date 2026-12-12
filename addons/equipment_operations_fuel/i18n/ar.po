@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 22:22+0000\n"
-"PO-Revision-Date: 2026-12-11 22:22+0000\n"
+"POT-Creation-Date: 2026-12-12 15:00+0000\n"
+"PO-Revision-Date: 2026-12-12 15:00+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: ar_001\n"
@@ -160,9 +160,11 @@ msgstr "موقع الاستلام"
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_dashboard__display_name
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_fuel_log__display_name
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_fuel_request__display_name
+#: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_log__display_name
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_request__display_name
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_maintenance_equipment__display_name
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_maintenance_equipment_category__display_name
+#: model:ir.model.fields,field_description:equipment_operations_fuel.field_maintenance_request__display_name
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_stock_move__display_name
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_stock_picking__display_name
 msgid "Display Name"
@@ -225,6 +227,16 @@ msgstr "طلب الوقود الأصلي"
 #: code:addons/equipment_operations_fuel/models/inventory.py:0
 msgid "Equipment Handling Requests"
 msgstr "طلبات مناولة المعدات"
+
+#. module: equipment_operations_fuel
+#: model:ir.model.fields,field_description:equipment_operations_fuel.field_stock_picking__equipment_maintenance_request_id
+msgid "Equipment Maintenance Job"
+msgstr "أمر صيانة المعدة"
+
+#. module: equipment_operations_fuel
+#: model:ir.model,name:equipment_operations_fuel.model_equipment_operation_log
+msgid "Equipment Operating Shift Log"
+msgstr "سجل مناوبة تشغيل المعدات"
 
 #. module: equipment_operations_fuel
 #: model:ir.model,name:equipment_operations_fuel.model_equipment_operation_request
@@ -412,9 +424,11 @@ msgstr "يحتوي على رسالة"
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_dashboard__id
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_fuel_log__id
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_fuel_request__id
+#: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_log__id
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_request__id
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_maintenance_equipment__id
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_maintenance_equipment_category__id
+#: model:ir.model.fields,field_description:equipment_operations_fuel.field_maintenance_request__id
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_stock_move__id
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_stock_picking__id
 msgid "ID"
@@ -504,6 +518,17 @@ msgid "Maintenance Equipment Category"
 msgstr "فئة معدات الصيانة"
 
 #. module: equipment_operations_fuel
+#: model:ir.model,name:equipment_operations_fuel.model_maintenance_request
+msgid "Maintenance Request"
+msgstr "طلب الصيانة"
+
+#. module: equipment_operations_fuel
+#. odoo-python
+#: code:addons/equipment_operations_fuel/models/inventory.py:0
+msgid "Maintenance Spare Transfers"
+msgstr "تحويلات مواد وقطع غيار الصيانة"
+
+#. module: equipment_operations_fuel
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_fuel_log__measured_at
 msgid "Measured At"
 msgstr "وقت القياس"
@@ -513,6 +538,12 @@ msgstr "وقت القياس"
 #: model_terms:ir.ui.view,arch_db:equipment_operations_fuel.view_equipment_operational_links
 msgid "Measured Consumption"
 msgstr "الاستهلاك المقاس"
+
+#. module: equipment_operations_fuel
+#. odoo-python
+#: code:addons/equipment_operations_fuel/models/inventory.py:0
+msgid "Measured Fuel / Energy"
+msgstr "الوقود والطاقة المقاسان"
 
 #. module: equipment_operations_fuel
 #: model:ir.model,name:equipment_operations_fuel.model_equipment_operation_fuel_log
@@ -682,6 +713,17 @@ msgid "Ratings"
 msgstr "التقييمات"
 
 #. module: equipment_operations_fuel
+#: model_terms:ir.ui.view,arch_db:equipment_operations_fuel.view_operator_energy_entry
+msgid "Record Fuel / Energy"
+msgstr "تسجيل الوقود والطاقة"
+
+#. module: equipment_operations_fuel
+#. odoo-python
+#: code:addons/equipment_operations_fuel/models/fuel.py:0
+msgid "Record energy only for your assigned operating log."
+msgstr "سجل الطاقة لسجل التشغيل المخصص لك فقط."
+
+#. module: equipment_operations_fuel
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_fuel_request__requester_id
 msgid "Requester"
 msgstr "مقدم الطلب"
@@ -725,6 +767,12 @@ msgstr "خطأ في تسليم الرسائل النصية القصيرة"
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_fuel_request__source_location_id
 msgid "Source Location"
 msgstr "موقع الصرف"
+
+#. module: equipment_operations_fuel
+#: model:ir.model.fields,field_description:equipment_operations_fuel.field_maintenance_request__equipment_spare_picking_ids
+#: model_terms:ir.ui.view,arch_db:equipment_operations_fuel.view_maintenance_spare_links
+msgid "Spare Part Transfers"
+msgstr "تحويلات قطع الغيار"
 
 #. module: equipment_operations_fuel
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_maintenance_equipment_category__standard_fuel_product_id
@@ -827,6 +875,18 @@ msgstr "رسائل الموقع الإلكتروني"
 #: model:ir.model.fields,help:equipment_operations_fuel.field_equipment_operation_fuel_request__website_message_ids
 msgid "Website communication history"
 msgstr "سجل تواصل الموقع الإلكتروني"
+
+#. module: equipment_operations_fuel
+#. odoo-python
+#: code:addons/equipment_operations_fuel/models/inventory.py:0
+msgid "equipment_maintenance_request_id"
+msgstr "أمر صيانة المعدة"
+
+#. module: equipment_operations_fuel
+#. odoo-python
+#: code:addons/equipment_operations_fuel/models/inventory.py:0
+msgid "operation_log_id"
+msgstr "سجل التشغيل"
 
 #. module: equipment_operations_fuel
 #. odoo-python

@@ -5,6 +5,9 @@ from math import ceil
 
 
 BILLING_BASES = [
+    ("calendar_day", "Calendar Days (elapsed hire)"),
+    ("calendar_week", "Calendar Weeks (elapsed hire)"),
+    ("calendar_month", "Calendar Months (elapsed hire)"),
     ("operating", "Operating Hours"),
     ("productive", "Productive Hours"),
     ("quantity", "Approved Output Quantity"),
@@ -387,7 +390,9 @@ class SaleOrderLine(models.Model):
             if float_compare(
                 line.product_uom_qty,
                 expected,
-                precision_rounding=line.product_uom_id.rounding,
+                precision_digits=self.env["decimal.precision"].precision_get(
+                    "Product Unit"
+                ),
             ):
                 raise ValidationError(
                     _("Sale quantity must equal the approved log billing basis.")
@@ -448,6 +453,36 @@ class SaleOrderLine(models.Model):
 class PurchaseOrderLine(models.Model):
     _inherit = "purchase.order.line"
 
+    equipment_maintenance_request_id = fields.Many2one(
+        "maintenance.request",
+        check_company=True,
+        ondelete="restrict",
+        string="Equipment Maintenance Job",
+    )
+
+    @api.onchange("equipment_maintenance_request_id")
+    def _onchange_maintenance_job(self):
+        if self.equipment_maintenance_request_id:
+            self.equipment_operation_equipment_id = (
+                self.equipment_maintenance_request_id.equipment_id
+            )
+
+    @api.constrains(
+        "equipment_maintenance_request_id", "equipment_operation_equipment_id"
+    )
+    def _check_maintenance_dimensions(self):
+        if any(
+            line.equipment_maintenance_request_id
+            and line.equipment_maintenance_request_id.equipment_id
+            != line.equipment_operation_equipment_id
+            for line in self
+        ):
+            raise ValidationError(
+                _(
+                    "Maintenance purchase equipment must match its native maintenance job."
+                )
+            )
+
     equipment_operation_equipment_id = fields.Many2one(
         "maintenance.equipment", check_company=True, ondelete="restrict"
     )
@@ -471,6 +506,10 @@ class PurchaseOrderLine(models.Model):
 
     def _prepare_account_move_line(self, move=False):
         vals = super()._prepare_account_move_line(move=move)
+        if self.equipment_maintenance_request_id:
+            vals["equipment_maintenance_request_id"] = (
+                self.equipment_maintenance_request_id.id
+            )
         if self.equipment_operation_equipment_id:
             vals["equipment_operation_equipment_id"] = (
                 self.equipment_operation_equipment_id.id

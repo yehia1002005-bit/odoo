@@ -1,0 +1,17 @@
+{
+  "rendered": "PASS",
+  "javascript_errors": [],
+  "live_source_requests": [
+    {
+      "method": "fields_get",
+      "arguments": [
+        null,
+        null
+      ]
+    },
+    {
+      "method": "formatted_read_grouping_sets",
+      "arguments": []
+    }
+  ]
+}

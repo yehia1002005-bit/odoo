@@ -76,11 +76,17 @@ class AccountMove(models.Model):
                 float_compare(
                     net_quantity,
                     allowed,
-                    precision_rounding=source.product_uom_id.rounding,
+                    precision_digits=self.env["decimal.precision"].precision_get(
+                        "Product Unit"
+                    ),
                 )
                 > 0
                 or float_compare(
-                    net_quantity, 0, precision_rounding=source.product_uom_id.rounding
+                    net_quantity,
+                    0,
+                    precision_digits=self.env["decimal.precision"].precision_get(
+                        "Product Unit"
+                    ),
                 )
                 < 0
             ):

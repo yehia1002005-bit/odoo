@@ -2,3 +2,4 @@ id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 access_commercial_logs,commercial.logs,equipment_operations_management.model_equipment_operation_log,group_commercial,1,1,0,0
 access_operation_rate,operation.rate,model_equipment_operation_rate,group_commercial,1,1,1,0
 access_operation_rental,operation.rental,model_equipment_operation_rental,group_commercial,1,1,1,0
+access_billing_wizard,billing.wizard,model_equipment_operation_billing_wizard,group_commercial,1,1,1,1

@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 22:22+0000\n"
-"PO-Revision-Date: 2026-12-11 22:22+0000\n"
+"POT-Creation-Date: 2026-12-12 15:00+0000\n"
+"PO-Revision-Date: 2026-12-12 15:00+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: ar_001\n"
@@ -177,6 +177,48 @@ msgid "Billing Round Up"
 msgstr "تقريب الفترات إلى الأعلى"
 
 #. module: equipment_operations_commercial
+#: model:ir.model.fields.selection,name:equipment_operations_commercial.selection__equipment_operation_log__billing_basis__calendar_day
+#: model:ir.model.fields.selection,name:equipment_operations_commercial.selection__equipment_operation_rate__basis__calendar_day
+#: model:ir.model.fields.selection,name:equipment_operations_commercial.selection__sale_order_line__equipment_billing_basis__calendar_day
+msgid "Calendar Days (elapsed hire)"
+msgstr "أيام تقويمية لمدة التأجير الفعلية"
+
+#. module: equipment_operations_commercial
+#: model:ir.model.fields.selection,name:equipment_operations_commercial.selection__equipment_operation_log__billing_basis__calendar_month
+#: model:ir.model.fields.selection,name:equipment_operations_commercial.selection__equipment_operation_rate__basis__calendar_month
+#: model:ir.model.fields.selection,name:equipment_operations_commercial.selection__sale_order_line__equipment_billing_basis__calendar_month
+msgid "Calendar Months (elapsed hire)"
+msgstr "أشهر تقويمية لمدة التأجير الفعلية"
+
+#. module: equipment_operations_commercial
+#: model:ir.model.fields.selection,name:equipment_operations_commercial.selection__equipment_operation_log__billing_basis__calendar_week
+#: model:ir.model.fields.selection,name:equipment_operations_commercial.selection__equipment_operation_rate__basis__calendar_week
+#: model:ir.model.fields.selection,name:equipment_operations_commercial.selection__sale_order_line__equipment_billing_basis__calendar_week
+msgid "Calendar Weeks (elapsed hire)"
+msgstr "أسابيع تقويمية لمدة التأجير الفعلية"
+
+#. module: equipment_operations_commercial
+#. odoo-python
+#: code:addons/equipment_operations_commercial/models/calendar_pricing.py:0
+msgid "Calendar pricing requires a positive completed execution interval."
+msgstr "يتطلب التسعير التقويمي فترة تنفيذ مكتملة وموجبة."
+
+#. module: equipment_operations_commercial
+#: model_terms:ir.ui.view,arch_db:equipment_operations_commercial.view_billing_wizard
+msgid "Cancel"
+msgstr "إلغاء"
+
+#. module: equipment_operations_commercial
+#. odoo-python
+#: code:addons/equipment_operations_commercial/models/billing.py:0
+msgid ""
+"Cancel draft invoices or use native credit procedures before quotation "
+"recovery."
+msgstr ""
+"ألغ الفواتير المسودة أو استخدم إجراءات الإشعار الدائن الأصلية قبل استعادة "
+"عرض السعر."
+
+#. module: equipment_operations_commercial
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rate__category_id
 msgid "Category"
 msgstr "الفئة"
@@ -228,6 +270,12 @@ msgid "Confirm the service sale before posting its equipment invoice."
 msgstr "أكد أمر بيع الخدمة قبل ترحيل فاتورة المعدات."
 
 #. module: equipment_operations_commercial
+#. odoo-python
+#: code:addons/equipment_operations_commercial/models/billing.py:0
+msgid "Confirm the source service sale before partial invoicing."
+msgstr "أكد بيع الخدمة المصدر قبل الفوترة الجزئية."
+
+#. module: equipment_operations_commercial
 #: model:ir.model.fields.selection,name:equipment_operations_commercial.selection__equipment_operation_log__billing_basis__day
 #: model:ir.model.fields.selection,name:equipment_operations_commercial.selection__equipment_operation_rate__basis__day
 #: model:ir.model.fields.selection,name:equipment_operations_commercial.selection__sale_order_line__equipment_billing_basis__day
@@ -261,12 +309,25 @@ msgid "Contract period hours must be positive."
 msgstr "يجب أن تكون ساعات الفترة التعاقدية موجبة."
 
 #. module: equipment_operations_commercial
+#: model_terms:ir.ui.view,arch_db:equipment_operations_commercial.view_billing_wizard
+msgid "Create Partial Invoice"
+msgstr "إنشاء فاتورة جزئية"
+
+#. module: equipment_operations_commercial
+#. odoo-python
+#: code:addons/equipment_operations_commercial/models/billing.py:0
+msgid "Create a new billing request to change an invoiced quantity."
+msgstr "أنشئ طلب فوترة جديداً لتغيير كمية سبق إصدار فاتورة لها."
+
+#. module: equipment_operations_commercial
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_billing_wizard__create_uid
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rate__create_uid
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rental__create_uid
 msgid "Created by"
 msgstr "أنشئ بواسطة"
 
 #. module: equipment_operations_commercial
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_billing_wizard__create_date
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rate__create_date
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rental__create_date
 msgid "Created on"
@@ -289,8 +350,14 @@ msgid "Customer Service Sales"
 msgstr "مبيعات خدمات العملاء"
 
 #. module: equipment_operations_commercial
+#: model:ir.model.fields,help:equipment_operations_commercial.field_equipment_operation_billing_wizard__uom_id
+msgid "Default unit of measure used for all stock operations."
+msgstr "وحدة القياس الافتراضية المستخدمة لكافة عمليات المخزون."
+
+#. module: equipment_operations_commercial
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_account_move__display_name
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_account_move_line__display_name
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_billing_wizard__display_name
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_dashboard__display_name
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_log__display_name
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rate__display_name
@@ -309,6 +376,12 @@ msgid ""
 "correction procedures."
 msgstr ""
 "لا تعدّل كميات التشغيل المعتمدة. استخدم إجراءات التصحيح التجاري الموثقة."
+
+#. module: equipment_operations_commercial
+#. odoo-python
+#: code:addons/equipment_operations_commercial/models/billing.py:0
+msgid "Document a reason before restoring a cancelled service quotation."
+msgstr "وثق السبب قبل استعادة عرض سعر خدمة ملغى."
 
 #. module: equipment_operations_commercial
 #: model:ir.model.fields.selection,name:equipment_operations_commercial.selection__equipment_operation_rental__state__draft
@@ -351,6 +424,11 @@ msgid "Equipment Fuel Responsibility"
 msgstr "مسؤولية الوقود"
 
 #. module: equipment_operations_commercial
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_purchase_order_line__equipment_maintenance_request_id
+msgid "Equipment Maintenance Job"
+msgstr "أمر صيانة المعدة"
+
+#. module: equipment_operations_commercial
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_purchase_order_line__equipment_maintenance_responsibility
 msgid "Equipment Maintenance Responsibility"
 msgstr "مسؤولية الصيانة"
@@ -379,6 +457,11 @@ msgstr "سجل تشغيل المعدات"
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_sale_order__equipment_operation_order_id
 msgid "Equipment Operation Order"
 msgstr "أمر تشغيل المعدات"
+
+#. module: equipment_operations_commercial
+#: model:ir.model,name:equipment_operations_commercial.model_equipment_operation_billing_wizard
+msgid "Equipment Partial Billing and Quotation Recovery"
+msgstr "الفوترة الجزئية للمعدات واستعادة عروض الأسعار"
 
 #. module: equipment_operations_commercial
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_purchase_order_line__equipment_rental_end
@@ -415,6 +498,13 @@ msgstr "قاعدة تسعير خدمات المعدات"
 #: model:ir.actions.act_window,name:equipment_operations_commercial.action_equipment_sales
 msgid "Equipment Service Sales"
 msgstr "مبيعات خدمات المعدات"
+
+#. module: equipment_operations_commercial
+#. odoo-python
+#: code:addons/equipment_operations_commercial/models/billing.py:0
+msgid ""
+"Equipment quotation restored with retained source allocations. Reason: %s"
+msgstr "تمت استعادة عرض المعدات مع الاحتفاظ بتخصيصات المصدر. السبب: %s"
 
 #. module: equipment_operations_commercial
 #. odoo-python
@@ -487,6 +577,7 @@ msgstr "يحتوي على رسالة"
 #. module: equipment_operations_commercial
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_account_move__id
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_account_move_line__id
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_billing_wizard__id
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_dashboard__id
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_log__id
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rate__id
@@ -535,6 +626,24 @@ msgid ""
 msgstr "لا يمكن إنشاء مبيعات خدمات خارجية من عمليات داخلية للشركة نفسها."
 
 #. module: equipment_operations_commercial
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_billing_wizard__invoice_id
+msgid "Invoice"
+msgstr "الفاتورة"
+
+#. module: equipment_operations_commercial
+#. odoo-python
+#: code:addons/equipment_operations_commercial/models/billing.py:0
+msgid ""
+"Invoice a positive quantity within the remaining approved service quantity."
+msgstr "أدخل كمية موجبة ضمن الكمية المعتمدة المتبقية للخدمة."
+
+#. module: equipment_operations_commercial
+#. odoo-python
+#: code:addons/equipment_operations_commercial/models/billing.py:0
+msgid "Invoice evidence is action-controlled."
+msgstr "تُدار أدلة الفاتورة من خلال الإجراءات المعتمدة."
+
+#. module: equipment_operations_commercial
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rate__message_is_follower
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rental__message_is_follower
 msgid "Is Follower"
@@ -559,12 +668,14 @@ msgid ""
 msgstr "احتفظ ببند فاتورة موجب ومستقل مرتبط بكل سجل تشغيل معدات معتمد."
 
 #. module: equipment_operations_commercial
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_billing_wizard__write_uid
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rate__write_uid
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rental__write_uid
 msgid "Last Updated by"
 msgstr "آخر تحديث بواسطة"
 
 #. module: equipment_operations_commercial
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_billing_wizard__write_date
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rate__write_date
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rental__write_date
 msgid "Last Updated on"
@@ -587,9 +698,20 @@ msgid "Lock Revision"
 msgstr "رقم مراجعة القفل"
 
 #. module: equipment_operations_commercial
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_billing_wizard__log_id
+msgid "Log"
+msgstr "سجل"
+
+#. module: equipment_operations_commercial
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rental__maintenance_responsibility
 msgid "Maintenance Responsibility"
 msgstr "مسؤولية الصيانة"
+
+#. module: equipment_operations_commercial
+#. odoo-python
+#: code:addons/equipment_operations_commercial/models/commercial.py:0
+msgid "Maintenance purchase equipment must match its native maintenance job."
+msgstr "يجب أن تتطابق معدة الشراء مع أمر الصيانة الأصلي."
 
 #. module: equipment_operations_commercial
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rate__message_has_error
@@ -716,6 +838,20 @@ msgid "Overtime Rate"
 msgstr "سعر الساعة الإضافية"
 
 #. module: equipment_operations_commercial
+#. odoo-python
+#: code:addons/equipment_operations_commercial/models/billing.py:0
+#: model_terms:ir.ui.view,arch_db:equipment_operations_commercial.view_billing_wizard
+#: model_terms:ir.ui.view,arch_db:equipment_operations_commercial.view_commercial_log
+msgid "Partial Billing / Quotation Recovery"
+msgstr "الفوترة الجزئية / استعادة عرض السعر"
+
+#. module: equipment_operations_commercial
+#. odoo-python
+#: code:addons/equipment_operations_commercial/models/billing.py:0
+msgid "Partial equipment service invoice from %s"
+msgstr "فاتورة جزئية لخدمة المعدات من %s"
+
+#. module: equipment_operations_commercial
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rate__period_hours
 msgid "Period Hours"
 msgstr "ساعات الفترة"
@@ -769,6 +905,11 @@ msgid "Purchase Order Line"
 msgstr "بند أمر الشراء"
 
 #. module: equipment_operations_commercial
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_billing_wizard__quantity
+msgid "Quantity to Invoice"
+msgstr "الكمية المطلوب فوترتها"
+
+#. module: equipment_operations_commercial
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_log__rate_id
 msgid "Rate"
 msgstr "معدل الاستهلاك"
@@ -788,6 +929,11 @@ msgstr "يجب أن تكون تواريخ السعر وساعات الفترة �
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rental__rating_ids
 msgid "Ratings"
 msgstr "التقييمات"
+
+#. module: equipment_operations_commercial
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_billing_wizard__reason
+msgid "Reason"
+msgstr "السبب"
 
 #. module: equipment_operations_commercial
 #. odoo-python
@@ -845,6 +991,11 @@ msgid "Responsible User"
 msgstr "المستخدم المسؤول"
 
 #. module: equipment_operations_commercial
+#: model_terms:ir.ui.view,arch_db:equipment_operations_commercial.view_billing_wizard
+msgid "Restore Cancelled Quotation"
+msgstr "استعادة عرض السعر الملغى"
+
+#. module: equipment_operations_commercial
 #. odoo-python
 #: code:addons/equipment_operations_commercial/models/commercial.py:0
 msgid ""
@@ -892,6 +1043,12 @@ msgstr "أمر البيع"
 #: model:ir.model,name:equipment_operations_commercial.model_sale_order_line
 msgid "Sales Order Line"
 msgstr "بند أمر المبيعات"
+
+#. module: equipment_operations_commercial
+#. odoo-python
+#: code:addons/equipment_operations_commercial/models/billing.py:0
+msgid "Select an approved service log with a cancelled quotation."
+msgstr "اختر سجل خدمة معتمداً مرتبطاً بعرض سعر ملغى."
 
 #. module: equipment_operations_commercial
 #. odoo-python
@@ -1019,6 +1176,11 @@ msgstr "نوع النشاط المستثنى في السجل."
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_dashboard__unbilled_log_count
 msgid "Unbilled Log Count"
 msgstr "عدد سجلات الخدمة غير المسعرة"
+
+#. module: equipment_operations_commercial
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_billing_wizard__uom_id
+msgid "Unit"
+msgstr "الوحدة"
 
 #. module: equipment_operations_commercial
 #. odoo-python

@@ -272,6 +272,40 @@ class EquipmentCost(models.Model):
 class AccountMoveLine(models.Model):
     _inherit = "account.move.line"
 
+    equipment_maintenance_request_id = fields.Many2one(
+        "maintenance.request",
+        check_company=True,
+        ondelete="restrict",
+        string="Equipment Maintenance Job",
+    )
+
+    @api.constrains(
+        "equipment_maintenance_request_id", "equipment_operation_equipment_id"
+    )
+    def _check_maintenance_source(self):
+        if any(
+            line.equipment_maintenance_request_id
+            and line.equipment_maintenance_request_id.equipment_id
+            != line.equipment_operation_equipment_id
+            for line in self
+        ):
+            raise ValidationError(
+                _(
+                    "Maintenance journal equipment must match its native maintenance job."
+                )
+            )
+
+    def write(self, vals):
+        if "equipment_maintenance_request_id" in vals and any(
+            line.parent_state == "posted" for line in self
+        ):
+            raise UserError(
+                _(
+                    "Retain posted maintenance source identity; use native reversal procedures."
+                )
+            )
+        return super().write(vals)
+
     equipment_operation_equipment_id = fields.Many2one(
         "maintenance.equipment", check_company=True, ondelete="restrict", index=True
     )

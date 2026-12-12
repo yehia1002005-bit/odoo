@@ -1,6 +1,6 @@
 # Equipment Operations - Commercial Services
 
-Odoo 19.0.1.2.0, LGPL-3.
+Odoo 19.0.1.3.0, LGPL-3.
 
 Native/addon dependencies: equipment_operations_account, sale_management, purchase.
 

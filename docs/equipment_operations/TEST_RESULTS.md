@@ -321,3 +321,44 @@ unexecuted and are explicitly listed in SCOPE_AND_RISKS.md.
   equipment addons installed, 110 native/custom modules loaded, no install errors.
   Packaged application files matched the tested working source byte-for-byte.
   Evidence: completion-zip-install.json and completion-zip-install.log.gz.
+
+
+## 19.0.1.3.0 gap closure
+
+Full nine-addon update regression: **68 tests, zero failures/errors**, eq_clean,
+2026-12-12 14:28:07 UTC. Added coverage for partial draft/posted invoice quantities,
+cancelled quotation recovery with retained source, local calendar pricing across
+28/29/31-day months and DST, ranked equipment capacity/cost preferences, and the
+native Spreadsheet live approved-log source without sample data. Native Spreadsheet
+was rendered in Chromium with no JavaScript exceptions; an initial render is saved.
+
+Local concurrency/load and recovery: 5,000 synthetic equipment, ten distinct restricted
+users and ten concurrent sessions issued **200 successful native HTTP ORM requests**,
+zero HTTP errors, 2.861 s total, 0.039 s median / 0.088 s p95. PostgreSQL backup/restore
+retained all 5,000 equipment and nine installed addons. Native attachment filestore
+recovery returned exact original bytes, and retained meter reading 123.125 was present.
+This is a local register workload and restore exercise, not full operational soak or
+licensed Enterprise/Odoo.sh acceptance. Disposable databases were removed afterwards.
+Evidence: evidence/gap-1.3/load-restore.json and regression.log.gz.
+
+Final 1.3 fresh installation: **71 tests, zero failures/errors**, eq_gap_clean,
+2026-12-12 14:53:48 UTC. Includes real operator own-log energy entry/no approval,
+completed native stock material transfer linked to maintenance, and a posted native
+external-maintenance vendor bill retaining equipment/job dimensions. Initial test
+fixtures exposed Odoo 19's removed stock.move.name and required company-specific
+maintenance team; fixture setup was corrected and native constraints retained.
+
+Final Spreadsheet browser harness observed two native equipment-log data calls,
+including formatted_read_grouping_sets, with zero browser exceptions. See
+spreadsheet-browser.json and spreadsheet-rendered.png. The idempotent partial invoice
+regression passed separately after retaining its generated invoice reference.
+
+Fractional calendar billing precision was hardened: source quantities and posted net
+invoice/credit quantities now use Accounting's Product Unit precision rather than a
+coarse stock-unit rounding. A regression rejects 0.4 units billed against 2/24 of a
+calendar day even when the product stock unit rounds to one whole unit. Configure
+sufficient native quantity precision for fractional calendar contracts.
+
+Final 1.3 regression after precision hardening: **72 tests, zero failures/errors**,
+eq_gap_clean, 2026-12-12 15:00:34 UTC. All installed equipment addons were updated
+before the run. Evidence: evidence/gap-1.3/final-regression-72.log.gz.

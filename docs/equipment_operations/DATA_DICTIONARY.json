@@ -29,6 +29,17 @@
         "selection": null,
         "help": null
       },
+      "equipment_maintenance_request_id": {
+        "label": "Equipment Maintenance Job",
+        "type": "many2one",
+        "relation": "maintenance.request",
+        "required": false,
+        "readonly": false,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
       "equipment_operation_equipment_id": {
         "label": "Equipment Operation Equipment",
         "type": "many2one",
@@ -449,6 +460,132 @@
         "groups": null,
         "selection": null,
         "help": "Website communication history"
+      },
+      "write_date": {
+        "label": "Last Updated on",
+        "type": "datetime",
+        "relation": null,
+        "required": false,
+        "readonly": true,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "write_uid": {
+        "label": "Last Updated by",
+        "type": "many2one",
+        "relation": "res.users",
+        "required": false,
+        "readonly": true,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      }
+    }
+  },
+  "equipment.operation.billing.wizard": {
+    "description": "Equipment Partial Billing and Quotation Recovery",
+    "fields": {
+      "create_date": {
+        "label": "Created on",
+        "type": "datetime",
+        "relation": null,
+        "required": false,
+        "readonly": true,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "create_uid": {
+        "label": "Created by",
+        "type": "many2one",
+        "relation": "res.users",
+        "required": false,
+        "readonly": true,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "display_name": {
+        "label": "Display Name",
+        "type": "char",
+        "relation": null,
+        "required": false,
+        "readonly": true,
+        "stored": false,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "id": {
+        "label": "ID",
+        "type": "integer",
+        "relation": null,
+        "required": false,
+        "readonly": true,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "invoice_id": {
+        "label": "Invoice",
+        "type": "many2one",
+        "relation": "account.move",
+        "required": false,
+        "readonly": true,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "log_id": {
+        "label": "Log",
+        "type": "many2one",
+        "relation": "equipment.operation.log",
+        "required": true,
+        "readonly": false,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "quantity": {
+        "label": "Quantity to Invoice",
+        "type": "float",
+        "relation": null,
+        "required": false,
+        "readonly": false,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "reason": {
+        "label": "Reason",
+        "type": "text",
+        "relation": null,
+        "required": false,
+        "readonly": false,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "uom_id": {
+        "label": "Unit",
+        "type": "many2one",
+        "relation": "uom.uom",
+        "required": false,
+        "readonly": true,
+        "stored": false,
+        "groups": null,
+        "selection": null,
+        "help": "Default unit of measure used for all stock operations."
       },
       "write_date": {
         "label": "Last Updated on",
@@ -9397,6 +9534,18 @@
         "groups": "equipment_operations_commercial.group_commercial",
         "selection": [
           [
+            "calendar_day",
+            "Calendar Days (elapsed hire)"
+          ],
+          [
+            "calendar_week",
+            "Calendar Weeks (elapsed hire)"
+          ],
+          [
+            "calendar_month",
+            "Calendar Months (elapsed hire)"
+          ],
+          [
             "operating",
             "Operating Hours"
           ],
@@ -11849,6 +11998,26 @@
         "selection": null,
         "help": null
       },
+      "dispatch_preference": {
+        "label": "Dispatch Preference",
+        "type": "selection",
+        "relation": null,
+        "required": true,
+        "readonly": false,
+        "stored": true,
+        "groups": null,
+        "selection": [
+          [
+            "capacity",
+            "Closest Capacity Fit"
+          ],
+          [
+            "cost",
+            "Lowest Estimated Cost"
+          ]
+        ],
+        "help": null
+      },
       "display_name": {
         "label": "Display Name",
         "type": "char",
@@ -12058,6 +12227,17 @@
         "selection": null,
         "help": null
       },
+      "required_operating_capacity": {
+        "label": "Required Operating Capacity",
+        "type": "float",
+        "relation": null,
+        "required": false,
+        "readonly": false,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
       "state": {
         "label": "State",
         "type": "selection",
@@ -12163,6 +12343,18 @@
         "stored": true,
         "groups": null,
         "selection": [
+          [
+            "calendar_day",
+            "Calendar Days (elapsed hire)"
+          ],
+          [
+            "calendar_week",
+            "Calendar Weeks (elapsed hire)"
+          ],
+          [
+            "calendar_month",
+            "Calendar Months (elapsed hire)"
+          ],
           [
             "operating",
             "Operating Hours"
@@ -12436,6 +12628,165 @@
         "groups": null,
         "selection": null,
         "help": "Website communication history"
+      },
+      "write_date": {
+        "label": "Last Updated on",
+        "type": "datetime",
+        "relation": null,
+        "required": false,
+        "readonly": true,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "write_uid": {
+        "label": "Last Updated by",
+        "type": "many2one",
+        "relation": "res.users",
+        "required": false,
+        "readonly": true,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      }
+    }
+  },
+  "equipment.operation.recommendation": {
+    "description": "Ranked Available Equipment Suggestion",
+    "fields": {
+      "capacity": {
+        "label": "Operating Capacity",
+        "type": "float",
+        "relation": null,
+        "required": false,
+        "readonly": true,
+        "stored": false,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "cost_known": {
+        "label": "Dispatch Cost Estimated",
+        "type": "boolean",
+        "relation": null,
+        "required": false,
+        "readonly": true,
+        "stored": false,
+        "groups": "equipment_operations_management.group_dispatcher",
+        "selection": null,
+        "help": null
+      },
+      "create_date": {
+        "label": "Created on",
+        "type": "datetime",
+        "relation": null,
+        "required": false,
+        "readonly": true,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "create_uid": {
+        "label": "Created by",
+        "type": "many2one",
+        "relation": "res.users",
+        "required": false,
+        "readonly": true,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "currency_id": {
+        "label": "Currency",
+        "type": "many2one",
+        "relation": "res.currency",
+        "required": false,
+        "readonly": true,
+        "stored": false,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "display_name": {
+        "label": "Display Name",
+        "type": "char",
+        "relation": null,
+        "required": false,
+        "readonly": true,
+        "stored": false,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "equipment_id": {
+        "label": "Equipment",
+        "type": "many2one",
+        "relation": "maintenance.equipment",
+        "required": true,
+        "readonly": false,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "estimated_cost": {
+        "label": "Estimated Dispatch Cost per Hour",
+        "type": "float",
+        "relation": null,
+        "required": false,
+        "readonly": true,
+        "stored": false,
+        "groups": "equipment_operations_management.group_dispatcher",
+        "selection": null,
+        "help": null
+      },
+      "id": {
+        "label": "ID",
+        "type": "integer",
+        "relation": null,
+        "required": false,
+        "readonly": true,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "location_id": {
+        "label": "Operation Location",
+        "type": "many2one",
+        "relation": "equipment.operation.location",
+        "required": false,
+        "readonly": true,
+        "stored": false,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "order_id": {
+        "label": "Order",
+        "type": "many2one",
+        "relation": "equipment.operation.order",
+        "required": true,
+        "readonly": false,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "rank": {
+        "label": "Rank",
+        "type": "integer",
+        "relation": null,
+        "required": false,
+        "readonly": false,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
       },
       "write_date": {
         "label": "Last Updated on",
@@ -14407,6 +14758,28 @@
         "selection": null,
         "help": null
       },
+      "dispatch_cost_known": {
+        "label": "Dispatch Cost Estimated",
+        "type": "boolean",
+        "relation": null,
+        "required": false,
+        "readonly": false,
+        "stored": true,
+        "groups": "equipment_operations_management.group_dispatcher",
+        "selection": null,
+        "help": null
+      },
+      "dispatch_hour_cost": {
+        "label": "Estimated Dispatch Cost per Hour",
+        "type": "float",
+        "relation": null,
+        "required": false,
+        "readonly": false,
+        "stored": true,
+        "groups": "equipment_operations_management.group_dispatcher",
+        "selection": null,
+        "help": null
+      },
       "inspection_ids": {
         "label": "Inspection",
         "type": "one2many",
@@ -14837,7 +15210,19 @@
   },
   "maintenance.request": {
     "description": "Maintenance Request",
-    "fields": {}
+    "fields": {
+      "equipment_spare_picking_ids": {
+        "label": "Spare Part Transfers",
+        "type": "one2many",
+        "relation": "stock.picking",
+        "required": false,
+        "readonly": false,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      }
+    }
   },
   "purchase.order": {
     "description": "Purchase Order",
@@ -14864,6 +15249,17 @@
             "Company"
           ]
         ],
+        "help": null
+      },
+      "equipment_maintenance_request_id": {
+        "label": "Equipment Maintenance Job",
+        "type": "many2one",
+        "relation": "maintenance.request",
+        "required": false,
+        "readonly": false,
+        "stored": true,
+        "groups": null,
+        "selection": null,
         "help": null
       },
       "equipment_maintenance_responsibility": {
@@ -14988,6 +15384,18 @@
         "groups": null,
         "selection": [
           [
+            "calendar_day",
+            "Calendar Days (elapsed hire)"
+          ],
+          [
+            "calendar_week",
+            "Calendar Weeks (elapsed hire)"
+          ],
+          [
+            "calendar_month",
+            "Calendar Months (elapsed hire)"
+          ],
+          [
             "operating",
             "Operating Hours"
           ],
@@ -15095,6 +15503,17 @@
   "stock.picking": {
     "description": "Transfer",
     "fields": {
+      "equipment_maintenance_request_id": {
+        "label": "Equipment Maintenance Job",
+        "type": "many2one",
+        "relation": "maintenance.request",
+        "required": false,
+        "readonly": false,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
       "equipment_operation_request_ids": {
         "label": "Equipment Operation Request",
         "type": "one2many",

@@ -251,6 +251,35 @@ class FuelConsumption(models.Model):
     _inherit = ["equipment.operation.document"]
     _description = "Measured Fuel and Energy Consumption"
 
+    def _check_measurement_actor(self, logs):
+        logs.check_access("read")
+        privileged = (
+            self.env.su
+            or self.env.user.has_group("equipment_operations_fuel.group_fuel_officer")
+            or self.env.user.has_group(
+                "equipment_operations_management.group_supervisor"
+            )
+        )
+        if not privileged and any(log.operator_id != self.env.user for log in logs):
+            raise AccessError(_("Record energy only for your assigned operating log."))
+
+    @api.model
+    def _prepare_create_values(self, vals_list):
+        values = super()._prepare_create_values(vals_list)
+        self._check_measurement_actor(
+            self.env["equipment.operation.log"].browse(
+                [v["operation_log_id"] for v in values if v.get("operation_log_id")]
+            )
+        )
+        return values
+
+    def write(self, vals):
+        logs = self.operation_log_id
+        if vals.get("operation_log_id"):
+            logs |= self.env["equipment.operation.log"].browse(vals["operation_log_id"])
+        self._check_measurement_actor(logs)
+        return super().write(vals)
+
     state = fields.Selection(
         [("draft", "Draft"), ("approved", "Approved")],
         required=True,

@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 22:22+0000\n"
-"PO-Revision-Date: 2026-12-11 22:22+0000\n"
+"POT-Creation-Date: 2026-12-12 15:00+0000\n"
+"PO-Revision-Date: 2026-12-12 15:00+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -2558,6 +2558,11 @@ msgid "Closed"
 msgstr ""
 
 #. module: equipment_operations_management
+#: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_order__dispatch_preference__capacity
+msgid "Closest Capacity Fit"
+msgstr ""
+
+#. module: equipment_operations_management
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_meter_replacement__closing_value
 msgid "Closing Value"
 msgstr ""
@@ -2693,6 +2698,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_operator_qualification__create_uid
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_operator_shift__create_uid
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_order__create_uid
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_recommendation__create_uid
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request__create_uid
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request_approval__create_uid
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request_line__create_uid
@@ -2715,6 +2721,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_operator_qualification__create_date
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_operator_shift__create_date
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_order__create_date
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_recommendation__create_date
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request__create_date
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request_approval__create_date
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request_line__create_date
@@ -2727,6 +2734,11 @@ msgstr ""
 #. module: equipment_operations_management
 #: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_location__timezone__cuba
 msgid "Cuba"
+msgstr ""
+
+#. module: equipment_operations_management
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_recommendation__currency_id
+msgid "Currency"
 msgstr ""
 
 #. module: equipment_operations_management
@@ -2803,6 +2815,17 @@ msgid "Dispatch Center"
 msgstr ""
 
 #. module: equipment_operations_management
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_recommendation__cost_known
+#: model:ir.model.fields,field_description:equipment_operations_management.field_maintenance_equipment__dispatch_cost_known
+msgid "Dispatch Cost Estimated"
+msgstr ""
+
+#. module: equipment_operations_management
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_order__dispatch_preference
+msgid "Dispatch Preference"
+msgstr ""
+
+#. module: equipment_operations_management
 #. odoo-python
 #: code:addons/equipment_operations_management/models/transfer.py:0
 msgid "Dispatch available equipment from its actual source location."
@@ -2833,6 +2856,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_operator_qualification__display_name
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_operator_shift__display_name
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_order__display_name
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_recommendation__display_name
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request__display_name
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request_approval__display_name
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request_line__display_name
@@ -2983,6 +3007,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_log__equipment_id
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_meter__equipment_id
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_meter_replacement__equipment_id
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_recommendation__equipment_id
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_transfer__equipment_id
 #: model:ir.ui.menu,name:equipment_operations_management.menu_equipment_root
 #: model_terms:ir.ui.view,arch_db:equipment_operations_management.work_order_summary
@@ -3240,6 +3265,17 @@ msgstr ""
 #. module: equipment_operations_management
 #: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_equipment_search
 msgid "Equipment status"
+msgstr ""
+
+#. module: equipment_operations_management
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_recommendation__estimated_cost
+#: model:ir.model.fields,field_description:equipment_operations_management.field_maintenance_equipment__dispatch_hour_cost
+msgid "Estimated Dispatch Cost per Hour"
+msgstr ""
+
+#. module: equipment_operations_management
+#: model:ir.model.constraint,message:equipment_operations_management.constraint_maintenance_equipment_dispatch_cost_positive
+msgid "Estimated dispatch cost cannot be negative."
 msgstr ""
 
 #. module: equipment_operations_management
@@ -3918,6 +3954,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_operator_qualification__id
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_operator_shift__id
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_order__id
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_recommendation__id
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request__id
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request_approval__id
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request_line__id
@@ -4157,6 +4194,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_operator_qualification__write_uid
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_operator_shift__write_uid
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_order__write_uid
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_recommendation__write_uid
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request__write_uid
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request_approval__write_uid
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request_line__write_uid
@@ -4179,6 +4217,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_operator_qualification__write_date
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_operator_shift__write_date
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_order__write_date
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_recommendation__write_date
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request__write_date
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request_approval__write_date
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request_line__write_date
@@ -4248,6 +4287,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_order__log_ids
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_time_segment__log_id
 msgid "Log"
+msgstr ""
+
+#. module: equipment_operations_management
+#: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_order__dispatch_preference__cost
+msgid "Lowest Estimated Cost"
 msgstr ""
 
 #. module: equipment_operations_management
@@ -4766,6 +4810,7 @@ msgid "Operating"
 msgstr ""
 
 #. module: equipment_operations_management
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_recommendation__capacity
 #: model:ir.model.fields,field_description:equipment_operations_management.field_maintenance_equipment__operating_capacity
 msgid "Operating Capacity"
 msgstr ""
@@ -4828,6 +4873,7 @@ msgstr ""
 #. module: equipment_operations_management
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_meter__location_id
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_meter_reading__location_id
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_recommendation__location_id
 #: model:ir.model.fields,field_description:equipment_operations_management.field_maintenance_equipment__operation_location_id
 msgid "Operation Location"
 msgstr ""
@@ -4943,6 +4989,7 @@ msgstr ""
 #. module: equipment_operations_management
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_assignment__order_id
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_log__order_id
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_recommendation__order_id
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request__order_ids
 msgid "Order"
 msgstr ""
@@ -5402,6 +5449,22 @@ msgid "ROK"
 msgstr ""
 
 #. module: equipment_operations_management
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_recommendation__rank
+msgid "Rank"
+msgstr ""
+
+#. module: equipment_operations_management
+#: model:ir.model,name:equipment_operations_management.model_equipment_operation_recommendation
+msgid "Ranked Available Equipment Suggestion"
+msgstr ""
+
+#. module: equipment_operations_management
+#. odoo-python
+#: code:addons/equipment_operations_management/models/recommendation.py:0
+msgid "Ranked Equipment Suggestions"
+msgstr ""
+
+#. module: equipment_operations_management
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_assignment__rating_ids
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_document__rating_ids
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_execution_exception__rating_ids
@@ -5625,6 +5688,16 @@ msgstr ""
 #. module: equipment_operations_management
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_type__roster_required
 msgid "Require Approved Operator Shift"
+msgstr ""
+
+#. module: equipment_operations_management
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_order__required_operating_capacity
+msgid "Required Operating Capacity"
+msgstr ""
+
+#. module: equipment_operations_management
+#: model:ir.model.constraint,message:equipment_operations_management.constraint_equipment_operation_order_capacity_positive
+msgid "Required operating capacity cannot be negative."
 msgstr ""
 
 #. module: equipment_operations_management
@@ -6304,4 +6377,10 @@ msgstr ""
 #. module: equipment_operations_management
 #: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_location__timezone__zulu
 msgid "Zulu"
+msgstr ""
+
+#. module: equipment_operations_management
+#. odoo-python
+#: code:addons/equipment_operations_management/models/recommendation.py:0
+msgid "id"
 msgstr ""

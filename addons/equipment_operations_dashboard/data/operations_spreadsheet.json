@@ -1,0 +1,150 @@
+{
+  "version": "18.5.10",
+  "revisionId": "START_REVISION",
+  "sheets": [
+    {
+      "id": "equipment",
+      "name": "Operations",
+      "colNumber": 8,
+      "rowNumber": 30,
+      "cells": {
+        "A1": "إدارة وتشغيل المعدات / Equipment Operations",
+        "A3": "ساعات التشغيل / Operating Hours",
+        "B3": "=PIVOT.VALUE(1,\"operating_hours\")",
+        "A4": "ساعات الإنتاج / Productive Hours",
+        "B4": "=PIVOT.VALUE(1,\"productive_hours\")",
+        "A5": "ساعات الانتظار / Waiting Hours",
+        "B5": "=PIVOT.VALUE(1,\"waiting_hours\")",
+        "A7": "السجلات المعتمدة فقط / Approved logs only"
+      },
+      "cols": {
+        "0": {
+          "size": 440
+        },
+        "1": {
+          "size": 160
+        }
+      },
+      "rows": {
+        "0": {
+          "size": 54
+        },
+        "2": {
+          "size": 46
+        },
+        "3": {
+          "size": 46
+        },
+        "4": {
+          "size": 46
+        },
+        "6": {
+          "size": 38
+        }
+      },
+      "merges": [
+        "A1:B1",
+        "A7:B7"
+      ],
+      "styles": {
+        "A1": 1,
+        "A3": 2,
+        "A4": 2,
+        "A5": 2,
+        "B3": 3,
+        "B4": 3,
+        "B5": 3,
+        "A7": 4
+      },
+      "formats": {
+        "B3": 1,
+        "B4": 1,
+        "B5": 1
+      },
+      "figures": [],
+      "areGridLinesVisible": false
+    }
+  ],
+  "pivots": {
+    "1": {
+      "id": "1",
+      "formulaId": "1",
+      "type": "ODOO",
+      "model": "equipment.operation.log",
+      "name": "Approved Equipment Hours",
+      "domain": [
+        [
+          "state",
+          "=",
+          "approved"
+        ]
+      ],
+      "context": {},
+      "measures": [
+        {
+          "id": "operating_hours",
+          "fieldName": "operating_hours",
+          "aggregator": "sum"
+        },
+        {
+          "id": "productive_hours",
+          "fieldName": "productive_hours",
+          "aggregator": "sum"
+        },
+        {
+          "id": "waiting_hours",
+          "fieldName": "waiting_hours",
+          "aggregator": "sum"
+        }
+      ],
+      "rows": [],
+      "columns": [],
+      "fieldMatching": {
+        "period": {
+          "chain": "date",
+          "type": "date",
+          "offset": 0
+        }
+      }
+    }
+  },
+  "pivotNextId": 2,
+  "globalFilters": [
+    {
+      "id": "period",
+      "type": "date",
+      "label": "Period / الفترة",
+      "defaultValue": "last_90_days"
+    }
+  ],
+  "settings": {},
+  "lists": {},
+  "styles": {
+    "1": {
+      "bold": true,
+      "fontSize": 19,
+      "textColor": "#ffffff",
+      "fillColor": "#19394f",
+      "verticalAlign": "middle"
+    },
+    "2": {
+      "fontSize": 12,
+      "textColor": "#19394f",
+      "verticalAlign": "middle"
+    },
+    "3": {
+      "bold": true,
+      "fontSize": 23,
+      "textColor": "#b96319",
+      "verticalAlign": "middle"
+    },
+    "4": {
+      "fontSize": 10,
+      "textColor": "#526f85"
+    }
+  },
+  "formats": {
+    "1": "0.00"
+  },
+  "borders": {}
+}

@@ -1,0 +1,14 @@
+{
+  "equipment": 5000,
+  "distinct_restricted_users": 10,
+  "concurrent_sessions": 10,
+  "successful_requests": 200,
+  "http_errors": 0,
+  "wall_seconds": 2.861,
+  "median_seconds": 0.039,
+  "p95_seconds": 0.088,
+  "backup_restore": "PASS",
+  "filestore_restore": "PASS",
+  "retained_meter_reading": "PASS",
+  "scope": "Local native HTTP register queries and database/filestore restore; not full operational soak or Enterprise/Odoo.sh acceptance"
+}

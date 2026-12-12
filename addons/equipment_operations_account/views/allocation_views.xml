@@ -287,12 +287,12 @@
     <field name="arch" type="xml">
       <xpath expr="//field[@name='invoice_line_ids']/list" position="inside">
         <field name="equipment_operation_equipment_id" optional="hide" readonly="parent.state == 'posted'"/>
-        <field name="equipment_operation_order_id" optional="hide" readonly="parent.state == 'posted'"/>
+        <field name="equipment_maintenance_request_id" optional="hide" readonly="parent.state == 'posted'"/><field name="equipment_operation_order_id" optional="hide" readonly="parent.state == 'posted'"/>
         <field name="equipment_revenue_kind" optional="hide" readonly="parent.state == 'posted'"/>
       </xpath>
       <xpath expr="//field[@name='line_ids']/list" position="inside">
         <field name="equipment_operation_equipment_id" optional="hide" readonly="parent.state == 'posted'"/>
-        <field name="equipment_operation_order_id" optional="hide" readonly="parent.state == 'posted'"/>
+        <field name="equipment_maintenance_request_id" optional="hide" readonly="parent.state == 'posted'"/><field name="equipment_operation_order_id" optional="hide" readonly="parent.state == 'posted'"/>
         <field name="equipment_revenue_kind" optional="hide" readonly="parent.state == 'posted'"/>
       </xpath>
     </field>

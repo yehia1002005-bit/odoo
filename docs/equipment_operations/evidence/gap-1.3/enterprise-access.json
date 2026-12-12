@@ -1,0 +1,14 @@
+{
+  "checked_at_utc": "2026-12-12T14:56:08.957801+00:00",
+  "licensed_source": {
+    "repository": "https://github.com/odoo/enterprise",
+    "result": "GitHub connector returned HTTP 404 for current connection"
+  },
+  "odoo_sh_build_status": {
+    "result": "No commit status target exposing an Odoo.sh development build on checked release SHA"
+  },
+  "browser_access": {
+    "result": "Browser control failed before navigation; no signed-in Odoo.sh project could be inspected"
+  },
+  "acceptance": "Enterprise/Odoo.sh acceptance NOT EXECUTED; no production deployment or merge performed"
+}

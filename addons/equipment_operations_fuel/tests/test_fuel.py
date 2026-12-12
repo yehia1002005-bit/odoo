@@ -7,6 +7,43 @@ from odoo.addons.equipment_operations_management.tests.test_dispatch import (
 
 @tagged("post_install", "-at_install")
 class TestEquipmentFuel(TestEquipmentDispatch):
+    def test_native_spare_transfer_retains_maintenance_reference(self):
+        from odoo import Command
+
+        job = self.env["maintenance.request"].create(
+            {"name": "Hydraulic repair", "equipment_id": self.equipment.id}
+        )
+        picking = self.env["stock.picking"].create(
+            {
+                "equipment_maintenance_request_id": job.id,
+                "picking_type_id": self.warehouse.int_type_id.id,
+                "location_id": self.warehouse.lot_stock_id.id,
+                "location_dest_id": self.tank.id,
+                "move_ids": [
+                    Command.create(
+                        {
+                            "product_id": self.product.id,
+                            "product_uom_qty": 2,
+                            "product_uom": self.product.uom_id.id,
+                            "location_id": self.warehouse.lot_stock_id.id,
+                            "location_dest_id": self.tank.id,
+                        }
+                    )
+                ],
+            }
+        )
+        self.env["stock.quant"]._update_available_quantity(
+            self.product, self.warehouse.lot_stock_id, 10
+        )
+        picking.action_confirm()
+        picking.move_ids.quantity = 2
+        picking.move_ids.picked = True
+        picking.move_ids._action_done()
+        self.assertEqual(picking.state, "done")
+        self.assertIn(picking, job.equipment_spare_picking_ids)
+        action = job.action_open_equipment_spares()
+        self.assertIn(picking, self.env[action["res_model"]].search(action["domain"]))
+
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
