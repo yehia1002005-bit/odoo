@@ -1,0 +1,295 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+  <record id="view_advanced_maintenance_plan_list" model="ir.ui.view">
+    <field name="name">equipment.operation.maintenance.plan.list</field>
+    <field name="model">equipment.operation.maintenance.plan</field>
+    <field name="arch" type="xml">
+      <list class="o_equipment_workspace">
+        <field name="name"/>
+        <field name="equipment_id"/>
+        <field name="meter_id"/>
+        <field name="interval"/>
+        <field name="next_due_value"/>
+        <field name="block_when_due"/>
+        <field name="last_request_id"/>
+        <field name="active"/>
+      </list>
+    </field>
+  </record>
+  <record id="view_advanced_maintenance_plan_form" model="ir.ui.view">
+    <field name="name">equipment.operation.maintenance.plan.form</field>
+    <field name="model">equipment.operation.maintenance.plan</field>
+    <field name="arch" type="xml">
+      <form class="o_equipment_workspace">
+        <header>
+          <button name="action_check_due" type="object" string="Check Due Maintenance"/>
+        </header>
+        <sheet>
+          <group>
+            <field name="name"/>
+            <field name="company_id"/>
+            <field name="equipment_id"/>
+            <field name="meter_id"/>
+            <field name="interval"/>
+            <field name="next_due_value"/>
+            <field name="block_when_due"/>
+            <field name="duration"/>
+            <field name="last_request_id"/>
+            <field name="completed_request_id"/>
+            <field name="active"/>
+          </group>
+        </sheet>
+        <chatter/>
+      </form>
+    </field>
+  </record>
+  <record id="action_advanced_maintenance_plan" model="ir.actions.act_window">
+    <field name="name">Meter Maintenance Plans</field>
+    <field name="res_model">equipment.operation.maintenance.plan</field>
+    <field name="view_mode">list,form</field>
+  </record>
+  <menuitem id="menu_advanced_maintenance_plan" name="Meter Maintenance Plans" parent="menu_safety" action="action_advanced_maintenance_plan"/>
+  <record id="view_advanced_downtime_list" model="ir.ui.view">
+    <field name="name">equipment.operation.downtime.list</field>
+    <field name="model">equipment.operation.downtime</field>
+    <field name="arch" type="xml">
+      <list class="o_equipment_workspace">
+        <field name="name"/>
+        <field name="equipment_id"/>
+        <field name="reason"/>
+        <field name="start"/>
+        <field name="end"/>
+        <field name="downtime_hours"/>
+        <field name="repair_hours"/>
+        <field name="state"/>
+      </list>
+    </field>
+  </record>
+  <record id="view_advanced_downtime_form" model="ir.ui.view">
+    <field name="name">equipment.operation.downtime.form</field>
+    <field name="model">equipment.operation.downtime</field>
+    <field name="arch" type="xml">
+      <form class="o_equipment_workspace">
+        <header>
+          <button name="action_start" type="object" string="Report Stop" invisible="state != 'draft'"/>
+          <button name="action_start_repair" type="object" string="Start Repair" invisible="state != 'active' or repair_start or reason != 'technical'"/>
+          <button name="action_restore" type="object" string="Restore Equipment" invisible="state != 'active'"/>
+          <button name="action_approve" type="object" string="Approve Recovery" invisible="state != 'restored'"/>
+          <field name="state" widget="statusbar" readonly="1"/>
+        </header>
+        <sheet>
+          <group>
+            <field name="name"/>
+            <field name="company_id"/>
+            <field name="location_id"/>
+            <field name="equipment_id"/>
+            <field name="operation_log_id"/>
+            <field name="reason"/>
+            <field name="start"/>
+            <field name="end"/>
+            <field name="repair_start"/>
+            <field name="repair_end"/>
+            <field name="downtime_hours"/>
+            <field name="repair_hours"/>
+            <field name="maintenance_id"/>
+            <field name="corrective_action"/>
+            <field name="restored_by_id"/>
+            <field name="approved_by_id"/>
+          </group>
+        </sheet>
+        <chatter/>
+      </form>
+    </field>
+  </record>
+  <record id="action_advanced_downtime" model="ir.actions.act_window">
+    <field name="name">Failures and Downtime</field>
+    <field name="res_model">equipment.operation.downtime</field>
+    <field name="view_mode">list,form</field>
+  </record>
+  <menuitem id="menu_advanced_downtime" name="Failures and Downtime" parent="menu_safety" action="action_advanced_downtime"/>
+  <record id="view_advanced_certificate_list" model="ir.ui.view">
+    <field name="name">equipment.operation.certificate.list</field>
+    <field name="model">equipment.operation.certificate</field>
+    <field name="arch" type="xml">
+      <list class="o_equipment_workspace">
+        <field name="name"/>
+        <field name="equipment_id"/>
+        <field name="type_id"/>
+        <field name="reference"/>
+        <field name="valid_until"/>
+        <field name="state"/>
+      </list>
+    </field>
+  </record>
+  <record id="view_advanced_certificate_form" model="ir.ui.view">
+    <field name="name">equipment.operation.certificate.form</field>
+    <field name="model">equipment.operation.certificate</field>
+    <field name="arch" type="xml">
+      <form class="o_equipment_workspace">
+        <header>
+          <button name="action_verify" type="object" string="Verify Certificate" invisible="state != 'draft'"/>
+          <button name="action_revoke" type="object" string="Revoke Certificate" invisible="state != 'valid'"/>
+          <field name="state" widget="statusbar" readonly="1"/>
+        </header>
+        <sheet>
+          <group>
+            <field name="name"/>
+            <field name="company_id"/>
+            <field name="location_id"/>
+            <field name="equipment_id"/>
+            <field name="type_id"/>
+            <field name="reference"/>
+            <field name="issuer_id"/>
+            <field name="valid_from"/>
+            <field name="valid_until"/>
+            <field name="verified_by_id"/>
+            <field name="revocation_reason"/>
+          </group>
+        </sheet>
+        <chatter/>
+      </form>
+    </field>
+  </record>
+  <record id="action_advanced_certificate" model="ir.actions.act_window">
+    <field name="name">Certificates and Insurance</field>
+    <field name="res_model">equipment.operation.certificate</field>
+    <field name="view_mode">list,form</field>
+  </record>
+  <menuitem id="menu_advanced_certificate" name="Certificates and Insurance" parent="menu_safety" action="action_advanced_certificate"/>
+  <record id="view_advanced_incident_list" model="ir.ui.view">
+    <field name="name">equipment.operation.incident.list</field>
+    <field name="model">equipment.operation.incident</field>
+    <field name="arch" type="xml">
+      <list class="o_equipment_workspace">
+        <field name="name"/>
+        <field name="equipment_id"/>
+        <field name="kind"/>
+        <field name="severity"/>
+        <field name="reported_at"/>
+        <field name="state"/>
+      </list>
+    </field>
+  </record>
+  <record id="view_advanced_incident_form" model="ir.ui.view">
+    <field name="name">equipment.operation.incident.form</field>
+    <field name="model">equipment.operation.incident</field>
+    <field name="arch" type="xml">
+      <form class="o_equipment_workspace">
+        <header>
+          <button name="action_report" type="object" string="Report Incident" invisible="state != 'draft'"/>
+          <button name="action_close" type="object" string="Approve Corrective Action" invisible="state != 'reported'"/>
+          <field name="state" widget="statusbar" readonly="1"/>
+        </header>
+        <sheet>
+          <group>
+            <field name="name"/>
+            <field name="company_id"/>
+            <field name="location_id"/>
+            <field name="equipment_id"/>
+            <field name="kind"/>
+            <field name="severity"/>
+            <field name="description"/>
+            <field name="reported_at"/>
+            <field name="affected_person" groups="equipment_operations_inspection.group_safety"/>
+            <field name="injury_notes" groups="equipment_operations_inspection.group_safety"/>
+            <field name="corrective_action"/>
+            <field name="reviewed_by_id"/>
+          </group>
+        </sheet>
+        <chatter/>
+      </form>
+    </field>
+  </record>
+  <record id="action_advanced_incident" model="ir.actions.act_window">
+    <field name="name">Incidents and Hazards</field>
+    <field name="res_model">equipment.operation.incident</field>
+    <field name="view_mode">list,form</field>
+  </record>
+  <menuitem id="menu_advanced_incident" name="Incidents and Hazards" parent="menu_safety" action="action_advanced_incident"/>
+  <record id="view_advanced_certificate_type_list" model="ir.ui.view">
+    <field name="name">equipment.operation.certificate.type.list</field>
+    <field name="model">equipment.operation.certificate.type</field>
+    <field name="arch" type="xml">
+      <list class="o_equipment_workspace">
+        <field name="name"/>
+        <field name="alert_days"/>
+      </list>
+    </field>
+  </record>
+  <record id="view_advanced_certificate_type_form" model="ir.ui.view">
+    <field name="name">equipment.operation.certificate.type.form</field>
+    <field name="model">equipment.operation.certificate.type</field>
+    <field name="arch" type="xml">
+      <form class="o_equipment_workspace">
+        <sheet>
+          <group>
+            <field name="name"/>
+            <field name="alert_days"/>
+          </group>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="action_advanced_certificate_type" model="ir.actions.act_window">
+    <field name="name">Certificate Types</field>
+    <field name="res_model">equipment.operation.certificate.type</field>
+    <field name="view_mode">list,form</field>
+  </record>
+  <menuitem id="menu_advanced_certificate_type" name="Certificate Types" parent="menu_safety" action="action_advanced_certificate_type"/>
+  <record id="view_category_certificate_requirements" model="ir.ui.view">
+    <field name="name">equipment.category.certificate.requirements</field>
+    <field name="model">maintenance.equipment.category</field>
+    <field name="inherit_id" ref="equipment_operations_management.view_category_operation_setup"/>
+    <field name="arch" type="xml">
+      <xpath expr="//field[@name='operation_uom_id']" position="after">
+        <field name="required_certificate_type_ids" widget="many2many_tags"/>
+      </xpath>
+    </field>
+  </record>
+  <record id="view_reliability_dashboard" model="ir.ui.view">
+    <field name="name">equipment.reliability.dashboard</field>
+    <field name="model">equipment.operation.dashboard</field>
+    <field name="inherit_id" ref="equipment_operations_dashboard.view_dashboard_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet" position="inside">
+        <group string="Equipment Reliability" col="4" class="o_equipment_data_panel" invisible="activity_scope_filtered or perspective not in ('executive', 'maintenance')">
+          <field name="failure_count"/>
+          <field name="completed_repair_count"/>
+          <field name="recorded_repair_hours"/>
+          <field name="mtbf_defined" invisible="1"/>
+          <label for="mtbf_hours"/>
+          <div>
+            <field name="mtbf_hours" invisible="not mtbf_defined"/>
+            <span invisible="mtbf_defined">—</span>
+          </div>
+          <field name="mttr_defined" invisible="1"/>
+          <label for="mttr_hours"/>
+          <div>
+            <field name="mttr_hours" invisible="not mttr_defined"/>
+            <span invisible="mttr_defined">—</span>
+          </div>
+          <button name="action_open_failures" string="Open Approved Failures" type="object"/>
+        </group>
+      </xpath>
+    </field>
+  </record>
+  <record id="action_dashboard_maintenance" model="ir.actions.act_window">
+    <field name="name">Maintenance Dashboard</field>
+    <field name="res_model">equipment.operation.dashboard</field>
+    <field name="view_mode">form</field>
+    <field name="context">{'default_perspective': 'maintenance'}</field>
+  </record>
+  <menuitem id="menu_dashboard_maintenance" name="Maintenance Dashboard" parent="equipment_operations_management.menu_overview" action="action_dashboard_maintenance" groups="equipment_operations_inspection.group_maintenance"/>
+  <record id="view_equipment_operational_links" model="ir.ui.view">
+    <field name="name">equipment_operations_inspection.equipment.links</field>
+    <field name="model">maintenance.equipment</field>
+    <field name="inherit_id" ref="equipment_operations_management.view_equipment_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//div[@name='button_box']" position="inside">
+        <button name="action_open_inspections" type="object" string="Inspections" class="oe_stat_button" icon="fa-check-square-o"/>
+        <button name="action_open_failures" type="object" string="Failures and Downtime" class="oe_stat_button" icon="fa-warning"/>
+        <button name="action_open_maintenance" type="object" string="Maintenance" class="oe_stat_button" icon="fa-wrench"/>
+      </xpath>
+    </field>
+  </record>
+</odoo>

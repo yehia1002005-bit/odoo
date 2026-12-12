@@ -2,7 +2,8 @@
 
 Odoo **19.0** modular development release for equipment operations, built with native
 ORM/views/security and tested on PostgreSQL 16.2. This repository defaults to Odoo
-20.0: use branch **codex/equipment-operations-19-release**, based on **19.0**.
+20.0: use branch **19.0**; the visual update is on
+**codex/equipment-operations-visual-design**, based on **19.0**.
 
 The implementation includes a canonical Maintenance equipment register; company/site
 controls and handovers; sequential immutable meters; independent request/log approval;
@@ -36,5 +37,11 @@ Do not infer a completed feature from a proposed ERD or an empty financial denom
 Start with [installation](docs/equipment_operations/INSTALLATION.md),
 [Arabic user guide](docs/equipment_operations/USER_GUIDE_AR.md), and
 [documentation index](docs/equipment_operations/README.md).
+
+Version **19.0.1.1.0** adds a navy/orange industrial visual identity, interactive
+equipment status and operating-hour charts, responsive equipment cards and a unified
+native form/list style. Metrics still use the existing approved operational records;
+undefined ratios display an em dash. See the [visual design and actual screenshots](docs/equipment_operations/VISUAL_DESIGN.md)
+for the design rules, role checks and desktop/tablet/phone evidence.
 
 License: LGPL-3 for custom addons. Native Enterprise source is not bundled.

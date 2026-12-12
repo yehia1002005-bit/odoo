@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo noupdate="1">
+  <record id="cron_meter_due" model="ir.cron">
+    <field name="name">Equipment: meter_due</field>
+    <field name="model_id" ref="model_equipment_operation_maintenance_plan"/>
+    <field name="state">code</field>
+    <field name="code">model._cron_check_due()</field>
+    <field name="interval_number">1</field>
+    <field name="interval_type">hours</field>
+  </record>
+  <record id="cron_certificate_alert" model="ir.cron">
+    <field name="name">Equipment: certificate_alert</field>
+    <field name="model_id" ref="model_equipment_operation_certificate"/>
+    <field name="state">code</field>
+    <field name="code">model._cron_renewal_alerts()</field>
+    <field name="interval_number">1</field>
+    <field name="interval_type">days</field>
+  </record>
+</odoo>

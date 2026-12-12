@@ -4,13 +4,14 @@
     <field name="name">equipment.operation.location.list</field>
     <field name="model">equipment.operation.location</field>
     <field name="arch" type="xml">
-      <list>
+      <list class="o_equipment_workspace">
         <field name="name"/>
         <field name="code"/>
         <field name="company_id"/>
         <field name="parent_id"/>
         <field name="kind"/>
         <field name="responsible_id"/>
+        <field name="timezone"/>
       </list>
     </field>
   </record>
@@ -18,7 +19,7 @@
     <field name="name">equipment.operation.location.form</field>
     <field name="model">equipment.operation.location</field>
     <field name="arch" type="xml">
-      <form>
+      <form class="o_equipment_workspace">
         <sheet>
           <group>
             <field name="name"/>
@@ -27,6 +28,7 @@
             <field name="parent_id"/>
             <field name="kind"/>
             <field name="responsible_id"/>
+            <field name="timezone"/>
           </group>
         </sheet>
       </form>
@@ -41,7 +43,7 @@
     <field name="name">equipment.operation.type.list</field>
     <field name="model">equipment.operation.type</field>
     <field name="arch" type="xml">
-      <list>
+      <list class="o_equipment_workspace">
         <field name="name"/>
         <field name="company_id"/>
         <field name="category_ids"/>
@@ -53,7 +55,7 @@
     <field name="name">equipment.operation.type.form</field>
     <field name="model">equipment.operation.type</field>
     <field name="arch" type="xml">
-      <form>
+      <form class="o_equipment_workspace">
         <sheet>
           <group>
             <field name="name"/>

@@ -35,6 +35,12 @@ all installed/updated equipment addons. The GitHub workflow contains the full co
 and rejects missing/zero-test summaries. Cloud verification uses Python 3.12.14,
 PostgreSQL 16.2, `/workspace/eq-venv`, `/workspace/eq-pgdata`, role `eq_odoo`.
 
+For the 19.0.1.1.0 visual update, upgrade all installed equipment addons together
+(in particular Management, Dashboard, Accounting, Fuel and Inspection), then reload
+the browser to fetch the new backend asset bundle. Use `--i18n-overwrite` only when
+the supplied Arabic catalogs should replace database-local translation edits.
+No data migration, external font, charting package or new runtime addon is required.
+
 Odoo 19 disables demo by default. Use `--with-demo` only on a disposable database.
 Demo records are marked DEMO and are loaded only from the manifest demo list.
 Production dashboards contain no hardcoded hours, equipment or revenue.

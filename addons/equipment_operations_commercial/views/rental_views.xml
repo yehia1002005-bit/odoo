@@ -1,0 +1,160 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+  <record id="view_rate_list" model="ir.ui.view">
+    <field name="name">equipment.operation.rate.list</field>
+    <field name="model">equipment.operation.rate</field>
+    <field name="arch" type="xml">
+      <list class="o_equipment_workspace">
+        <field name="name"/>
+        <field name="sequence"/>
+        <field name="category_id"/>
+        <field name="customer_id"/>
+        <field name="location_id"/>
+        <field name="basis"/>
+        <field name="price_unit"/>
+        <field name="currency_id"/>
+        <field name="valid_from"/>
+        <field name="valid_until"/>
+      </list>
+    </field>
+  </record>
+  <record id="view_rate_form" model="ir.ui.view">
+    <field name="name">equipment.operation.rate.form</field>
+    <field name="model">equipment.operation.rate</field>
+    <field name="arch" type="xml">
+      <form class="o_equipment_workspace">
+        <sheet>
+          <group>
+            <field name="name"/>
+            <field name="company_id"/>
+            <field name="active"/>
+            <field name="sequence"/>
+            <field name="category_id"/>
+            <field name="customer_id"/>
+            <field name="location_id"/>
+            <field name="operation_type_id"/>
+            <field name="valid_from"/>
+            <field name="valid_until"/>
+            <field name="product_id"/>
+            <field name="basis"/>
+            <field name="period_hours"/>
+            <field name="round_up"/>
+            <field name="price_unit"/>
+            <field name="currency_id"/>
+          </group>
+        </sheet>
+        <chatter/>
+      </form>
+    </field>
+  </record>
+  <record id="action_rate" model="ir.actions.act_window">
+    <field name="name">Service Price Rules</field>
+    <field name="res_model">equipment.operation.rate</field>
+    <field name="view_mode">list,form</field>
+  </record>
+  <menuitem id="menu_rate" name="Service Price Rules" parent="menu_commercial" action="action_rate"/>
+  <record id="view_rental_list" model="ir.ui.view">
+    <field name="name">equipment.operation.rental.list</field>
+    <field name="model">equipment.operation.rental</field>
+    <field name="arch" type="xml">
+      <list class="o_equipment_workspace">
+        <field name="name"/>
+        <field name="supplier_id"/>
+        <field name="equipment_id"/>
+        <field name="start"/>
+        <field name="end"/>
+        <field name="settlement_amount"/>
+        <field name="currency_id"/>
+        <field name="state"/>
+      </list>
+    </field>
+  </record>
+  <record id="view_rental_form" model="ir.ui.view">
+    <field name="name">equipment.operation.rental.form</field>
+    <field name="model">equipment.operation.rental</field>
+    <field name="arch" type="xml">
+      <form class="o_equipment_workspace">
+        <header>
+          <button name="action_approve" string="Approve Contract" type="object" invisible="state != 'draft'"/>
+          <button name="action_prepare_settlement" string="Prepare / Open Rental Settlement" type="object" invisible="state == 'draft'"/>
+          <field name="state" widget="statusbar" readonly="1"/>
+        </header>
+        <sheet>
+          <group>
+            <field name="name"/>
+            <field name="company_id"/>
+            <field name="location_id"/>
+            <field name="equipment_id"/>
+            <field name="supplier_id"/>
+            <field name="product_id"/>
+            <field name="start"/>
+            <field name="end"/>
+            <field name="currency_id"/>
+            <field name="base_amount"/>
+            <field name="included_hours"/>
+            <field name="overtime_rate"/>
+            <field name="waiting_rate"/>
+            <field name="operator_amount"/>
+            <field name="fuel_responsibility"/>
+            <field name="maintenance_responsibility"/>
+            <field name="approved_by_id"/>
+            <field name="purchase_id"/>
+            <field name="operating_hours"/>
+            <field name="waiting_hours"/>
+            <field name="extra_hours"/>
+            <field name="settlement_amount"/>
+          </group>
+          <field name="source_log_ids" readonly="1"/>
+          <field name="note"/>
+        </sheet>
+        <chatter/>
+      </form>
+    </field>
+  </record>
+  <record id="action_rental" model="ir.actions.act_window">
+    <field name="name">Rental In Contracts</field>
+    <field name="res_model">equipment.operation.rental</field>
+    <field name="view_mode">list,form</field>
+  </record>
+  <menuitem id="menu_rental" name="Rental In Contracts" parent="menu_commercial" action="action_rental"/>
+  <record id="view_service_rate_log" model="ir.ui.view">
+    <field name="name">equipment.log.service.rate</field>
+    <field name="model">equipment.operation.log</field>
+    <field name="inherit_id" ref="view_commercial_log"/>
+    <field name="arch" type="xml">
+      <xpath expr="//header" position="inside">
+        <button name="action_apply_rate" type="object" string="Apply Matching Price Rule" groups="equipment_operations_commercial.group_commercial" invisible="state != 'approved'"/>
+      </xpath>
+      <xpath expr="//field[@name='billing_basis']" position="after">
+        <field name="rate_id" groups="equipment_operations_commercial.group_commercial"/>
+        <field name="billing_period_hours" groups="equipment_operations_commercial.group_commercial"/>
+        <field name="billing_round_up" groups="equipment_operations_commercial.group_commercial"/>
+        <field name="applied_rate_price" groups="equipment_operations_commercial.group_commercial"/>
+        <field name="applied_rate_currency_id" groups="equipment_operations_commercial.group_commercial"/>
+        <field name="rate_applied_at" groups="equipment_operations_commercial.group_commercial"/>
+      </xpath>
+    </field>
+  </record>
+  <record id="action_dashboard_commercial" model="ir.actions.act_window">
+    <field name="name">Rental and Services Dashboard</field>
+    <field name="res_model">equipment.operation.dashboard</field>
+    <field name="view_mode">form</field>
+    <field name="context">{'default_perspective': 'commercial'}</field>
+  </record>
+  <menuitem id="menu_dashboard_commercial" name="Rental and Services Dashboard" parent="equipment_operations_management.menu_overview" action="action_dashboard_commercial" groups="equipment_operations_commercial.group_commercial"/>
+  <record id="view_dashboard_commercial" model="ir.ui.view">
+    <field name="name">equipment.dashboard.commercial</field>
+    <field name="model">equipment.operation.dashboard</field>
+    <field name="inherit_id" ref="equipment_operations_dashboard.view_dashboard_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet" position="inside">
+        <group string="Commercial Service Queue" groups="equipment_operations_commercial.group_commercial" invisible="perspective != 'commercial'" class="o_equipment_data_panel">
+          <field name="unbilled_log_count"/>
+          <field name="due_rental_count"/>
+          <button name="action_open_unbilled_logs" string="Open Services Awaiting Quotation" type="object"/>
+          <button name="action_open_due_rentals" string="Open Rental Settlements" type="object"/>
+        </group>
+      </xpath>
+    </field>
+  </record>
+</odoo>

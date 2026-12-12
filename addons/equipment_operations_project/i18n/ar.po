@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 15:50+0000\n"
-"PO-Revision-Date: 2026-12-11 15:50+0000\n"
+"POT-Creation-Date: 2026-12-11 22:17+0000\n"
+"PO-Revision-Date: 2026-12-11 22:17+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: ar_001\n"
@@ -23,6 +23,7 @@ msgstr "البند التحليلي"
 
 #. module: equipment_operations_project
 #: model:ir.model.fields,field_description:equipment_operations_project.field_account_analytic_line__display_name
+#: model:ir.model.fields,field_description:equipment_operations_project.field_equipment_operation_dashboard__display_name
 #: model:ir.model.fields,field_description:equipment_operations_project.field_equipment_operation_request__display_name
 msgid "Display Name"
 msgstr "اسم العرض"
@@ -45,11 +46,18 @@ msgstr ""
 
 #. module: equipment_operations_project
 #: model:ir.model.fields,field_description:equipment_operations_project.field_account_analytic_line__id
+#: model:ir.model.fields,field_description:equipment_operations_project.field_equipment_operation_dashboard__id
 #: model:ir.model.fields,field_description:equipment_operations_project.field_equipment_operation_request__id
 msgid "ID"
 msgstr "المُعرف"
 
 #. module: equipment_operations_project
+#: model:ir.model,name:equipment_operations_project.model_equipment_operation_dashboard
+msgid "Live Equipment Operations Overview"
+msgstr ""
+
+#. module: equipment_operations_project
+#: model:ir.model.fields,field_description:equipment_operations_project.field_equipment_operation_dashboard__project_id
 #: model:ir.model.fields,field_description:equipment_operations_project.field_equipment_operation_request__project_id
 msgid "Project"
 msgstr "المشروع"

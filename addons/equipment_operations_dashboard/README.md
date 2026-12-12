@@ -1,6 +1,6 @@
 # Equipment Operations - Live Dashboard
 
-Odoo 19.0.1.0.0, LGPL-3.
+Odoo 19.0.1.1.0, LGPL-3.
 
 Native/addon dependencies: equipment_operations_management.
 

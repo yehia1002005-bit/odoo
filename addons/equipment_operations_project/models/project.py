@@ -37,3 +37,37 @@ class AnalyticLine(models.Model):
                 raise ValidationError(
                     _("Human timesheet must use the work order project.")
                 )
+
+
+class ProjectDashboard(models.TransientModel):
+    _inherit = "equipment.operation.dashboard"
+
+    project_id = fields.Many2one("project.project", check_company=True)
+
+    def _request_filters(self):
+        domain = super()._request_filters()
+        if self.project_id:
+            domain.append(("project_id", "=", self.project_id.id))
+        return domain
+
+    def _has_activity_filter(self):
+        return bool(self.project_id) or super()._has_activity_filter()
+
+    @api.depends("project_id")
+    def _compute_activity_scope(self):
+        return super()._compute_activity_scope()
+
+    @api.depends("project_id")
+    def _compute_metrics(self):
+        return super()._compute_metrics()
+
+    @api.depends("project_id")
+    def _compute_insights(self):
+        return super()._compute_insights()
+
+    @api.depends("project_id")
+    def _compute_energy_rows(self):
+        parent = getattr(super(), "_compute_energy_rows", None)
+        if parent:
+            return parent()
+        return None

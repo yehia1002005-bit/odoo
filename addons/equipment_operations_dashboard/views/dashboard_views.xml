@@ -4,7 +4,7 @@
     <field name="name">equipment.capacity.list</field>
     <field name="model">equipment.operation.capacity</field>
     <field name="arch" type="xml">
-      <list>
+      <list class="o_equipment_workspace">
         <field name="date"/>
         <field name="equipment_id"/>
         <field name="company_id"/>
@@ -19,10 +19,10 @@
     <field name="name">equipment.capacity.form</field>
     <field name="model">equipment.operation.capacity</field>
     <field name="arch" type="xml">
-      <form>
+      <form class="o_equipment_workspace">
         <header>
           <button name="action_approve" string="Approve Daily Capacity" type="object" invisible="state != 'draft'"/>
-          <field name="state" widget="statusbar"/>
+          <field name="state" widget="statusbar" readonly="1"/>
         </header>
         <sheet>
           <group>
@@ -49,39 +49,73 @@
     <field name="name">equipment.dashboard.form</field>
     <field name="model">equipment.operation.dashboard</field>
     <field name="arch" type="xml">
-      <form string="Equipment Operations Overview" create="false" delete="false" class="o_equipment_dashboard">
+      <form string="Equipment Operations Overview" create="false" delete="false" class="o_equipment_dashboard o_equipment_workspace">
         <header>
           <button name="action_refresh" type="object" string="Refresh" class="btn-primary"/>
           <button name="action_open_equipment" type="object" string="Open Equipment"/>
           <button name="action_open_logs" type="object" string="Open Approved Logs"/>
         </header>
         <sheet>
-          <div class="oe_title">
-            <h1>Equipment Operations</h1>
-            <p>Live operational records within your company and site permissions</p>
+          <div class="o_equipment_hero">
+            <div class="o_equipment_hero_identity">
+              <img src="/equipment_operations_management/static/description/icon.svg" alt="Equipment Operations"/>
+              <div>
+                <span class="o_equipment_hero_eyebrow">EQUIPMENT OPERATIONS</span>
+                <h1>Equipment Operations Overview</h1>
+                <p>Live availability, approved work, and equipment readiness.</p>
+              </div>
+            </div>
+            <span class="o_equipment_hero_badge">
+              <i class="fa fa-shield" role="img" aria-hidden="true"/>Your authorized operating scope</span>
           </div>
-          <group>
+          <group class="o_equipment_scope">
             <group>
+              <field name="perspective"/>
               <field name="company_id"/>
-              <field name="location_id"/>
-              <field name="equipment_id"/>
+              <field name="location_id" placeholder="All operating sites"/>
+              <field name="equipment_id" placeholder="All equipment"/>
             </group>
             <group>
               <field name="date_from"/>
               <field name="date_to"/>
               <field name="updated_at" readonly="1"/>
+              <field name="operator_id"/>
+              <field name="customer_id"/>
             </group>
           </group>
-          <div class="row g-3 my-3"><div class="col-12 col-sm-6 col-xl-3"><div class="o_equipment_kpi o_equipment_kpi_highlight"><span class="o_equipment_kpi_label">Equipment Count</span><field name="equipment_count" nolabel="1" readonly="1"/></div></div><div class="col-12 col-sm-6 col-xl-3"><div class="o_equipment_kpi o_equipment_kpi_highlight"><span class="o_equipment_kpi_label">Available Count</span><field name="available_count" nolabel="1" readonly="1"/></div></div><div class="col-12 col-sm-6 col-xl-3"><div class="o_equipment_kpi o_equipment_kpi_highlight"><span class="o_equipment_kpi_label">Operating Count</span><field name="operating_count" nolabel="1" readonly="1"/></div></div><div class="col-12 col-sm-6 col-xl-3"><div class="o_equipment_kpi o_equipment_kpi_highlight"><span class="o_equipment_kpi_label">Maintenance Count</span><field name="maintenance_count" nolabel="1" readonly="1"/></div></div><div class="col-12 col-sm-6 col-xl-3"><div class="o_equipment_kpi o_equipment_kpi_highlight"><span class="o_equipment_kpi_label">Broken Count</span><field name="broken_count" nolabel="1" readonly="1"/></div></div><div class="col-12 col-sm-6 col-xl-3"><div class="o_equipment_kpi o_equipment_kpi_highlight"><span class="o_equipment_kpi_label">Rented Count</span><field name="rented_count" nolabel="1" readonly="1"/></div></div><div class="col-12 col-sm-6 col-xl-3"><div class="o_equipment_kpi o_equipment_kpi_highlight"><span class="o_equipment_kpi_label">Operating Hours</span><field name="operating_hours" nolabel="1" readonly="1"/></div></div><div class="col-12 col-sm-6 col-xl-3"><div class="o_equipment_kpi o_equipment_kpi_highlight"><span class="o_equipment_kpi_label">Productive Hours</span><field name="productive_hours" nolabel="1" readonly="1"/></div></div><div class="col-12 col-sm-6 col-xl-3"><div class="o_equipment_kpi o_equipment_kpi_highlight"><span class="o_equipment_kpi_label">Waiting Hours</span><field name="waiting_hours" nolabel="1" readonly="1"/></div></div><div class="col-12 col-sm-6 col-xl-3"><div class="o_equipment_kpi o_equipment_kpi_highlight"><span class="o_equipment_kpi_label">Downtime Hours</span><field name="downtime_hours" nolabel="1" readonly="1"/></div></div></div><group string="Capacity and Ratios" col="4">
+          <field name="activity_scope_filtered" invisible="1"/>
+          <p class="o_equipment_panel_note" invisible="not activity_scope_filtered">Activity filters apply to approved logs, productivity and service queues. Equipment counts remain current. Equipment capacity ratios, reliability and financial totals require an unfiltered equipment scope.</p>
+          <field name="equipment_count" widget="equipment_operations_overview" nolabel="1" class="o_equipment_overview_field"/>
+          <group invisible="1">
+            <field name="available_count"/>
+            <field name="operating_count"/>
+            <field name="maintenance_count"/>
+            <field name="broken_count"/>
+            <field name="rented_count"/>
+            <field name="operating_hours"/>
+            <field name="productive_hours"/>
+            <field name="waiting_hours"/>
+            <field name="downtime_hours"/>
             <field name="planned_hours"/>
             <field name="available_hours"/>
             <field name="capacity_complete"/>
             <field name="utilization_defined"/>
-            <field name="utilization" invisible="not utilization_defined"/>
+            <field name="utilization"/>
             <field name="availability_defined"/>
-            <field name="availability" invisible="not availability_defined"/>
+            <field name="availability"/>
+            <field name="productivity_rows"/>
+            <field name="pending_request_count"/>
+            <field name="unallocated_request_count"/>
+            <field name="active_order_count"/>
+            <field name="overdue_order_count"/>
+            <field name="request_cohort_count"/>
+            <field name="request_completion"/>
+            <field name="completion_defined"/>
+            <field name="response_hours"/>
+            <field name="response_defined"/>
+            <field name="schedule_adherence"/>
+            <field name="adherence_defined"/>
           </group>
-          <div class="alert alert-info" invisible="capacity_complete">Approve capacity for every selected equipment/day before interpreting utilization or availability. Missing capacity is not treated as zero.</div>
         </sheet>
       </form>
     </field>
@@ -94,4 +128,25 @@
   </record>
   <menuitem id="menu_dashboard" name="Dashboard" parent="equipment_operations_management.menu_overview" action="action_dashboard" sequence="1"/>
   <menuitem id="menu_capacity" name="Daily Capacity Calendar" parent="equipment_operations_management.menu_operations" action="action_capacity" groups="equipment_operations_management.group_manager"/>
+  <record id="action_dashboard_dispatch" model="ir.actions.act_window">
+    <field name="name">Dispatch Control</field>
+    <field name="res_model">equipment.operation.dashboard</field>
+    <field name="view_mode">form</field>
+    <field name="context">{'default_perspective': 'dispatch'}</field>
+  </record>
+  <menuitem id="menu_dashboard_dispatch" name="Dispatch Control" parent="equipment_operations_management.menu_overview" action="action_dashboard_dispatch" groups="equipment_operations_management.group_dispatcher"/>
+  <record id="action_dashboard_equipment" model="ir.actions.act_window">
+    <field name="name">Equipment Management</field>
+    <field name="res_model">equipment.operation.dashboard</field>
+    <field name="view_mode">form</field>
+    <field name="context">{'default_perspective': 'equipment'}</field>
+  </record>
+  <menuitem id="menu_dashboard_equipment" name="Equipment Management" parent="equipment_operations_management.menu_overview" action="action_dashboard_equipment" groups="equipment_operations_management.group_equipment_officer"/>
+  <record id="action_dashboard_operators" model="ir.actions.act_window">
+    <field name="name">Operator Performance</field>
+    <field name="res_model">equipment.operation.dashboard</field>
+    <field name="view_mode">form</field>
+    <field name="context">{'default_perspective': 'operators'}</field>
+  </record>
+  <menuitem id="menu_dashboard_operators" name="Operator Performance" parent="equipment_operations_management.menu_overview" action="action_dashboard_operators" groups="equipment_operations_management.group_supervisor"/>
 </odoo>

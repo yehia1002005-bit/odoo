@@ -308,6 +308,7 @@ class OperationOrder(models.Model):
 
     def action_schedule(self):
         self._require_group("group_dispatcher")
+        self.request_id._lock()
         self._lock()
         if any(
             not order.assignment_ids.filtered(lambda a: a.state == "reserved")
@@ -327,6 +328,7 @@ class OperationOrder(models.Model):
 
     def action_start(self):
         self._require_group("group_supervisor")
+        self.request_id._lock()
         self._lock()
         self.assignment_ids.filtered(
             lambda a: a.state == "reserved"
@@ -338,6 +340,7 @@ class OperationOrder(models.Model):
 
     def action_cancel(self):
         self._require_group("group_dispatcher")
+        self.request_id._lock()
         self._lock()
         self._transition("cancelled", {"draft", "scheduled"}, "group_dispatcher")
         self.assignment_ids._release("cancelled")
@@ -505,7 +508,7 @@ class OperationAssignment(models.Model):
                 "disposed",
             ):
                 raise ValidationError(_("This equipment is not ready for operation."))
-            if equipment.category_id != order.request_id.category_id:
+            if equipment.category_id != order.operation_category_id:
                 raise ValidationError(
                     _("Equipment category does not match the request.")
                 )
@@ -575,6 +578,13 @@ class OperationAssignment(models.Model):
                     )
                 )
             if order.operation_type_id.qualification_required:
+                local = assignment.with_context(tz=assignment.location_id.timezone)
+                first_date = fields.Datetime.context_timestamp(
+                    local, assignment.planned_start
+                ).date()
+                last_date = fields.Datetime.context_timestamp(
+                    local, assignment.planned_end
+                ).date()
                 qualified = self.env[
                     "equipment.operation.operator.qualification"
                 ].search_count(
@@ -583,8 +593,8 @@ class OperationAssignment(models.Model):
                         ("company_id", "=", assignment.company_id.id),
                         ("category_id", "=", equipment.category_id.id),
                         ("active", "=", True),
-                        ("valid_from", "<=", assignment.planned_start.date()),
-                        ("valid_until", ">=", assignment.planned_end.date()),
+                        ("valid_from", "<=", first_date),
+                        ("valid_until", ">=", last_date),
                     ],
                     limit=1,
                 )

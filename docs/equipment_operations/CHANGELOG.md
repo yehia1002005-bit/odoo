@@ -1,5 +1,19 @@
 # Changelog
 
+## 19.0.1.1.0 — visual design update, 2026-12-11
+
+- Replaced the dashboard count list with a native OWL field component: interactive
+  metric tiles, real status distribution, approved time breakdown and capacity ratios.
+- Added a navy/orange identity, refined equipment gallery, industrial vector fallback,
+  equipment profile header and scoped native form/list styling across the application.
+- Added equipment register search filters, semantic status badges, keyboard activation,
+  visible focus, reduced-motion behavior and responsive Arabic/English layouts.
+- Preserved native document actions, operational calculations and financial groups;
+  dashboard equipment drill-down now explicitly uses the application's own views.
+- Added translated UI terms, isolated workflow-based visual review fixtures, reproducible
+  browser assertions and screenshots. Passed the existing 27-test regression suite.
+- Release ZIP naming now follows the core addon version instead of a hardcoded version.
+
 ## 19.0.1.0.0 — development release, 2026-12-11
 
 - Audited the five requested references and actual native Odoo 19 source.

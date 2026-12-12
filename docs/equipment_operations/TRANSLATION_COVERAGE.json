@@ -1,27 +1,27 @@
 {
   "equipment_operations_management": {
-    "translated": 248,
-    "total": 358
+    "translated": 861,
+    "total": 1101
   },
   "equipment_operations_account": {
-    "translated": 95,
-    "total": 112
+    "translated": 109,
+    "total": 220
   },
   "equipment_operations_fuel": {
-    "translated": 86,
-    "total": 115
+    "translated": 87,
+    "total": 141
   },
   "equipment_operations_dashboard": {
-    "translated": 92,
-    "total": 100
+    "translated": 123,
+    "total": 177
   },
   "equipment_operations_commercial": {
-    "translated": 30,
-    "total": 48
+    "translated": 93,
+    "total": 180
   },
   "equipment_operations_inspection": {
-    "translated": 85,
-    "total": 109
+    "translated": 116,
+    "total": 246
   },
   "equipment_operations_hr": {
     "translated": 5,
@@ -29,10 +29,10 @@
   },
   "equipment_operations_project": {
     "translated": 6,
-    "total": 9
+    "total": 10
   },
   "equipment_operations_fleet": {
-    "translated": 5,
-    "total": 7
+    "translated": 7,
+    "total": 10
   }
 }

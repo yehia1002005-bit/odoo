@@ -34,3 +34,56 @@ Numeric productivity and quantity aggregation is disabled on heterogeneous repor
 fields. Cost aggregation rejects mixed currencies without currency/company grouping.
 Financial source dates are accounting dates; cost record operational date is separate.
 Approved daily capacity is an explicit source plan, never equipment count × guessed hours.
+
+
+### Implemented operating-hour reliability measures
+
+MTBF = approved operating hours / approved technical failure cases whose local
+start date is within the period. It is undefined without positive evidenced hours
+and at least one failure. MTTR = full recorded repair hours / completed approved
+technical repairs whose local completion date is within the period; zero completed
+repairs makes it undefined. Site-local start/completion dates are captured at the
+controlled actions. Cross-midnight logs are attributed to their site's start date;
+full repair durations are attributed to completion date, not clipped to the window.
+Do not add case durations to operating-log downtime again. The dashboard counts
+case evidence, not the native Maintenance day-based MTBF/MTTR fields.
+
+
+### Contract period pricing and rental evidence
+
+Service shift/day/week/month quantities = approved operating hours in one log /
+configured contract-period hours. Optional round-up is per approved log, explicitly
+contractual; this is not elapsed calendar-day/month arithmetic. Trip service units
+use approved trips; fixed charges are capped once per work order. Native pricelists
+remain available when no explicit rate rule is applied. Price/currency snapshots
+persist when a rule is applied and native FX converts them on the log date.
+
+Rental settlement = base amount + max(0, operating hours - included hours) ×
+overhour rate + waiting hours × waiting rate + operator amount. Exact segment
+intersections with [contract start, contract end) determine hours, including
+cross-boundary shifts. Settlement is a contractual RFQ value; actual financial
+cost still comes from the native posted vendor-bill expense, not a duplicate journal.
+
+
+### Certified financial measures
+
+All amounts use company-currency posted native sources; operational allocations do
+not create journals. Contribution = external service revenue - variable allocated
+cost; gross result = external service revenue - direct allocated cost; allocated
+operating result = revenue - all allocated posted costs. Capital is independently
+approved acquisition debit allocation from fixed/noncurrent asset journal lines; it
+is not an invented Enterprise asset-register book value. Cash flow is a separately
+approved allocation of actual posted cash-account lines, classified operating,
+investing or financing; invoice revenue is never substituted for collected cash.
+
+For one selected equipment and reporting scope, an independent completeness review
+attests cost/capital/cash coverage, rejects unallocated tagged posted sources and
+hashes the exact scope/evidence. Any later change invalidates the certified snapshot.
+ROI (%) = allocated operating result / positive invested capital × 100, with positive
+external service revenue and current certification. Revenue break-even = fixed
+allocated costs / (contribution / revenue), defined only at a positive contribution
+ratio and nonnegative fixed costs. Annualized cash payback (years) = invested capital
+/ positive period net operating cash flow × inclusive calendar days / 365, under an
+explicit constant historical run-rate assumption. These measures are undefined when
+coverage or denominators are missing; they are displayed as an em dash. Untagged
+shared expenses and cash classification require the independent human attestation.

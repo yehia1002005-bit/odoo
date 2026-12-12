@@ -1,14 +1,21 @@
 """Build and read back a custom-addon-only development release ZIP."""
 
+import argparse
+import ast
 import hashlib
 import json
 import zipfile
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 root = Path(__file__).resolve().parents[2]
-output = Path("/workspace/releases")
-output.mkdir(exist_ok=True)
-archive = output / "equipment-operations-19.0.1.0.0-dev.zip"
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--output-dir", type=Path, default=Path("/workspace/releases"))
+output = parser.parse_args().output_dir
+output.mkdir(parents=True, exist_ok=True)
+version = ast.literal_eval(
+    (root / "addons/equipment_operations_management/__manifest__.py").read_text()
+)["version"]
+archive = output / f"equipment-operations-{version}-dev.zip"
 files = {}
 for pattern in (
     "addons/equipment_operations_*/**/*",
@@ -18,6 +25,9 @@ for pattern in (
     for file in root.glob(pattern):
         if file.is_file() and "__pycache__" not in file.parts and file.suffix != ".pyc":
             files[str(file.relative_to(root))] = file.read_bytes()
+files["requirements.txt"] = (
+    root / "requirements-equipment-operations.txt"
+).read_bytes()
 files["README.md"] = (root / "EQUIPMENT_OPERATIONS_README.md").read_bytes()
 files["LICENSE"] = (root / "LICENSE").read_bytes()
 files["COPYRIGHT"] = (
@@ -32,7 +42,10 @@ manifest = {
 files["SOURCE_SHA256.json"] = (json.dumps(manifest, indent=2) + "\n").encode()
 with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as release:
     for name, content in sorted(files.items()):
-        release.writestr(name, content)
+        entry = zipfile.ZipInfo(PurePosixPath(name).as_posix())
+        entry.create_system = 3
+        entry.external_attr = 0o644 << 16
+        release.writestr(entry, content, compress_type=zipfile.ZIP_DEFLATED)
 with zipfile.ZipFile(archive) as release:
     assert release.testzip() is None
     assert (

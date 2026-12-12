@@ -1,0 +1,121 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+  <record id="paperformat_equipment_card" model="report.paperformat">
+    <field name="name">Equipment Identity A6</field>
+    <field name="format">A6</field>
+    <field name="orientation">Portrait</field>
+    <field name="margin_top">10</field>
+    <field name="margin_bottom">10</field>
+    <field name="margin_left">10</field>
+    <field name="margin_right">10</field>
+    <field name="dpi">90</field>
+  </record>
+  <record id="action_report_equipment_identity" model="ir.actions.report">
+    <field name="name">Equipment Identity Card</field>
+    <field name="model">maintenance.equipment</field>
+    <field name="report_type">qweb-pdf</field>
+    <field name="report_name">equipment_operations_management.equipment_identity</field>
+    <field name="report_file">equipment_operations_management.equipment_identity</field>
+    <field name="binding_model_id" ref="maintenance.model_maintenance_equipment"/>
+    <field name="group_ids" eval="[Command.link(ref('group_requester'))]"/>
+    <field name="paperformat_id" ref="paperformat_equipment_card"/>
+    <field name="print_report_name">'Equipment - %s' % object.operation_code</field>
+  </record>
+  <template id="equipment_identity">
+    <t t-call="web.html_container">
+      <t t-foreach="docs" t-as="o">
+        <t t-call="web.basic_layout">
+          <div class="page" style="font-family: DejaVu Sans, sans-serif; color: #19394f; text-align: center; border: 1px solid #dce5ec; padding: 18px;">
+            <p style="color: #b06a21; font-size: 12px;" t-field="o.company_id.name"/>
+            <h2 style="font-size: 20px; line-height: 1.6;" t-field="o.name"/>
+            <p style="font-size: 17px; font-weight: bold;" t-field="o.operation_code"/>
+            <div t-field="o.operation_qr_url" t-options="{'widget': 'barcode', 'symbology': 'QR', 'width': 180, 'height': 180, 'img_style': 'width:160px;height:160px;'}"/>
+            <p>
+              <span t-field="o.category_id.name"/>
+            </p>
+            <p>
+              <span t-field="o.operation_location_id.name"/>
+            </p>
+            <p style="font-size: 11px;">
+              <strong>Serial Number: </strong>
+              <span t-field="o.serial_no"/>
+            </p>
+            <p style="font-size: 10px; color: #526f85;">Scan to open the authorized equipment record.</p>
+          </div>
+        </t>
+      </t>
+    </t>
+  </template>
+  <record id="action_report_work_order" model="ir.actions.report">
+    <field name="name">Work Order Execution</field>
+    <field name="model">equipment.operation.order</field>
+    <field name="report_type">qweb-pdf</field>
+    <field name="report_name">equipment_operations_management.work_order_summary</field>
+    <field name="report_file">equipment_operations_management.work_order_summary</field>
+    <field name="binding_model_id" ref="model_equipment_operation_order"/>
+    <field name="group_ids" eval="[Command.link(ref('group_requester'))]"/>
+    <field name="print_report_name">'Work Order - %s' % object.name</field>
+  </record>
+  <template id="work_order_summary">
+    <t t-call="web.html_container">
+      <t t-foreach="docs" t-as="o">
+        <t t-call="web.external_layout">
+          <div class="page" style="color: #19394f;">
+            <h2>Equipment Work Order</h2>
+            <h3 t-field="o.name"/>
+            <div class="row mb-4">
+              <div class="col-6">
+                <strong>Operating Location: </strong>
+                <span t-field="o.location_id.name"/>
+              </div>
+              <div class="col-6">
+                <strong>Operation: </strong>
+                <span t-field="o.operation_type_id.name"/>
+              </div>
+            </div>
+            <p t-field="o.request_id.purpose"/>
+            <table class="table table-sm">
+              <thead>
+                <tr>
+                  <th>Equipment</th>
+                  <th>Operator</th>
+                  <th>Planned Start</th>
+                  <th>Planned End</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr t-foreach="o.assignment_ids" t-as="assignment">
+                  <td t-field="assignment.equipment_id.name"/>
+                  <td t-field="assignment.operator_id.name"/>
+                  <td t-field="assignment.planned_start"/>
+                  <td t-field="assignment.planned_end"/>
+                </tr>
+              </tbody>
+            </table>
+            <div class="row">
+              <div class="col-4">
+                <strong>Approved Operating Hours</strong>
+                <p t-field="o.operating_hours"/>
+              </div>
+              <div class="col-4">
+                <strong>Productive Hours</strong>
+                <p t-field="o.productive_hours"/>
+              </div>
+              <div class="col-4">
+                <strong>Completed Quantity</strong>
+                <p>
+                  <span t-field="o.completed_quantity"/>
+                  <span t-field="o.operation_uom_id.name"/>
+                </p>
+              </div>
+            </div>
+            <p>
+              <strong>Supervisor: </strong>
+              <span t-field="o.supervisor_id.name"/>
+            </p>
+          </div>
+        </t>
+      </t>
+    </t>
+  </template>
+</odoo>

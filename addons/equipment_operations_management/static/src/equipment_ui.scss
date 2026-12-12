@@ -1,0 +1,414 @@
+.o_web_client:has(.o_equipment_workspace, .o_equipment_dashboard) {
+    .o_main_navbar {
+        --NavBar-entry-backgroundColor: #112b40;
+        --NavBar-entry-backgroundColor--hover: #1e4059;
+        --NavBar-entry-backgroundColor--focus: #1e4059;
+        --NavBar-entry-backgroundColor--active: #284f68;
+        border-block-end: 1px solid #25455d;
+        background: #112b40;
+    }
+}
+
+.o_equipment_workspace,
+.o_equipment_dashboard {
+    --equipment-primary: #19394f;
+    --equipment-accent: #eb8b32;
+
+    .btn-primary {
+        border-color: #19394f;
+        border-radius: 7px;
+        color: #fff;
+        background: #19394f;
+
+        &:hover {
+            border-color: #254e6a;
+            background: #254e6a;
+        }
+        &:focus-visible {
+            outline: 3px solid #efac64;
+            outline-offset: 3px;
+        }
+    }
+
+    .o_form_statusbar {
+        min-height: 54px;
+        border-color: #e0e7ed;
+
+        .o_statusbar_buttons .btn {
+            min-height: 36px;
+            margin-inline-end: 6px;
+            padding-inline: 14px;
+            border: 1px solid #d8e2ea;
+            border-radius: 7px;
+            color: #23465e;
+            background: #fff;
+        }
+    }
+
+    .o_notebook .nav-link {
+        padding: 13px 18px;
+        color: #6e8394;
+        font-weight: 500;
+    }
+
+    .o_notebook .nav-link.active {
+        border-block-end: 3px solid #e99640;
+        color: #19394f;
+    }
+
+    .o_horizontal_separator {
+        margin-block: 12px 18px;
+        padding-block-end: 10px;
+        border-block-end: 1px solid #e7edf2;
+        color: #24465e;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    .o_form_label {
+        color: #526f85;
+        font-weight: 500;
+    }
+    .o_input {
+        border-radius: 5px;
+    }
+    // Match native required/focused fields to the app without masking invalid fields.
+    .o_field_widget:not(.o_field_invalid) .o_input:focus,
+    .o_required_modifier:not(.o_field_invalid) .o_input {
+        --o-input-border-color: #6b8a9f;
+    }
+    .o_form_sheet {
+        border-color: #e1e8ee;
+        border-radius: 13px;
+        box-shadow: 0 3px 12px rgba(23, 48, 69, 0.025);
+    }
+    .oe_title h1 {
+        color: #19394f;
+        font-weight: 700;
+        line-height: 1.5;
+    }
+    .oe_button_box .oe_stat_button {
+        min-height: 52px;
+        color: #34566f;
+    }
+    .oe_button_box .o_button_icon {
+        color: #a77945;
+    }
+    .badge {
+        padding: 6px 10px;
+        border-radius: 7px;
+        font-weight: 500;
+    }
+}
+
+.o_equipment_workspace.o_list_renderer {
+    .o_list_table thead {
+        color: #526f85;
+        background: #f1f5f8;
+    }
+    .o_data_row > td {
+        height: 49px;
+        vertical-align: middle;
+    }
+    .o_data_row:hover {
+        background: #f5f8fa;
+    }
+    .o_column_sortable {
+        padding-block: 13px;
+    }
+}
+
+.o_equipment_identity {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-block: 26px 30px;
+    padding-block-end: 26px;
+    border-block-end: 1px solid #e5edf3;
+
+    .oe_avatar {
+        float: none;
+        width: 108px;
+        height: 108px;
+    }
+    .oe_avatar img {
+        max-width: 108px;
+        max-height: 108px;
+        border-radius: 16px;
+        object-fit: cover;
+    }
+    .oe_title {
+        max-width: none;
+        margin: 0;
+    }
+    .oe_title h1 {
+        margin-block-start: 8px;
+        font-size: 29px;
+    }
+    .o_equipment_eyebrow {
+        color: #a87a47;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+    }
+}
+
+.o_equipment_kanban {
+    padding: 24px !important;
+    background: #f3f6f9;
+
+    .o_kanban_record {
+        overflow: hidden;
+        padding: 0 !important;
+        border: 1px solid #dce5ec !important;
+        border-radius: 14px !important;
+        background: #fff;
+        box-shadow: 0 3px 8px rgba(28, 53, 74, 0.02);
+        transition:
+            border-color 160ms ease,
+            box-shadow 160ms ease;
+
+        &:hover {
+            border-color: #afc2d0 !important;
+            box-shadow: 0 8px 20px rgba(28, 53, 74, 0.06);
+        }
+    }
+
+    &.o_kanban_ungrouped .o_kanban_record {
+        flex: 0 0 calc(33.333% - 16px);
+        width: calc(33.333% - 16px);
+    }
+}
+
+.o_equipment_card_media {
+    padding: 16px 18px 0;
+    border-block-end: 1px solid #e6edf3;
+    background: linear-gradient(145deg, #eef3f7, #f9fbfc);
+}
+
+.o_equipment_card_top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.o_equipment_code {
+    padding: 4px 7px;
+    border: 1px solid #d8e3eb;
+    border-radius: 5px;
+    color: #58778d;
+    background: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+.o_equipment_state {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 9px;
+    border-radius: 6px;
+    color: #546b7d;
+    background: #e7edf2;
+    font-size: 10px;
+    font-weight: 600;
+
+    &_available {
+        color: #147461;
+        background: #ddf1e9;
+    }
+    &_operating,
+    &_reserved,
+    &_preparing,
+    &_standby,
+    &_paused {
+        color: #925b1c;
+        background: #fff0da;
+    }
+    &_maintenance,
+    &_inspection {
+        color: #416d97;
+        background: #e3edf8;
+    }
+    &_broken,
+    &_out_of_service {
+        color: #9d4944;
+        background: #fbe9e6;
+    }
+}
+
+.o_equipment_status_dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.o_equipment_card_image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 153px;
+
+    img {
+        width: auto;
+        max-width: 100%;
+        max-height: 147px;
+        object-fit: contain;
+    }
+    .o_field_image {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+.o_equipment_card_body {
+    padding: 19px 20px 0;
+
+    h3 {
+        margin-block: 7px 12px;
+        color: #1b3c54;
+        font-size: 18px;
+        font-weight: 700;
+        line-height: 1.5;
+    }
+}
+
+.o_equipment_card_category {
+    color: #5d7486;
+    font-size: 11px;
+}
+.o_equipment_card_location {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #5c7486;
+    font-size: 12px;
+}
+.o_equipment_card_location .fa {
+    color: #a4b6c3;
+    font-size: 15px;
+}
+
+.o_equipment_card_footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-block-start: 20px;
+    padding-block: 14px;
+    border-block-start: 1px solid #edf2f5;
+    color: #5d7587;
+    font-size: 11px;
+
+    > span {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+}
+
+.o_equipment_card_open {
+    color: #385d78;
+}
+.o_equipment_finance,
+.o_equipment_data_panel {
+    margin-block-start: 24px;
+    padding: 22px;
+    border: 1px solid #dfe7ef;
+    border-radius: 15px;
+    background: #fff;
+}
+
+@media (min-width: 1600px) {
+    .o_equipment_kanban.o_kanban_ungrouped .o_kanban_record {
+        flex-basis: calc(25% - 16px);
+        width: calc(25% - 16px);
+    }
+}
+
+@media (max-width: 1100px) {
+    .o_equipment_kanban.o_kanban_ungrouped .o_kanban_record {
+        flex-basis: calc(50% - 16px);
+        width: calc(50% - 16px);
+    }
+}
+
+@media (max-width: 767px) {
+    .o_equipment_workspace .o_form_statusbar .o_statusbar_buttons .btn {
+        min-height: 42px;
+        padding-inline: 12px;
+    }
+    .o_equipment_workspace .o_form_sheet {
+        border-radius: 0;
+    }
+    .o_equipment_identity {
+        gap: 15px;
+        margin-block: 16px 22px;
+        padding-block-end: 20px;
+    }
+    .o_equipment_identity .oe_avatar {
+        width: 72px;
+        height: 72px;
+    }
+    .o_equipment_identity .oe_avatar img {
+        max-width: 72px;
+        max-height: 72px;
+    }
+    .o_equipment_identity .oe_title h1 {
+        font-size: 23px;
+    }
+    .o_equipment_kanban {
+        padding: 14px !important;
+    }
+    .o_equipment_kanban.o_kanban_ungrouped .o_kanban_record {
+        flex-basis: 100%;
+        width: 100%;
+    }
+    .o_equipment_finance,
+    .o_equipment_data_panel {
+        padding: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .o_equipment_kanban .o_kanban_record {
+        transition: none;
+    }
+}
+
+.o_web_client:has(.o_equipment_workspace, .o_equipment_dashboard) .o_control_panel {
+    .btn-primary {
+        border-color: #19394f;
+        background: #19394f;
+    }
+    .o_searchview:focus-within {
+        border-color: #7a98ad;
+    }
+    .o_cp_switch_buttons .btn.active {
+        border-color: #6b8a9f;
+        color: #19394f;
+        background: #e2eaf0;
+    }
+}
+
+.o_equipment_kanban .o_kanban_record.o_kanban_ghost {
+    border: 0 !important;
+    background: transparent;
+    box-shadow: none;
+}
+
+.o_equipment_finance_note {
+    margin-block: 16px;
+    padding: 15px 18px;
+    border-inline-start: 3px solid #b7c8d4;
+    border-radius: 8px;
+    color: #526d82;
+    background: #edf3f7;
+    font-size: 12px;
+    line-height: 1.8;
+}

@@ -13,9 +13,14 @@ class OperationMixin(models.AbstractModel):
     )
 
     def _require_group(self, group):
-        if not self.env.su and not self.env.user.has_group(
+        allowed = self.env.su or self.env.user.has_group(
             "equipment_operations_management." + group
-        ):
+        )
+        if group == "group_manager":
+            allowed = allowed or self.env.user.has_group(
+                "equipment_operations_management.group_equipment_officer"
+            )
+        if not allowed:
             raise AccessError(
                 _("Your equipment operations role does not permit this action.")
             )

@@ -137,3 +137,143 @@ Local runtime: native Odoo 19.0, Python 3.12.14, PostgreSQL 16.2. Tests on origi
 are distinguished above. Hosted licensed Enterprise/Odoo.sh was **not executed**.
 The complete original acceptance list has **not** passed: outstanding features and
 unexecuted scenarios are listed in SCOPE_AND_RISKS.md. The agent did not invoke a merge/deployment. Initial PR #1 was merged externally at 15:47:22 UTC into 19.0 (45e1163bbe3689808f370f104d8516d073cc9c4e); final documentation/localization is delivered on a separate follow-up branch.
+
+
+## 19.0.1.1.0 — visual update regression
+
+Base: remote 19.0 merge commit 486a3879d881311012c9a6333811cfffca34789e.
+All checks below ran locally on native Odoo 19, not licensed Enterprise/Odoo.sh.
+
+- Existing complete nine-addon regression suite on eq_clean: **27 passed, 0 failed,
+  0 errors**, 2026-12-11 16:16:55 UTC. Focused dashboard drill-down regression after
+  routing to the custom views: **1 passed** at 16:21:42.
+- Review database addon upgrade and Arabic catalog overwrite: **PASS**, 16:27:02.
+- Chromium/Playwright integration: **PASS** on 1440×1080, 834×1194 and 390×844;
+  Arabic RTL and English LTR, live ORM counts, native equipment onchange filtering,
+  source-record drill-down, equipment cards/profile and no root horizontal overflow.
+- Keyboard Enter drill-down, reduced-motion styling, empty approved-hours state and
+  undefined capacity ratios: **PASS**. Critical dashboard text and displayed equipment
+  state badge contrast each exceeded 4.5:1. This is not a comprehensive WCAG audit.
+- Native Contacts screen restores its own theme; restricted operator sees no financial
+  section. **0 browser exceptions**. No hardcoded production KPI values were introduced.
+- Python/Ruff F, JavaScript syntax, XML/PO parsing and whitespace checks: **PASS**.
+
+Actual screenshots and machine-readable results: evidence/visual-1.1/. Screenshot
+records are explicitly DEMO-only workflow fixtures in isolated eq_visual_review.
+
+
+## Completion increment — EQ-SP03/04 operational controls
+
+- Request category/output lines retain separate units and map work orders to the
+  approved source line. Submitted line edits and forged order dimensions are rejected.
+- Configurable company/site/type approval tiers snapshot on submission, retain prior
+  cycles and enforce sequential, different approvers. No client-side approval bypass.
+- Approved operator roster coverage is enforced when enabled on the operation type;
+  overlapping shifts and cancellation with active reservations are blocked.
+- Meter corrections retain raw immutable values and require a different manager;
+  effective readings remain between neighbors and future readings use those bounds.
+- Added nonproductive-operation controls and availability recommendations excluding
+  current reservations and open/overlapping native maintenance.
+- Focused new tests: **6 passed** within the full nine-addon regression suite:
+  **33 passed, 0 failed, 0 errors**, 2026-12-11 20:29:47 UTC, eq_clean.
+- Evidence: evidence/completion-planning.log.gz. Enterprise Planning/Gantt and
+  deployment acceptance remain outside this local result.
+
+
+## Completion increment — EQ-SP05 native fuel returns
+
+- Actual native stock returns, returns-of-returns and split backorders retain
+  authorization lineage. Gross issue, gross return and net delivery are separate;
+  measured consumption is never inferred from any of these quantities.
+- Source movement return caps, authorization caps and lineage edit protection are
+  validated on completion. Category alert thresholds and meter evidence are configurable.
+- **5 fuel tests passed, 0 failures, 0 errors**, eq_clean, 2026-12-11. Includes a
+  20 L issue / 6 L return / 3 L return-of-return = 17 L net, rejected 21 L overreturn,
+  and native 12 + 8 L backorder completion.
+- Evidence: evidence/completion-fuel.log.gz.
+
+
+## Completion increment — EQ-SP06 maintenance, safety and reliability
+
+- Meter thresholds create one native preventive request and advance only when its
+  linked native job is completed. Native recurring calendar maintenance remains
+  authoritative; its monthly continuation was exercised, not rebuilt.
+- Verified insurance/inspection/license requirements cover the complete assignment
+  in the site's configured timezone. Renewal activity creation is idempotent.
+- Operators report documented failures; repair time, restoration and independent
+  recovery approval are separate. Critical incidents block dispatch until safety
+  review. Injury details are restricted to safety officers.
+- Managed native maintenance stage/archive changes require the maintenance role.
+  HR Maintenance's computed ownership required fixed-value elevated fault creation
+  after operator/source validation; the reporting operator follows that native job.
+- Reliability metrics use approved failure/repair evidence and approved operating
+  hours. MTBF is undefined without positive evidenced operating hours/failures;
+  MTTR uses completed recorded repairs. Source drill-down was checked.
+- Initial install/test attempts exposed an overlong M2M relation name, security file
+  ordering and native HR ownership rules; corrected and re-run before phase sign-off.
+- Full nine-addon suite: **41 passed, 0 failed, 0 errors**, eq_clean,
+  2026-12-11 20:48:49 UTC. Following counter/resource lock hardening: **3 focused
+  meter/correction/maintenance tests passed**.
+- Evidence: evidence/completion-maintenance.log.gz and completion-meter-lock.log.gz.
+
+
+## Completion increment — EQ-SP07 rates, progressive shifts and rental settlement
+
+- Company/site/customer/category/date price rules apply snapshots of the price and
+  currency. Native currency conversion uses the approved log date. Contract period
+  units explicitly define operating hours per unit; calendar-month duration is not
+  assumed. Fractional or per-log rounded contract periods are configurable.
+- Approved later shifts can append to the same confirmed sale and generate only the
+  remaining native invoice quantities. Existing one-log/one-sale-line allocation
+  and fixed-work-order charge guards remain in place.
+- Independently approved rental-in agreements reject overlaps. Settlements clip
+  approved time segments to the exact contract boundary, apply included/overtime/
+  waiting/operator terms, and prepare one native RFQ idempotently.
+- **7 commercial tests passed**, 0 failures/errors, 2026-12-11 20:59:33 UTC.
+  Native vendor bill was posted for the 140 settlement; later service invoice was
+  posted for 100 after the original 200 invoice; no additional invoice remained.
+- Evidence: evidence/completion-commercial.log.gz.
+
+
+## Completion increment — EQ-SP08 actual allocation, capital and cash coverage
+
+- Configurable distributions use approved operating/productive hours, distinct work
+  orders, approved available capacity hours or explicit equal shares. Positive drivers
+  are required. Largest-remainder currency allocation reconciles the source total,
+  preserves analytic distribution and creates no additional journal entries.
+- Native float precision was exercised: excessively fine decimal metadata changed
+  1.0 to 1.0000000000000024. Dimensionless shares now retain raw double precision;
+  financial amounts round only in the native company currency and reconcile exactly.
+- Capital and cash allocations reference posted asset/cash journal lines, cap each
+  source and require independent financial approval. Reversal retains source evidence.
+- Contribution/gross/allocated results are distinct. ROI, revenue break-even and
+  annualized cash-flow payback require a matching independently attested financial
+  coverage snapshot. New/changed financial evidence invalidates certification.
+- Service revenue is explicitly classified, excludes disposal/internal charges, and
+  follows posted native invoices/credit notes. Posting validates source identity and
+  net approved quantity under resource locks, blocking duplicate native invoices.
+- Native journal/invoice forms expose equipment dimensions for financial users.
+- Full nine-addon regression: **51 passed, 0 failed, 0 errors**, eq_clean,
+  2026-12-11 21:30:15 UTC. Includes allocation rounding/reversal, zero drivers, native
+  invoice duplication/credit, capital/cash controls, coverage invalidation and ACLs.
+- Evidence: evidence/completion-finance.log.gz. Annualized payback is an explicit
+  historical cash run-rate estimate, not a forecast or proof of future collections.
+
+
+## Completion increment — role separation and execution authority
+
+- Added explicit job roles for equipment/branch/operations leadership, executive,
+  internal audit, app/policy administration, warehouse, rental, accountant and CFO,
+  alongside the existing requester/operator/dispatcher/supervisor/fuel/safety/repair
+  and cost roles. Executive financial viewing does not confer allocation approval.
+- Approval policy editing is a separate capability; asset officers can manage asset
+  records and meters without inheriting financial or commercial approval authority.
+- Approved request quantities cap peak simultaneous assignments across work orders.
+  Half-open adjacent periods remain valid. Request/resource lock ordering is consistent
+  across reservation, timer changes and completion.
+- Actual overtime is recorded, while submission and log approval require a separately
+  approved exception. No timestamps are fabricated or discarded to fit the plan.
+- **55 tests passed**, 0 failures/errors, nine-addon suite, 2026-12-11 21:43:50 UTC.
+  Includes a real executive user with financial read/no cost write and a native
+  accountant with no equipment role posting an unrelated invoice successfully.
+- Evidence: evidence/completion-authority.log.gz.

@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+  <record id="rule_rate_company" model="ir.rule">
+    <field name="name">Equipment rate: company</field>
+    <field name="model_id" ref="model_equipment_operation_rate"/>
+    <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+  </record>
+  <record id="rule_rate_site" model="ir.rule">
+    <field name="name">Equipment rate: site</field>
+    <field name="model_id" ref="model_equipment_operation_rate"/>
+    <field name="domain_force">['|', ('location_id', '=', False), ('location_id', 'child_of', user.equipment_location_ids.ids)] if user.equipment_location_ids else [(1, '=', 1)]</field>
+  </record>
+  <record id="rule_rental_company" model="ir.rule">
+    <field name="name">Equipment rental: company</field>
+    <field name="model_id" ref="model_equipment_operation_rental"/>
+    <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+  </record>
+  <record id="rule_rental_site" model="ir.rule">
+    <field name="name">Equipment rental: site</field>
+    <field name="model_id" ref="model_equipment_operation_rental"/>
+    <field name="domain_force">['|', ('location_id', '=', False), ('location_id', 'child_of', user.equipment_location_ids.ids)] if user.equipment_location_ids else [(1, '=', 1)]</field>
+  </record>
+  <record id="seq_rental_contract" model="ir.sequence">
+    <field name="name">Equipment Rental Contract</field>
+    <field name="code">equipment.operation.rental</field>
+    <field name="prefix">EQR/</field>
+    <field name="padding">6</field>
+  </record>
+</odoo>

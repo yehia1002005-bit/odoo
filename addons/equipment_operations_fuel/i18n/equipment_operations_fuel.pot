@@ -6,14 +6,19 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 15:50+0000\n"
-"PO-Revision-Date: 2026-12-11 15:50+0000\n"
+"POT-Creation-Date: 2026-12-11 22:17+0000\n"
+"PO-Revision-Date: 2026-12-11 22:17+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
+
+#. module: equipment_operations_fuel
+#: model_terms:ir.ui.view,arch_db:equipment_operations_fuel.view_stock_equipment
+msgid "<span class=\"o_stat_text\">Equipment Handling</span>"
+msgstr ""
 
 #. module: equipment_operations_fuel
 #: model:ir.model.constraint,message:equipment_operations_fuel.constraint_equipment_operation_fuel_request_picking_unique
@@ -48,12 +53,6 @@ msgstr ""
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_fuel_log__activity_type_icon
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_fuel_request__activity_type_icon
 msgid "Activity Type Icon"
-msgstr ""
-
-#. module: equipment_operations_fuel
-#. odoo-python
-#: code:addons/equipment_operations_fuel/models/fuel.py:0
-msgid "Actual fuel issue exceeds the approved quantity."
 msgstr ""
 
 #. module: equipment_operations_fuel
@@ -157,10 +156,13 @@ msgid "Destination Location"
 msgstr ""
 
 #. module: equipment_operations_fuel
+#: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_dashboard__display_name
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_fuel_log__display_name
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_fuel_request__display_name
+#: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_request__display_name
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_maintenance_equipment_category__display_name
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_stock_move__display_name
+#: model:ir.model.fields,field_description:equipment_operations_fuel.field_stock_picking__display_name
 msgid "Display Name"
 msgstr ""
 
@@ -181,9 +183,19 @@ msgid "Energy Kind"
 msgstr ""
 
 #. module: equipment_operations_fuel
+#: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_dashboard__energy_rows
+msgid "Energy Rows"
+msgstr ""
+
+#. module: equipment_operations_fuel
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_fuel_log__equipment_id
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_fuel_request__equipment_id
 msgid "Equipment"
+msgstr ""
+
+#. module: equipment_operations_fuel
+#: model:ir.model.fields,field_description:equipment_operations_fuel.field_stock_move__equipment_fuel_direction
+msgid "Equipment Fuel Direction"
 msgstr ""
 
 #. module: equipment_operations_fuel
@@ -199,6 +211,28 @@ msgstr ""
 #. module: equipment_operations_fuel
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_stock_move__equipment_fuel_request_id
 msgid "Equipment Fuel Request"
+msgstr ""
+
+#. module: equipment_operations_fuel
+#: model:ir.model.fields,field_description:equipment_operations_fuel.field_stock_move__equipment_fuel_root_request_id
+msgid "Equipment Fuel Root Request"
+msgstr ""
+
+#. module: equipment_operations_fuel
+#. odoo-python
+#: code:addons/equipment_operations_fuel/models/inventory.py:0
+msgid "Equipment Handling Requests"
+msgstr ""
+
+#. module: equipment_operations_fuel
+#: model:ir.model,name:equipment_operations_fuel.model_equipment_operation_request
+#: model:ir.model.fields,field_description:equipment_operations_fuel.field_stock_picking__equipment_operation_request_ids
+msgid "Equipment Operation Request"
+msgstr ""
+
+#. module: equipment_operations_fuel
+#: model:res.groups,name:equipment_operations_fuel.group_warehouse_officer
+msgid "Equipment Warehouse Officer"
 msgstr ""
 
 #. module: equipment_operations_fuel
@@ -240,13 +274,29 @@ msgid "Fuel Authorizations"
 msgstr ""
 
 #. module: equipment_operations_fuel
+#: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_fuel_request__fuel_move_ids
+msgid "Fuel Move"
+msgstr ""
+
+#. module: equipment_operations_fuel
 #: model:ir.actions.act_window,name:equipment_operations_fuel.action_fuel_requests
 msgid "Fuel Requests"
 msgstr ""
 
 #. module: equipment_operations_fuel
+#: model:ir.model.fields,field_description:equipment_operations_fuel.field_maintenance_equipment_category__fuel_variance_threshold
+msgid "Fuel Variance Alert Threshold (%)"
+msgstr ""
+
+#. module: equipment_operations_fuel
 #: model:ir.ui.menu,name:equipment_operations_fuel.menu_fuel
 msgid "Fuel and Energy"
+msgstr ""
+
+#. module: equipment_operations_fuel
+#: model:ir.actions.act_window,name:equipment_operations_fuel.action_dashboard_fuel
+#: model:ir.ui.menu,name:equipment_operations_fuel.menu_dashboard_fuel
+msgid "Fuel and Energy Dashboard"
 msgstr ""
 
 #. module: equipment_operations_fuel
@@ -276,7 +326,19 @@ msgstr ""
 #. module: equipment_operations_fuel
 #. odoo-python
 #: code:addons/equipment_operations_fuel/models/fuel.py:0
+msgid "Fuel meter evidence must belong to the authorized equipment."
+msgstr ""
+
+#. module: equipment_operations_fuel
+#. odoo-python
+#: code:addons/equipment_operations_fuel/models/fuel.py:0
 msgid "Fuel movement belongs to another transfer."
+msgstr ""
+
+#. module: equipment_operations_fuel
+#. odoo-python
+#: code:addons/equipment_operations_fuel/models/fuel.py:0
+msgid "Fuel movement lineage is derived from native stock returns."
 msgstr ""
 
 #. module: equipment_operations_fuel
@@ -305,6 +367,20 @@ msgstr ""
 #. module: equipment_operations_fuel
 #. odoo-python
 #: code:addons/equipment_operations_fuel/models/fuel.py:0
+msgid "Fuel returns cannot exceed the completed source quantity."
+msgstr ""
+
+#. module: equipment_operations_fuel
+#. odoo-python
+#: code:addons/equipment_operations_fuel/models/fuel.py:0
+msgid ""
+"Fuel returns must reverse the completed source movement's product and "
+"locations."
+msgstr ""
+
+#. module: equipment_operations_fuel
+#. odoo-python
+#: code:addons/equipment_operations_fuel/models/fuel.py:0
 msgid "Fuel source and destination must differ."
 msgstr ""
 
@@ -315,16 +391,29 @@ msgid "Fuel stock movement must match the approved product and locations."
 msgstr ""
 
 #. module: equipment_operations_fuel
+#: model:ir.model.constraint,message:equipment_operations_fuel.constraint_maintenance_equipment_category_variance_threshold
+msgid "Fuel variance threshold cannot be negative."
+msgstr ""
+
+#. module: equipment_operations_fuel
+#: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_request__stock_picking_id
+msgid "Handling Transfer"
+msgstr ""
+
+#. module: equipment_operations_fuel
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_fuel_log__has_message
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_fuel_request__has_message
 msgid "Has Message"
 msgstr ""
 
 #. module: equipment_operations_fuel
+#: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_dashboard__id
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_fuel_log__id
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_fuel_request__id
+#: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_request__id
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_maintenance_equipment_category__id
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_stock_move__id
+#: model:ir.model.fields,field_description:equipment_operations_fuel.field_stock_picking__id
 msgid "ID"
 msgstr ""
 
@@ -385,6 +474,11 @@ msgid "Last Updated on"
 msgstr ""
 
 #. module: equipment_operations_fuel
+#: model:ir.model,name:equipment_operations_fuel.model_equipment_operation_dashboard
+msgid "Live Equipment Operations Overview"
+msgstr ""
+
+#. module: equipment_operations_fuel
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_fuel_log__location_id
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_fuel_request__location_id
 msgid "Location"
@@ -439,6 +533,11 @@ msgid "Messages"
 msgstr ""
 
 #. module: equipment_operations_fuel
+#: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_fuel_request__meter_reading_id
+msgid "Meter Reading"
+msgstr ""
+
+#. module: equipment_operations_fuel
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_fuel_log__my_activity_date_deadline
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_fuel_request__my_activity_date_deadline
 msgid "My Activity Deadline"
@@ -448,6 +547,17 @@ msgstr ""
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_fuel_log__name
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_fuel_request__name
 msgid "Name"
+msgstr ""
+
+#. module: equipment_operations_fuel
+#: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_fuel_request__net_issued_quantity
+msgid "Net Issued Quantity"
+msgstr ""
+
+#. module: equipment_operations_fuel
+#. odoo-python
+#: code:addons/equipment_operations_fuel/models/fuel.py:0
+msgid "Net fuel issue must remain between zero and the approved quantity."
 msgstr ""
 
 #. module: equipment_operations_fuel
@@ -496,6 +606,12 @@ msgstr ""
 #: model:ir.model.fields,help:equipment_operations_fuel.field_equipment_operation_fuel_log__message_has_error_counter
 #: model:ir.model.fields,help:equipment_operations_fuel.field_equipment_operation_fuel_request__message_has_error_counter
 msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: equipment_operations_fuel
+#. odoo-python
+#: code:addons/equipment_operations_fuel/models/fuel.py:0
+msgid "Only fuel officers can attach fuel stock authorizations."
 msgstr ""
 
 #. module: equipment_operations_fuel
@@ -570,6 +686,23 @@ msgstr ""
 #. module: equipment_operations_fuel
 #. odoo-python
 #: code:addons/equipment_operations_fuel/models/fuel.py:0
+msgid "Retain native fuel return lineage."
+msgstr ""
+
+#. module: equipment_operations_fuel
+#. odoo-python
+#: code:addons/equipment_operations_fuel/models/fuel.py:0
+msgid "Retain the original fuel stock authorization."
+msgstr ""
+
+#. module: equipment_operations_fuel
+#: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_fuel_request__returned_quantity
+msgid "Returned Quantity"
+msgstr ""
+
+#. module: equipment_operations_fuel
+#. odoo-python
+#: code:addons/equipment_operations_fuel/models/fuel.py:0
 msgid "Review measured fuel consumption above standard"
 msgstr ""
 
@@ -636,6 +769,11 @@ msgid "This consumption evidence has already been recorded."
 msgstr ""
 
 #. module: equipment_operations_fuel
+#: model:ir.model,name:equipment_operations_fuel.model_stock_picking
+msgid "Transfer"
+msgstr ""
+
+#. module: equipment_operations_fuel
 #: model:ir.model.fields,help:equipment_operations_fuel.field_equipment_operation_fuel_log__activity_exception_decoration
 #: model:ir.model.fields,help:equipment_operations_fuel.field_equipment_operation_fuel_request__activity_exception_decoration
 msgid "Type of the exception activity on record."
@@ -660,6 +798,12 @@ msgid "Variance Percent"
 msgstr ""
 
 #. module: equipment_operations_fuel
+#: model:ir.actions.act_window,name:equipment_operations_fuel.action_dashboard_yard
+#: model:ir.ui.menu,name:equipment_operations_fuel.menu_dashboard_yard
+msgid "Warehouse and Yard Dashboard"
+msgstr ""
+
+#. module: equipment_operations_fuel
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_fuel_log__website_message_ids
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_fuel_request__website_message_ids
 msgid "Website Messages"
@@ -669,4 +813,10 @@ msgstr ""
 #: model:ir.model.fields,help:equipment_operations_fuel.field_equipment_operation_fuel_log__website_message_ids
 #: model:ir.model.fields,help:equipment_operations_fuel.field_equipment_operation_fuel_request__website_message_ids
 msgid "Website communication history"
+msgstr ""
+
+#. module: equipment_operations_fuel
+#. odoo-python
+#: code:addons/equipment_operations_fuel/models/inventory.py:0
+msgid "stock_picking_id"
 msgstr ""

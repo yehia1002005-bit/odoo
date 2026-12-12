@@ -1,2 +1,13 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 access_cost_finance,cost.finance,model_equipment_operation_cost,group_finance,1,1,1,0
+access_cost_rule_finance,cost_rule.finance,model_equipment_operation_cost_rule,group_finance,1,1,1,0
+access_cost_distribution_finance,cost_distribution.finance,model_equipment_operation_cost_distribution,group_finance,1,1,1,0
+access_investment_finance,investment.finance,model_equipment_operation_investment,group_finance,1,1,1,0
+access_cashflow_finance,cashflow.finance,model_equipment_operation_cashflow,group_finance,1,1,1,0
+access_cost_review_finance,cost_review.finance,model_equipment_operation_cost_review,group_finance,1,1,1,0
+access_cost_viewer,cost.viewer,model_equipment_operation_cost,group_finance_viewer,1,0,0,0
+access_cost_rule_viewer,cost_rule.viewer,model_equipment_operation_cost_rule,group_finance_viewer,1,0,0,0
+access_cost_distribution_viewer,cost_distribution.viewer,model_equipment_operation_cost_distribution,group_finance_viewer,1,0,0,0
+access_investment_viewer,investment.viewer,model_equipment_operation_investment,group_finance_viewer,1,0,0,0
+access_cashflow_viewer,cashflow.viewer,model_equipment_operation_cashflow,group_finance_viewer,1,0,0,0
+access_cost_review_viewer,cost_review.viewer,model_equipment_operation_cost_review,group_finance_viewer,1,0,0,0

@@ -46,6 +46,21 @@ class TestEquipmentFuel(TestEquipmentDispatch):
             }
         )
 
+    def test_inventory_handling_uses_native_transfer_reference(self):
+        picking = self.env["stock.picking"].create(
+            {
+                "picking_type_id": self.warehouse.int_type_id.id,
+                "location_id": self.warehouse.lot_stock_id.id,
+                "location_dest_id": self.tank.id,
+            }
+        )
+        request = self._request()
+        request.stock_picking_id = picking
+        action = picking.action_equipment_operation_requests()
+        self.assertIn(request, self.env[action["res_model"]].search(action["domain"]))
+        self.assertEqual(action["context"]["default_stock_picking_id"], picking.id)
+        self.assertFalse(picking.move_ids)
+
     def test_approved_fuel_issue_is_idempotent(self):
         request = self._fuel_request()
         with self.assertRaises(UserError):
@@ -77,3 +92,80 @@ class TestEquipmentFuel(TestEquipmentDispatch):
         )
         with self.assertRaises(ValidationError), self.cr.savepoint():
             request.equipment_id = other
+
+    def _complete_fuel_issue(self):
+        request = self._fuel_request()
+        request.action_submit()
+        request.action_approve()
+        request.action_create_transfer()
+        self.env["stock.quant"]._update_available_quantity(
+            self.product, self.warehouse.lot_stock_id, 100
+        )
+        move = request.picking_id.move_ids
+        move._action_assign()
+        move.quantity = 20
+        move.picked = True
+        move._action_done()
+        return request
+
+    def _return_picking(self, picking, quantity):
+        wizard = (
+            self.env["stock.return.picking"]
+            .with_context(active_model="stock.picking", active_id=picking.id)
+            .create({"picking_id": picking.id})
+        )
+        wizard.product_return_moves.quantity = quantity
+        return wizard._create_return()
+
+    def test_native_fuel_return_and_return_of_return_reconcile_net_issue(self):
+        request = self._complete_fuel_issue()
+        returned = self._return_picking(request.picking_id, 6)
+        returned.move_ids.quantity = 6
+        returned.move_ids.picked = True
+        returned.move_ids._action_done()
+        self.assertEqual(request.issued_quantity, 20)
+        self.assertEqual(request.returned_quantity, 6)
+        self.assertEqual(request.net_issued_quantity, 14)
+        redelivered = self._return_picking(returned, 3)
+        redelivered.move_ids.quantity = 3
+        redelivered.move_ids.picked = True
+        redelivered.move_ids._action_done()
+        self.assertEqual(request.issued_quantity, 23)
+        self.assertEqual(request.returned_quantity, 6)
+        self.assertEqual(request.net_issued_quantity, 17)
+        self.assertFalse(self.env["equipment.operation.fuel.log"].search([]))
+
+    def test_native_fuel_overreturn_and_lineage_injection_rejected(self):
+        request = self._complete_fuel_issue()
+        returned = self._return_picking(request.picking_id, 21)
+        returned.move_ids.quantity = 21
+        returned.move_ids.picked = True
+        with self.assertRaises(ValidationError), self.cr.savepoint():
+            returned.move_ids._action_done()
+        self.assertEqual(request.net_issued_quantity, 20)
+        with self.assertRaises(AccessError):
+            request.picking_id.move_ids.write({"equipment_fuel_request_id": False})
+        with self.assertRaises(AccessError):
+            returned.move_ids.write({"equipment_fuel_direction": 1})
+
+    def test_fuel_backorder_retains_one_authorization_and_quantity_cap(self):
+        request = self._fuel_request()
+        request.action_submit()
+        request.action_approve()
+        request.action_create_transfer()
+        self.env["stock.quant"]._update_available_quantity(
+            self.product, self.warehouse.lot_stock_id, 100
+        )
+        move = request.picking_id.move_ids
+        move._action_assign()
+        move.quantity = 12
+        move.picked = True
+        move._action_done()
+        self.assertEqual(request.issued_quantity, 12)
+        backorder = request.picking_id.backorder_ids
+        self.assertEqual(len(backorder), 1)
+        self.assertEqual(backorder.move_ids.equipment_fuel_request_id, request)
+        backorder.move_ids.quantity = 8
+        backorder.move_ids.picked = True
+        backorder.move_ids._action_done()
+        self.assertEqual(request.net_issued_quantity, 20)

@@ -40,7 +40,8 @@ class OperationLog(models.Model):
         "equipment.operation.time.segment", "log_id", copy=False
     )
     completed_quantity = fields.Float(tracking=True, aggregator=False)
-    uom_id = fields.Many2one(related="order_id.request_id.uom_id", store=True)
+    uom_id = fields.Many2one(related="order_id.operation_uom_id", store=True)
+    category_id = fields.Many2one(related="order_id.operation_category_id", store=True)
     trips = fields.Integer()
     downtime_reason = fields.Selection(
         [
@@ -248,7 +249,9 @@ class OperationLog(models.Model):
                 {
                     "state": "running",
                     "actual_start": now,
-                    "date": fields.Datetime.context_timestamp(log, now).date(),
+                    "date": fields.Datetime.context_timestamp(
+                        log.with_context(tz=log.location_id.timezone), now
+                    ).date(),
                 }
             )
             log._record_meter(now, log.start_value)
@@ -262,11 +265,13 @@ class OperationLog(models.Model):
     def _change_segment(self, kind, target):
         self._check_operator()
         self._lock()
+        self.order_id.request_id._lock()
+        self.equipment_id._lock()
         if any(log.state not in ("running", "paused") for log in self):
             raise UserError(_("This operating log is not active."))
         now = fields.Datetime.now()
         for log in self:
-            if kind == "productive":
+            if kind in ("productive", "nonproductive"):
                 log.assignment_id._validate_reservation()
             if now >= log.assignment_id.planned_end:
                 raise UserError(_("The authorized period has ended. Finish the log."))
@@ -286,9 +291,12 @@ class OperationLog(models.Model):
         return self._change_segment("waiting", "paused")
 
     def action_resume(self):
-        if any(log.state != "paused" for log in self):
-            raise UserError(_("Only paused logs can be resumed."))
+        if any(log.state not in ("paused", "running") for log in self):
+            raise UserError(_("Only active logs can resume productive operation."))
         return self._change_segment("productive", "running")
+
+    def action_nonproductive(self):
+        return self._change_segment("nonproductive", "running")
 
     def action_record_downtime(self):
         if any(not log.downtime_reason for log in self):
@@ -298,6 +306,7 @@ class OperationLog(models.Model):
     def action_finish(self):
         self._check_operator()
         self._lock()
+        self.order_id.request_id._lock()
         self.equipment_id._lock()
         if any(log.state not in ("running", "paused") for log in self):
             raise UserError(_("Only active logs can be finished."))
@@ -422,6 +431,7 @@ class OrderLogIntegration(models.Model):
 
     def action_complete(self):
         self._require_group("group_supervisor")
+        self.request_id._lock()
         self._lock()
         for order in self:
             assignments = order.assignment_ids.filtered(lambda a: a.state == "reserved")
@@ -451,8 +461,7 @@ class OrderLogIntegration(models.Model):
                 o.state in ("completed", "cancelled", "closed")
                 for o in request.order_ids
             ):
-                quantity = sum(request.order_ids.mapped("completed_quantity"))
-                if quantity >= request.target_quantity:
+                if request._is_target_completed():
                     request._workflow_write({"state": "completed"})
         return True
 

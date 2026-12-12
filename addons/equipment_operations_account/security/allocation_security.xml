@@ -1,0 +1,77 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+  <record id="rule_cost_rule_company" model="ir.rule">
+    <field name="name">Equipment cost_rule: company</field>
+    <field name="model_id" ref="model_equipment_operation_cost_rule"/>
+    <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+  </record>
+  <record id="rule_cost_rule_site" model="ir.rule">
+    <field name="name">Equipment cost_rule: site</field>
+    <field name="model_id" ref="model_equipment_operation_cost_rule"/>
+    <field name="domain_force">['|', ('location_id', '=', False), ('location_id', 'child_of', user.equipment_location_ids.ids)] if user.equipment_location_ids else [(1, '=', 1)]</field>
+  </record>
+  <record id="rule_cost_distribution_company" model="ir.rule">
+    <field name="name">Equipment cost_distribution: company</field>
+    <field name="model_id" ref="model_equipment_operation_cost_distribution"/>
+    <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+  </record>
+  <record id="rule_cost_distribution_site" model="ir.rule">
+    <field name="name">Equipment cost_distribution: site</field>
+    <field name="model_id" ref="model_equipment_operation_cost_distribution"/>
+    <field name="domain_force">['|', ('location_id', '=', False), ('location_id', 'child_of', user.equipment_location_ids.ids)] if user.equipment_location_ids else [(1, '=', 1)]</field>
+  </record>
+  <record id="seq_cost_distribution" model="ir.sequence">
+    <field name="name">equipment.operation.cost.distribution</field>
+    <field name="code">equipment.operation.cost.distribution</field>
+    <field name="prefix">EQDIST/</field>
+    <field name="padding">6</field>
+  </record>
+  <record id="rule_investment_company" model="ir.rule">
+    <field name="name">Equipment investment: company</field>
+    <field name="model_id" ref="model_equipment_operation_investment"/>
+    <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+  </record>
+  <record id="rule_investment_site" model="ir.rule">
+    <field name="name">Equipment investment: site</field>
+    <field name="model_id" ref="model_equipment_operation_investment"/>
+    <field name="domain_force">['|', ('location_id', '=', False), ('location_id', 'child_of', user.equipment_location_ids.ids)] if user.equipment_location_ids else [(1, '=', 1)]</field>
+  </record>
+  <record id="seq_investment" model="ir.sequence">
+    <field name="name">equipment.operation.investment</field>
+    <field name="code">equipment.operation.investment</field>
+    <field name="prefix">EQCAP/</field>
+    <field name="padding">6</field>
+  </record>
+  <record id="rule_cashflow_company" model="ir.rule">
+    <field name="name">Equipment cashflow: company</field>
+    <field name="model_id" ref="model_equipment_operation_cashflow"/>
+    <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+  </record>
+  <record id="rule_cashflow_site" model="ir.rule">
+    <field name="name">Equipment cashflow: site</field>
+    <field name="model_id" ref="model_equipment_operation_cashflow"/>
+    <field name="domain_force">['|', ('location_id', '=', False), ('location_id', 'child_of', user.equipment_location_ids.ids)] if user.equipment_location_ids else [(1, '=', 1)]</field>
+  </record>
+  <record id="seq_cashflow" model="ir.sequence">
+    <field name="name">equipment.operation.cashflow</field>
+    <field name="code">equipment.operation.cashflow</field>
+    <field name="prefix">EQCASH/</field>
+    <field name="padding">6</field>
+  </record>
+  <record id="rule_cost_review_company" model="ir.rule">
+    <field name="name">Equipment cost_review: company</field>
+    <field name="model_id" ref="model_equipment_operation_cost_review"/>
+    <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+  </record>
+  <record id="rule_cost_review_site" model="ir.rule">
+    <field name="name">Equipment cost_review: site</field>
+    <field name="model_id" ref="model_equipment_operation_cost_review"/>
+    <field name="domain_force">['|', ('location_id', '=', False), ('location_id', 'child_of', user.equipment_location_ids.ids)] if user.equipment_location_ids else [(1, '=', 1)]</field>
+  </record>
+  <record id="seq_cost_review" model="ir.sequence">
+    <field name="name">equipment.operation.cost.review</field>
+    <field name="code">equipment.operation.cost.review</field>
+    <field name="prefix">EQREV/</field>
+    <field name="padding">6</field>
+  </record>
+</odoo>

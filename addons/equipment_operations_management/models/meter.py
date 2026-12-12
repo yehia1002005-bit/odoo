@@ -1,6 +1,8 @@
 from odoo import api, fields, models, _
 from odoo.exceptions import AccessError, ValidationError, UserError
 
+_REPLACEMENT_TOKEN = object()
+
 
 class EquipmentMeter(models.Model):
     _name = "equipment.operation.meter"
@@ -41,10 +43,28 @@ class EquipmentMeter(models.Model):
     reading_ids = fields.One2many("equipment.operation.meter.reading", "meter_id")
     current_value = fields.Float(compute="_compute_current")
 
+    @api.model
+    def _prepare_create_values(self, vals_list):
+        values = super()._prepare_create_values(vals_list)
+        if (
+            any(vals.get("replaces_id") for vals in values)
+            and self.env.context.get("_equipment_meter_replacement")
+            is not _REPLACEMENT_TOKEN
+        ):
+            raise AccessError(
+                _(
+                    "Replace a meter through an independently approved replacement document."
+                )
+            )
+        return values
+
+    def _after_replacement(self, new_meter, document):
+        return True
+
     def _compute_current(self):
         latest = dict(
             self.env["equipment.operation.meter.reading"]._read_group(
-                [("meter_id", "in", self.ids)], ["meter_id"], ["value:max"]
+                [("meter_id", "in", self.ids)], ["meter_id"], ["effective_value:max"]
             )
         )
         for meter in self:
@@ -66,6 +86,14 @@ class EquipmentMeter(models.Model):
                 )
 
     def write(self, vals):
+        if vals.get("active") is False and any(
+            meter.equipment_id.primary_operation_meter_id == meter for meter in self
+        ):
+            raise UserError(
+                _(
+                    "Choose a new primary meter or approve its replacement before archiving it."
+                )
+            )
         if set(vals) & {"equipment_id", "company_id", "uom_id", "kind", "replaces_id"}:
             if self.env["equipment.operation.meter.reading"].search_count(
                 [("meter_id", "in", self.ids)], limit=1
@@ -101,6 +129,23 @@ class EquipmentMeterReading(models.Model):
         default="manual",
     )
     note = fields.Text()
+    correction_ids = fields.One2many(
+        "equipment.operation.meter.correction", "reading_id", readonly=True
+    )
+    effective_value = fields.Float(
+        compute="_compute_effective", store=True, digits=(16, 3)
+    )
+
+    @api.depends("value", "correction_ids.state", "correction_ids.corrected_value")
+    def _compute_effective(self):
+        for reading in self:
+            correction = reading.correction_ids.filtered(
+                lambda item: item.state == "approved"
+            )
+            reading.effective_value = (
+                correction.corrected_value if correction else reading.value
+            )
+
     _date_unique = models.Constraint(
         "UNIQUE(meter_id, date)", "A meter reading already exists at that instant."
     )
@@ -110,7 +155,12 @@ class EquipmentMeterReading(models.Model):
 
     @api.model_create_multi
     def create(self, vals_list):
+        if any(set(vals) & {"effective_value", "correction_ids"} for vals in vals_list):
+            raise AccessError(
+                _("Effective readings are controlled by correction approval.")
+            )
         records = super().create(vals_list)
+        records.meter_id.equipment_id._lock()
         records.meter_id._lock()
         for reading in records:
             if not reading.meter_id.active:
@@ -127,8 +177,8 @@ class EquipmentMeterReading(models.Model):
                 order="date, id",
                 limit=1,
             )
-            if (before and reading.value < before.value) or (
-                after and reading.value > after.value
+            if (before and reading.value < before.effective_value) or (
+                after and reading.value > after.effective_value
             ):
                 raise ValidationError(
                     _("Reading must be consistent with both neighboring readings.")
