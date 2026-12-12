@@ -360,6 +360,17 @@
         "selection": null,
         "help": null
       },
+      "my_activity_date_deadline": {
+        "label": "My Activity Deadline",
+        "type": "date",
+        "relation": null,
+        "required": false,
+        "readonly": true,
+        "stored": false,
+        "groups": "base.group_user",
+        "selection": null,
+        "help": null
+      },
       "operation_employee_id": {
         "label": "Employee",
         "type": "many2one",
@@ -3404,6 +3415,10 @@
             "Dispatch Center"
           ],
           [
+            "operations",
+            "Operations Management"
+          ],
+          [
             "equipment",
             "Equipment Management"
           ],
@@ -3430,6 +3445,10 @@
           [
             "commercial",
             "Rental and Customer Services"
+          ],
+          [
+            "cost",
+            "Cost Accounting"
           ]
         ],
         "help": null
@@ -11590,6 +11609,17 @@
         "selection": null,
         "help": null
       },
+      "my_activity_date_deadline": {
+        "label": "My Activity Deadline",
+        "type": "date",
+        "relation": null,
+        "required": false,
+        "readonly": true,
+        "stored": false,
+        "groups": "base.group_user",
+        "selection": null,
+        "help": null
+      },
       "operator_id": {
         "label": "Operator",
         "type": "many2one",
@@ -12311,6 +12341,33 @@
         "label": "Last Updated by",
         "type": "many2one",
         "relation": "res.users",
+        "required": false,
+        "readonly": true,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      }
+    }
+  },
+  "equipment.operation.print.base": {
+    "description": "Access-controlled equipment document printing",
+    "fields": {
+      "display_name": {
+        "label": "Display Name",
+        "type": "char",
+        "relation": null,
+        "required": false,
+        "readonly": true,
+        "stored": false,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "id": {
+        "label": "ID",
+        "type": "integer",
+        "relation": null,
         "required": false,
         "readonly": true,
         "stored": true,

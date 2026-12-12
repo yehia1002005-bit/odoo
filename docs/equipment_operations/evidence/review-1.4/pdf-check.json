@@ -1,0 +1,20 @@
+[
+  {
+    "report": "equipment_operations_management.operation_request",
+    "arabic_heading": "طلب تشغيل المعدات",
+    "pdf_pages": 1,
+    "bytes": 40564
+  },
+  {
+    "report": "equipment_operations_dashboard.executive",
+    "arabic_heading": "التقرير التنفيذي لأداء المعدات",
+    "pdf_pages": 1,
+    "bytes": 41378
+  },
+  {
+    "report": "equipment_operations_account.profitability",
+    "arabic_heading": "تقرير ربحية المعدات",
+    "pdf_pages": 1,
+    "bytes": 41836
+  }
+]

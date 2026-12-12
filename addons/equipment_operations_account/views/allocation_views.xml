@@ -249,7 +249,7 @@
     <field name="inherit_id" ref="equipment_operations_dashboard.view_dashboard_form"/>
     <field name="arch" type="xml">
       <xpath expr="//sheet" position="inside">
-        <group string="Capital and Profitability" col="4" groups="equipment_operations_account.group_finance_viewer" class="o_equipment_finance" invisible="activity_scope_filtered or perspective not in ('executive', 'finance', 'commercial')">
+        <group string="Capital and Profitability" col="4" groups="equipment_operations_account.group_finance_viewer" class="o_equipment_finance" invisible="activity_scope_filtered or perspective not in ('executive', 'finance', 'cost', 'commercial')">
           <field name="variable_cost"/>
           <field name="fixed_cost"/>
           <field name="contribution"/>

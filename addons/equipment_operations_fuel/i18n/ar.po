@@ -893,3 +893,15 @@ msgstr "سجل التشغيل"
 #: code:addons/equipment_operations_fuel/models/inventory.py:0
 msgid "stock_picking_id"
 msgstr "تحويل المخزون"
+
+#. module: equipment_operations_fuel
+#: model:ir.actions.report,name:equipment_operations_fuel.action_report_fuel_issue
+#: model_terms:ir.ui.view,arch_db:equipment_operations_fuel.fuel_issue
+msgid "Fuel Issue Voucher"
+msgstr "سند صرف الوقود"
+
+#. module: equipment_operations_fuel
+#: model:ir.actions.report,name:equipment_operations_fuel.action_report_fuel_consumption
+#: model_terms:ir.ui.view,arch_db:equipment_operations_fuel.fuel_consumption
+msgid "Fuel and Energy Consumption Report"
+msgstr "تقرير استهلاك الوقود والطاقة"

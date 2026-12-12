@@ -136,3 +136,9 @@ class EquipmentFinancialDashboard(models.TransientModel):
             "view_mode": "list,form,pivot",
             "domain": self._cost_domain(),
         }
+
+
+class EquipmentCostPerspective(models.TransientModel):
+    _inherit = "equipment.operation.dashboard"
+
+    perspective = fields.Selection(selection_add=[("cost", "Cost Accounting")], ondelete={"cost": "set default"})
