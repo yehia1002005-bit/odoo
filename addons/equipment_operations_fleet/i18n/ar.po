@@ -67,3 +67,8 @@ msgstr "ترتبط مركبة الأسطول هذه بسجل معدة بالفع
 #: model:ir.model,name:equipment_operations_fleet.model_fleet_vehicle
 msgid "Vehicle"
 msgstr "المركبة"
+
+#. module: equipment_operations_fleet
+#: model:ir.module.module,shortdesc:base.module_equipment_operations_fleet
+msgid "Equipment Operations - Native Fleet Links"
+msgstr "إدارة المعدات - الأسطول"

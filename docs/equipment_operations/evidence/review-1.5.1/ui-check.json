@@ -1,0 +1,12 @@
+{
+  "database": "equipment_operations",
+  "generate_button_existing_workspace": "passed",
+  "arabic_rtl": "passed",
+  "equipment_drilldown_rows": 6,
+  "request_drilldown_rows": 4,
+  "dashboard": "passed",
+  "mobile_no_horizontal_overflow": true,
+  "archive_restore": "passed",
+  "no_javascript_errors": true,
+  "scope": "only separately generated DEMO company"
+}

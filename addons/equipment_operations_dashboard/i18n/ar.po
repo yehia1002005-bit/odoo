@@ -306,7 +306,7 @@ msgstr "مركز التحكم بالتشغيل"
 #. module: equipment_operations_dashboard
 #: model:ir.ui.menu,name:equipment_operations_dashboard.menu_capacity
 msgid "Daily Capacity Calendar"
-msgstr "تقويم الطاقة اليومية"
+msgstr "الطاقة التشغيلية اليومية"
 
 #. module: equipment_operations_dashboard
 #: model:ir.actions.act_window,name:equipment_operations_dashboard.action_capacity
@@ -355,7 +355,7 @@ msgstr "مركز التحكم بالتشغيل"
 #: model:ir.actions.act_window,name:equipment_operations_dashboard.action_dashboard_dispatch
 #: model:ir.ui.menu,name:equipment_operations_dashboard.menu_dashboard_dispatch
 msgid "Dispatch Control"
-msgstr "التحكم بالتشغيل"
+msgstr "لوحة مركز التحكم بالتشغيل"
 
 #. module: equipment_operations_dashboard
 #. odoo-python
@@ -367,6 +367,7 @@ msgstr "قائمة التشغيل"
 #: model:ir.model.fields,field_description:equipment_operations_dashboard.field_equipment_operation_capacity__display_name
 #: model:ir.model.fields,field_description:equipment_operations_dashboard.field_equipment_operation_dashboard__display_name
 #: model:ir.model.fields,field_description:equipment_operations_dashboard.field_report_equipment_operations_dashboard_executive__display_name
+#: model:ir.model.fields,field_description:equipment_operations_dashboard.field_equipment_operation_demo_workspace__display_name
 msgid "Display Name"
 msgstr "اسم العرض"
 
@@ -497,6 +498,7 @@ msgstr "ساعة"
 #: model:ir.model.fields,field_description:equipment_operations_dashboard.field_equipment_operation_capacity__id
 #: model:ir.model.fields,field_description:equipment_operations_dashboard.field_equipment_operation_dashboard__id
 #: model:ir.model.fields,field_description:equipment_operations_dashboard.field_report_equipment_operations_dashboard_executive__id
+#: model:ir.model.fields,field_description:equipment_operations_dashboard.field_equipment_operation_demo_workspace__id
 msgid "ID"
 msgstr "المُعرف"
 
@@ -1070,3 +1072,16 @@ msgstr "التقرير التنفيذي لأداء المعدات"
 #: model:ir.model.fields.selection,name:equipment_operations_dashboard.selection__equipment_operation_dashboard__perspective__operations
 msgid "Operations Management"
 msgstr "إدارة العمليات"
+
+#: model:ir.model,name:equipment_operations_dashboard.model_equipment_operation_demo_workspace
+msgid "Equipment Demonstration Workspace"
+msgstr "مساحة معدات تجريبية"
+
+#: model_terms:ir.ui.view,arch_db:equipment_operations_dashboard.view_demo_workspace_dashboard
+msgid "Open Demonstration Dashboard"
+msgstr "فتح لوحة القيادة التجريبية"
+
+#. module: equipment_operations_dashboard
+#: model:ir.module.module,shortdesc:base.module_equipment_operations_dashboard
+msgid "Equipment Operations - Live Dashboard"
+msgstr "إدارة المعدات - لوحات المؤشرات"

@@ -84,3 +84,15 @@ that are not yet implemented or have not received final enterprise acceptance.
 
 1.5 final review: block second physical transfers until pending receipt is complete;
 91-test clean-install suite and matching Arabic warning added.
+
+## 19.0.1.5.1
+
+Add an explicit administrator-operated demonstration workspace in a separate company,
+idempotent generation, normal draft documents, optional inspection/capacity samples,
+company-scoped drill-downs, and reversible archival preserving audit history.
+No fabricated approvals, operating hours, user accounts or financial/stock postings.
+
+Align the 44-section Arabic master comparison and eleven navigation labels;
+translate all nine addon display names through native i18n metadata. Place equipment
+categories and locations under Equipment. Preserve posted/estimated and issued/measured
+terminology. Extend metadata export to retain native Apps-screen name translations.

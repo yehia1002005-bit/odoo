@@ -607,7 +607,7 @@ msgstr "محاسب تكاليف المعدات"
 #. module: equipment_operations_account
 #: model:ir.ui.menu,name:equipment_operations_account.menu_cost_records
 msgid "Equipment Cost Allocations"
-msgstr "تخصيص تكاليف المعدات"
+msgstr "تكاليف المعدات والعمليات"
 
 #. module: equipment_operations_account
 #: model:ir.model,name:equipment_operations_account.model_equipment_operation_cost
@@ -1566,3 +1566,8 @@ msgstr "محاسبة التكاليف"
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_dashboard__perspective
 msgid "Perspective"
 msgstr "منظور العرض"
+
+#. module: equipment_operations_account
+#: model:ir.module.module,shortdesc:base.module_equipment_operations_account
+msgid "Equipment Operations - Costs and Accounting"
+msgstr "إدارة المعدات - المحاسبة والتكاليف"

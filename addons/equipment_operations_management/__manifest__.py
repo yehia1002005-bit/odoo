@@ -1,6 +1,6 @@
 {'name': 'Equipment Operations Management',
  'summary': 'Equipment register, dispatch, operating logs and control',
- 'version': '19.0.1.5.0',
+ 'version': '19.0.1.5.1',
  'category': 'Services/Equipment Operations',
  'license': 'LGPL-3',
  'depends': ['maintenance', 'uom'],
@@ -23,9 +23,11 @@
           'report/controlled_layout.xml',
           'report/document_reports.xml',
           'data/qualification_cron.xml',
-          'views/status_policy_views.xml'],
+          'views/status_policy_views.xml',
+          'views/demo_workspace_views.xml'],
  'application': True,
  'installable': True,
  'author': 'Equipment Operations Project',
  'demo': ['demo/equipment_demo.xml'],
- 'assets': {'web.assets_backend': ['equipment_operations_management/static/src/equipment_ui.scss']}}
+ 'assets': {'web.assets_backend': ['equipment_operations_management/static/src/equipment_ui.scss',
+                                   'equipment_operations_management/static/src/demo/demo_workspace.js']}}

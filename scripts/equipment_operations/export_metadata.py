@@ -1,8 +1,10 @@
 """Export actual registry data dictionary and translation templates from Odoo 19."""
 
 import io
+import ast
 import json
 import sys
+import polib
 from pathlib import Path
 import odoo
 from odoo import api, SUPERUSER_ID
@@ -74,5 +76,17 @@ with Registry(config["db_name"][0]).cursor() as cr:
         trans_export(None, [module], buffer, "po", env)
         directory = root / "addons" / module / "i18n"
         directory.mkdir(exist_ok=True)
-        (directory / (module + ".pot")).write_bytes(buffer.getvalue())
+        catalog = polib.pofile(buffer.getvalue().decode())
+        # Module metadata has base.module_* XML IDs, so ordinary per-addon
+        # exports omit the application name. Include its native translatable
+        # shortdesc to keep Apps-screen names in the supported i18n framework.
+        title = ast.literal_eval((directory.parent / "__manifest__.py").read_text())["name"]
+        entry = catalog.find(title)
+        if entry is None:
+            entry = polib.POEntry(msgid=title, comment="module: " + module)
+            catalog.append(entry)
+        reference = (f"model:ir.module.module,shortdesc:base.module_{module}", "")
+        if reference not in entry.occurrences:
+            entry.occurrences.append(reference)
+        catalog.save(str(directory / (module + ".pot")))
 print(json.dumps({"modules": len(modules), "models": len(dictionary)}))
