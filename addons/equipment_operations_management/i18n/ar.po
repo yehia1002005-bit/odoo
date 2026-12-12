@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 22:17+0000\n"
-"PO-Revision-Date: 2026-12-11 22:17+0000\n"
+"POT-Creation-Date: 2026-12-11 22:22+0000\n"
+"PO-Revision-Date: 2026-12-11 22:22+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: ar_001\n"
@@ -19,32 +19,31 @@ msgstr ""
 #. module: equipment_operations_management
 #: model:ir.actions.report,print_report_name:equipment_operations_management.action_report_equipment_identity
 msgid "'Equipment - %s' % object.operation_code"
-msgstr ""
+msgstr "'معدة - %s' % object.operation_code"
 
 #. module: equipment_operations_management
 #: model:ir.actions.report,print_report_name:equipment_operations_management.action_report_work_order
 msgid "'Work Order - %s' % object.name"
-msgstr ""
+msgstr "'أمر تشغيل - %s' % object.name"
 
 #. module: equipment_operations_management
 #: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_equipment_kanban
 msgid "<i class=\"fa fa-map-marker\" role=\"img\" aria-hidden=\"true\" title=\"Location\"/>"
-msgstr ""
+msgstr "<i class=\"fa fa-map-marker\" role=\"img\" aria-hidden=\"true\" title=\"الموقع\"/>"
 
 #. module: equipment_operations_management
 #: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_equipment_kanban
 msgid "<i class=\"fa fa-tag\" role=\"img\" aria-hidden=\"true\" title=\"Ownership\"/>"
-msgstr ""
+msgstr "<i class=\"fa fa-tag\" role=\"img\" aria-hidden=\"true\" title=\"الملكية\"/>"
 
 #. module: equipment_operations_management
 #: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_equipment_kanban
 msgid ""
-"<span class=\"o_equipment_card_open\">Equipment profile<i class=\"fa fa-"
-"angle-left o_equipment_directional\" role=\"img\" aria-"
-"hidden=\"true\"/></span>"
+"<span class=\"o_equipment_card_open\">Equipment profile<i class=\"fa fa-angle-left o_equipment_directional\" role=\"img\" aria-hidden=\"true\"/>\n"
+"                  </span>"
 msgstr ""
-"<span class=\"o_equipment_card_open\">بطاقة المعدة<i class=\"fa fa-angle-"
-"left o_equipment_directional\" role=\"img\" aria-hidden=\"true\"/></span>"
+"<span class=\"o_equipment_card_open\">بطاقة المعدة<i class=\"fa fa-angle-left o_equipment_directional\" role=\"img\" aria-hidden=\"true\"/>\n"
+"                  </span>"
 
 #. module: equipment_operations_management
 #: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_equipment_form
@@ -54,37 +53,37 @@ msgstr "<span class=\"o_equipment_eyebrow\">بطاقة المعدة</span>"
 #. module: equipment_operations_management
 #: model_terms:ir.ui.view,arch_db:equipment_operations_management.work_order_summary
 msgid "<strong>Approved Operating Hours</strong>"
-msgstr ""
+msgstr "<strong>ساعات التشغيل المعتمدة</strong>"
 
 #. module: equipment_operations_management
 #: model_terms:ir.ui.view,arch_db:equipment_operations_management.work_order_summary
 msgid "<strong>Completed Quantity</strong>"
-msgstr ""
+msgstr "<strong>الكمية المنفذة</strong>"
 
 #. module: equipment_operations_management
 #: model_terms:ir.ui.view,arch_db:equipment_operations_management.work_order_summary
 msgid "<strong>Operating Location: </strong>"
-msgstr ""
+msgstr "<strong>موقع التشغيل: </strong>"
 
 #. module: equipment_operations_management
 #: model_terms:ir.ui.view,arch_db:equipment_operations_management.work_order_summary
 msgid "<strong>Operation: </strong>"
-msgstr ""
+msgstr "<strong>العملية: </strong>"
 
 #. module: equipment_operations_management
 #: model_terms:ir.ui.view,arch_db:equipment_operations_management.work_order_summary
 msgid "<strong>Productive Hours</strong>"
-msgstr ""
+msgstr "<strong>ساعات التشغيل المنتجة</strong>"
 
 #. module: equipment_operations_management
 #: model_terms:ir.ui.view,arch_db:equipment_operations_management.equipment_identity
 msgid "<strong>Serial Number: </strong>"
-msgstr ""
+msgstr "<strong>الرقم التسلسلي: </strong>"
 
 #. module: equipment_operations_management
 #: model_terms:ir.ui.view,arch_db:equipment_operations_management.work_order_summary
 msgid "<strong>Supervisor: </strong>"
-msgstr ""
+msgstr "<strong>المشرف: </strong>"
 
 #. module: equipment_operations_management
 #. odoo-python
@@ -93,66 +92,67 @@ msgid ""
 "A different reading already exists at this instant; retry after recording "
 "its correct time."
 msgstr ""
+"توجد قراءة مختلفة في اللحظة نفسها؛ أعد المحاولة بعد تسجيل توقيتها الصحيح."
 
 #. module: equipment_operations_management
 #: model:ir.model.constraint,message:equipment_operations_management.constraint_equipment_operation_meter_reading_date_unique
 msgid "A meter reading already exists at that instant."
-msgstr ""
+msgstr "توجد قراءة للعداد في اللحظة نفسها."
 
 #. module: equipment_operations_management
 #. odoo-python
 #: code:addons/equipment_operations_management/models/meter.py:0
 msgid "A meter with readings cannot be redefined. Create a replacement meter."
-msgstr ""
+msgstr "لا يمكن إعادة تعريف عداد له قراءات. أنشئ عداداً بديلاً."
 
 #. module: equipment_operations_management
 #. odoo-python
 #: code:addons/equipment_operations_management/models/operation.py:0
 msgid "A new assignment must be reserved."
-msgstr ""
+msgstr "يجب أن يبدأ التخصيص الجديد بحالة محجوز."
 
 #. module: equipment_operations_management
 #. odoo-python
 #: code:addons/equipment_operations_management/models/meter.py:0
 msgid "A replacement requires the same equipment and a documented reason."
-msgstr ""
+msgstr "يتطلب الاستبدال تطابق المعدة وتوثيق السبب."
 
 #. module: equipment_operations_management
 #. odoo-python
 #: code:addons/equipment_operations_management/models/planning.py:0
 msgid "A request line cannot be moved to another request."
-msgstr ""
+msgstr "لا يمكن نقل بند الطلب إلى طلب آخر."
 
 #. module: equipment_operations_management
 #. odoo-python
 #: code:addons/equipment_operations_management/models/operation.py:0
 msgid "A request with work orders cannot be returned to draft."
-msgstr ""
+msgstr "لا يمكن إعادة طلب له أوامر تشغيل إلى المسودة."
 
 #. module: equipment_operations_management
 #. odoo-python
 #: code:addons/equipment_operations_management/models/planning.py:0
 msgid "A shift requires independent supervisor approval."
-msgstr ""
+msgstr "تتطلب المناوبة اعتماداً مستقلاً من المشرف."
 
 #. module: equipment_operations_management
 #. odoo-python
 #: code:addons/equipment_operations_management/models/operation_log.py:0
 msgid "A single open segment and a later end time are required."
-msgstr ""
+msgstr "يلزم وجود فترة واحدة مفتوحة ووقت نهاية لاحق لبدايتها."
 
 #. module: equipment_operations_management
 #. odoo-python
 #: code:addons/equipment_operations_management/models/meter_correction.py:0
 msgid "A submitted meter correction requires independent manager approval."
-msgstr ""
+msgstr "يتطلب تصحيح العداد المرسل اعتماد مدير مستقل."
 
 #. module: equipment_operations_management
 #. odoo-python
 #: code:addons/equipment_operations_management/models/meter_replacement.py:0
 msgid ""
 "A submitted meter replacement requires an independent equipment officer."
-msgstr ""
+msgstr "يتطلب استبدال العداد المرسل اعتماد مسؤول معدات مستقل."
 
 #. module: equipment_operations_management
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_assignment__message_needaction
@@ -178,6 +178,11 @@ msgstr "إجراء مطلوب"
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_type__active
 msgid "Active"
 msgstr "نشط"
+
+#. module: equipment_operations_management
+#: model:ir.model.fields,field_description:equipment_operations_management.field_maintenance_equipment__active_operation_order_id
+msgid "Active Work Order"
+msgstr "أمر التشغيل النشط"
 
 #. module: equipment_operations_management
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_document__activity_ids
@@ -246,13 +251,13 @@ msgstr "البداية الفعلية"
 #. module: equipment_operations_management
 #: model:ir.model.constraint,message:equipment_operations_management.constraint_equipment_operation_log_actual_period
 msgid "Actual end cannot precede actual start."
-msgstr ""
+msgstr "لا يمكن أن تسبق النهاية الفعلية البداية الفعلية."
 
 #. module: equipment_operations_management
 #. odoo-python
 #: code:addons/equipment_operations_management/models/operation.py:0
 msgid "Add reservations while the work order is in draft."
-msgstr ""
+msgstr "أضف الحجوزات عندما يكون أمر التشغيل في المسودة."
 
 #. module: equipment_operations_management
 #: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_location__timezone__africa/abidjan
@@ -528,7 +533,7 @@ msgstr "Africa/Windhoek"
 #. odoo-python
 #: code:addons/equipment_operations_management/models/planning.py:0
 msgid "All approval tiers have already been completed."
-msgstr ""
+msgstr "اكتملت جميع مستويات الاعتماد بالفعل."
 
 #. module: equipment_operations_management
 #: model:ir.model.fields,field_description:equipment_operations_management.field_res_users__equipment_location_ids
@@ -1385,40 +1390,40 @@ msgstr "America/Yellowknife"
 #: code:addons/equipment_operations_management/models/meter_correction.py:0
 #: model:ir.model.constraint,message:equipment_operations_management.constraint_equipment_operation_meter_correction_key_unique
 msgid "An approved correction already exists for this reading."
-msgstr ""
+msgstr "يوجد تصحيح معتمد لهذه القراءة بالفعل."
 
 #. module: equipment_operations_management
 #. odoo-python
 #: code:addons/equipment_operations_management/models/planning.py:0
 msgid ""
 "An approved operator shift must cover the full assignment at this site."
-msgstr ""
+msgstr "يجب أن تغطي مناوبة مشغل معتمدة كامل فترة التخصيص في هذا الموقع."
 
 #. module: equipment_operations_management
 #. odoo-python
 #: code:addons/equipment_operations_management/models/operation.py:0
 #: code:addons/equipment_operations_management/models/planning.py:0
 msgid "An approved request is required."
-msgstr ""
+msgstr "يلزم وجود طلب معتمد."
 
 #. module: equipment_operations_management
 #. odoo-python
 #: code:addons/equipment_operations_management/models/transfer.py:0
 msgid "An independent recipient must accept a dispatched transfer."
-msgstr ""
+msgstr "يجب أن يقبل مستلم مستقل عملية النقل المرسلة."
 
 #. module: equipment_operations_management
 #. odoo-python
 #: code:addons/equipment_operations_management/models/overtime.py:0
 msgid "An independent supervisor must approve submitted overtime."
-msgstr ""
+msgstr "يجب أن يعتمد مشرف مستقل الوقت الإضافي المرسل."
 
 #. module: equipment_operations_management
 #. odoo-python
 #: code:addons/equipment_operations_management/models/overtime.py:0
 msgid ""
 "An overtime exception requires a finished log beyond its authorized end."
-msgstr ""
+msgstr "يتطلب استثناء الوقت الإضافي سجلاً منتهياً تجاوز وقت نهايته المصرح به."
 
 #. module: equipment_operations_management
 #: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_location__timezone__antarctica/casey
@@ -1483,63 +1488,63 @@ msgstr "Antarctica/Vostok"
 #. module: equipment_operations_management
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request__approval_ids
 msgid "Approval"
-msgstr ""
+msgstr "الاعتماد"
 
 #. module: equipment_operations_management
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request__approval_cycle
 msgid "Approval Cycle"
-msgstr ""
+msgstr "دورة الاعتماد"
 
 #. module: equipment_operations_management
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_meter_correction__approval_key
 msgid "Approval Key"
-msgstr ""
+msgstr "مفتاح الاعتماد"
 
 #. module: equipment_operations_management
 #: model:ir.actions.act_window,name:equipment_operations_management.action_approval_rules
 #: model:ir.ui.menu,name:equipment_operations_management.menu_approval_rules
 msgid "Approval Tiers"
-msgstr ""
+msgstr "مستويات الاعتماد"
 
 #. module: equipment_operations_management
 #: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_request_planning
 msgid "Approval Trail"
-msgstr ""
+msgstr "سجل الاعتمادات"
 
 #. module: equipment_operations_management
 #. odoo-python
 #: code:addons/equipment_operations_management/models/planning.py:0
 msgid "Approval evidence cannot be deleted."
-msgstr ""
+msgstr "لا يمكن حذف سجلات إثبات الاعتماد."
 
 #. module: equipment_operations_management
 #. odoo-python
 #: code:addons/equipment_operations_management/models/planning.py:0
 msgid "Approval evidence is action-controlled."
-msgstr ""
+msgstr "تُدار سجلات الاعتماد من خلال الإجراءات المعتمدة."
 
 #. module: equipment_operations_management
 #. odoo-python
 #: code:addons/equipment_operations_management/models/planning.py:0
 msgid "Approval evidence is created only by submission."
-msgstr ""
+msgstr "تُنشأ سجلات الاعتماد عند الإرسال فقط."
 
 #. module: equipment_operations_management
 #. odoo-python
 #: code:addons/equipment_operations_management/models/operation.py:0
 msgid "Approval evidence is populated only by approval actions."
-msgstr ""
+msgstr "تُسجل أدلة الاعتماد من خلال إجراءات الاعتماد فقط."
 
 #. module: equipment_operations_management
 #: model:ir.model.constraint,message:equipment_operations_management.constraint_equipment_operation_approval_rule_threshold
 msgid "Approval thresholds cannot be negative."
-msgstr ""
+msgstr "لا يجوز أن تكون حدود الاعتماد سالبة."
 
 #. module: equipment_operations_management
 #. odoo-python
 #: code:addons/equipment_operations_management/models/planning.py:0
 msgid "Approval tier completed: %s"
-msgstr ""
+msgstr "اكتمل مستوى الاعتماد: %s"
 
 #. module: equipment_operations_management
 #: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_requests_form
@@ -1549,7 +1554,7 @@ msgstr "اعتماد"
 #. module: equipment_operations_management
 #: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_correction_form
 msgid "Approve Correction"
-msgstr ""
+msgstr "اعتماد التصحيح"
 
 #. module: equipment_operations_management
 #: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_logs_form
@@ -1559,17 +1564,17 @@ msgstr "اعتماد السجل"
 #. module: equipment_operations_management
 #: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_overtime_form
 msgid "Approve Overtime"
-msgstr ""
+msgstr "اعتماد الوقت الإضافي"
 
 #. module: equipment_operations_management
 #: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_meter_replacement_form
 msgid "Approve Replacement"
-msgstr ""
+msgstr "اعتماد الاستبدال"
 
 #. module: equipment_operations_management
 #: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_shift_form
 msgid "Approve Shift"
-msgstr ""
+msgstr "اعتماد المناوبة"
 
 #. module: equipment_operations_management
 #: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_execution_exception__state__approved
@@ -1605,10 +1610,11 @@ msgstr "التنفيذ المعتمد"
 #. module: equipment_operations_management
 #: model:ir.model,name:equipment_operations_management.model_equipment_operation_meter_correction
 msgid "Approved Meter Reading Correction"
-msgstr ""
+msgstr "تصحيح معتمد لقراءة العداد"
 
 #. module: equipment_operations_management
 #: model:ir.actions.act_window,name:equipment_operations_management.action_productivity
+#: model:ir.model.fields,field_description:equipment_operations_management.field_maintenance_equipment__approved_operating_hours
 #: model:ir.ui.menu,name:equipment_operations_management.menu_analysis
 #: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_log_hours_graph
 #: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_log_hours_pivot
@@ -1618,7 +1624,7 @@ msgstr "ساعات التشغيل المعتمدة"
 #. module: equipment_operations_management
 #: model:ir.model,name:equipment_operations_management.model_equipment_operation_operator_shift
 msgid "Approved Operator Roster"
-msgstr ""
+msgstr "جدول مناوبات المشغلين المعتمد"
 
 #. module: equipment_operations_management
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_meter_correction__approver_id
@@ -1632,7 +1638,7 @@ msgstr "المعتمد"
 #. odoo-python
 #: code:addons/equipment_operations_management/models/equipment.py:0
 msgid "Archive managed equipment instead of deleting its operational history."
-msgstr ""
+msgstr "أرشف المعدة المُدارة للحفاظ على سجل تشغيلها دون حذفه."
 
 #. module: equipment_operations_management
 #: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_location__timezone__arctic/longyearbyen
@@ -2144,19 +2150,19 @@ msgstr "التخصيص"
 #. odoo-python
 #: code:addons/equipment_operations_management/models/operation.py:0
 msgid "Assignment must fit within the work order planned period."
-msgstr ""
+msgstr "يجب أن تقع فترة التخصيص ضمن الفترة المخططة لأمر التشغيل."
 
 #. module: equipment_operations_management
 #. odoo-python
 #: code:addons/equipment_operations_management/models/operation.py:0
 msgid "Assignment, equipment and order must belong to the same company."
-msgstr ""
+msgstr "يجب أن ينتمي التخصيص والمعدة وأمر التشغيل إلى الشركة نفسها."
 
 #. module: equipment_operations_management
 #. odoo-python
 #: code:addons/equipment_operations_management/models/operation_log.py:0
 msgid "Assignment, execution times and approval evidence are protected."
-msgstr ""
+msgstr "بيانات التخصيص وأوقات التنفيذ وأدلة الاعتماد محمية."
 
 #. module: equipment_operations_management
 #: model:ir.actions.act_window,name:equipment_operations_management.action_assignments
@@ -2169,6 +2175,7 @@ msgstr "التخصيصات"
 msgid ""
 "Assignments are immutable. Cancel and create a new assignment to reschedule."
 msgstr ""
+"لا يمكن تعديل التخصيصات. ألغِ التخصيص وأنشئ تخصيصاً جديداً لإعادة الجدولة."
 
 #. module: equipment_operations_management
 #: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_location__timezone__atlantic/azores
@@ -2370,7 +2377,7 @@ msgstr "متاحة"
 #. module: equipment_operations_management
 #: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_location__kind__branch
 msgid "Branch"
-msgstr ""
+msgstr "الفرع"
 
 #. module: equipment_operations_management
 #: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_location__timezone__brazil/acre
@@ -2411,7 +2418,7 @@ msgstr "CST6CDT"
 #. module: equipment_operations_management
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request__can_approve
 msgid "Can Approve"
-msgstr ""
+msgstr "يمكنه الاعتماد"
 
 #. module: equipment_operations_management
 #: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_location__timezone__canada/atlantic
@@ -2466,25 +2473,25 @@ msgstr "إلغاء"
 #. odoo-python
 #: code:addons/equipment_operations_management/models/operation.py:0
 msgid "Cancel existing assignments before rescheduling the order."
-msgstr ""
+msgstr "ألغِ التخصيصات الحالية قبل إعادة جدولة الأمر."
 
 #. module: equipment_operations_management
 #. odoo-python
 #: code:addons/equipment_operations_management/models/operation.py:0
 msgid "Cancel reservations instead of deleting their audit trail."
-msgstr ""
+msgstr "ألغِ الحجوزات مع الاحتفاظ بسجلها الرقابي."
 
 #. module: equipment_operations_management
 #. odoo-python
 #: code:addons/equipment_operations_management/models/operation.py:0
 msgid "Cancel the work order to release a scheduled assignment."
-msgstr ""
+msgstr "ألغِ أمر التشغيل لتحرير تخصيص مجدول."
 
 #. module: equipment_operations_management
 #. odoo-python
 #: code:addons/equipment_operations_management/models/operation.py:0
 msgid "Cancel work orders before cancelling their request."
-msgstr ""
+msgstr "ألغِ أوامر التشغيل قبل إلغاء طلبها."
 
 #. module: equipment_operations_management
 #: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_assignment__state__cancelled
@@ -2528,20 +2535,20 @@ msgstr "Chile/EasterIsland"
 #. odoo-python
 #: code:addons/equipment_operations_management/models/planning.py:0
 msgid "Choose a category line belonging to this request."
-msgstr ""
+msgstr "اختر بند فئة تابعاً لهذا الطلب."
 
 #. module: equipment_operations_management
 #. odoo-python
 #: code:addons/equipment_operations_management/models/operation_log.py:0
 msgid "Choose a downtime reason first."
-msgstr ""
+msgstr "اختر سبب التوقف أولاً."
 
 #. module: equipment_operations_management
 #. odoo-python
 #: code:addons/equipment_operations_management/models/meter.py:0
 msgid ""
 "Choose a new primary meter or approve its replacement before archiving it."
-msgstr ""
+msgstr "اختر عداداً أساسياً جديداً أو اعتمد استبداله قبل أرشفته."
 
 #. module: equipment_operations_management
 #: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_order_execution
@@ -2558,7 +2565,7 @@ msgstr "مغلق"
 #. module: equipment_operations_management
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_meter_replacement__closing_value
 msgid "Closing Value"
-msgstr ""
+msgstr "القراءة الختامية"
 
 #. module: equipment_operations_management
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_location__code
@@ -2604,7 +2611,7 @@ msgstr "إكمال"
 #. odoo-python
 #: code:addons/equipment_operations_management/models/operation_log.py:0
 msgid "Complete execution and approve all operating logs first."
-msgstr ""
+msgstr "أكمل التنفيذ واعتمد جميع سجلات التشغيل أولاً."
 
 #. module: equipment_operations_management
 #: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_assignment__state__completed
@@ -2623,7 +2630,7 @@ msgstr "الكمية المنفذة"
 #. odoo-python
 #: code:addons/equipment_operations_management/models/planning.py:0
 msgid "Concurrent equipment assignments exceed the approved request quantity."
-msgstr ""
+msgstr "تتجاوز تخصيصات المعدات المتزامنة العدد المعتمد في الطلب."
 
 #. module: equipment_operations_management
 #: model:ir.ui.menu,name:equipment_operations_management.menu_settings
@@ -2638,34 +2645,34 @@ msgstr "تابعة لمقاول"
 #. module: equipment_operations_management
 #: model:ir.model,name:equipment_operations_management.model_equipment_operation_document
 msgid "Controlled Equipment Workflow Document"
-msgstr ""
+msgstr "مستند دورة عمل المعدات"
 
 #. module: equipment_operations_management
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_meter_correction__corrected_value
 msgid "Corrected Value"
-msgstr ""
+msgstr "القراءة المصححة"
 
 #. module: equipment_operations_management
 #: model:ir.model.constraint,message:equipment_operations_management.constraint_equipment_operation_meter_correction_nonnegative
 msgid "Corrected values cannot be negative."
-msgstr ""
+msgstr "لا يجوز أن تكون القراءات المصححة سالبة."
 
 #. module: equipment_operations_management
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_meter_reading__correction_ids
 msgid "Correction"
-msgstr ""
+msgstr "التصحيح"
 
 #. module: equipment_operations_management
 #. odoo-python
 #: code:addons/equipment_operations_management/models/meter_correction.py:0
 msgid "Correction approval evidence is protected."
-msgstr ""
+msgstr "أدلة اعتماد التصحيح محمية."
 
 #. module: equipment_operations_management
 #. odoo-python
 #: code:addons/equipment_operations_management/models/meter_correction.py:0
 msgid "Correction source and approval evidence are protected."
-msgstr ""
+msgstr "مصدر التصحيح وأدلة اعتماده محمية."
 
 #. module: equipment_operations_management
 #: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_requests_form
@@ -2676,7 +2683,7 @@ msgstr "إنشاء أمر تشغيل"
 #. odoo-python
 #: code:addons/equipment_operations_management/models/operation.py:0
 msgid "Create requests in your own name."
-msgstr ""
+msgstr "أنشئ الطلبات باسمك."
 
 #. module: equipment_operations_management
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_approval_rule__create_uid
@@ -2728,6 +2735,11 @@ msgid "Cuba"
 msgstr "كوبا"
 
 #. module: equipment_operations_management
+#: model:ir.model.fields,field_description:equipment_operations_management.field_maintenance_equipment__current_operation_operator_id
+msgid "Current Operator"
+msgstr "المشغل الحالي"
+
+#. module: equipment_operations_management
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_meter__current_value
 msgid "Current Value"
 msgstr "القراءة الحالية"
@@ -2740,7 +2752,7 @@ msgstr "العميل"
 #. module: equipment_operations_management
 #: model:ir.model.fields.selection,name:equipment_operations_management.selection__maintenance_equipment__operation_use__service
 msgid "Customer Services"
-msgstr ""
+msgstr "خدمات العملاء"
 
 #. module: equipment_operations_management
 #: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_location__kind__customer
@@ -2750,7 +2762,7 @@ msgstr "موقع العميل"
 #. module: equipment_operations_management
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request_approval__cycle
 msgid "Cycle"
-msgstr ""
+msgstr "الدورة"
 
 #. module: equipment_operations_management
 #: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_meter__kind__cycle
@@ -2766,7 +2778,7 @@ msgstr "سجلات التشغيل اليومية"
 #. module: equipment_operations_management
 #: model:ir.model.constraint,message:equipment_operations_management.constraint_maintenance_equipment_hours_positive
 msgid "Daily hours must be between zero and 24."
-msgstr ""
+msgstr "يجب أن تكون الساعات اليومية بين صفر و24."
 
 #. module: equipment_operations_management
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_log__date
@@ -2799,7 +2811,7 @@ msgstr "مركز التحكم بالتشغيل"
 #. odoo-python
 #: code:addons/equipment_operations_management/models/transfer.py:0
 msgid "Dispatch available equipment from its actual source location."
-msgstr ""
+msgstr "أرسل المعدة المتاحة من موقعها الفعلي."
 
 #. module: equipment_operations_management
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_transfer__dispatched_at
@@ -2849,7 +2861,7 @@ msgstr "مستبعدة"
 #. odoo-python
 #: code:addons/equipment_operations_management/models/equipment.py:0
 msgid "Disposed equipment cannot be returned to service."
-msgstr ""
+msgstr "لا يمكن إعادة المعدة المستبعدة إلى الخدمة."
 
 #. module: equipment_operations_management
 #: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_meter__kind__distance
@@ -2886,7 +2898,7 @@ msgstr "مسودة"
 #. module: equipment_operations_management
 #: model:ir.model.constraint,message:equipment_operations_management.constraint_equipment_operation_time_segment_start_unique
 msgid "Duplicate time segment start."
-msgstr ""
+msgstr "توجد بداية مكررة للفترة الزمنية."
 
 #. module: equipment_operations_management
 #: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_location__timezone__eet
@@ -2907,18 +2919,18 @@ msgstr "EST5EDT"
 #. odoo-python
 #: code:addons/equipment_operations_management/models/planning.py:0
 msgid "Each approval tier requires a different approver."
-msgstr ""
+msgstr "يتطلب كل مستوى اعتماد معتمداً مختلفاً."
 
 #. module: equipment_operations_management
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_meter_reading__effective_value
 msgid "Effective Value"
-msgstr ""
+msgstr "القراءة الفعلية المعتمدة"
 
 #. module: equipment_operations_management
 #. odoo-python
 #: code:addons/equipment_operations_management/models/meter.py:0
 msgid "Effective readings are controlled by correction approval."
-msgstr ""
+msgstr "تُحدد القراءات الفعلية من خلال اعتماد التصحيح."
 
 #. module: equipment_operations_management
 #: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_location__timezone__egypt
@@ -2941,6 +2953,8 @@ msgid ""
 "Empty means all locations in allowed companies. Managed only by system "
 "administrators."
 msgstr ""
+"ترك الحقل فارغاً يسمح بجميع مواقع الشركات المسموح بها. يديره مسؤولو النظام "
+"فقط."
 
 #. module: equipment_operations_management
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_operator_shift__end
@@ -2990,12 +3004,12 @@ msgstr "صلاحيات مواقع المعدات"
 #. module: equipment_operations_management
 #: model:res.groups,name:equipment_operations_management.group_application_admin
 msgid "Equipment Application Administrator"
-msgstr ""
+msgstr "مدير تطبيق المعدات"
 
 #. module: equipment_operations_management
 #: model:res.groups,name:equipment_operations_management.group_policy_manager
 msgid "Equipment Approval Policy Administrator"
-msgstr ""
+msgstr "مسؤول سياسات اعتماد المعدات"
 
 #. module: equipment_operations_management
 #: model:res.groups,name:equipment_operations_management.group_auditor
@@ -3005,7 +3019,7 @@ msgstr "مراجع المعدات"
 #. module: equipment_operations_management
 #: model:res.groups,name:equipment_operations_management.group_branch_manager
 msgid "Equipment Branch Manager"
-msgstr ""
+msgstr "مدير الفرع للمعدات"
 
 #. module: equipment_operations_management
 #: model:ir.ui.menu,name:equipment_operations_management.menu_categories
@@ -3015,7 +3029,7 @@ msgstr "تصنيفات المعدات"
 #. module: equipment_operations_management
 #: model:ir.model,name:equipment_operations_management.model_equipment_operation_mixin
 msgid "Equipment Company and Security Helpers"
-msgstr ""
+msgstr "ضوابط الشركة وأمن المعدات"
 
 #. module: equipment_operations_management
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request_line__equipment_count
@@ -3030,52 +3044,52 @@ msgstr "مسؤول الجدولة والتخصيص"
 #. module: equipment_operations_management
 #: model:res.groups,name:equipment_operations_management.group_executive
 msgid "Equipment Executive"
-msgstr ""
+msgstr "الإدارة التنفيذية للمعدات"
 
 #. module: equipment_operations_management
 #: model:ir.actions.report,name:equipment_operations_management.action_report_equipment_identity
 msgid "Equipment Identity Card"
-msgstr ""
+msgstr "بطاقة تعريف المعدة"
 
 #. module: equipment_operations_management
 #: model:ir.model,name:equipment_operations_management.model_report_equipment_operations_management_equipment_identity
 msgid "Equipment Identity and QR Report"
-msgstr ""
+msgstr "تقرير هوية المعدة ورمز الاستجابة السريعة"
 
 #. module: equipment_operations_management
 #: model:res.groups,name:equipment_operations_management.group_internal_auditor
 msgid "Equipment Internal Auditor"
-msgstr ""
+msgstr "المراجع الداخلي للمعدات"
 
 #. module: equipment_operations_management
 #: model:ir.model.fields,field_description:equipment_operations_management.field_res_users__equipment_lock_revision
 msgid "Equipment Lock Revision"
-msgstr ""
+msgstr "رقم مراجعة قفل المعدات"
 
 #. module: equipment_operations_management
 #: model:ir.model,name:equipment_operations_management.model_equipment_operation_meter
 msgid "Equipment Meter"
-msgstr ""
+msgstr "عداد المعدة"
 
 #. module: equipment_operations_management
 #: model:ir.model,name:equipment_operations_management.model_equipment_operation_location
 msgid "Equipment Operating Location"
-msgstr ""
+msgstr "موقع تشغيل المعدات"
 
 #. module: equipment_operations_management
 #: model:ir.model,name:equipment_operations_management.model_equipment_operation_log
 msgid "Equipment Operating Shift Log"
-msgstr ""
+msgstr "سجل مناوبة تشغيل المعدات"
 
 #. module: equipment_operations_management
 #: model:ir.model,name:equipment_operations_management.model_equipment_operation_request
 msgid "Equipment Operation Request"
-msgstr ""
+msgstr "طلب تشغيل المعدات"
 
 #. module: equipment_operations_management
 #: model:ir.model,name:equipment_operations_management.model_equipment_operation_type
 msgid "Equipment Operation Type"
-msgstr ""
+msgstr "نوع عملية المعدات"
 
 #. module: equipment_operations_management
 #: model:ir.ui.menu,name:equipment_operations_management.menu_root
@@ -3086,7 +3100,7 @@ msgstr "إدارة وتشغيل المعدات"
 #. module: equipment_operations_management
 #: model:res.groups,name:equipment_operations_management.group_operations_director
 msgid "Equipment Operations Director"
-msgstr ""
+msgstr "مدير عمليات المعدات"
 
 #. module: equipment_operations_management
 #: model:res.groups,name:equipment_operations_management.group_manager
@@ -3101,12 +3115,12 @@ msgstr "مشغل المعدات"
 #. module: equipment_operations_management
 #: model:ir.model,name:equipment_operations_management.model_equipment_operation_execution_exception
 msgid "Equipment Overtime Authorization"
-msgstr ""
+msgstr "تصريح التشغيل الإضافي للمعدات"
 
 #. module: equipment_operations_management
 #: model:ir.model.fields,field_description:equipment_operations_management.field_maintenance_equipment__operation_qr_url
 msgid "Equipment QR Link"
-msgstr ""
+msgstr "رابط رمز الاستجابة السريعة للمعدة"
 
 #. module: equipment_operations_management
 #: model:ir.actions.act_window,name:equipment_operations_management.action_equipment
@@ -3117,27 +3131,27 @@ msgstr "سجل المعدات"
 #. module: equipment_operations_management
 #: model:res.groups,name:equipment_operations_management.group_equipment_officer
 msgid "Equipment Register Officer"
-msgstr ""
+msgstr "مسؤول سجل المعدات"
 
 #. module: equipment_operations_management
 #: model:ir.model,name:equipment_operations_management.model_equipment_operation_approval_rule
 msgid "Equipment Request Approval Tier"
-msgstr ""
+msgstr "مستوى اعتماد طلب المعدات"
 
 #. module: equipment_operations_management
 #: model:ir.model,name:equipment_operations_management.model_equipment_operation_request_line
 msgid "Equipment Request Category and Output"
-msgstr ""
+msgstr "فئة المعدات والإنتاج المطلوب"
 
 #. module: equipment_operations_management
 #: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_request_planning
 msgid "Equipment Requirements"
-msgstr ""
+msgstr "متطلبات المعدات"
 
 #. module: equipment_operations_management
 #: model:ir.model,name:equipment_operations_management.model_equipment_operation_transfer
 msgid "Equipment Site Handover"
-msgstr ""
+msgstr "استلام وتسليم المعدة بين المواقع"
 
 #. module: equipment_operations_management
 #: model:ir.actions.act_window,name:equipment_operations_management.action_transfers
@@ -3149,57 +3163,57 @@ msgstr "حركة المعدات بين المواقع"
 #: model:ir.model,name:equipment_operations_management.model_equipment_operation_order
 #: model_terms:ir.ui.view,arch_db:equipment_operations_management.work_order_summary
 msgid "Equipment Work Order"
-msgstr ""
+msgstr "أمر تشغيل المعدات"
 
 #. module: equipment_operations_management
 #: model:ir.model,name:equipment_operations_management.model_report_equipment_operations_management_work_order_summary
 msgid "Equipment Work Order Execution Report"
-msgstr ""
+msgstr "تقرير تنفيذ أمر تشغيل المعدات"
 
 #. module: equipment_operations_management
 #: model:ir.model,name:equipment_operations_management.model_equipment_operation_assignment
 msgid "Equipment and Operator Reservation"
-msgstr ""
+msgstr "حجز المعدة والمشغل"
 
 #. module: equipment_operations_management
 #. odoo-python
 #: code:addons/equipment_operations_management/models/equipment.py:0
 msgid "Equipment categories cannot form a cycle."
-msgstr ""
+msgstr "لا يجوز إنشاء علاقة دائرية بين فئات المعدات."
 
 #. module: equipment_operations_management
 #. odoo-python
 #: code:addons/equipment_operations_management/models/operation.py:0
 msgid "Equipment category does not match the request."
-msgstr ""
+msgstr "لا تتطابق فئة المعدة مع الطلب."
 
 #. module: equipment_operations_management
 #. odoo-python
 #: code:addons/equipment_operations_management/models/operation.py:0
 msgid "Equipment category is not permitted for this operation."
-msgstr ""
+msgstr "فئة المعدة غير مسموح بها لهذه العملية."
 
 #. module: equipment_operations_management
 #. odoo-python
 #: code:addons/equipment_operations_management/models/equipment.py:0
 msgid "Equipment category must belong to the equipment company."
-msgstr ""
+msgstr "يجب أن تنتمي فئة المعدة إلى شركة المعدة."
 
 #. module: equipment_operations_management
 #: model:ir.model.constraint,message:equipment_operations_management.constraint_maintenance_equipment_code_unique
 msgid "Equipment code must be unique per company."
-msgstr ""
+msgstr "يجب أن يكون رمز المعدة فريداً داخل الشركة."
 
 #. module: equipment_operations_management
 #: model:ir.model.constraint,message:equipment_operations_management.constraint_equipment_operation_request_line_positive
 msgid "Equipment count must be positive and target output nonnegative."
-msgstr ""
+msgstr "يجب أن يكون عدد المعدات موجباً والإنتاج المستهدف غير سالب."
 
 #. module: equipment_operations_management
 #. odoo-python
 #: code:addons/equipment_operations_management/models/transfer.py:0
 msgid "Equipment handover evidence is action-controlled."
-msgstr ""
+msgstr "تُدار أدلة استلام المعدة وتسليمها من خلال الإجراءات المعتمدة."
 
 #. module: equipment_operations_management
 #: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_equipment_kanban
@@ -3210,13 +3224,13 @@ msgstr "رسم توضيحي للمعدات"
 #. odoo-python
 #: code:addons/equipment_operations_management/report/equipment_report.py:0
 msgid "Equipment labels are available for managed equipment only."
-msgstr ""
+msgstr "تتوفر بطاقات التعريف للمعدات المُدارة فقط."
 
 #. module: equipment_operations_management
 #. odoo-python
 #: code:addons/equipment_operations_management/models/operation.py:0
 msgid "Equipment must be managed, active and present at the operating site."
-msgstr ""
+msgstr "يجب أن تكون المعدة مُدارة ونشطة وموجودة في موقع التشغيل."
 
 #. module: equipment_operations_management
 #. odoo-python
@@ -3734,7 +3748,7 @@ msgstr "Europe/Zurich"
 #. odoo-python
 #: code:addons/equipment_operations_management/models/operation_log.py:0
 msgid "Every assignment requires an approved operating log."
-msgstr ""
+msgstr "يتطلب كل تخصيص سجل تشغيل معتمداً."
 
 #. module: equipment_operations_management
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_log__exception_ids
@@ -3745,18 +3759,19 @@ msgstr "استثناء"
 #. odoo-python
 #: code:addons/equipment_operations_management/models/equipment.py:0
 msgid "Execution states are controlled by dispatch and operating logs."
-msgstr ""
+msgstr "تُدار حالات التنفيذ من خلال التخصيص وسجلات التشغيل."
 
 #. module: equipment_operations_management
 #. odoo-python
 #: code:addons/equipment_operations_management/models/operation_log.py:0
 msgid "Execution times, segments and approval evidence are action-controlled."
 msgstr ""
+"تُدار أوقات التنفيذ وفتراته وأدلة الاعتماد من خلال الإجراءات المعتمدة."
 
 #. module: equipment_operations_management
 #: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_location__kind__factory
 msgid "Factory"
-msgstr ""
+msgstr "مصنع"
 
 #. module: equipment_operations_management
 #: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_logs_form
@@ -3767,7 +3782,7 @@ msgstr "إنهاء التشغيل"
 #. odoo-python
 #: code:addons/equipment_operations_management/models/meter_replacement.py:0
 msgid "Finish active logs using this meter before replacing it."
-msgstr ""
+msgstr "أنهِ سجلات التشغيل النشطة التي تستخدم هذا العداد قبل استبداله."
 
 #. module: equipment_operations_management
 #: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_log__state__finished
@@ -3991,17 +4006,17 @@ msgstr "إذا كان محددًا، فقد حدث خطأ في تسليم بعض
 #. module: equipment_operations_management
 #: model:ir.model,name:equipment_operations_management.model_equipment_operation_request_approval
 msgid "Immutable Equipment Approval Evidence"
-msgstr ""
+msgstr "سجل اعتماد المعدات المحمي"
 
 #. module: equipment_operations_management
 #: model:ir.model,name:equipment_operations_management.model_equipment_operation_meter_reading
 msgid "Immutable Equipment Meter Reading"
-msgstr ""
+msgstr "قراءة عداد المعدة المحمية"
 
 #. module: equipment_operations_management
 #: model:ir.model,name:equipment_operations_management.model_equipment_operation_time_segment
 msgid "Immutable Equipment Time Segment"
-msgstr ""
+msgstr "الفترة الزمنية المحمية لتشغيل المعدة"
 
 #. module: equipment_operations_management
 #: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_meter_reading__source__import
@@ -4022,7 +4037,7 @@ msgstr "قيد النقل"
 #. module: equipment_operations_management
 #: model:ir.model,name:equipment_operations_management.model_equipment_operation_meter_replacement
 msgid "Independently Approved Meter Replacement"
-msgstr ""
+msgstr "استبدال عداد باعتماد مستقل"
 
 #. module: equipment_operations_management
 #: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_location__timezone__indian/antananarivo
@@ -4082,12 +4097,12 @@ msgstr "Indian/Reunion"
 #. module: equipment_operations_management
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_meter_replacement__initial_value
 msgid "Initial Value"
-msgstr ""
+msgstr "القراءة الابتدائية"
 
 #. module: equipment_operations_management
 #: model:ir.model.fields.selection,name:equipment_operations_management.selection__maintenance_equipment__operation_use__internal
 msgid "Internal Use"
-msgstr ""
+msgstr "استخدام داخلي"
 
 #. module: equipment_operations_management
 #: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_location__timezone__iran
@@ -4213,7 +4228,7 @@ msgstr "الموقع"
 #. module: equipment_operations_management
 #: model:ir.model.constraint,message:equipment_operations_management.constraint_equipment_operation_location_code_unique
 msgid "Location code must be unique per company."
-msgstr ""
+msgstr "يجب أن يكون رمز الموقع فريداً داخل الشركة."
 
 #. module: equipment_operations_management
 #: model:ir.actions.act_window,name:equipment_operations_management.action_locations
@@ -4234,7 +4249,7 @@ msgstr "المواقع"
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_transfer__lock_revision
 #: model:ir.model.fields,field_description:equipment_operations_management.field_maintenance_equipment__lock_revision
 msgid "Lock Revision"
-msgstr ""
+msgstr "رقم مراجعة القفل"
 
 #. module: equipment_operations_management
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_execution_exception__log_id
@@ -4278,7 +4293,7 @@ msgstr "الصيانة والفحص"
 #: code:addons/equipment_operations_management/models/equipment.py:0
 msgid ""
 "Managed equipment requires a company, code, category and operating location."
-msgstr ""
+msgstr "تتطلب المعدة المُدارة تحديد الشركة والرمز والفئة وموقع التشغيل."
 
 #. module: equipment_operations_management
 #: model:ir.model.fields,field_description:equipment_operations_management.field_maintenance_equipment__operation_enabled
@@ -4360,7 +4375,7 @@ msgstr "العداد"
 #: model:ir.actions.act_window,name:equipment_operations_management.action_corrections
 #: model:ir.ui.menu,name:equipment_operations_management.menu_corrections
 msgid "Meter Corrections"
-msgstr ""
+msgstr "تصحيحات العدادات"
 
 #. module: equipment_operations_management
 #: model:ir.ui.menu,name:equipment_operations_management.menu_readings
@@ -4371,12 +4386,12 @@ msgstr "قراءات العدادات"
 #: model:ir.actions.act_window,name:equipment_operations_management.action_meter_replacements
 #: model:ir.ui.menu,name:equipment_operations_management.menu_meter_replacements
 msgid "Meter Replacements"
-msgstr ""
+msgstr "استبدالات العدادات"
 
 #. module: equipment_operations_management
 #: model:ir.model.fields,field_description:equipment_operations_management.field_maintenance_equipment__primary_operation_meter_uom_id
 msgid "Meter Unit"
-msgstr ""
+msgstr "وحدة العداد"
 
 #. module: equipment_operations_management
 #. odoo-python
@@ -4384,7 +4399,7 @@ msgstr ""
 msgid ""
 "Meter readings are immutable. Document a replacement or a correction "
 "request."
-msgstr ""
+msgstr "قراءات العدادات محمية من التعديل. وثّق استبدال العداد أو طلب التصحيح."
 
 #. module: equipment_operations_management
 #: model:ir.model.constraint,message:equipment_operations_management.constraint_equipment_operation_meter_reading_nonnegative
@@ -4395,30 +4410,30 @@ msgstr "لا يمكن أن تكون قراءة العداد سالبة."
 #. odoo-python
 #: code:addons/equipment_operations_management/models/meter.py:0
 msgid "Meter readings must be retained for audit."
-msgstr ""
+msgstr "يجب الاحتفاظ بقراءات العدادات للمراجعة."
 
 #. module: equipment_operations_management
 #. odoo-python
 #: code:addons/equipment_operations_management/models/meter.py:0
 msgid "Meter replacement chain cannot contain a cycle."
-msgstr ""
+msgstr "لا يجوز إنشاء علاقة دائرية في تسلسل استبدال العدادات."
 
 #. module: equipment_operations_management
 #. odoo-python
 #: code:addons/equipment_operations_management/models/meter_replacement.py:0
 msgid "Meter replacement evidence is action-controlled."
-msgstr ""
+msgstr "تُدار أدلة استبدال العداد من خلال الإجراءات المعتمدة."
 
 #. module: equipment_operations_management
 #: model:ir.model.constraint,message:equipment_operations_management.constraint_equipment_operation_meter_replacement_nonnegative
 msgid "Meter replacement readings cannot be negative."
-msgstr ""
+msgstr "لا يجوز أن تكون قراءات استبدال العداد سالبة."
 
 #. module: equipment_operations_management
 #. odoo-python
 #: code:addons/equipment_operations_management/models/meter_replacement.py:0
 msgid "Meter replacement source and evidence are immutable."
-msgstr ""
+msgstr "مصدر استبدال العداد وأدلته محميان من التعديل."
 
 #. module: equipment_operations_management
 #: model:ir.actions.act_window,name:equipment_operations_management.action_meters
@@ -4445,12 +4460,12 @@ msgstr "Mexico/General"
 #. module: equipment_operations_management
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_approval_rule__minimum_equipment_count
 msgid "Minimum Equipment Count"
-msgstr ""
+msgstr "الحد الأدنى لعدد المعدات"
 
 #. module: equipment_operations_management
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_approval_rule__minimum_hours
 msgid "Minimum Hours"
-msgstr ""
+msgstr "الحد الأدنى للساعات"
 
 #. module: equipment_operations_management
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_document__my_activity_date_deadline
@@ -4501,30 +4516,30 @@ msgstr "Navajo"
 #. module: equipment_operations_management
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_meter_replacement__new_meter_id
 msgid "New Meter"
-msgstr ""
+msgstr "العداد الجديد"
 
 #. module: equipment_operations_management
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_meter_replacement__new_meter_name
 msgid "New Meter Name"
-msgstr ""
+msgstr "اسم العداد الجديد"
 
 #. module: equipment_operations_management
 #. odoo-python
 #: code:addons/equipment_operations_management/models/operation.py:0
 msgid "New documents must start in draft."
-msgstr ""
+msgstr "يجب أن تبدأ المستندات الجديدة بحالة المسودة."
 
 #. module: equipment_operations_management
 #. odoo-python
 #: code:addons/equipment_operations_management/models/equipment.py:0
 msgid "New equipment must start as available."
-msgstr ""
+msgstr "يجب أن تبدأ المعدة الجديدة بحالة متاحة."
 
 #. module: equipment_operations_management
 #. odoo-python
 #: code:addons/equipment_operations_management/models/operation.py:0
 msgid "New work orders require an active approved request."
-msgstr ""
+msgstr "تتطلب أوامر التشغيل الجديدة طلباً معتمداً ونشطاً."
 
 #. module: equipment_operations_management
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_document__activity_date_deadline
@@ -4672,55 +4687,55 @@ msgstr "عدد الرسائل الحادث بها خطأ في التسليم"
 msgid ""
 "Obtain independent overtime authorization before submitting or approving "
 "this log."
-msgstr ""
+msgstr "احصل على تصريح مستقل للوقت الإضافي قبل إرسال هذا السجل أو اعتماده."
 
 #. module: equipment_operations_management
 #. odoo-python
 #: code:addons/equipment_operations_management/models/operation_log.py:0
 msgid "Only active logs can be finished."
-msgstr ""
+msgstr "يمكن إنهاء سجلات التشغيل النشطة فقط."
 
 #. module: equipment_operations_management
 #. odoo-python
 #: code:addons/equipment_operations_management/models/operation_log.py:0
 msgid "Only active logs can resume productive operation."
-msgstr ""
+msgstr "يمكن استئناف التشغيل المنتج في السجلات النشطة فقط."
 
 #. module: equipment_operations_management
 #. odoo-python
 #: code:addons/equipment_operations_management/models/planning.py:0
 msgid "Only an independent approver may approve a submitted request."
-msgstr ""
+msgstr "يجوز لمعتمد مستقل فقط اعتماد الطلب المرسل."
 
 #. module: equipment_operations_management
 #. odoo-python
 #: code:addons/equipment_operations_management/models/operation.py:0
 msgid "Only dispatchers can reserve resources."
-msgstr ""
+msgstr "يمكن لمسؤولي الجدولة والتخصيص فقط حجز الموارد."
 
 #. module: equipment_operations_management
 #. odoo-python
 #: code:addons/equipment_operations_management/models/operation.py:0
 msgid "Only draft documents can be deleted."
-msgstr ""
+msgstr "يمكن حذف مستندات المسودة فقط."
 
 #. module: equipment_operations_management
 #. odoo-python
 #: code:addons/equipment_operations_management/models/operation_log.py:0
 msgid "Only draft logs can be started."
-msgstr ""
+msgstr "يمكن بدء سجلات التشغيل الموجودة في المسودة فقط."
 
 #. module: equipment_operations_management
 #. odoo-python
 #: code:addons/equipment_operations_management/models/operation_log.py:0
 msgid "Only running logs can be paused."
-msgstr ""
+msgstr "يمكن الإيقاف المؤقت للسجلات قيد التشغيل فقط."
 
 #. module: equipment_operations_management
 #. odoo-python
 #: code:addons/equipment_operations_management/models/operation_log.py:0
 msgid "Only submitted logs can be approved."
-msgstr ""
+msgstr "يمكن اعتماد السجلات المرسلة فقط."
 
 #. module: equipment_operations_management
 #. odoo-python
@@ -4732,19 +4747,19 @@ msgstr "يمكن اعتماد الطلبات المقدمة للاعتماد ف�
 #. odoo-python
 #: code:addons/equipment_operations_management/models/operation_log.py:0
 msgid "Only the assigned operator can create the operating log."
-msgstr ""
+msgstr "يمكن للمشغل المخصص فقط إنشاء سجل التشغيل."
 
 #. module: equipment_operations_management
 #. odoo-python
 #: code:addons/equipment_operations_management/models/operation_log.py:0
 msgid "Only the assigned operator can execute this log."
-msgstr ""
+msgstr "يمكن للمشغل المخصص فقط تنفيذ هذا السجل."
 
 #. module: equipment_operations_management
 #. odoo-python
 #: code:addons/equipment_operations_management/models/overtime.py:0
 msgid "Only the exception requester may revise a rejected request."
-msgstr ""
+msgstr "يمكن لمقدم طلب الاستثناء فقط تعديل الطلب المرفوض."
 
 #. module: equipment_operations_management
 #. odoo-python
@@ -4795,19 +4810,19 @@ msgstr "وحدة قياس التشغيل"
 #. odoo-python
 #: code:addons/equipment_operations_management/models/equipment.py:0
 msgid "Operating locations cannot form a cycle."
-msgstr ""
+msgstr "لا يجوز إنشاء علاقة دائرية بين مواقع التشغيل."
 
 #. module: equipment_operations_management
 #. odoo-python
 #: code:addons/equipment_operations_management/models/operation_log.py:0
 msgid "Operating log must retain the assignment company and location."
-msgstr ""
+msgstr "يجب أن يحتفظ سجل التشغيل بشركة التخصيص وموقعه."
 
 #. module: equipment_operations_management
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_log__category_id
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_order__operation_category_id
 msgid "Operation Category"
-msgstr ""
+msgstr "فئة العملية"
 
 #. module: equipment_operations_management
 #: model:ir.model.fields,field_description:equipment_operations_management.field_maintenance_equipment__operation_code
@@ -4829,7 +4844,7 @@ msgstr "موقع التشغيل"
 #. module: equipment_operations_management
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_meter_reading__operation_log_id
 msgid "Operation Log"
-msgstr ""
+msgstr "سجل التشغيل"
 
 #. module: equipment_operations_management
 #: model:ir.model.fields,field_description:equipment_operations_management.field_maintenance_equipment_category__operation_parent_id
@@ -4873,18 +4888,18 @@ msgstr "أنواع العمليات"
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_log__uom_id
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_order__operation_uom_id
 msgid "Operation Uom"
-msgstr ""
+msgstr "وحدة قياس العملية"
 
 #. module: equipment_operations_management
 #: model:ir.model.fields,field_description:equipment_operations_management.field_maintenance_equipment__operation_use
 msgid "Operation Use"
-msgstr ""
+msgstr "غرض استخدام المعدة"
 
 #. module: equipment_operations_management
 #. odoo-python
 #: code:addons/equipment_operations_management/models/operation_log.py:0
 msgid "Operation must start within the authorized assignment period."
-msgstr ""
+msgstr "يجب بدء التشغيل ضمن فترة التخصيص المصرح بها."
 
 #. module: equipment_operations_management
 #: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_equipment_form
@@ -4910,7 +4925,7 @@ msgstr "المشغل"
 #. module: equipment_operations_management
 #: model:ir.model,name:equipment_operations_management.model_equipment_operation_operator_qualification
 msgid "Operator Category Qualification"
-msgstr ""
+msgstr "تأهيل المشغل حسب الفئة"
 
 #. module: equipment_operations_management
 #: model:ir.ui.menu,name:equipment_operations_management.menu_qualifications
@@ -4921,7 +4936,7 @@ msgstr "مؤهلات المشغلين"
 #: model:ir.actions.act_window,name:equipment_operations_management.action_shifts
 #: model:ir.ui.menu,name:equipment_operations_management.menu_shifts
 msgid "Operator Shifts"
-msgstr ""
+msgstr "مناوبات المشغلين"
 
 #. module: equipment_operations_management
 #: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_log__downtime_reason__operator
@@ -4962,36 +4977,36 @@ msgstr "الوقت الإضافي"
 #. odoo-python
 #: code:addons/equipment_operations_management/models/overtime.py:0
 msgid "Overtime Authorization"
-msgstr ""
+msgstr "تصريح التشغيل الإضافي"
 
 #. module: equipment_operations_management
 #: model:ir.actions.act_window,name:equipment_operations_management.action_overtime
 #: model:ir.ui.menu,name:equipment_operations_management.menu_overtime
 msgid "Overtime Authorizations"
-msgstr ""
+msgstr "تصاريح التشغيل الإضافي"
 
 #. module: equipment_operations_management
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_log__overtime_hours
 msgid "Overtime Hours"
-msgstr ""
+msgstr "ساعات التشغيل الإضافي"
 
 #. module: equipment_operations_management
 #. odoo-python
 #: code:addons/equipment_operations_management/models/overtime.py:0
 msgid "Overtime approval evidence is protected."
-msgstr ""
+msgstr "أدلة اعتماد الوقت الإضافي محمية."
 
 #. module: equipment_operations_management
 #. odoo-python
 #: code:addons/equipment_operations_management/models/overtime.py:0
 msgid "Overtime duration and authorization links are server-controlled."
-msgstr ""
+msgstr "يتحكم الخادم في مدة الوقت الإضافي وروابط تصريحه."
 
 #. module: equipment_operations_management
 #. odoo-python
 #: code:addons/equipment_operations_management/models/overtime.py:0
 msgid "Overtime source and approval evidence are protected."
-msgstr ""
+msgstr "مصدر الوقت الإضافي وأدلة اعتماده محمية."
 
 #. module: equipment_operations_management
 #: model:ir.ui.menu,name:equipment_operations_management.menu_overview
@@ -5312,12 +5327,12 @@ msgstr "قيد التجهيز"
 #. module: equipment_operations_management
 #: model:ir.model.fields,field_description:equipment_operations_management.field_maintenance_equipment__primary_operation_meter_value
 msgid "Primary Meter Reading"
-msgstr ""
+msgstr "قراءة العداد الأساسي"
 
 #. module: equipment_operations_management
 #: model:ir.model.fields,field_description:equipment_operations_management.field_maintenance_equipment__primary_operation_meter_id
 msgid "Primary Operating Meter"
-msgstr ""
+msgstr "عداد التشغيل الأساسي"
 
 #. module: equipment_operations_management
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request__priority
@@ -5343,7 +5358,7 @@ msgstr "ساعات التشغيل المنتجة"
 #. module: equipment_operations_management
 #: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_logs_form
 msgid "Productive Operation"
-msgstr ""
+msgstr "تشغيل منتج"
 
 #. module: equipment_operations_management
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_log__productivity
@@ -5368,12 +5383,12 @@ msgstr "الغرض من التشغيل"
 #. module: equipment_operations_management
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_type__qualification_required
 msgid "Qualification Required"
-msgstr ""
+msgstr "يشترط التأهيل"
 
 #. module: equipment_operations_management
 #: model:ir.model.constraint,message:equipment_operations_management.constraint_equipment_operation_operator_qualification_period
 msgid "Qualification expiry cannot precede its start date."
-msgstr ""
+msgstr "لا يمكن أن يسبق انتهاء التأهيل تاريخ بدايته."
 
 #. module: equipment_operations_management
 #: model:ir.actions.act_window,name:equipment_operations_management.action_qualifications
@@ -5383,7 +5398,7 @@ msgstr "المؤهلات"
 #. module: equipment_operations_management
 #: model:ir.model.constraint,message:equipment_operations_management.constraint_equipment_operation_log_quantities
 msgid "Quantities, trips and readings cannot be negative."
-msgstr ""
+msgstr "لا يجوز أن تكون الكميات أو الرحلات أو القراءات سالبة."
 
 #. module: equipment_operations_management
 #: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_location__timezone__roc
@@ -5415,7 +5430,7 @@ msgstr "التقييمات"
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_meter__reading_ids
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_meter_correction__reading_id
 msgid "Reading"
-msgstr ""
+msgstr "القراءة"
 
 #. module: equipment_operations_management
 #. odoo-python
@@ -5432,7 +5447,7 @@ msgstr "القراءات"
 #. odoo-python
 #: code:addons/equipment_operations_management/models/meter.py:0
 msgid "Readings cannot be added to an archived meter."
-msgstr ""
+msgstr "لا يمكن إضافة قراءات إلى عداد مؤرشف."
 
 #. module: equipment_operations_management
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_execution_exception__reason
@@ -5451,7 +5466,7 @@ msgstr "تأكيد الاستلام"
 #. odoo-python
 #: code:addons/equipment_operations_management/models/transfer.py:0
 msgid "Receive the equipment handover before returning it to service."
-msgstr ""
+msgstr "استلم المعدة المنقولة قبل إعادتها إلى الخدمة."
 
 #. module: equipment_operations_management
 #: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_transfer__state__received
@@ -5477,7 +5492,7 @@ msgstr "تسجيل توقف"
 #. odoo-python
 #: code:addons/equipment_operations_management/models/operation.py:0
 msgid "Record a decision reason before rejection."
-msgstr ""
+msgstr "سجّل سبب القرار قبل الرفض."
 
 #. module: equipment_operations_management
 #: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_logs_form
@@ -5504,19 +5519,19 @@ msgstr "مرفوض"
 msgid ""
 "Release equipment reservations before changing its company, category or "
 "site."
-msgstr ""
+msgstr "حرّر حجوزات المعدة قبل تغيير شركتها أو فئتها أو موقعها."
 
 #. module: equipment_operations_management
 #. odoo-python
 #: code:addons/equipment_operations_management/models/planning.py:0
 msgid "Release overlapping assignments before cancelling the shift."
-msgstr ""
+msgstr "حرّر التخصيصات المتداخلة قبل إلغاء المناوبة."
 
 #. module: equipment_operations_management
 #. odoo-python
 #: code:addons/equipment_operations_management/models/transfer.py:0
 msgid "Release reservations before moving equipment."
-msgstr ""
+msgstr "حرّر الحجوزات قبل نقل المعدة."
 
 #. module: equipment_operations_management
 #: model:ir.model.fields.selection,name:equipment_operations_management.selection__maintenance_equipment__ownership__rented
@@ -5526,24 +5541,24 @@ msgstr "مستأجرة من الغير"
 #. module: equipment_operations_management
 #: model:ir.model.fields.selection,name:equipment_operations_management.selection__maintenance_equipment__operation_use__rental_out
 msgid "Rented Out"
-msgstr ""
+msgstr "مؤجرة للغير"
 
 #. module: equipment_operations_management
 #. odoo-python
 #: code:addons/equipment_operations_management/models/meter.py:0
 msgid ""
 "Replace a meter through an independently approved replacement document."
-msgstr ""
+msgstr "استبدل العداد من خلال مستند استبدال معتمد بصورة مستقلة."
 
 #. module: equipment_operations_management
 #: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_meter_replacement__state__approved
 msgid "Replaced"
-msgstr ""
+msgstr "تم الاستبدال"
 
 #. module: equipment_operations_management
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_meter_replacement__replaced_at
 msgid "Replaced At"
-msgstr ""
+msgstr "تاريخ الاستبدال"
 
 #. module: equipment_operations_management
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_meter__replacement_reason
@@ -5559,7 +5574,7 @@ msgstr "العداد المستبدل"
 #. odoo-python
 #: code:addons/equipment_operations_management/models/overtime.py:0
 msgid "Report overtime only for your assigned operating log."
-msgstr ""
+msgstr "أبلغ عن الوقت الإضافي لسجل التشغيل المخصص لك فقط."
 
 #. module: equipment_operations_management
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_order__request_id
@@ -5576,24 +5591,24 @@ msgstr "تاريخ الطلب"
 #. module: equipment_operations_management
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_order__request_line_id
 msgid "Request Line"
-msgstr ""
+msgstr "بند الطلب"
 
 #. module: equipment_operations_management
 #: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_log_overtime
 msgid "Request Overtime Authorization"
-msgstr ""
+msgstr "طلب تصريح تشغيل إضافي"
 
 #. module: equipment_operations_management
 #. odoo-python
 #: code:addons/equipment_operations_management/models/operation.py:0
 msgid "Request and approval identities are protected."
-msgstr ""
+msgstr "هويات مقدم الطلب والمعتمد محمية."
 
 #. module: equipment_operations_management
 #. odoo-python
 #: code:addons/equipment_operations_management/models/planning.py:0
 msgid "Request lines can change only while the request is in draft."
-msgstr ""
+msgstr "يمكن تغيير بنود الطلب عندما يكون الطلب في المسودة فقط."
 
 #. module: equipment_operations_management
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request__requested_equipment_count
@@ -5604,7 +5619,7 @@ msgstr "عدد المعدات المطلوبة"
 #: model:ir.model.constraint,message:equipment_operations_management.constraint_equipment_operation_request_positive
 msgid ""
 "Requested equipment count must be positive and target quantity nonnegative."
-msgstr ""
+msgstr "يجب أن يكون عدد المعدات المطلوبة موجباً والكمية المستهدفة غير سالبة."
 
 #. module: equipment_operations_management
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request__requester_id
@@ -5619,18 +5634,18 @@ msgstr "طلبات التشغيل"
 #. module: equipment_operations_management
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_type__roster_required
 msgid "Require Approved Operator Shift"
-msgstr ""
+msgstr "اشتراط مناوبة مشغل معتمدة"
 
 #. module: equipment_operations_management
 #: model:ir.model.constraint,message:equipment_operations_management.constraint_equipment_operation_assignment_period
 msgid "Reservation end must be later than start."
-msgstr ""
+msgstr "يجب أن تكون نهاية الحجز بعد بدايته."
 
 #. module: equipment_operations_management
 #. odoo-python
 #: code:addons/equipment_operations_management/models/operation.py:0
 msgid "Reserve at least one equipment and operator assignment."
-msgstr ""
+msgstr "احجز تخصيصاً واحداً على الأقل لمعدة ومشغل."
 
 #. module: equipment_operations_management
 #: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_assignment__state__reserved
@@ -5666,12 +5681,12 @@ msgstr "إرجاع للتعديل"
 #. odoo-python
 #: code:addons/equipment_operations_management/models/operation.py:0
 msgid "Return the document to draft before editing it."
-msgstr ""
+msgstr "أعد المستند إلى المسودة قبل تعديله."
 
 #. module: equipment_operations_management
 #: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_overtime_form
 msgid "Revise Request"
-msgstr ""
+msgstr "تعديل الطلب"
 
 #. module: equipment_operations_management
 #: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_log__state__running
@@ -5686,7 +5701,7 @@ msgstr "ظروف السلامة"
 #. module: equipment_operations_management
 #: model_terms:ir.ui.view,arch_db:equipment_operations_management.equipment_identity
 msgid "Scan to open the authorized equipment record."
-msgstr ""
+msgstr "امسح الرمز لفتح سجل المعدة وفق صلاحيات الدخول."
 
 #. module: equipment_operations_management
 #: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_work_orders_form
@@ -5707,7 +5722,7 @@ msgstr "الجدولة والتخصيص"
 #. module: equipment_operations_management
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_log__segment_ids
 msgid "Segment"
-msgstr ""
+msgstr "الفترة الزمنية"
 
 #. module: equipment_operations_management
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_approval_rule__sequence
@@ -5719,7 +5734,7 @@ msgstr "تسلسل"
 #. module: equipment_operations_management
 #: model:ir.model.constraint,message:equipment_operations_management.constraint_equipment_operation_operator_shift_period
 msgid "Shift end must be later than start."
-msgstr ""
+msgstr "يجب أن تكون نهاية المناوبة بعد بدايتها."
 
 #. module: equipment_operations_management
 #: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_location__timezone__singapore
@@ -5823,7 +5838,7 @@ msgstr "إرسال للاعتماد"
 #. module: equipment_operations_management
 #: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_correction_form
 msgid "Submit Correction"
-msgstr ""
+msgstr "إرسال التصحيح للاعتماد"
 
 #. module: equipment_operations_management
 #: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_logs_form
@@ -5842,18 +5857,18 @@ msgstr "مقدم للاعتماد"
 #. module: equipment_operations_management
 #: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_order_source_line
 msgid "Suggest Equipment"
-msgstr ""
+msgstr "اقتراح المعدات"
 
 #. module: equipment_operations_management
 #. odoo-python
 #: code:addons/equipment_operations_management/models/planning.py:0
 msgid "Suggested Equipment"
-msgstr ""
+msgstr "المعدات المقترحة"
 
 #. module: equipment_operations_management
 #: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_request_approval__state__void
 msgid "Superseded"
-msgstr ""
+msgstr "تم استبدال الاعتماد"
 
 #. module: equipment_operations_management
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_order__supervisor_id
@@ -5884,56 +5899,56 @@ msgstr "المواصفات الفنية"
 #. module: equipment_operations_management
 #: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_location__kind__temporary
 msgid "Temporary Storage"
-msgstr ""
+msgstr "تخزين مؤقت"
 
 #. module: equipment_operations_management
 #. odoo-python
 #: code:addons/equipment_operations_management/models/operation_log.py:0
 msgid "The assignment is no longer active."
-msgstr ""
+msgstr "لم يعد التخصيص نشطاً."
 
 #. module: equipment_operations_management
 #. odoo-python
 #: code:addons/equipment_operations_management/models/operation_log.py:0
 msgid "The authorized period has ended. Finish the log."
-msgstr ""
+msgstr "انتهت الفترة المصرح بها. أنهِ سجل التشغيل."
 
 #. module: equipment_operations_management
 #. odoo-python
 #: code:addons/equipment_operations_management/models/meter_correction.py:0
 msgid ""
 "The corrected value must remain between neighboring effective readings."
-msgstr ""
+msgstr "يجب أن تبقى القراءة المصححة بين القراءتين الفعليتين المجاورتين."
 
 #. module: equipment_operations_management
 #. odoo-python
 #: code:addons/equipment_operations_management/models/operation_log.py:0
 msgid "The meter must belong to the assigned equipment."
-msgstr ""
+msgstr "يجب أن يتبع العداد المعدة المخصصة."
 
 #. module: equipment_operations_management
 #. odoo-python
 #: code:addons/equipment_operations_management/models/planning.py:0
 msgid "The next approval tier requires its designated role."
-msgstr ""
+msgstr "يتطلب مستوى الاعتماد التالي الصلاحية المخصصة له."
 
 #. module: equipment_operations_management
 #. odoo-python
 #: code:addons/equipment_operations_management/models/planning.py:0
 msgid "The operator already has an overlapping approved shift."
-msgstr ""
+msgstr "توجد للمشغل مناوبة معتمدة متداخلة بالفعل."
 
 #. module: equipment_operations_management
 #. odoo-python
 #: code:addons/equipment_operations_management/models/operation.py:0
 msgid "The operator must be an active internal user in the operating company."
-msgstr ""
+msgstr "يجب أن يكون المشغل مستخدماً داخلياً نشطاً في شركة التشغيل."
 
 #. module: equipment_operations_management
 #. odoo-python
 #: code:addons/equipment_operations_management/models/planning.py:0
 msgid "The operator must be an active internal user in this company."
-msgstr ""
+msgstr "يجب أن يكون المشغل مستخدماً داخلياً نشطاً في هذه الشركة."
 
 #. module: equipment_operations_management
 #. odoo-python
@@ -5947,7 +5962,7 @@ msgstr "يجب أن يحمل المشغل مؤهلاً سارياً لهذه ا�
 #. odoo-python
 #: code:addons/equipment_operations_management/models/equipment.py:0
 msgid "The primary meter must belong to this equipment."
-msgstr ""
+msgstr "يجب أن يتبع العداد الأساسي هذه المعدة."
 
 #. module: equipment_operations_management
 #. odoo-python
@@ -5959,13 +5974,13 @@ msgstr "لا يجوز لمقدم الطلب اعتماد طلبه بنفسه."
 #. odoo-python
 #: code:addons/equipment_operations_management/models/operation.py:0
 msgid "The source request must be approved."
-msgstr ""
+msgstr "يجب اعتماد الطلب المصدر."
 
 #. module: equipment_operations_management
 #. odoo-python
 #: code:addons/equipment_operations_management/models/operation_log.py:0
 msgid "The supervisor must start the work order first."
-msgstr ""
+msgstr "يجب أن يبدأ المشرف أمر التشغيل أولاً."
 
 #. module: equipment_operations_management
 #. odoo-python
@@ -5976,19 +5991,19 @@ msgstr "هذه المعدة غير جاهزة للتشغيل."
 #. module: equipment_operations_management
 #: model:ir.model.constraint,message:equipment_operations_management.constraint_equipment_operation_execution_exception_log_unique
 msgid "This log already has an overtime authorization."
-msgstr ""
+msgstr "يوجد تصريح وقت إضافي لهذا السجل بالفعل."
 
 #. module: equipment_operations_management
 #. odoo-python
 #: code:addons/equipment_operations_management/models/operation_log.py:0
 msgid "This operating log is not active."
-msgstr ""
+msgstr "سجل التشغيل هذا غير نشط."
 
 #. module: equipment_operations_management
 #. odoo-python
 #: code:addons/equipment_operations_management/models/operation.py:0
 msgid "This workflow transition is not allowed from the current state."
-msgstr ""
+msgstr "لا يُسمح بانتقال دورة العمل هذا من الحالة الحالية."
 
 #. module: equipment_operations_management
 #: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_logs_form
@@ -5999,24 +6014,24 @@ msgstr "فترات التشغيل"
 #. odoo-python
 #: code:addons/equipment_operations_management/models/operation_log.py:0
 msgid "Time segments are action-controlled."
-msgstr ""
+msgstr "تُدار الفترات الزمنية من خلال الإجراءات المعتمدة."
 
 #. module: equipment_operations_management
 #. odoo-python
 #: code:addons/equipment_operations_management/models/operation_log.py:0
 msgid "Time segments are audit evidence and cannot be deleted."
-msgstr ""
+msgstr "الفترات الزمنية أدلة للمراجعة ولا يمكن حذفها."
 
 #. module: equipment_operations_management
 #. odoo-python
 #: code:addons/equipment_operations_management/models/operation_log.py:0
 msgid "Time segments are created only by operating controls."
-msgstr ""
+msgstr "تُنشأ الفترات الزمنية من خلال إجراءات التشغيل فقط."
 
 #. module: equipment_operations_management
 #: model:ir.model.constraint,message:equipment_operations_management.constraint_equipment_operation_time_segment_period
 msgid "Time segments cannot have negative duration."
-msgstr ""
+msgstr "لا يجوز أن تكون مدة الفترة الزمنية سالبة."
 
 #. module: equipment_operations_management
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_location__timezone
@@ -6032,7 +6047,7 @@ msgstr "تحويل"
 #. odoo-python
 #: code:addons/equipment_operations_management/models/transfer.py:0
 msgid "Transfer source and destination must differ."
-msgstr ""
+msgstr "يجب أن يختلف مصدر النقل عن وجهته."
 
 #. module: equipment_operations_management
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_log__trips
@@ -6146,20 +6161,20 @@ msgstr "عالمي"
 #. odoo-python
 #: code:addons/equipment_operations_management/models/equipment.py:0
 msgid "Unknown equipment state."
-msgstr ""
+msgstr "حالة المعدة غير معروفة."
 
 #. module: equipment_operations_management
 #. odoo-python
 #: code:addons/equipment_operations_management/models/equipment.py:0
 msgid "Unsupported equipment operation link."
-msgstr ""
+msgstr "رابط عملية المعدات غير مدعوم."
 
 #. module: equipment_operations_management
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_meter__uom_id
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request__uom_id
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request_line__uom_id
 msgid "Uom"
-msgstr ""
+msgstr "وحدة القياس"
 
 #. module: equipment_operations_management
 #: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_request__priority__2
@@ -6172,13 +6187,13 @@ msgstr "عاجلة"
 msgid ""
 "Use an active meter and a closing reading no lower than its effective "
 "current value."
-msgstr ""
+msgstr "استخدم عداداً نشطاً وقراءة ختامية لا تقل عن قراءته الحالية المعتمدة."
 
 #. module: equipment_operations_management
 #. odoo-python
 #: code:addons/equipment_operations_management/models/equipment.py:0
 msgid "Use the controlled status action to change equipment status."
-msgstr ""
+msgstr "استخدم إجراء تغيير الحالة المعتمد لتغيير حالة المعدة."
 
 #. module: equipment_operations_management
 #: model:ir.model,name:equipment_operations_management.model_res_users
@@ -6243,7 +6258,7 @@ msgstr "مستودع"
 #. module: equipment_operations_management
 #: model:ir.actions.report,name:equipment_operations_management.action_report_work_order
 msgid "Work Order Execution"
-msgstr ""
+msgstr "تنفيذ أمر التشغيل"
 
 #. module: equipment_operations_management
 #: model:ir.actions.act_window,name:equipment_operations_management.action_work_orders
@@ -6257,31 +6272,31 @@ msgstr "أوامر التشغيل"
 #. odoo-python
 #: code:addons/equipment_operations_management/models/planning.py:0
 msgid "Work order dimensions are derived from its approved request."
-msgstr ""
+msgstr "تُستمد أبعاد أمر التشغيل من طلبه المعتمد."
 
 #. module: equipment_operations_management
 #. odoo-python
 #: code:addons/equipment_operations_management/models/operation.py:0
 msgid "Work order must use its request location."
-msgstr ""
+msgstr "يجب أن يستخدم أمر التشغيل موقع طلبه."
 
 #. module: equipment_operations_management
 #. odoo-python
 #: code:addons/equipment_operations_management/models/operation.py:0
 msgid "Work order source and execution times are controlled."
-msgstr ""
+msgstr "مصدر أمر التشغيل وأوقات تنفيذه محمية."
 
 #. module: equipment_operations_management
 #. odoo-python
 #: code:addons/equipment_operations_management/models/planning.py:0
 msgid "Work order source lines are immutable."
-msgstr ""
+msgstr "بنود مصدر أمر التشغيل محمية من التعديل."
 
 #. module: equipment_operations_management
 #. odoo-python
 #: code:addons/equipment_operations_management/models/operation.py:0
 msgid "Workflow state and document identity cannot be changed directly."
-msgstr ""
+msgstr "لا يمكن تغيير حالة دورة العمل أو هوية المستند مباشرة."
 
 #. module: equipment_operations_management
 #: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_location__kind__workshop
@@ -6297,7 +6312,7 @@ msgstr "ساحة"
 #. odoo-python
 #: code:addons/equipment_operations_management/models/common.py:0
 msgid "Your equipment operations role does not permit this action."
-msgstr ""
+msgstr "لا تسمح صلاحيتك في تشغيل المعدات بتنفيذ هذا الإجراء."
 
 #. module: equipment_operations_management
 #: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_location__timezone__zulu

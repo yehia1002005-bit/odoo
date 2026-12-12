@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 22:17+0000\n"
-"PO-Revision-Date: 2026-12-11 22:17+0000\n"
+"POT-Creation-Date: 2026-12-11 22:22+0000\n"
+"PO-Revision-Date: 2026-12-11 22:22+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: ar_001\n"
@@ -41,7 +41,7 @@ msgstr "مركبة الأسطول المرتبطة"
 #. module: equipment_operations_fleet
 #: model:ir.model.fields,field_description:equipment_operations_fleet.field_maintenance_equipment__operation_vehicle_odometer
 msgid "Native Vehicle Odometer"
-msgstr ""
+msgstr "قراءة عداد المركبة الأصلي"
 
 #. module: equipment_operations_fleet
 #: model:ir.model.fields,field_description:equipment_operations_fleet.field_maintenance_equipment__operation_vehicle_odometer_unit
@@ -56,12 +56,12 @@ msgstr "قيمة عداد مسافات المركبة عند في هذا الس�
 #. module: equipment_operations_fleet
 #: model:ir.model.fields,field_description:equipment_operations_fleet.field_fleet_vehicle__operation_equipment_ids
 msgid "Operations Equipment"
-msgstr ""
+msgstr "معدات التشغيل"
 
 #. module: equipment_operations_fleet
 #: model:ir.model.constraint,message:equipment_operations_fleet.constraint_maintenance_equipment_operation_vehicle_unique
 msgid "This fleet vehicle is already linked to an equipment record."
-msgstr ""
+msgstr "ترتبط مركبة الأسطول هذه بسجل معدة بالفعل."
 
 #. module: equipment_operations_fleet
 #: model:ir.model,name:equipment_operations_fleet.model_fleet_vehicle

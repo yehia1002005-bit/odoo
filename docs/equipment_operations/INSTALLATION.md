@@ -1,5 +1,18 @@
 # Installation, configuration and upgrade
 
+For this prepared Cloud workspace, run `./scripts/dev setup` from the project (the
+workspace scripts/dev forwards to it), then
+`curl -fsS http://127.0.0.1:8069/web/login -o /dev/null`.
+Setup verifies Odoo 19/dependencies, starts local PostgreSQL when needed, installs or
+updates the nine addons without resetting existing development data, configures local
+report URLs and waits for the background server's login page. `start`, `stop` and
+`status` operate only on its own PID. Config/logs live in ignored `.equipment-dev/`;
+credentials are never committed. Defaults reuse this task's isolated review database.
+Use EQ_ODOO_DB, EQ_ODOO_DB_HOST, EQ_ODOO_DB_USER, EQ_ODOO_DB_PASSWORD, EQ_ODOO_PYTHON,
+EQ_ODOO_PORT or EQ_ODOO_PGDATA to select a different **local development** environment.
+On a fresh host, provision native build dependencies from the CI workflow first.
+This helper requires the native Odoo 19 source checkout and does not deploy Odoo.sh.
+
 Use a development branch based on **19.0**, not the repository default 20.0. Configure
 Odoo.sh itself for Odoo 19. Keep the nine addon folders under an addons path; on a
 custom-only Odoo.sh repository copy the equipment_operations_* folders rather than
@@ -13,7 +26,8 @@ Do not merge into production as part of installation.
 4. Assign explicit application roles and allowed companies/sites. Installation does
    not grant every internal user equipment or financial authority.
 5. Configure sites, categories/properties, operation types, units, equipment, meters
-   and qualifications. Core requests use one category and one output unit each.
+   and qualifications. Request lines can each use a different category/output unit;
+   each generated work order retains exactly one approved category/unit.
 6. Configure native Stock locations/products for fuel. Category standard fuel rates
    use the selected standard product's stock unit per operating hour.
 7. For services use ordered-quantity invoiced service products. Hourly services use
@@ -35,11 +49,20 @@ all installed/updated equipment addons. The GitHub workflow contains the full co
 and rejects missing/zero-test summaries. Cloud verification uses Python 3.12.14,
 PostgreSQL 16.2, `/workspace/eq-venv`, `/workspace/eq-pgdata`, role `eq_odoo`.
 
-For the 19.0.1.1.0 visual update, upgrade all installed equipment addons together
+For the 19.0.1.2.0 update, upgrade all installed equipment addons together
 (in particular Management, Dashboard, Accounting, Fuel and Inspection), then reload
 the browser to fetch the new backend asset bundle. Use `--i18n-overwrite` only when
 the supplied Arabic catalogs should replace database-local translation edits.
-No data migration, external font, charting package or new runtime addon is required.
+Install `rl-renderPM==4.0.3` from the supplied requirements file for native QR rendering
+with Odoo's pinned ReportLab. Odoo.sh supplies PDF infrastructure; on self-hosted
+systems install compatible patched-Qt wkhtmltopdf. No external font/CDN/chart package
+is required. Commercial's post-migration backfills older sourced service classifications.
+
+Configure parent sites/timezones, rosters if required, separate policy administrator
+rights, approval tiers, primary meters, required certificates and meter service plans.
+Configure service products/rates and independently approve rental-in contracts.
+For finance configure distribution drivers and independently attest classified cost,
+capital and cash coverage before interpreting ROI/payback/break-even.
 
 Odoo 19 disables demo by default. Use `--with-demo` only on a disposable database.
 Demo records are marked DEMO and are loaded only from the manifest demo list.

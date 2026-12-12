@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 22:17+0000\n"
-"PO-Revision-Date: 2026-12-11 22:17+0000\n"
+"POT-Creation-Date: 2026-12-11 22:22+0000\n"
+"PO-Revision-Date: 2026-12-11 22:22+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: ar_001\n"
@@ -19,11 +19,11 @@ msgstr ""
 #. module: equipment_operations_dashboard
 #: model_terms:ir.ui.view,arch_db:equipment_operations_dashboard.view_dashboard_form
 msgid ""
-"<span class=\"o_equipment_hero_badge\"><i class=\"fa fa-shield\" "
-"role=\"img\" aria-hidden=\"true\"/>Your authorized operating scope</span>"
+"<span class=\"o_equipment_hero_badge\">\n"
+"              <i class=\"fa fa-shield\" role=\"img\" aria-hidden=\"true\"/>Your authorized operating scope</span>"
 msgstr ""
-"<span class=\"o_equipment_hero_badge\"><i class=\"fa fa-shield\" "
-"role=\"img\" aria-hidden=\"true\"/>ضمن نطاق صلاحياتك</span>"
+"<span class=\"o_equipment_hero_badge\">\n"
+"              <i class=\"fa fa-shield\" role=\"img\" aria-hidden=\"true\"/>نطاق التشغيل المصرح لك</span>"
 
 #. module: equipment_operations_dashboard
 #: model_terms:ir.ui.view,arch_db:equipment_operations_dashboard.view_dashboard_form
@@ -44,13 +44,13 @@ msgstr "إجراء مطلوب"
 #. module: equipment_operations_dashboard
 #: model:ir.model.fields,field_description:equipment_operations_dashboard.field_equipment_operation_dashboard__active_order_count
 msgid "Active Order Count"
-msgstr ""
+msgstr "عدد أوامر التشغيل النشطة"
 
 #. module: equipment_operations_dashboard
 #. odoo-javascript
 #: code:addons/equipment_operations_dashboard/static/src/overview/overview.js:0
 msgid "Active Work Orders"
-msgstr ""
+msgstr "أوامر التشغيل النشطة"
 
 #. module: equipment_operations_dashboard
 #: model:ir.model.fields,field_description:equipment_operations_dashboard.field_equipment_operation_capacity__activity_ids
@@ -65,7 +65,7 @@ msgstr "زخرفة استثناء النشاط"
 #. module: equipment_operations_dashboard
 #: model:ir.model.fields,field_description:equipment_operations_dashboard.field_equipment_operation_dashboard__activity_scope_filtered
 msgid "Activity Scope Filtered"
-msgstr ""
+msgstr "تمت تصفية نطاق النشاط"
 
 #. module: equipment_operations_dashboard
 #: model:ir.model.fields,field_description:equipment_operations_dashboard.field_equipment_operation_capacity__activity_state
@@ -84,11 +84,14 @@ msgid ""
 "Equipment counts remain current. Equipment capacity ratios, reliability and "
 "financial totals require an unfiltered equipment scope."
 msgstr ""
+"تُطبق مرشحات النشاط على السجلات المعتمدة والإنتاجية وقوائم الخدمة. تعرض "
+"أعداد المعدات حالتها الحالية. تتطلب نسب الطاقة والاعتمادية والإجماليات "
+"المالية نطاق معدات دون مرشحات نشاط."
 
 #. module: equipment_operations_dashboard
 #: model:ir.model.fields,field_description:equipment_operations_dashboard.field_equipment_operation_dashboard__adherence_defined
 msgid "Adherence Defined"
-msgstr ""
+msgstr "يمكن احتساب الالتزام"
 
 #. module: equipment_operations_dashboard
 #: model_terms:ir.ui.view,arch_db:equipment_operations_dashboard.view_dashboard_form
@@ -113,7 +116,7 @@ msgstr "معتمد"
 #. module: equipment_operations_dashboard
 #: model:ir.model,name:equipment_operations_dashboard.model_equipment_operation_capacity
 msgid "Approved Equipment Daily Capacity Calendar"
-msgstr ""
+msgstr "تقويم الطاقة اليومية المعتمد للمعدات"
 
 #. module: equipment_operations_dashboard
 #. odoo-python
@@ -131,7 +134,7 @@ msgstr "طاقة تشغيلية معتمدة للفترة المحددة."
 #. odoo-javascript
 #: code:addons/equipment_operations_dashboard/static/src/overview/overview.xml:0
 msgid "Approved measured consumption"
-msgstr ""
+msgstr "الاستهلاك المقاس المعتمد"
 
 #. module: equipment_operations_dashboard
 #: model:ir.model.fields,field_description:equipment_operations_dashboard.field_equipment_operation_capacity__message_attachment_count
@@ -173,13 +176,13 @@ msgstr "الساعات المتاحة"
 #. odoo-javascript
 #: code:addons/equipment_operations_dashboard/static/src/overview/overview.js:0
 msgid "Awaiting Allocation"
-msgstr ""
+msgstr "بانتظار التخصيص"
 
 #. module: equipment_operations_dashboard
 #. odoo-javascript
 #: code:addons/equipment_operations_dashboard/static/src/overview/overview.js:0
 msgid "Awaiting Approval"
-msgstr ""
+msgstr "بانتظار الاعتماد"
 
 #. module: equipment_operations_dashboard
 #. odoo-javascript
@@ -217,6 +220,8 @@ msgid ""
 "Capacity must be between zero and 24 hours, and available capacity cannot "
 "exceed planned hours."
 msgstr ""
+"يجب أن تكون الطاقة بين صفر و24 ساعة، وألا تتجاوز الساعات المتاحة الساعات "
+"المخططة."
 
 #. module: equipment_operations_dashboard
 #: model:ir.model.fields,field_description:equipment_operations_dashboard.field_equipment_operation_capacity__company_id
@@ -233,7 +238,7 @@ msgstr "أكمل خطط الطاقة اليومية لإظهار نسب موثو
 #. module: equipment_operations_dashboard
 #: model:ir.model.fields,field_description:equipment_operations_dashboard.field_equipment_operation_dashboard__completed_order_count
 msgid "Completed Order Count"
-msgstr ""
+msgstr "عدد أوامر التشغيل المكتملة"
 
 #. module: equipment_operations_dashboard
 #. odoo-javascript
@@ -244,7 +249,7 @@ msgstr "الكمية المنفذة"
 #. module: equipment_operations_dashboard
 #: model:ir.model.fields,field_description:equipment_operations_dashboard.field_equipment_operation_dashboard__completion_defined
 msgid "Completion Defined"
-msgstr ""
+msgstr "يمكن احتساب نسبة الإنجاز"
 
 #. module: equipment_operations_dashboard
 #: model:ir.model.fields,field_description:equipment_operations_dashboard.field_equipment_operation_capacity__create_uid
@@ -262,7 +267,7 @@ msgstr "أنشئ في"
 #. odoo-javascript
 #: code:addons/equipment_operations_dashboard/static/src/overview/overview.xml:0
 msgid "Current Standard per Hour"
-msgstr ""
+msgstr "المعدل القياسي الحالي في الساعة"
 
 #. module: equipment_operations_dashboard
 #. odoo-javascript
@@ -274,7 +279,7 @@ msgstr "ملخص حالة المعدات"
 #. odoo-javascript
 #: code:addons/equipment_operations_dashboard/static/src/overview/overview.xml:0
 msgid "Current service queues"
-msgstr ""
+msgstr "قوائم الخدمة الحالية"
 
 #. module: equipment_operations_dashboard
 #. odoo-javascript
@@ -291,7 +296,7 @@ msgstr "العميل"
 #. odoo-javascript
 #: code:addons/equipment_operations_dashboard/static/src/overview/overview.xml:0
 msgid "DISPATCH CENTER"
-msgstr ""
+msgstr "مركز التحكم بالتشغيل"
 
 #. module: equipment_operations_dashboard
 #: model:ir.ui.menu,name:equipment_operations_dashboard.menu_capacity
@@ -308,7 +313,7 @@ msgstr "خطط الطاقة اليومية"
 #: code:addons/equipment_operations_dashboard/models/dashboard.py:0
 msgid ""
 "Daily capacity requires managed equipment at the selected operating site."
-msgstr ""
+msgstr "تتطلب الطاقة اليومية معدة مُدارة في موقع التشغيل المحدد."
 
 #. module: equipment_operations_dashboard
 #: model:ir.ui.menu,name:equipment_operations_dashboard.menu_dashboard
@@ -319,7 +324,7 @@ msgstr "لوحة القيادة"
 #. odoo-python
 #: code:addons/equipment_operations_dashboard/models/dashboard.py:0
 msgid "Dashboard end must not precede its start."
-msgstr ""
+msgstr "لا يمكن أن تسبق نهاية فترة التقرير بدايتها."
 
 #. module: equipment_operations_dashboard
 #: model:ir.model.fields,field_description:equipment_operations_dashboard.field_equipment_operation_capacity__date
@@ -345,13 +350,13 @@ msgstr "مركز التحكم بالتشغيل"
 #: model:ir.actions.act_window,name:equipment_operations_dashboard.action_dashboard_dispatch
 #: model:ir.ui.menu,name:equipment_operations_dashboard.menu_dashboard_dispatch
 msgid "Dispatch Control"
-msgstr ""
+msgstr "التحكم بالتشغيل"
 
 #. module: equipment_operations_dashboard
 #. odoo-python
 #: code:addons/equipment_operations_dashboard/models/insights.py:0
 msgid "Dispatch Queue"
-msgstr ""
+msgstr "قائمة التشغيل"
 
 #. module: equipment_operations_dashboard
 #: model:ir.model.fields,field_description:equipment_operations_dashboard.field_equipment_operation_capacity__display_name
@@ -402,7 +407,7 @@ msgstr "لوحة قيادة المعدات"
 #: model:ir.model.fields.selection,name:equipment_operations_dashboard.selection__equipment_operation_dashboard__perspective__equipment
 #: model:ir.ui.menu,name:equipment_operations_dashboard.menu_dashboard_equipment
 msgid "Equipment Management"
-msgstr ""
+msgstr "إدارة المعدات"
 
 #. module: equipment_operations_dashboard
 #: model_terms:ir.ui.view,arch_db:equipment_operations_dashboard.view_dashboard_form
@@ -431,7 +436,7 @@ msgstr "توزيع حالات المعدات"
 #. module: equipment_operations_dashboard
 #: model:ir.model.fields.selection,name:equipment_operations_dashboard.selection__equipment_operation_dashboard__perspective__executive
 msgid "Executive Overview"
-msgstr ""
+msgstr "نظرة الإدارة التنفيذية"
 
 #. module: equipment_operations_dashboard
 #. odoo-javascript
@@ -443,7 +448,7 @@ msgstr "الجاهزية التشغيلية"
 #. odoo-javascript
 #: code:addons/equipment_operations_dashboard/static/src/overview/overview.xml:0
 msgid "FUEL AND ENERGY"
-msgstr ""
+msgstr "الوقود والطاقة"
 
 #. module: equipment_operations_dashboard
 #: model:ir.model.fields.selection,name:equipment_operations_dashboard.selection__equipment_operation_dashboard__perspective__finance
@@ -528,7 +533,7 @@ msgstr "آخر تحديث في"
 #. module: equipment_operations_dashboard
 #: model:ir.model,name:equipment_operations_dashboard.model_equipment_operation_dashboard
 msgid "Live Equipment Operations Overview"
-msgstr ""
+msgstr "نظرة مباشرة على تشغيل المعدات"
 
 #. module: equipment_operations_dashboard
 #: model_terms:ir.ui.view,arch_db:equipment_operations_dashboard.view_dashboard_form
@@ -544,7 +549,7 @@ msgstr "الموقع"
 #. module: equipment_operations_dashboard
 #: model:ir.model.fields,field_description:equipment_operations_dashboard.field_equipment_operation_capacity__lock_revision
 msgid "Lock Revision"
-msgstr ""
+msgstr "رقم مراجعة القفل"
 
 #. module: equipment_operations_dashboard
 #: model:ir.model.fields.selection,name:equipment_operations_dashboard.selection__equipment_operation_dashboard__perspective__maintenance
@@ -568,7 +573,7 @@ msgstr "الصيانة والفحص"
 #. odoo-javascript
 #: code:addons/equipment_operations_dashboard/static/src/overview/overview.xml:0
 msgid "Mean first response (hours)"
-msgstr ""
+msgstr "متوسط زمن بدء الاستجابة بالساعات"
 
 #. module: equipment_operations_dashboard
 #. odoo-javascript
@@ -583,12 +588,14 @@ msgid ""
 "Measured consumption is separate from fuel issued by Inventory. Products and"
 " units are never combined."
 msgstr ""
+"الاستهلاك المقاس مستقل عن الوقود المصروف من المخزون. تُعرض المنتجات والوحدات"
+" بصورة منفصلة."
 
 #. module: equipment_operations_dashboard
 #. odoo-javascript
 #: code:addons/equipment_operations_dashboard/static/src/overview/overview.xml:0
 msgid "Measurements"
-msgstr ""
+msgstr "القياسات"
 
 #. module: equipment_operations_dashboard
 #: model:ir.model.fields,field_description:equipment_operations_dashboard.field_equipment_operation_capacity__message_has_error
@@ -667,12 +674,12 @@ msgstr "عدد الرسائل الحادث بها خطأ في التسليم"
 #. odoo-javascript
 #: code:addons/equipment_operations_dashboard/static/src/overview/overview.xml:0
 msgid "On-time completion"
-msgstr ""
+msgstr "الإنجاز في الموعد"
 
 #. module: equipment_operations_dashboard
 #: model:ir.model.constraint,message:equipment_operations_dashboard.constraint_equipment_operation_capacity_day_unique
 msgid "Only one capacity plan is allowed per equipment and day."
-msgstr ""
+msgstr "تُسمح بخطة طاقة واحدة فقط لكل معدة في اليوم."
 
 #. module: equipment_operations_dashboard
 #. odoo-javascript
@@ -690,13 +697,13 @@ msgstr "فتح سجل المعدات"
 #. odoo-javascript
 #: code:addons/equipment_operations_dashboard/static/src/overview/overview.xml:0
 msgid "Open Logs"
-msgstr ""
+msgstr "عرض السجلات"
 
 #. module: equipment_operations_dashboard
 #. odoo-javascript
 #: code:addons/equipment_operations_dashboard/static/src/overview/overview.xml:0
 msgid "Open Measurements"
-msgstr ""
+msgstr "عرض القياسات"
 
 #. module: equipment_operations_dashboard
 #. odoo-javascript
@@ -738,7 +745,7 @@ msgstr "المشغل"
 #: model:ir.model.fields.selection,name:equipment_operations_dashboard.selection__equipment_operation_dashboard__perspective__operators
 #: model:ir.ui.menu,name:equipment_operations_dashboard.menu_dashboard_operators
 msgid "Operator Performance"
-msgstr ""
+msgstr "أداء المشغلين"
 
 #. module: equipment_operations_dashboard
 #. odoo-javascript
@@ -750,34 +757,34 @@ msgstr "حالات أخرى"
 #. odoo-javascript
 #: code:addons/equipment_operations_dashboard/static/src/overview/overview.xml:0
 msgid "Output by equipment category and unit"
-msgstr ""
+msgstr "الإنتاج حسب فئة المعدات ووحدة القياس"
 
 #. module: equipment_operations_dashboard
 #: model:ir.model.fields,field_description:equipment_operations_dashboard.field_equipment_operation_dashboard__overdue_order_count
 msgid "Overdue Order Count"
-msgstr ""
+msgstr "عدد أوامر التشغيل المتأخرة"
 
 #. module: equipment_operations_dashboard
 #. odoo-javascript
 #: code:addons/equipment_operations_dashboard/static/src/overview/overview.js:0
 msgid "Overdue Work Orders"
-msgstr ""
+msgstr "أوامر التشغيل المتأخرة"
 
 #. module: equipment_operations_dashboard
 #. odoo-javascript
 #: code:addons/equipment_operations_dashboard/static/src/overview/overview.xml:0
 msgid "PRODUCTIVITY"
-msgstr ""
+msgstr "الإنتاجية"
 
 #. module: equipment_operations_dashboard
 #: model:ir.model.fields,field_description:equipment_operations_dashboard.field_equipment_operation_dashboard__pending_request_count
 msgid "Pending Request Count"
-msgstr ""
+msgstr "عدد الطلبات المنتظرة"
 
 #. module: equipment_operations_dashboard
 #: model:ir.model.fields,field_description:equipment_operations_dashboard.field_equipment_operation_dashboard__perspective
 msgid "Perspective"
-msgstr ""
+msgstr "لوحة التخصص"
 
 #. module: equipment_operations_dashboard
 #: model:ir.model.fields,field_description:equipment_operations_dashboard.field_equipment_operation_capacity__planned_hours
@@ -802,13 +809,13 @@ msgstr "ساعات التشغيل المنتجة"
 #. module: equipment_operations_dashboard
 #: model:ir.model.fields,field_description:equipment_operations_dashboard.field_equipment_operation_dashboard__productivity_rows
 msgid "Productivity Rows"
-msgstr ""
+msgstr "تفاصيل الإنتاجية"
 
 #. module: equipment_operations_dashboard
 #. odoo-javascript
 #: code:addons/equipment_operations_dashboard/static/src/overview/overview.xml:0
 msgid "Quantity per Hour"
-msgstr ""
+msgstr "الكمية في الساعة"
 
 #. module: equipment_operations_dashboard
 #. odoo-javascript
@@ -818,6 +825,9 @@ msgid ""
 "orders planned to start within the selected UTC dates; response excludes "
 "requests that have not started."
 msgstr ""
+"تعرض القوائم الأعمال المنتظرة حالياً. تعتمد نسب الخدمة على الطلبات المنشأة "
+"والأوامر المخطط بدؤها خلال التواريخ المحددة بالتوقيت العالمي؛ يستبعد متوسط "
+"الاستجابة الطلبات التي لم يبدأ تنفيذها."
 
 #. module: equipment_operations_dashboard
 #: model:ir.model.fields,field_description:equipment_operations_dashboard.field_equipment_operation_capacity__rating_ids
@@ -844,7 +854,7 @@ msgstr "مسجلة بحالة متاحة"
 #. module: equipment_operations_dashboard
 #: model:ir.model.fields.selection,name:equipment_operations_dashboard.selection__equipment_operation_dashboard__perspective__commercial
 msgid "Rental and Customer Services"
-msgstr ""
+msgstr "التأجير وخدمات العملاء"
 
 #. module: equipment_operations_dashboard
 #. odoo-javascript
@@ -856,28 +866,28 @@ msgstr "المعدات المستأجرة"
 #. module: equipment_operations_dashboard
 #: model:ir.model.fields,field_description:equipment_operations_dashboard.field_equipment_operation_dashboard__request_cohort_count
 msgid "Request Cohort Count"
-msgstr ""
+msgstr "عدد طلبات الفترة"
 
 #. module: equipment_operations_dashboard
 #: model:ir.model.fields,field_description:equipment_operations_dashboard.field_equipment_operation_dashboard__request_completion
 msgid "Request Completion"
-msgstr ""
+msgstr "نسبة إنجاز الطلبات"
 
 #. module: equipment_operations_dashboard
 #. odoo-javascript
 #: code:addons/equipment_operations_dashboard/static/src/overview/overview.xml:0
 msgid "Request completion"
-msgstr ""
+msgstr "إنجاز الطلبات"
 
 #. module: equipment_operations_dashboard
 #: model:ir.model.fields,field_description:equipment_operations_dashboard.field_equipment_operation_dashboard__response_defined
 msgid "Response Defined"
-msgstr ""
+msgstr "يمكن احتساب زمن الاستجابة"
 
 #. module: equipment_operations_dashboard
 #: model:ir.model.fields,field_description:equipment_operations_dashboard.field_equipment_operation_dashboard__response_hours
 msgid "Response Hours"
-msgstr ""
+msgstr "ساعات الاستجابة"
 
 #. module: equipment_operations_dashboard
 #: model:ir.model.fields,field_description:equipment_operations_dashboard.field_equipment_operation_capacity__activity_user_id
@@ -898,7 +908,7 @@ msgstr "خطأ في تسليم الرسائل النصية القصيرة"
 #. module: equipment_operations_dashboard
 #: model:ir.model.fields,field_description:equipment_operations_dashboard.field_equipment_operation_dashboard__schedule_adherence
 msgid "Schedule Adherence"
-msgstr ""
+msgstr "الالتزام بالجدول"
 
 #. module: equipment_operations_dashboard
 #. odoo-javascript
@@ -922,7 +932,7 @@ msgstr "المصدر"
 #. odoo-javascript
 #: code:addons/equipment_operations_dashboard/static/src/overview/overview.xml:0
 msgid "Standard Attainment (%)"
-msgstr ""
+msgstr "تحقيق المعدل القياسي (%)"
 
 #. module: equipment_operations_dashboard
 #: model:ir.model.fields,field_description:equipment_operations_dashboard.field_equipment_operation_capacity__state
@@ -950,7 +960,7 @@ msgstr "نوع النشاط المستثنى في السجل."
 #. module: equipment_operations_dashboard
 #: model:ir.model.fields,field_description:equipment_operations_dashboard.field_equipment_operation_dashboard__unallocated_request_count
 msgid "Unallocated Request Count"
-msgstr ""
+msgstr "عدد الطلبات غير المخصصة"
 
 #. module: equipment_operations_dashboard
 #. odoo-javascript
@@ -966,12 +976,14 @@ msgid ""
 "in the same unit. A dash means the denominator or comparable standard is "
 "missing."
 msgstr ""
+"تُعرض الوحدات منفصلة. تُستخدم المعدلات القياسية الحالية للفئة عند تطابق "
+"الوحدة. تشير الشرطة إلى غياب المقام أو المعدل القياسي القابل للمقارنة."
 
 #. module: equipment_operations_dashboard
 #. odoo-python
 #: code:addons/equipment_operations_dashboard/models/insights.py:0
 msgid "Unknown dispatch queue."
-msgstr ""
+msgstr "قائمة تشغيل غير معروفة."
 
 #. module: equipment_operations_dashboard
 #. odoo-javascript
@@ -984,7 +996,7 @@ msgstr "آخر تحديث"
 #. odoo-python
 #: code:addons/equipment_operations_dashboard/models/dashboard.py:0
 msgid "Use a reporting period of at most 367 calendar days."
-msgstr ""
+msgstr "استخدم فترة تقرير لا تتجاوز 367 يوماً تقويمياً."
 
 #. module: equipment_operations_dashboard
 #. odoo-javascript
@@ -1008,7 +1020,7 @@ msgstr "ساعات الانتظار"
 #. module: equipment_operations_dashboard
 #: model:ir.model.fields.selection,name:equipment_operations_dashboard.selection__equipment_operation_dashboard__perspective__yard
 msgid "Warehouses and Yards"
-msgstr ""
+msgstr "المستودعات والساحات"
 
 #. module: equipment_operations_dashboard
 #: model:ir.model.fields,field_description:equipment_operations_dashboard.field_equipment_operation_capacity__website_message_ids

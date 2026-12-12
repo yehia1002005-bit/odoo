@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 22:17+0000\n"
-"PO-Revision-Date: 2026-12-11 22:17+0000\n"
+"POT-Creation-Date: 2026-12-11 22:22+0000\n"
+"PO-Revision-Date: 2026-12-11 22:22+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: ar_001\n"
@@ -19,18 +19,18 @@ msgstr ""
 #. module: equipment_operations_inspection
 #: model_terms:ir.ui.view,arch_db:equipment_operations_inspection.view_reliability_dashboard
 msgid "<span invisible=\"mtbf_defined\">—</span>"
-msgstr ""
+msgstr "<span invisible=\"mtbf_defined\">—</span>"
 
 #. module: equipment_operations_inspection
 #: model_terms:ir.ui.view,arch_db:equipment_operations_inspection.view_reliability_dashboard
 msgid "<span invisible=\"mttr_defined\">—</span>"
-msgstr ""
+msgstr "<span invisible=\"mttr_defined\">—</span>"
 
 #. module: equipment_operations_inspection
 #. odoo-python
 #: code:addons/equipment_operations_inspection/models/safety_documents.py:0
 msgid "A certificate requires independent safety verification."
-msgstr ""
+msgstr "تتطلب الشهادة تحققاً مستقلاً من مسؤول السلامة."
 
 #. module: equipment_operations_inspection
 #. odoo-python
@@ -42,7 +42,7 @@ msgstr "يلزم اعتماد السلامة لمعالجة العيب الحر�
 #. odoo-python
 #: code:addons/equipment_operations_inspection/models/inspection.py:0
 msgid "A reported critical defect must retain its inspection history."
-msgstr ""
+msgstr "يجب الاحتفاظ بسجل الفحص للعيب الحرج المبلغ عنه."
 
 #. module: equipment_operations_inspection
 #. odoo-python
@@ -51,6 +51,8 @@ msgid ""
 "A reported critical failure requires corrective release; it cannot be "
 "overwritten."
 msgstr ""
+"يتطلب العطل الحرج المبلغ عنه إجراءً تصحيحياً معتمداً لإعادة الخدمة؛ لا يمكن "
+"استبدال بياناته."
 
 #. module: equipment_operations_inspection
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_certificate__message_needaction
@@ -70,7 +72,7 @@ msgstr "نشط"
 #. module: equipment_operations_inspection
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_downtime__active_key
 msgid "Active Key"
-msgstr ""
+msgstr "مفتاح النشاط"
 
 #. module: equipment_operations_inspection
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_certificate__activity_ids
@@ -111,7 +113,7 @@ msgstr "أيقونة نوع النشاط"
 #. module: equipment_operations_inspection
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_incident__affected_person
 msgid "Affected Person"
-msgstr ""
+msgstr "الشخص المتضرر"
 
 #. module: equipment_operations_inspection
 #: model:ir.model.fields.selection,name:equipment_operations_inspection.selection__equipment_operation_inspection__kind__post
@@ -121,19 +123,19 @@ msgstr "فحص ما بعد التشغيل"
 #. module: equipment_operations_inspection
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_certificate_type__alert_days
 msgid "Alert Days"
-msgstr ""
+msgstr "أيام التنبيه المسبق"
 
 #. module: equipment_operations_inspection
 #. odoo-python
 #: code:addons/equipment_operations_inspection/models/safety_documents.py:0
 msgid "An incident needs corrective action and independent safety review."
-msgstr ""
+msgstr "يتطلب الحادث إجراءً تصحيحياً ومراجعة سلامة مستقلة."
 
 #. module: equipment_operations_inspection
 #. odoo-python
 #: code:addons/equipment_operations_inspection/models/inspection.py:0
 msgid "An independent safety officer must review a submitted inspection."
-msgstr ""
+msgstr "يجب أن يراجع مسؤول سلامة مستقل الفحص المرسل."
 
 #. module: equipment_operations_inspection
 #. odoo-python
@@ -144,12 +146,12 @@ msgstr "يمنع التشغيل لوجود عيب حرج لم تتم معالج�
 #. module: equipment_operations_inspection
 #: model_terms:ir.ui.view,arch_db:equipment_operations_inspection.view_advanced_incident_form
 msgid "Approve Corrective Action"
-msgstr ""
+msgstr "اعتماد الإجراء التصحيحي"
 
 #. module: equipment_operations_inspection
 #: model_terms:ir.ui.view,arch_db:equipment_operations_inspection.view_advanced_downtime_form
 msgid "Approve Recovery"
-msgstr ""
+msgstr "اعتماد استعادة التشغيل"
 
 #. module: equipment_operations_inspection
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_downtime__approved_by_id
@@ -160,12 +162,12 @@ msgstr "اعتمد بواسطة"
 #. odoo-python
 #: code:addons/equipment_operations_inspection/models/reliability.py:0
 msgid "Approved Failure Evidence"
-msgstr ""
+msgstr "سجلات الأعطال المعتمدة"
 
 #. module: equipment_operations_inspection
 #: model:ir.model.fields.selection,name:equipment_operations_inspection.selection__equipment_operation_downtime__state__approved
 msgid "Approved Recovery"
-msgstr ""
+msgstr "استعادة تشغيل معتمدة"
 
 #. module: equipment_operations_inspection
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_certificate__message_attachment_count
@@ -184,7 +186,7 @@ msgstr "فحص ما قبل التشغيل"
 #. module: equipment_operations_inspection
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_maintenance_plan__block_when_due
 msgid "Block When Due"
-msgstr ""
+msgstr "منع التشغيل عند الاستحقاق"
 
 #. module: equipment_operations_inspection
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_inspection_template__category_id
@@ -195,59 +197,59 @@ msgstr "الفئة"
 #: model:ir.actions.act_window,name:equipment_operations_inspection.action_advanced_certificate_type
 #: model:ir.ui.menu,name:equipment_operations_inspection.menu_advanced_certificate_type
 msgid "Certificate Types"
-msgstr ""
+msgstr "أنواع الشهادات"
 
 #. module: equipment_operations_inspection
 #: model:ir.model.constraint,message:equipment_operations_inspection.constraint_equipment_operation_certificate_period
 msgid "Certificate expiry cannot precede its validity start."
-msgstr ""
+msgstr "لا يمكن أن يسبق انتهاء الشهادة بداية صلاحيتها."
 
 #. module: equipment_operations_inspection
 #. odoo-python
 #: code:addons/equipment_operations_inspection/models/safety_documents.py:0
 msgid "Certificate site must match the equipment site."
-msgstr ""
+msgstr "يجب أن يتطابق موقع الشهادة مع موقع المعدة."
 
 #. module: equipment_operations_inspection
 #. odoo-python
 #: code:addons/equipment_operations_inspection/models/safety_documents.py:0
 msgid "Certificate verification evidence is protected."
-msgstr ""
+msgstr "أدلة التحقق من الشهادة محمية."
 
 #. module: equipment_operations_inspection
 #. odoo-python
 #: code:addons/equipment_operations_inspection/models/safety_documents.py:0
 msgid "Certificate verification requires the safety officer role."
-msgstr ""
+msgstr "يتطلب التحقق من الشهادة صلاحية مسؤول السلامة."
 
 #. module: equipment_operations_inspection
 #: model:ir.actions.act_window,name:equipment_operations_inspection.action_advanced_certificate
 #: model:ir.ui.menu,name:equipment_operations_inspection.menu_advanced_certificate
 msgid "Certificates and Insurance"
-msgstr ""
+msgstr "الشهادات والتأمين"
 
 #. module: equipment_operations_inspection
 #: model_terms:ir.ui.view,arch_db:equipment_operations_inspection.view_advanced_maintenance_plan_form
 msgid "Check Due Maintenance"
-msgstr ""
+msgstr "فحص استحقاق الصيانة"
 
 #. module: equipment_operations_inspection
 #. odoo-python
 #: code:addons/equipment_operations_inspection/models/inspection.py:0
 msgid "Checklist evidence cannot be deleted."
-msgstr ""
+msgstr "لا يمكن حذف أدلة قائمة الفحص."
 
 #. module: equipment_operations_inspection
 #. odoo-python
 #: code:addons/equipment_operations_inspection/models/inspection.py:0
 msgid "Checklist identity, evidence and approval actors are protected."
-msgstr ""
+msgstr "هوية قائمة الفحص وأدلتها وبيانات المعتمدين محمية."
 
 #. module: equipment_operations_inspection
 #. odoo-python
 #: code:addons/equipment_operations_inspection/models/inspection.py:0
 msgid "Checklist results are generated from the selected template."
-msgstr ""
+msgstr "تُنشأ نتائج قائمة الفحص من القالب المحدد."
 
 #. module: equipment_operations_inspection
 #: model:ir.actions.act_window,name:equipment_operations_inspection.action_checklists
@@ -270,23 +272,23 @@ msgstr "الشركة"
 #. odoo-python
 #: code:addons/equipment_operations_inspection/models/inspection.py:0
 msgid "Complete every checklist item before submission."
-msgstr ""
+msgstr "أكمل جميع بنود قائمة الفحص قبل الإرسال."
 
 #. module: equipment_operations_inspection
 #. odoo-python
 #: code:addons/equipment_operations_inspection/models/inspection.py:0
 msgid "Complete linked native maintenance before release."
-msgstr ""
+msgstr "أكمل طلب الصيانة الأصلي المرتبط قبل إعادة المعدة للخدمة."
 
 #. module: equipment_operations_inspection
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_dashboard__completed_repair_count
 msgid "Completed Repair Count"
-msgstr ""
+msgstr "عدد الإصلاحات المكتملة"
 
 #. module: equipment_operations_inspection
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_maintenance_plan__completed_request_id
 msgid "Completed Request"
-msgstr ""
+msgstr "طلب مكتمل"
 
 #. module: equipment_operations_inspection
 #: model:ir.model.fields.selection,name:equipment_operations_inspection.selection__equipment_operation_inspection__state__resolved
@@ -304,7 +306,7 @@ msgstr "الإجراء التصحيحي"
 #. odoo-python
 #: code:addons/equipment_operations_inspection/models/maintenance_plan.py:0
 msgid "Corrective action requires a supervisor or maintenance officer."
-msgstr ""
+msgstr "يتطلب الإجراء التصحيحي مشرفاً أو مسؤول صيانة."
 
 #. module: equipment_operations_inspection
 #: model_terms:ir.ui.view,arch_db:equipment_operations_inspection.view_inspections_form
@@ -318,6 +320,7 @@ msgid ""
 "Create a new plan to change its meter, equipment or interval; retain service"
 " evidence."
 msgstr ""
+"أنشئ خطة جديدة لتغيير العداد أو المعدة أو الفترة مع الاحتفاظ بسجل الصيانة."
 
 #. module: equipment_operations_inspection
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_certificate__create_uid
@@ -336,7 +339,7 @@ msgstr "أنشئ بواسطة"
 #. odoo-python
 #: code:addons/equipment_operations_inspection/models/maintenance_plan.py:0
 msgid "Created native maintenance request: %s"
-msgstr ""
+msgstr "تم إنشاء طلب صيانة: %s"
 
 #. module: equipment_operations_inspection
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_certificate__create_date
@@ -371,7 +374,7 @@ msgstr "يومي"
 #. module: equipment_operations_inspection
 #: model:ir.model.fields.selection,name:equipment_operations_inspection.selection__equipment_operation_incident__kind__damage
 msgid "Damage"
-msgstr ""
+msgstr "تلف"
 
 #. module: equipment_operations_inspection
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_downtime__date
@@ -406,7 +409,7 @@ msgstr "اسم العرض"
 #. odoo-python
 #: code:addons/equipment_operations_inspection/models/safety_documents.py:0
 msgid "Document a reason before revoking a verified certificate."
-msgstr ""
+msgstr "وثّق السبب قبل إلغاء اعتماد شهادة تم التحقق منها."
 
 #. module: equipment_operations_inspection
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_downtime__downtime_hours
@@ -417,13 +420,13 @@ msgstr "ساعات التوقف"
 #. odoo-python
 #: code:addons/equipment_operations_inspection/models/maintenance_plan.py:0
 msgid "Downtime equipment, site and operating log must agree."
-msgstr ""
+msgstr "يجب أن تتطابق المعدة والموقع وسجل التشغيل في بلاغ التوقف."
 
 #. module: equipment_operations_inspection
 #. odoo-python
 #: code:addons/equipment_operations_inspection/models/maintenance_plan.py:0
 msgid "Downtime evidence is populated only through operating controls."
-msgstr ""
+msgstr "تُسجل أدلة التوقف من خلال إجراءات التشغيل فقط."
 
 #. module: equipment_operations_inspection
 #: model:ir.model.fields.selection,name:equipment_operations_inspection.selection__equipment_operation_certificate__state__draft
@@ -437,7 +440,7 @@ msgstr "مسودة"
 #. odoo-python
 #: code:addons/equipment_operations_inspection/models/maintenance_plan.py:0
 msgid "Due meter-based maintenance prevents equipment dispatch."
-msgstr ""
+msgstr "تمنع الصيانة المستحقة حسب العداد تخصيص المعدة للتشغيل."
 
 #. module: equipment_operations_inspection
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_maintenance_plan__duration
@@ -461,57 +464,57 @@ msgstr "المعدات"
 #. module: equipment_operations_inspection
 #: model:ir.model,name:equipment_operations_inspection.model_equipment_operation_certificate_type
 msgid "Equipment Certificate Requirement"
-msgstr ""
+msgstr "متطلب شهادة المعدة"
 
 #. module: equipment_operations_inspection
 #: model:ir.model,name:equipment_operations_inspection.model_equipment_operation_inspection_template_line
 msgid "Equipment Checklist Item"
-msgstr ""
+msgstr "بند قائمة فحص المعدة"
 
 #. module: equipment_operations_inspection
 #: model:ir.model,name:equipment_operations_inspection.model_equipment_operation_downtime
 msgid "Equipment Failure and Recovery Evidence"
-msgstr ""
+msgstr "سجل عطل المعدة واستعادة التشغيل"
 
 #. module: equipment_operations_inspection
 #: model:ir.model,name:equipment_operations_inspection.model_equipment_operation_incident
 msgid "Equipment Incident and Corrective Action"
-msgstr ""
+msgstr "حادث المعدة والإجراء التصحيحي"
 
 #. module: equipment_operations_inspection
 #: model:ir.model,name:equipment_operations_inspection.model_equipment_operation_inspection_template
 msgid "Equipment Inspection Checklist Template"
-msgstr ""
+msgstr "قالب قائمة فحص المعدات"
 
 #. module: equipment_operations_inspection
 #: model:ir.model,name:equipment_operations_inspection.model_equipment_operation_inspection_line
 msgid "Equipment Inspection Result Snapshot"
-msgstr ""
+msgstr "نتائج فحص المعدات المحفوظة"
 
 #. module: equipment_operations_inspection
 #: model:ir.model,name:equipment_operations_inspection.model_equipment_operation_inspection
 msgid "Equipment Inspection and Corrective Release"
-msgstr ""
+msgstr "فحص المعدة وإعادتها للخدمة"
 
 #. module: equipment_operations_inspection
 #: model:ir.model,name:equipment_operations_inspection.model_equipment_operation_certificate
 msgid "Equipment Insurance, License and Inspection Certificate"
-msgstr ""
+msgstr "شهادة تأمين المعدة وترخيصها وفحصها"
 
 #. module: equipment_operations_inspection
 #: model:res.groups,name:equipment_operations_inspection.group_maintenance
 msgid "Equipment Maintenance Officer"
-msgstr ""
+msgstr "مسؤول صيانة المعدات"
 
 #. module: equipment_operations_inspection
 #: model:ir.model,name:equipment_operations_inspection.model_equipment_operation_meter
 msgid "Equipment Meter"
-msgstr ""
+msgstr "عداد المعدة"
 
 #. module: equipment_operations_inspection
 #: model_terms:ir.ui.view,arch_db:equipment_operations_inspection.view_reliability_dashboard
 msgid "Equipment Reliability"
-msgstr ""
+msgstr "اعتمادية المعدات"
 
 #. module: equipment_operations_inspection
 #: model:res.groups,name:equipment_operations_inspection.group_safety
@@ -521,17 +524,17 @@ msgstr "مسؤول السلامة"
 #. module: equipment_operations_inspection
 #: model:ir.model,name:equipment_operations_inspection.model_equipment_operation_assignment
 msgid "Equipment and Operator Reservation"
-msgstr ""
+msgstr "حجز المعدة والمشغل"
 
 #. module: equipment_operations_inspection
 #: model:ir.actions.server,name:equipment_operations_inspection.cron_certificate_alert_ir_actions_server
 msgid "Equipment: certificate_alert"
-msgstr ""
+msgstr "المعدات: تنبيه الشهادات"
 
 #. module: equipment_operations_inspection
 #: model:ir.actions.server,name:equipment_operations_inspection.cron_meter_due_ir_actions_server
 msgid "Equipment: meter_due"
-msgstr ""
+msgstr "المعدات: استحقاق العداد"
 
 #. module: equipment_operations_inspection
 #: model:ir.model.fields.selection,name:equipment_operations_inspection.selection__equipment_operation_inspection_line__result__fail
@@ -546,8 +549,9 @@ msgstr "عدد الأعطال"
 #. module: equipment_operations_inspection
 #: model:ir.actions.act_window,name:equipment_operations_inspection.action_advanced_downtime
 #: model:ir.ui.menu,name:equipment_operations_inspection.menu_advanced_downtime
+#: model_terms:ir.ui.view,arch_db:equipment_operations_inspection.view_equipment_operational_links
 msgid "Failures and Downtime"
-msgstr ""
+msgstr "الأعطال والتوقفات"
 
 #. module: equipment_operations_inspection
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_certificate__message_follower_ids
@@ -598,7 +602,7 @@ msgstr "يحتوي على رسالة"
 #. module: equipment_operations_inspection
 #: model:ir.model.fields.selection,name:equipment_operations_inspection.selection__equipment_operation_incident__kind__hazard
 msgid "Hazard"
-msgstr ""
+msgstr "خطر"
 
 #. module: equipment_operations_inspection
 #: model:ir.model.fields.selection,name:equipment_operations_inspection.selection__equipment_operation_incident__severity__high
@@ -669,35 +673,35 @@ msgstr "إذا كان محددًا، فقد حدث خطأ في تسليم بعض
 #. odoo-python
 #: code:addons/equipment_operations_inspection/models/safety_documents.py:0
 msgid "Incident reporting and review evidence is protected."
-msgstr ""
+msgstr "أدلة الإبلاغ عن الحادث ومراجعته محمية."
 
 #. module: equipment_operations_inspection
 #. odoo-python
 #: code:addons/equipment_operations_inspection/models/safety_documents.py:0
 msgid "Incident site must match the equipment site."
-msgstr ""
+msgstr "يجب أن يتطابق موقع الحادث مع موقع المعدة."
 
 #. module: equipment_operations_inspection
 #: model:ir.actions.act_window,name:equipment_operations_inspection.action_advanced_incident
 #: model:ir.ui.menu,name:equipment_operations_inspection.menu_advanced_incident
 msgid "Incidents and Hazards"
-msgstr ""
+msgstr "الحوادث والمخاطر"
 
 #. module: equipment_operations_inspection
 #: model:ir.model.fields.selection,name:equipment_operations_inspection.selection__equipment_operation_incident__kind__injury
 msgid "Injury"
-msgstr ""
+msgstr "إصابة"
 
 #. module: equipment_operations_inspection
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_incident__injury_notes
 msgid "Injury Notes"
-msgstr ""
+msgstr "تفاصيل الإصابة"
 
 #. module: equipment_operations_inspection
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_inspection_line__inspection_id
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_maintenance_equipment__inspection_ids
 msgid "Inspection"
-msgstr ""
+msgstr "الفحص"
 
 #. module: equipment_operations_inspection
 #: model:ir.ui.menu,name:equipment_operations_inspection.menu_checklists
@@ -708,23 +712,24 @@ msgstr "نماذج الفحص"
 #. odoo-python
 #: code:addons/equipment_operations_inspection/models/inspection.py:0
 msgid "Inspection defect: %s"
-msgstr ""
+msgstr "عيب الفحص: %s"
 
 #. module: equipment_operations_inspection
 #. odoo-python
 #: code:addons/equipment_operations_inspection/models/inspection.py:0
 msgid "Inspection evidence is populated only through inspection actions."
-msgstr ""
+msgstr "تُسجل أدلة الفحص من خلال إجراءات الفحص فقط."
 
 #. module: equipment_operations_inspection
 #. odoo-python
 #: code:addons/equipment_operations_inspection/models/inspection.py:0
 msgid "Inspection location must match the equipment site."
-msgstr ""
+msgstr "يجب أن يتطابق موقع الفحص مع موقع المعدة."
 
 #. module: equipment_operations_inspection
 #: model:ir.actions.act_window,name:equipment_operations_inspection.action_inspections
 #: model:ir.ui.menu,name:equipment_operations_inspection.menu_inspections
+#: model_terms:ir.ui.view,arch_db:equipment_operations_inspection.view_equipment_operational_links
 msgid "Inspections"
 msgstr "الفحوصات"
 
@@ -732,7 +737,7 @@ msgstr "الفحوصات"
 #. odoo-python
 #: code:addons/equipment_operations_inspection/models/inspection.py:0
 msgid "Inspections must be created in your own name."
-msgstr ""
+msgstr "يجب إنشاء الفحوصات باسمك."
 
 #. module: equipment_operations_inspection
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_inspection__inspector_id
@@ -756,7 +761,7 @@ msgstr "متابع"
 #. module: equipment_operations_inspection
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_certificate__issuer_id
 msgid "Issuer"
-msgstr ""
+msgstr "الجهة المصدرة"
 
 #. module: equipment_operations_inspection
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_incident__kind
@@ -767,7 +772,7 @@ msgstr "النوع"
 #. module: equipment_operations_inspection
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_maintenance_plan__last_request_id
 msgid "Last Request"
-msgstr ""
+msgstr "آخر طلب صيانة"
 
 #. module: equipment_operations_inspection
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_certificate__write_uid
@@ -804,7 +809,7 @@ msgstr "البند"
 #. module: equipment_operations_inspection
 #: model:ir.model,name:equipment_operations_inspection.model_equipment_operation_dashboard
 msgid "Live Equipment Operations Overview"
-msgstr ""
+msgstr "نظرة مباشرة على تشغيل المعدات"
 
 #. module: equipment_operations_inspection
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_certificate__location_id
@@ -822,7 +827,7 @@ msgstr "الموقع"
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_inspection__lock_revision
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_maintenance_plan__lock_revision
 msgid "Lock Revision"
-msgstr ""
+msgstr "رقم مراجعة القفل"
 
 #. module: equipment_operations_inspection
 #: model:ir.model.fields.selection,name:equipment_operations_inspection.selection__equipment_operation_incident__severity__low
@@ -832,6 +837,7 @@ msgstr "منخفض"
 #. module: equipment_operations_inspection
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_downtime__maintenance_id
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_inspection__maintenance_id
+#: model_terms:ir.ui.view,arch_db:equipment_operations_inspection.view_equipment_operational_links
 msgid "Maintenance"
 msgstr "الصيانة"
 
@@ -839,7 +845,7 @@ msgstr "الصيانة"
 #: model:ir.actions.act_window,name:equipment_operations_inspection.action_dashboard_maintenance
 #: model:ir.ui.menu,name:equipment_operations_inspection.menu_dashboard_maintenance
 msgid "Maintenance Dashboard"
-msgstr ""
+msgstr "لوحة الصيانة"
 
 #. module: equipment_operations_inspection
 #: model:ir.model,name:equipment_operations_inspection.model_maintenance_equipment
@@ -864,13 +870,13 @@ msgstr "الصيانة والسلامة"
 #. module: equipment_operations_inspection
 #: model:ir.model.constraint,message:equipment_operations_inspection.constraint_equipment_operation_maintenance_plan_interval
 msgid "Maintenance interval and duration must be positive."
-msgstr ""
+msgstr "يجب أن تكون فترة الصيانة ومدتها موجبتين."
 
 #. module: equipment_operations_inspection
 #. odoo-python
 #: code:addons/equipment_operations_inspection/models/maintenance_plan.py:0
 msgid "Maintenance trigger evidence is action-controlled."
-msgstr ""
+msgstr "تُدار أدلة استحقاق الصيانة من خلال الإجراءات المعتمدة."
 
 #. module: equipment_operations_inspection
 #: model:ir.model.fields.selection,name:equipment_operations_inspection.selection__equipment_operation_incident__severity__medium
@@ -904,44 +910,44 @@ msgstr "العداد"
 #: model:ir.actions.act_window,name:equipment_operations_inspection.action_advanced_maintenance_plan
 #: model:ir.ui.menu,name:equipment_operations_inspection.menu_advanced_maintenance_plan
 msgid "Meter Maintenance Plans"
-msgstr ""
+msgstr "خطط الصيانة حسب العدادات"
 
 #. module: equipment_operations_inspection
 #: model:ir.model,name:equipment_operations_inspection.model_equipment_operation_maintenance_plan
 msgid "Meter Triggered Native Maintenance Plan"
-msgstr ""
+msgstr "خطة صيانة أصلية مرتبطة بالعداد"
 
 #. module: equipment_operations_inspection
 #. odoo-python
 #: code:addons/equipment_operations_inspection/models/maintenance_plan.py:0
 msgid "Meter replacement %s preserved the remaining service interval."
-msgstr ""
+msgstr "احتفظ استبدال العداد %s بالمتبقي من فترة الصيانة."
 
 #. module: equipment_operations_inspection
 #. odoo-python
 #: code:addons/equipment_operations_inspection/models/maintenance_plan.py:0
 msgid "Meter-triggered maintenance at %(value)s; due threshold %(threshold)s."
-msgstr ""
+msgstr "صيانة حسب العداد عند %(value)s؛ حد الاستحقاق %(threshold)s."
 
 #. module: equipment_operations_inspection
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_dashboard__mtbf_defined
 msgid "Mtbf Defined"
-msgstr ""
+msgstr "يمكن احتساب متوسط الزمن بين الأعطال"
 
 #. module: equipment_operations_inspection
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_dashboard__mtbf_hours
 msgid "Mtbf Hours"
-msgstr ""
+msgstr "متوسط ساعات التشغيل بين الأعطال"
 
 #. module: equipment_operations_inspection
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_dashboard__mttr_defined
 msgid "Mttr Defined"
-msgstr ""
+msgstr "يمكن احتساب متوسط زمن الإصلاح"
 
 #. module: equipment_operations_inspection
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_dashboard__mttr_hours
 msgid "Mttr Hours"
-msgstr ""
+msgstr "متوسط زمن الإصلاح بالساعات"
 
 #. module: equipment_operations_inspection
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_certificate__my_activity_date_deadline
@@ -968,7 +974,7 @@ msgstr "الاسم"
 #. module: equipment_operations_inspection
 #: model:ir.model.fields.selection,name:equipment_operations_inspection.selection__equipment_operation_incident__kind__near_miss
 msgid "Near Miss"
-msgstr ""
+msgstr "حادث وشيك"
 
 #. module: equipment_operations_inspection
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_certificate__activity_date_deadline
@@ -1000,7 +1006,7 @@ msgstr "نوع النشاط التالي"
 #. module: equipment_operations_inspection
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_maintenance_plan__next_due_value
 msgid "Next Due Value"
-msgstr ""
+msgstr "قراءة الاستحقاق التالية"
 
 #. module: equipment_operations_inspection
 #: model:ir.model.fields.selection,name:equipment_operations_inspection.selection__equipment_operation_inspection_line__result__na
@@ -1056,19 +1062,19 @@ msgstr "عدد الرسائل الحادث بها خطأ في التسليم"
 #. odoo-python
 #: code:addons/equipment_operations_inspection/models/inspection.py:0
 msgid "Only draft checklist results and notes may be edited."
-msgstr ""
+msgstr "يمكن تعديل نتائج قائمة الفحص وملاحظاتها في المسودة فقط."
 
 #. module: equipment_operations_inspection
 #. odoo-python
 #: code:addons/equipment_operations_inspection/models/maintenance_plan.py:0
 msgid "Only draft downtime cases can start."
-msgstr ""
+msgstr "يمكن بدء حالات التوقف الموجودة في المسودة فقط."
 
 #. module: equipment_operations_inspection
 #. odoo-python
 #: code:addons/equipment_operations_inspection/models/maintenance_plan.py:0
 msgid "Only equipment maintenance officers can run service plans."
-msgstr ""
+msgstr "يمكن لمسؤولي صيانة المعدات فقط تنفيذ خطط الصيانة."
 
 #. module: equipment_operations_inspection
 #. odoo-python
@@ -1077,29 +1083,30 @@ msgid ""
 "Only equipment maintenance officers may change managed maintenance stages or"
 " archive them."
 msgstr ""
+"يمكن لمسؤولي صيانة المعدات فقط تغيير مراحل الصيانة المُدارة أو أرشفتها."
 
 #. module: equipment_operations_inspection
 #. odoo-python
 #: code:addons/equipment_operations_inspection/models/maintenance_plan.py:0
 msgid "Only maintenance officers can record repair work."
-msgstr ""
+msgstr "يمكن لمسؤولي الصيانة فقط تسجيل أعمال الإصلاح."
 
 #. module: equipment_operations_inspection
 #. odoo-python
 #: code:addons/equipment_operations_inspection/models/inspection.py:0
 msgid "Only safety officers may review and release inspections."
-msgstr ""
+msgstr "يمكن لمسؤولي السلامة فقط مراجعة الفحوصات واعتماد إعادة الخدمة."
 
 #. module: equipment_operations_inspection
 #. odoo-python
 #: code:addons/equipment_operations_inspection/models/safety_documents.py:0
 msgid "Only safety officers may review incidents."
-msgstr ""
+msgstr "يمكن لمسؤولي السلامة فقط مراجعة الحوادث."
 
 #. module: equipment_operations_inspection
 #: model_terms:ir.ui.view,arch_db:equipment_operations_inspection.view_reliability_dashboard
 msgid "Open Approved Failures"
-msgstr ""
+msgstr "عرض الأعطال المعتمدة"
 
 #. module: equipment_operations_inspection
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_maintenance_plan__location_id
@@ -1109,7 +1116,7 @@ msgstr "موقع التشغيل"
 #. module: equipment_operations_inspection
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_downtime__operation_log_id
 msgid "Operation Log"
-msgstr ""
+msgstr "سجل التشغيل"
 
 #. module: equipment_operations_inspection
 #: model:ir.model.fields.selection,name:equipment_operations_inspection.selection__equipment_operation_downtime__reason__operator
@@ -1120,7 +1127,7 @@ msgstr "عدم توفر المشغل"
 #. odoo-python
 #: code:addons/equipment_operations_inspection/models/maintenance_plan.py:0
 msgid "Operators may report downtime only for their assigned equipment log."
-msgstr ""
+msgstr "يمكن للمشغلين الإبلاغ عن التوقف لسجل المعدة المخصصة لهم فقط."
 
 #. module: equipment_operations_inspection
 #: model:ir.model.fields.selection,name:equipment_operations_inspection.selection__equipment_operation_downtime__reason__other
@@ -1165,25 +1172,25 @@ msgstr "السبب"
 #. odoo-python
 #: code:addons/equipment_operations_inspection/models/maintenance_plan.py:0
 msgid "Record corrective action before restoring an active case."
-msgstr ""
+msgstr "سجّل الإجراء التصحيحي قبل استعادة التشغيل لحالة نشطة."
 
 #. module: equipment_operations_inspection
 #. odoo-python
 #: code:addons/equipment_operations_inspection/models/maintenance_plan.py:0
 msgid ""
 "Record repair start and complete native maintenance before restoration."
-msgstr ""
+msgstr "سجّل بداية الإصلاح وأكمل الصيانة الأصلية قبل استعادة التشغيل."
 
 #. module: equipment_operations_inspection
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_dashboard__recorded_repair_hours
 msgid "Recorded Repair Hours"
-msgstr ""
+msgstr "ساعات الإصلاح المسجلة"
 
 #. module: equipment_operations_inspection
 #. odoo-python
 #: code:addons/equipment_operations_inspection/models/maintenance_plan.py:0
 msgid "Recovery requires an independent supervisor after restoration."
-msgstr ""
+msgstr "يتطلب اعتماد استعادة التشغيل مشرفاً مستقلاً بعد إتمام الاستعادة."
 
 #. module: equipment_operations_inspection
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_certificate__reference
@@ -1209,72 +1216,72 @@ msgstr "اعتمد العودة للخدمة"
 #. odoo-python
 #: code:addons/equipment_operations_inspection/models/safety_documents.py:0
 msgid "Renew equipment certificate"
-msgstr ""
+msgstr "تجديد شهادة المعدة"
 
 #. module: equipment_operations_inspection
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_certificate__renewal_alerted
 msgid "Renewal Alerted"
-msgstr ""
+msgstr "تم إرسال تنبيه التجديد"
 
 #. module: equipment_operations_inspection
 #: model:ir.model.constraint,message:equipment_operations_inspection.constraint_equipment_operation_certificate_type_alert_days
 msgid "Renewal alert days cannot be negative."
-msgstr ""
+msgstr "لا يجوز أن يكون عدد أيام تنبيه التجديد سالباً."
 
 #. module: equipment_operations_inspection
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_downtime__repair_date
 msgid "Repair Date"
-msgstr ""
+msgstr "تاريخ الإصلاح"
 
 #. module: equipment_operations_inspection
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_downtime__repair_end
 msgid "Repair End"
-msgstr ""
+msgstr "نهاية الإصلاح"
 
 #. module: equipment_operations_inspection
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_downtime__repair_hours
 msgid "Repair Hours"
-msgstr ""
+msgstr "ساعات الإصلاح"
 
 #. module: equipment_operations_inspection
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_downtime__repair_start
 msgid "Repair Start"
-msgstr ""
+msgstr "بداية الإصلاح"
 
 #. module: equipment_operations_inspection
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_maintenance_plan__replacement_document_id
 msgid "Replacement Document"
-msgstr ""
+msgstr "مستند الاستبدال"
 
 #. module: equipment_operations_inspection
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_maintenance_plan__replaces_plan_id
 msgid "Replaces Plan"
-msgstr ""
+msgstr "يستبدل خطة الصيانة"
 
 #. module: equipment_operations_inspection
 #: model_terms:ir.ui.view,arch_db:equipment_operations_inspection.view_advanced_incident_form
 msgid "Report Incident"
-msgstr ""
+msgstr "الإبلاغ عن حادث"
 
 #. module: equipment_operations_inspection
 #: model_terms:ir.ui.view,arch_db:equipment_operations_inspection.view_advanced_downtime_form
 msgid "Report Stop"
-msgstr ""
+msgstr "الإبلاغ عن توقف"
 
 #. module: equipment_operations_inspection
 #: model:ir.model.fields.selection,name:equipment_operations_inspection.selection__equipment_operation_incident__state__reported
 msgid "Reported"
-msgstr ""
+msgstr "تم الإبلاغ"
 
 #. module: equipment_operations_inspection
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_incident__reported_at
 msgid "Reported At"
-msgstr ""
+msgstr "تاريخ الإبلاغ"
 
 #. module: equipment_operations_inspection
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_maintenance_equipment_category__required_certificate_type_ids
 msgid "Required Operating Certificates"
-msgstr ""
+msgstr "شهادات التشغيل المطلوبة"
 
 #. module: equipment_operations_inspection
 #. odoo-python
@@ -1283,12 +1290,14 @@ msgid ""
 "Required verified certificates must cover the entire assignment in the "
 "operating site's timezone."
 msgstr ""
+"يجب أن تغطي الشهادات المطلوبة التي تم التحقق منها كامل فترة التخصيص وفق "
+"المنطقة الزمنية لموقع التشغيل."
 
 #. module: equipment_operations_inspection
 #. odoo-python
 #: code:addons/equipment_operations_inspection/models/maintenance_plan.py:0
 msgid "Resolve the equipment's existing downtime case first."
-msgstr ""
+msgstr "عالج حالة التوقف الحالية للمعدة أولاً."
 
 #. module: equipment_operations_inspection
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_certificate__activity_user_id
@@ -1303,22 +1312,22 @@ msgstr "المستخدم المسؤول"
 #. odoo-python
 #: code:addons/equipment_operations_inspection/models/maintenance_plan.py:0
 msgid "Restoration cannot precede the stop or repair start."
-msgstr ""
+msgstr "لا يمكن أن تسبق استعادة التشغيل التوقف أو بداية الإصلاح."
 
 #. module: equipment_operations_inspection
 #: model_terms:ir.ui.view,arch_db:equipment_operations_inspection.view_advanced_downtime_form
 msgid "Restore Equipment"
-msgstr ""
+msgstr "استعادة تشغيل المعدة"
 
 #. module: equipment_operations_inspection
 #: model:ir.model.fields.selection,name:equipment_operations_inspection.selection__equipment_operation_downtime__state__restored
 msgid "Restored / Awaiting Review"
-msgstr ""
+msgstr "تمت الاستعادة وبانتظار المراجعة"
 
 #. module: equipment_operations_inspection
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_downtime__restored_by_id
 msgid "Restored By"
-msgstr ""
+msgstr "تمت الاستعادة بواسطة"
 
 #. module: equipment_operations_inspection
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_inspection_line__result
@@ -1334,7 +1343,7 @@ msgstr "مراجعة"
 #. odoo-python
 #: code:addons/equipment_operations_inspection/models/inspection.py:0
 msgid "Review the inspection and document corrective action before release."
-msgstr ""
+msgstr "راجع الفحص ووثّق الإجراء التصحيحي قبل إعادة الخدمة."
 
 #. module: equipment_operations_inspection
 #: model:ir.model.fields.selection,name:equipment_operations_inspection.selection__equipment_operation_inspection__state__approved
@@ -1350,12 +1359,12 @@ msgstr "راجع بواسطة"
 #. module: equipment_operations_inspection
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_certificate__revocation_reason
 msgid "Revocation Reason"
-msgstr ""
+msgstr "سبب إلغاء الشهادة"
 
 #. module: equipment_operations_inspection
 #: model_terms:ir.ui.view,arch_db:equipment_operations_inspection.view_advanced_certificate_form
 msgid "Revoke Certificate"
-msgstr ""
+msgstr "إلغاء اعتماد الشهادة"
 
 #. module: equipment_operations_inspection
 #: model:ir.model.fields.selection,name:equipment_operations_inspection.selection__equipment_operation_certificate__state__revoked
@@ -1384,7 +1393,7 @@ msgstr "ظروف السلامة"
 #. module: equipment_operations_inspection
 #: model:ir.model.fields.selection,name:equipment_operations_inspection.selection__equipment_operation_incident__state__closed
 msgid "Safety Reviewed"
-msgstr ""
+msgstr "تمت مراجعة السلامة"
 
 #. module: equipment_operations_inspection
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_inspection_line__sequence
@@ -1395,7 +1404,7 @@ msgstr "تسلسل"
 #. module: equipment_operations_inspection
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_incident__severity
 msgid "Severity"
-msgstr ""
+msgstr "درجة الخطورة"
 
 #. module: equipment_operations_inspection
 #: model:ir.model.fields.selection,name:equipment_operations_inspection.selection__equipment_operation_downtime__reason__site
@@ -1410,13 +1419,13 @@ msgstr "بدء"
 #. module: equipment_operations_inspection
 #: model_terms:ir.ui.view,arch_db:equipment_operations_inspection.view_advanced_downtime_form
 msgid "Start Repair"
-msgstr ""
+msgstr "بدء الإصلاح"
 
 #. module: equipment_operations_inspection
 #. odoo-python
 #: code:addons/equipment_operations_inspection/models/maintenance_plan.py:0
 msgid "Start repair once for an active technical failure."
-msgstr ""
+msgstr "ابدأ الإصلاح مرة واحدة لعطل فني نشط."
 
 #. module: equipment_operations_inspection
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_certificate__state
@@ -1446,7 +1455,7 @@ msgstr ""
 #. module: equipment_operations_inspection
 #: model:ir.model.fields.selection,name:equipment_operations_inspection.selection__equipment_operation_downtime__state__active
 msgid "Stopped"
-msgstr ""
+msgstr "متوقفة"
 
 #. module: equipment_operations_inspection
 #: model_terms:ir.ui.view,arch_db:equipment_operations_inspection.view_inspections_form
@@ -1457,7 +1466,7 @@ msgstr "إرسال للاعتماد"
 #. odoo-python
 #: code:addons/equipment_operations_inspection/models/inspection.py:0
 msgid "Submit an inspection containing a failed item first."
-msgstr ""
+msgstr "أرسل أولاً فحصاً يحتوي على بند غير مجتاز."
 
 #. module: equipment_operations_inspection
 #: model:ir.model.fields.selection,name:equipment_operations_inspection.selection__equipment_operation_inspection__state__submitted
@@ -1478,18 +1487,18 @@ msgstr "نموذج الفحص"
 #. module: equipment_operations_inspection
 #: model:ir.model.constraint,message:equipment_operations_inspection.constraint_equipment_operation_downtime_active_unique
 msgid "The equipment already has an unresolved downtime case."
-msgstr ""
+msgstr "توجد حالة توقف غير معالجة لهذه المعدة بالفعل."
 
 #. module: equipment_operations_inspection
 #. odoo-python
 #: code:addons/equipment_operations_inspection/models/maintenance_plan.py:0
 msgid "The maintenance meter must belong to the equipment."
-msgstr ""
+msgstr "يجب أن يتبع عداد الصيانة المعدة المحددة."
 
 #. module: equipment_operations_inspection
 #: model:ir.model.constraint,message:equipment_operations_inspection.constraint_equipment_operation_certificate_reference
 msgid "This equipment certificate reference already exists."
-msgstr ""
+msgstr "يوجد مرجع شهادة المعدة هذا بالفعل."
 
 #. module: equipment_operations_inspection
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_certificate__type_id
@@ -1509,7 +1518,7 @@ msgstr "نوع النشاط المستثنى في السجل."
 #. odoo-python
 #: code:addons/equipment_operations_inspection/models/inspection.py:0
 msgid "Use a nonempty checklist for this equipment category."
-msgstr ""
+msgstr "استخدم قائمة فحص غير فارغة لفئة المعدات هذه."
 
 #. module: equipment_operations_inspection
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_certificate__valid_from
@@ -1524,17 +1533,17 @@ msgstr "سارية حتى"
 #. module: equipment_operations_inspection
 #: model:ir.model.fields.selection,name:equipment_operations_inspection.selection__equipment_operation_certificate__state__valid
 msgid "Verified"
-msgstr ""
+msgstr "تم التحقق"
 
 #. module: equipment_operations_inspection
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_certificate__verified_by_id
 msgid "Verified By"
-msgstr ""
+msgstr "تم التحقق بواسطة"
 
 #. module: equipment_operations_inspection
 #: model_terms:ir.ui.view,arch_db:equipment_operations_inspection.view_advanced_certificate_form
 msgid "Verify Certificate"
-msgstr ""
+msgstr "التحقق من الشهادة"
 
 #. module: equipment_operations_inspection
 #: model:ir.model.fields.selection,name:equipment_operations_inspection.selection__equipment_operation_downtime__reason__customer

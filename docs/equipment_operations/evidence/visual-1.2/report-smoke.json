@@ -1,0 +1,12 @@
+{
+  "authenticated_pdf_routes": "PASS",
+  "qr_record_navigation": "PASS",
+  "qr_url": "http://127.0.0.1:8069/odoo/action-235/18",
+  "equipment_code": "DEMO-FL-005",
+  "qr_decode": "PASS",
+  "pdf_pages": {
+    "work-order-ar.pdf": 1,
+    "equipment-identity-ar.pdf": 1
+  },
+  "pdf_validation": "PASS"
+}

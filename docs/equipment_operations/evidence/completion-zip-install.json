@@ -1,0 +1,17 @@
+{
+  "extracted_install": "PASS",
+  "installed_addons": {
+    "equipment_operations_inspection": "installed",
+    "equipment_operations_account": "installed",
+    "equipment_operations_fuel": "installed",
+    "equipment_operations_commercial": "installed",
+    "equipment_operations_project": "installed",
+    "equipment_operations_hr": "installed",
+    "equipment_operations_fleet": "installed",
+    "equipment_operations_management": "installed",
+    "equipment_operations_dashboard": "installed"
+  },
+  "application_source_matches_tested_zip": "PASS",
+  "database": "eq_zip12",
+  "native_modules_loaded": 110
+}

@@ -10,12 +10,12 @@ flowchart TD
   A --> AC[Accounting / Analytic]
   C[equipment_operations_commercial] --> A
   C --> SP[Sales / Purchase]
-  F[equipment_operations_fuel] --> M
+  F[equipment_operations_fuel] --> D
   F --> ST[Stock]
-  I[equipment_operations_inspection] --> M
+  I[equipment_operations_inspection] --> D
   H[equipment_operations_hr] --> M
   H --> HR[HR public employee identity]
-  P[equipment_operations_project] --> M
+  P[equipment_operations_project] --> D
   P --> PT[Project / Human Timesheets]
   V[equipment_operations_fleet] --> M
   V --> FL[Fleet]
@@ -39,12 +39,13 @@ Stock issue is independent from measured fuel burn or electricity consumption.
 ## Transactions
 
 UTC datetimes, native timezone rendering. Reporting date is the operating shift's
-start date in the operator timezone; spanning shifts are reported wholly on that date.
+start date in the operating site's timezone; spanning shifts are reported wholly on that date.
 Reservation intervals are half-open [start,end). Resource rows are sorted and locked
 with FOR NO KEY UPDATE, followed by a revision increment. Under REPEATABLE READ a
 row lock alone can retain a stale snapshot; the increment forces serialization failure
 and Odoo's service retry obtains a fresh snapshot. NO KEY UPDATE avoids FK KEY SHARE
-upgrade deadlocks. Equipment locks precede operator locks. Accounting allocations
+upgrade deadlocks. Request quota locks precede order/equipment locks; equipment locks
+precede operator locks. Accounting allocations
 lock their validated source revision. No business model commits a transaction.
 
 Standalone concurrency tests commit only their own disposable fixture/worker cursors.
@@ -67,3 +68,9 @@ Chatter tracks business changes; this is application audit history, not cryptogr
 archival. Use namespaced fields on native models and test auto-install bridges for
 collisions. See DATA_DICTIONARY.json for the actual exported registry schema, and
 01_analysis.md for the ERD, process flow, reference audit and architectural decisions.
+
+Since 1.2, the shared dashboard is an internal dependency of the stock, safety,
+financial and project bridges. Native Stock handling links share the fuel addon to
+avoid unnecessary fragmentation. Parent sites use indexed native parent paths;
+descendant access always intersects native company restrictions. Workflow extension
+contracts and release commands are in TECHNICAL_GUIDE.md.

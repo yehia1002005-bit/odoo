@@ -85,10 +85,10 @@
               </thead>
               <tbody>
                 <tr t-foreach="o.assignment_ids" t-as="assignment">
-                  <td t-field="assignment.equipment_id.name"/>
-                  <td t-field="assignment.operator_id.name"/>
-                  <td t-field="assignment.planned_start"/>
-                  <td t-field="assignment.planned_end"/>
+                  <td><span t-field="assignment.equipment_id.name"/></td>
+                  <td><span t-field="assignment.operator_id.name"/></td>
+                  <td><span t-field="assignment.planned_start"/></td>
+                  <td><span t-field="assignment.planned_end"/></td>
                 </tr>
               </tbody>
             </table>

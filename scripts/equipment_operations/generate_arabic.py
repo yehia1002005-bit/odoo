@@ -40,6 +40,9 @@ translations.update(
 translations.update(
     json.loads((root / "scripts/equipment_operations/ar_completion.json").read_text())
 )
+translations.update(
+    json.loads((root / "scripts/equipment_operations/ar_validation.json").read_text())
+)
 coverage = {}
 for directory in (root / "addons").glob("equipment_operations_*/i18n"):
     template = next(directory.glob("*.pot"))

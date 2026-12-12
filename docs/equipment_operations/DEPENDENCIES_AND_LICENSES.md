@@ -13,7 +13,8 @@ are allowed and tested; no Enterprise source is redistributed in the ZIP.
 Arabic catalog generation reuses terminology from native Odoo `ar.po` catalogs
 (base, mail, web, maintenance, stock, sale, purchase, account, hr, project,
 hr_timesheet, fleet, uom, analytic), under their LGPL-3 source licensing. Project-specific
-Arabic terms are in scripts/equipment_operations/ar_terms.json. No external fonts,
+Arabic terms are in scripts/equipment_operations/ar_terms.json, ar_completion.json
+and ar_validation.json. No external fonts,
 icons, scripts or remote CDN resources are loaded by the custom addons.
 
 Developer-only Cloud verification uses pgserver 0.1.4 (bundled PostgreSQL 16.2),
@@ -24,3 +25,13 @@ LDAP authentication is outside the tested app flows; CI installs native build pa
 and the full repository requirements.
 
 Enterprise edition/module licensing and Odoo.sh subscriptions remain those of Odoo.
+
+Native QR rendering adds **rl-renderPM 4.0.3** (BSD), compatible with Odoo's pinned
+ReportLab 4.1.0. requirements-equipment-operations.txt is included by the repository
+requirements; the custom-only ZIP supplies it as root requirements.txt. Native
+application Python/XML/JS implementation is unchanged.
+
+Actual local PDF checks used upstream **wkhtmltox 0.12.6.1-3 bookworm amd64**, patched
+Qt, unpacked in a task-owned directory (LGPL-3, not bundled). Odoo.sh supplies native
+PDF infrastructure. QR decode used developer-only zxing-cpp 2.3.0 (Apache-2.0),
+NumPy 2.2.6 (BSD-3-Clause) and installed Pillow; none is an app runtime dependency.

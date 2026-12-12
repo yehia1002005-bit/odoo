@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 22:17+0000\n"
-"PO-Revision-Date: 2026-12-11 22:17+0000\n"
+"POT-Creation-Date: 2026-12-11 22:22+0000\n"
+"PO-Revision-Date: 2026-12-11 22:22+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: ar_001\n"
@@ -19,12 +19,12 @@ msgstr ""
 #. module: equipment_operations_fuel
 #: model_terms:ir.ui.view,arch_db:equipment_operations_fuel.view_stock_equipment
 msgid "<span class=\"o_stat_text\">Equipment Handling</span>"
-msgstr ""
+msgstr "<span class=\"o_stat_text\">مناولة المعدات</span>"
 
 #. module: equipment_operations_fuel
 #: model:ir.model.constraint,message:equipment_operations_fuel.constraint_equipment_operation_fuel_request_picking_unique
 msgid "A stock transfer can fulfill only one fuel authorization."
-msgstr ""
+msgstr "يمكن لتحويل مخزون واحد تنفيذ تصريح وقود واحد فقط."
 
 #. module: equipment_operations_fuel
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_fuel_log__message_needaction
@@ -60,7 +60,7 @@ msgstr "أيقونة نوع النشاط"
 #. odoo-python
 #: code:addons/equipment_operations_fuel/models/fuel.py:0
 msgid "An independent supervisor must approve a submitted fuel request."
-msgstr ""
+msgstr "يجب أن يعتمد مشرف مستقل طلب الوقود المرسل."
 
 #. module: equipment_operations_fuel
 #: model_terms:ir.ui.view,arch_db:equipment_operations_fuel.view_fuel_requests_form
@@ -76,13 +76,13 @@ msgstr "اعتماد القياس"
 #. odoo-python
 #: code:addons/equipment_operations_fuel/models/fuel.py:0
 msgid "Approve the fuel request before issuing stock."
-msgstr ""
+msgstr "اعتمد طلب الوقود قبل الصرف من المخزون."
 
 #. module: equipment_operations_fuel
 #. odoo-python
 #: code:addons/equipment_operations_fuel/models/fuel.py:0
 msgid "Approve the operating log before its consumption measurement."
-msgstr ""
+msgstr "اعتمد سجل التشغيل قبل اعتماد قياس استهلاكه."
 
 #. module: equipment_operations_fuel
 #: model:ir.model.fields.selection,name:equipment_operations_fuel.selection__equipment_operation_fuel_log__state__approved
@@ -131,7 +131,7 @@ msgstr "الاستهلاك"
 #. odoo-python
 #: code:addons/equipment_operations_fuel/models/fuel.py:0
 msgid "Consumption location must match its operating log."
-msgstr ""
+msgstr "يجب أن يتطابق موقع الاستهلاك مع سجل التشغيل."
 
 #. module: equipment_operations_fuel
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_fuel_log__create_uid
@@ -161,6 +161,7 @@ msgstr "موقع الاستلام"
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_fuel_log__display_name
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_fuel_request__display_name
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_request__display_name
+#: model:ir.model.fields,field_description:equipment_operations_fuel.field_maintenance_equipment__display_name
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_maintenance_equipment_category__display_name
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_stock_move__display_name
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_stock_picking__display_name
@@ -186,7 +187,7 @@ msgstr "نوع الطاقة"
 #. module: equipment_operations_fuel
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_dashboard__energy_rows
 msgid "Energy Rows"
-msgstr ""
+msgstr "تفاصيل الطاقة"
 
 #. module: equipment_operations_fuel
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_fuel_log__equipment_id
@@ -197,12 +198,12 @@ msgstr "المعدات"
 #. module: equipment_operations_fuel
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_stock_move__equipment_fuel_direction
 msgid "Equipment Fuel Direction"
-msgstr ""
+msgstr "اتجاه حركة الوقود"
 
 #. module: equipment_operations_fuel
 #: model:ir.model,name:equipment_operations_fuel.model_equipment_operation_fuel_request
 msgid "Equipment Fuel Issue Authorization"
-msgstr ""
+msgstr "تصريح صرف وقود المعدة"
 
 #. module: equipment_operations_fuel
 #: model:res.groups,name:equipment_operations_fuel.group_fuel_officer
@@ -212,29 +213,29 @@ msgstr "مسؤول الوقود"
 #. module: equipment_operations_fuel
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_stock_move__equipment_fuel_request_id
 msgid "Equipment Fuel Request"
-msgstr ""
+msgstr "طلب وقود المعدة"
 
 #. module: equipment_operations_fuel
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_stock_move__equipment_fuel_root_request_id
 msgid "Equipment Fuel Root Request"
-msgstr ""
+msgstr "طلب الوقود الأصلي"
 
 #. module: equipment_operations_fuel
 #. odoo-python
 #: code:addons/equipment_operations_fuel/models/inventory.py:0
 msgid "Equipment Handling Requests"
-msgstr ""
+msgstr "طلبات مناولة المعدات"
 
 #. module: equipment_operations_fuel
 #: model:ir.model,name:equipment_operations_fuel.model_equipment_operation_request
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_stock_picking__equipment_operation_request_ids
 msgid "Equipment Operation Request"
-msgstr ""
+msgstr "طلب تشغيل المعدات"
 
 #. module: equipment_operations_fuel
 #: model:res.groups,name:equipment_operations_fuel.group_warehouse_officer
 msgid "Equipment Warehouse Officer"
-msgstr ""
+msgstr "مسؤول مستودع المعدات"
 
 #. module: equipment_operations_fuel
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_fuel_log__evidence_reference
@@ -277,7 +278,7 @@ msgstr "اعتمادات صرف الوقود"
 #. module: equipment_operations_fuel
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_fuel_request__fuel_move_ids
 msgid "Fuel Move"
-msgstr ""
+msgstr "حركة الوقود"
 
 #. module: equipment_operations_fuel
 #: model:ir.actions.act_window,name:equipment_operations_fuel.action_fuel_requests
@@ -287,7 +288,7 @@ msgstr "طلبات الوقود"
 #. module: equipment_operations_fuel
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_maintenance_equipment_category__fuel_variance_threshold
 msgid "Fuel Variance Alert Threshold (%)"
-msgstr ""
+msgstr "حد تنبيه انحراف استهلاك الوقود (%)"
 
 #. module: equipment_operations_fuel
 #: model:ir.ui.menu,name:equipment_operations_fuel.menu_fuel
@@ -298,78 +299,78 @@ msgstr "الوقود والطاقة"
 #: model:ir.actions.act_window,name:equipment_operations_fuel.action_dashboard_fuel
 #: model:ir.ui.menu,name:equipment_operations_fuel.menu_dashboard_fuel
 msgid "Fuel and Energy Dashboard"
-msgstr ""
+msgstr "لوحة الوقود والطاقة"
 
 #. module: equipment_operations_fuel
 #. odoo-python
 #: code:addons/equipment_operations_fuel/models/fuel.py:0
 msgid "Fuel approval and transfer references are protected."
-msgstr ""
+msgstr "مراجع اعتماد الوقود وتحويله محمية."
 
 #. module: equipment_operations_fuel
 #. odoo-python
 #: code:addons/equipment_operations_fuel/models/fuel.py:0
 msgid "Fuel authorization must use its work order location."
-msgstr ""
+msgstr "يجب أن يستخدم تصريح الوقود موقع أمر التشغيل."
 
 #. module: equipment_operations_fuel
 #. odoo-python
 #: code:addons/equipment_operations_fuel/models/fuel.py:0
 msgid "Fuel issue and approval evidence is action-controlled."
-msgstr ""
+msgstr "تُدار أدلة صرف الوقود واعتماده من خلال الإجراءات المعتمدة."
 
 #. module: equipment_operations_fuel
 #. odoo-python
 #: code:addons/equipment_operations_fuel/models/fuel.py:0
 msgid "Fuel issues require a goods product."
-msgstr ""
+msgstr "يتطلب صرف الوقود منتجاً من نوع السلع."
 
 #. module: equipment_operations_fuel
 #. odoo-python
 #: code:addons/equipment_operations_fuel/models/fuel.py:0
 msgid "Fuel meter evidence must belong to the authorized equipment."
-msgstr ""
+msgstr "يجب أن تتبع قراءة العداد المعدة المصرح لها بالوقود."
 
 #. module: equipment_operations_fuel
 #. odoo-python
 #: code:addons/equipment_operations_fuel/models/fuel.py:0
 msgid "Fuel movement belongs to another transfer."
-msgstr ""
+msgstr "حركة الوقود تابعة لتحويل آخر."
 
 #. module: equipment_operations_fuel
 #. odoo-python
 #: code:addons/equipment_operations_fuel/models/fuel.py:0
 msgid "Fuel movement lineage is derived from native stock returns."
-msgstr ""
+msgstr "يُستمد تسلسل حركة الوقود من مرتجعات المخزون الأصلية."
 
 #. module: equipment_operations_fuel
 #. odoo-python
 #: code:addons/equipment_operations_fuel/models/fuel.py:0
 msgid "Fuel movement requires its authorized transfer."
-msgstr ""
+msgstr "تتطلب حركة الوقود التحويل المصرح به."
 
 #. module: equipment_operations_fuel
 #: model:ir.model.constraint,message:equipment_operations_fuel.constraint_equipment_operation_fuel_request_quantity
 msgid "Fuel quantity must be positive."
-msgstr ""
+msgstr "يجب أن تكون كمية الوقود موجبة."
 
 #. module: equipment_operations_fuel
 #. odoo-python
 #: code:addons/equipment_operations_fuel/models/fuel.py:0
 msgid "Fuel requests must be created in your own name."
-msgstr ""
+msgstr "يجب إنشاء طلبات الوقود باسمك."
 
 #. module: equipment_operations_fuel
 #. odoo-python
 #: code:addons/equipment_operations_fuel/models/fuel.py:0
 msgid "Fuel requires a valid work order assignment for this equipment."
-msgstr ""
+msgstr "يتطلب الوقود تخصيصاً صالحاً لهذه المعدة في أمر تشغيل."
 
 #. module: equipment_operations_fuel
 #. odoo-python
 #: code:addons/equipment_operations_fuel/models/fuel.py:0
 msgid "Fuel returns cannot exceed the completed source quantity."
-msgstr ""
+msgstr "لا يمكن أن تتجاوز مرتجعات الوقود كمية حركة المصدر المنجزة."
 
 #. module: equipment_operations_fuel
 #. odoo-python
@@ -377,29 +378,29 @@ msgstr ""
 msgid ""
 "Fuel returns must reverse the completed source movement's product and "
 "locations."
-msgstr ""
+msgstr "يجب أن تعكس مرتجعات الوقود منتج حركة المصدر المنجزة ومواقعها."
 
 #. module: equipment_operations_fuel
 #. odoo-python
 #: code:addons/equipment_operations_fuel/models/fuel.py:0
 msgid "Fuel source and destination must differ."
-msgstr ""
+msgstr "يجب أن يختلف مصدر الوقود عن وجهته."
 
 #. module: equipment_operations_fuel
 #. odoo-python
 #: code:addons/equipment_operations_fuel/models/fuel.py:0
 msgid "Fuel stock movement must match the approved product and locations."
-msgstr ""
+msgstr "يجب أن تتطابق حركة مخزون الوقود مع المنتج والمواقع المعتمدة."
 
 #. module: equipment_operations_fuel
 #: model:ir.model.constraint,message:equipment_operations_fuel.constraint_maintenance_equipment_category_variance_threshold
 msgid "Fuel variance threshold cannot be negative."
-msgstr ""
+msgstr "لا يجوز أن يكون حد انحراف استهلاك الوقود سالباً."
 
 #. module: equipment_operations_fuel
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_request__stock_picking_id
 msgid "Handling Transfer"
-msgstr ""
+msgstr "تحويل المخزون المرتبط بالمناولة"
 
 #. module: equipment_operations_fuel
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_fuel_log__has_message
@@ -412,6 +413,7 @@ msgstr "يحتوي على رسالة"
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_fuel_log__id
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_fuel_request__id
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_request__id
+#: model:ir.model.fields,field_description:equipment_operations_fuel.field_maintenance_equipment__id
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_maintenance_equipment_category__id
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_stock_move__id
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_stock_picking__id
@@ -455,7 +457,7 @@ msgstr "متابع"
 #: code:addons/equipment_operations_fuel/models/fuel.py:0
 msgid ""
 "Issue from an internal store to an approved tank or consumption location."
-msgstr ""
+msgstr "اصرف من مخزن داخلي إلى خزان معتمد أو موقع استهلاك."
 
 #. module: equipment_operations_fuel
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_fuel_request__issued_quantity
@@ -477,7 +479,7 @@ msgstr "آخر تحديث في"
 #. module: equipment_operations_fuel
 #: model:ir.model,name:equipment_operations_fuel.model_equipment_operation_dashboard
 msgid "Live Equipment Operations Overview"
-msgstr ""
+msgstr "نظرة مباشرة على تشغيل المعدات"
 
 #. module: equipment_operations_fuel
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_fuel_log__location_id
@@ -489,7 +491,12 @@ msgstr "الموقع"
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_fuel_log__lock_revision
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_fuel_request__lock_revision
 msgid "Lock Revision"
-msgstr ""
+msgstr "رقم مراجعة القفل"
+
+#. module: equipment_operations_fuel
+#: model:ir.model,name:equipment_operations_fuel.model_maintenance_equipment
+msgid "Maintenance Equipment"
+msgstr "معدات الصيانة"
 
 #. module: equipment_operations_fuel
 #: model:ir.model,name:equipment_operations_fuel.model_maintenance_equipment_category
@@ -503,13 +510,14 @@ msgstr "وقت القياس"
 
 #. module: equipment_operations_fuel
 #: model:ir.ui.menu,name:equipment_operations_fuel.menu_consumption
+#: model_terms:ir.ui.view,arch_db:equipment_operations_fuel.view_equipment_operational_links
 msgid "Measured Consumption"
 msgstr "الاستهلاك المقاس"
 
 #. module: equipment_operations_fuel
 #: model:ir.model,name:equipment_operations_fuel.model_equipment_operation_fuel_log
 msgid "Measured Fuel and Energy Consumption"
-msgstr ""
+msgstr "استهلاك الوقود والطاقة المقاس"
 
 #. module: equipment_operations_fuel
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_fuel_log__measured_quantity
@@ -519,7 +527,7 @@ msgstr "الكمية المقاسة"
 #. module: equipment_operations_fuel
 #: model:ir.model.constraint,message:equipment_operations_fuel.constraint_equipment_operation_fuel_log_quantity
 msgid "Measured energy cannot be negative."
-msgstr ""
+msgstr "لا يجوز أن تكون الطاقة المقاسة سالبة."
 
 #. module: equipment_operations_fuel
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_fuel_log__message_has_error
@@ -536,7 +544,7 @@ msgstr "الرسائل"
 #. module: equipment_operations_fuel
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_fuel_request__meter_reading_id
 msgid "Meter Reading"
-msgstr ""
+msgstr "قراءة العداد"
 
 #. module: equipment_operations_fuel
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_fuel_log__my_activity_date_deadline
@@ -553,13 +561,13 @@ msgstr "الاسم"
 #. module: equipment_operations_fuel
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_fuel_request__net_issued_quantity
 msgid "Net Issued Quantity"
-msgstr ""
+msgstr "صافي الكمية المصروفة"
 
 #. module: equipment_operations_fuel
 #. odoo-python
 #: code:addons/equipment_operations_fuel/models/fuel.py:0
 msgid "Net fuel issue must remain between zero and the approved quantity."
-msgstr ""
+msgstr "يجب أن يبقى صافي صرف الوقود بين صفر والكمية المعتمدة."
 
 #. module: equipment_operations_fuel
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_fuel_log__activity_date_deadline
@@ -613,13 +621,13 @@ msgstr "عدد الرسائل الحادث بها خطأ في التسليم"
 #. odoo-python
 #: code:addons/equipment_operations_fuel/models/fuel.py:0
 msgid "Only fuel officers can attach fuel stock authorizations."
-msgstr ""
+msgstr "يمكن لمسؤولي الوقود فقط ربط تصاريح صرف الوقود بالمخزون."
 
 #. module: equipment_operations_fuel
 #. odoo-python
 #: code:addons/equipment_operations_fuel/models/fuel.py:0
 msgid "Only fuel officers can create fuel transfers."
-msgstr ""
+msgstr "يمكن لمسؤولي الوقود فقط إنشاء تحويلات الوقود."
 
 #. module: equipment_operations_fuel
 #: model_terms:ir.ui.view,arch_db:equipment_operations_fuel.view_fuel_requests_form
@@ -629,7 +637,7 @@ msgstr "إنشاء / فتح تحويل مخزني"
 #. module: equipment_operations_fuel
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_fuel_log__operation_log_id
 msgid "Operation Log"
-msgstr ""
+msgstr "سجل التشغيل"
 
 #. module: equipment_operations_fuel
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_fuel_request__order_id
@@ -688,24 +696,24 @@ msgstr "المستخدم المسؤول"
 #. odoo-python
 #: code:addons/equipment_operations_fuel/models/fuel.py:0
 msgid "Retain native fuel return lineage."
-msgstr ""
+msgstr "احتفظ بالتسلسل الأصلي لمرتجعات الوقود."
 
 #. module: equipment_operations_fuel
 #. odoo-python
 #: code:addons/equipment_operations_fuel/models/fuel.py:0
 msgid "Retain the original fuel stock authorization."
-msgstr ""
+msgstr "احتفظ بتصريح مخزون الوقود الأصلي."
 
 #. module: equipment_operations_fuel
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_fuel_request__returned_quantity
 msgid "Returned Quantity"
-msgstr ""
+msgstr "الكمية المرتجعة"
 
 #. module: equipment_operations_fuel
 #. odoo-python
 #: code:addons/equipment_operations_fuel/models/fuel.py:0
 msgid "Review measured fuel consumption above standard"
-msgstr ""
+msgstr "مراجعة استهلاك الوقود المقاس المتجاوز للمعدل القياسي"
 
 #. module: equipment_operations_fuel
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_fuel_log__message_has_sms_error
@@ -726,7 +734,7 @@ msgstr "صنف الوقود القياسي"
 #. module: equipment_operations_fuel
 #: model:ir.model.fields,help:equipment_operations_fuel.field_maintenance_equipment_category__standard_fuel_product_id
 msgid "Standard rate uses this product stock unit per operating hour."
-msgstr ""
+msgstr "يستخدم المعدل القياسي وحدة مخزون هذا المنتج لكل ساعة تشغيل."
 
 #. module: equipment_operations_fuel
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_fuel_log__state
@@ -771,7 +779,7 @@ msgstr "مقدم للاعتماد"
 #. module: equipment_operations_fuel
 #: model:ir.model.constraint,message:equipment_operations_fuel.constraint_equipment_operation_fuel_log_evidence_unique
 msgid "This consumption evidence has already been recorded."
-msgstr ""
+msgstr "سبق تسجيل دليل الاستهلاك هذا."
 
 #. module: equipment_operations_fuel
 #: model:ir.model,name:equipment_operations_fuel.model_stock_picking
@@ -795,7 +803,7 @@ msgstr "الوحدة"
 #: code:addons/equipment_operations_fuel/models/fuel.py:0
 msgid ""
 "Use native stock cancellation or return procedures for an issued transfer."
-msgstr ""
+msgstr "استخدم إجراءات إلغاء المخزون أو إرجاعه الأصلية للتحويل المصروف."
 
 #. module: equipment_operations_fuel
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_fuel_log__variance_percent
@@ -806,7 +814,7 @@ msgstr "نسبة الانحراف (%)"
 #: model:ir.actions.act_window,name:equipment_operations_fuel.action_dashboard_yard
 #: model:ir.ui.menu,name:equipment_operations_fuel.menu_dashboard_yard
 msgid "Warehouse and Yard Dashboard"
-msgstr ""
+msgstr "لوحة المستودعات والساحات"
 
 #. module: equipment_operations_fuel
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_fuel_log__website_message_ids
@@ -824,4 +832,4 @@ msgstr "سجل تواصل الموقع الإلكتروني"
 #. odoo-python
 #: code:addons/equipment_operations_fuel/models/inventory.py:0
 msgid "stock_picking_id"
-msgstr ""
+msgstr "تحويل المخزون"

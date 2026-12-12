@@ -9,8 +9,8 @@ const settings = JSON.parse(
         "utf8",
     ),
 );
-const base = process.env.EQ_REVIEW_URL || "http://127.0.0.1:8070";
-const evidence = path.resolve(__dirname, "../../docs/equipment_operations/evidence/visual-1.1");
+const base = process.env.EQ_REVIEW_URL || "http://127.0.0.1:8069";
+const evidence = path.resolve(__dirname, "../../docs/equipment_operations/evidence/visual-1.2");
 let browser;
 async function rpc(context, model, method, args, kwargs = {}) {
     const response = await context.request.post(`${base}/web/dataset/call_kw/${model}/${method}`, {
@@ -101,7 +101,7 @@ function number(s) {
     );
     assert.equal(
         (await page.locator(".o_equipment_hero_badge").innerText()).trim(),
-        "ضمن نطاق صلاحياتك",
+        "نطاق التشغيل المصرح لك",
     );
     assert.equal(
         await page.locator('.o_field_widget[name="location_id"] input').getAttribute("placeholder"),

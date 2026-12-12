@@ -29,6 +29,7 @@ files["requirements.txt"] = (
     root / "requirements-equipment-operations.txt"
 ).read_bytes()
 files["README.md"] = (root / "EQUIPMENT_OPERATIONS_README.md").read_bytes()
+files["scripts/dev"] = (root / "scripts/dev").read_bytes()
 files["LICENSE"] = (root / "LICENSE").read_bytes()
 files["COPYRIGHT"] = (
     b"Equipment Operations Project, 2026. Custom addons LGPL-3. Native Arabic terminology retains Odoo source copyright; see dependencies/license documentation.\n"
@@ -42,10 +43,11 @@ manifest = {
 files["SOURCE_SHA256.json"] = (json.dumps(manifest, indent=2) + "\n").encode()
 with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as release:
     for name, content in sorted(files.items()):
-        entry = zipfile.ZipInfo(PurePosixPath(name).as_posix())
-        entry.create_system = 3
-        entry.external_attr = 0o644 << 16
-        release.writestr(entry, content, compress_type=zipfile.ZIP_DEFLATED)
+        item = zipfile.ZipInfo(PurePosixPath(name).as_posix())
+        item.create_system = 3
+        item.external_attr = (0o100755 if name == "scripts/dev" else 0o100644) << 16
+        item.compress_type = zipfile.ZIP_DEFLATED
+        release.writestr(item, content)
 with zipfile.ZipFile(archive) as release:
     assert release.testzip() is None
     assert (

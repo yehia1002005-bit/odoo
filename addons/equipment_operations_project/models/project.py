@@ -71,3 +71,10 @@ class ProjectDashboard(models.TransientModel):
         if parent:
             return parent()
         return None
+
+    @api.depends("project_id")
+    def _compute_commercial_queue(self):
+        parent = getattr(super(), "_compute_commercial_queue", None)
+        if parent:
+            return parent()
+        return None

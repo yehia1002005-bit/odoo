@@ -3,6 +3,7 @@
 import json
 import sys
 import time
+from uuid import uuid4
 from pathlib import Path
 import odoo
 from odoo import api, SUPERUSER_ID
@@ -19,8 +20,9 @@ with Registry(config["db_name"][0]).cursor() as cr:
     before = Equipment.search_count(
         [("operation_enabled", "=", True), ("company_id", "=", env.company.id)]
     )
+    run_code = "BENCH-" + uuid4().hex[:8]
     site = env["equipment.operation.location"].create(
-        {"name": "Synthetic Benchmark Yard", "code": "BENCH"}
+        {"name": "Synthetic Benchmark Yard", "code": run_code}
     )
     category = env["maintenance.equipment.category"].create(
         {"name": "Synthetic Benchmark Equipment"}
@@ -30,7 +32,7 @@ with Registry(config["db_name"][0]).cursor() as cr:
         [
             {
                 "name": f"Benchmark equipment {index}",
-                "operation_code": f"BENCH-{index:05d}",
+                "operation_code": f"{run_code}-{index:05d}",
                 "operation_enabled": True,
                 "operation_location_id": site.id,
                 "category_id": category.id,
@@ -49,10 +51,13 @@ with Registry(config["db_name"][0]).cursor() as cr:
         "synthetic_equipment": 5000,
         "batch_create_seconds": round(creation, 3),
         "dashboard_read_seconds": round(read_time, 3),
-        "count_verified": count,
+        "count_verified": count - before,
+        "existing_equipment": before,
+        "total_equipment": count,
         "scope": "single-session synthetic register baseline; no concurrent load SLA",
     }
     output = Path("docs/equipment_operations/evidence/benchmark.json")
     output.write_text(json.dumps(result, indent=2) + "\n")
     print(json.dumps(result))
-    # No commit: all synthetic data is rolled back in this disposable database.
+    # Registry cursor contexts commit on successful exit, so rollback explicitly.
+    cr.rollback()

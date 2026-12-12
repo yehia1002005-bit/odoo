@@ -1,0 +1,20 @@
+{
+  "source": "Explicit DEMO fixtures, real approved logs and capacity records",
+  "arabicRTL": "PASS",
+  "englishLTR": "PASS",
+  "desktop": "1440x1080",
+  "tablet": "834x1194",
+  "phone": "390x844",
+  "responsiveOverflow": "NONE",
+  "liveCounters": "PASS",
+  "equipmentFilter": "PASS",
+  "sourceDrilldown": "PASS",
+  "galleryStates": "PASS",
+  "themeIsolation": "PASS",
+  "financeRoleIsolation": "PASS",
+  "criticalTextContrast": "WCAG AA",
+  "browserExceptions": 0,
+  "keyboardDrilldown": "PASS",
+  "reducedMotion": "PASS",
+  "emptyState": "PASS"
+}

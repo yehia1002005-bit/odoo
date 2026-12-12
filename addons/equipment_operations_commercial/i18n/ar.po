@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 22:17+0000\n"
-"PO-Revision-Date: 2026-12-11 22:17+0000\n"
+"POT-Creation-Date: 2026-12-11 22:22+0000\n"
+"PO-Revision-Date: 2026-12-11 22:22+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: ar_001\n"
@@ -20,17 +20,17 @@ msgstr ""
 #. odoo-python
 #: code:addons/equipment_operations_commercial/models/commercial.py:0
 msgid "A fixed work-order service has already been allocated."
-msgstr ""
+msgstr "سبق تخصيص خدمة بسعر ثابت لأمر التشغيل."
 
 #. module: equipment_operations_commercial
 #: model:ir.model.constraint,message:equipment_operations_commercial.constraint_sale_order_equipment_order_unique
 msgid "A work order already has a service quotation."
-msgstr ""
+msgstr "يوجد عرض سعر خدمة لأمر التشغيل بالفعل."
 
 #. module: equipment_operations_commercial
 #: model:ir.model.constraint,message:equipment_operations_commercial.constraint_sale_order_line_fixed_order_unique
 msgid "A work order can have only one fixed service charge."
-msgstr ""
+msgstr "لا يجوز احتساب أكثر من رسم خدمة ثابت واحد لأمر التشغيل."
 
 #. module: equipment_operations_commercial
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rate__message_needaction
@@ -67,45 +67,45 @@ msgstr "أيقونة نوع النشاط"
 #. odoo-python
 #: code:addons/equipment_operations_commercial/models/rental.py:0
 msgid "An approved rental contract already covers this equipment period."
-msgstr ""
+msgstr "يوجد عقد استئجار معتمد يغطي فترة هذه المعدة بالفعل."
 
 #. module: equipment_operations_commercial
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_log__applied_rate_currency_id
 msgid "Applied Rate Currency"
-msgstr ""
+msgstr "عملة السعر المطبق"
 
 #. module: equipment_operations_commercial
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_log__applied_rate_price
 msgid "Applied Rate Price"
-msgstr ""
+msgstr "السعر المطبق"
 
 #. module: equipment_operations_commercial
 #. odoo-python
 #: code:addons/equipment_operations_commercial/models/commercial.py:0
 msgid "Applied rate snapshots are populated only by the rate action."
-msgstr ""
+msgstr "تُحفظ بيانات السعر المطبق من خلال إجراء تطبيق السعر فقط."
 
 #. module: equipment_operations_commercial
 #: model_terms:ir.ui.view,arch_db:equipment_operations_commercial.view_service_rate_log
 msgid "Apply Matching Price Rule"
-msgstr ""
+msgstr "تطبيق قاعدة التسعير المطابقة"
 
 #. module: equipment_operations_commercial
 #. odoo-python
 #: code:addons/equipment_operations_commercial/models/commercial.py:0
 msgid "Apply the selected rate before preparing its service sale."
-msgstr ""
+msgstr "طبّق السعر المحدد قبل إعداد بيع الخدمة."
 
 #. module: equipment_operations_commercial
 #: model_terms:ir.ui.view,arch_db:equipment_operations_commercial.view_rental_form
 msgid "Approve Contract"
-msgstr ""
+msgstr "اعتماد العقد"
 
 #. module: equipment_operations_commercial
 #. odoo-python
 #: code:addons/equipment_operations_commercial/models/rental.py:0
 msgid "Approve all rental-period logs before settlement."
-msgstr ""
+msgstr "اعتمد جميع سجلات فترة الاستئجار قبل التسوية."
 
 #. module: equipment_operations_commercial
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rental__approved_by_id
@@ -115,7 +115,7 @@ msgstr "اعتمد بواسطة"
 #. module: equipment_operations_commercial
 #: model:ir.model.fields.selection,name:equipment_operations_commercial.selection__equipment_operation_rental__state__active
 msgid "Approved Contract"
-msgstr ""
+msgstr "عقد معتمد"
 
 #. module: equipment_operations_commercial
 #: model:ir.model.fields.selection,name:equipment_operations_commercial.selection__equipment_operation_log__billing_basis__quantity
@@ -128,13 +128,13 @@ msgstr "الكمية المنفذة المعتمدة"
 #. odoo-python
 #: code:addons/equipment_operations_commercial/models/dashboard.py:0
 msgid "Approved Services Awaiting Quotation"
-msgstr ""
+msgstr "خدمات معتمدة بانتظار عرض السعر"
 
 #. module: equipment_operations_commercial
 #. odoo-python
 #: code:addons/equipment_operations_commercial/models/commercial.py:0
 msgid "Approved billable quantity must be positive."
-msgstr ""
+msgstr "يجب أن تكون الكمية المعتمدة القابلة للفوترة موجبة."
 
 #. module: equipment_operations_commercial
 #: model:ir.model.fields,help:equipment_operations_commercial.field_equipment_operation_rate__period_hours
@@ -142,6 +142,8 @@ msgid ""
 "Approved operating hours per contractual shift/day/week/month. This is a "
 "contract unit, not a calendar-month calculation."
 msgstr ""
+"ساعات التشغيل المعتمدة لكل مناوبة أو يوم أو أسبوع أو شهر تعاقدي. هذه وحدة "
+"تعاقدية محددة بالساعات."
 
 #. module: equipment_operations_commercial
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rate__message_attachment_count
@@ -167,12 +169,12 @@ msgstr "أساس الفوترة"
 #. module: equipment_operations_commercial
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_log__billing_period_hours
 msgid "Billing Period Hours"
-msgstr ""
+msgstr "ساعات الفترة التعاقدية للفوترة"
 
 #. module: equipment_operations_commercial
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_log__billing_round_up
 msgid "Billing Round Up"
-msgstr ""
+msgstr "تقريب الفترات إلى الأعلى"
 
 #. module: equipment_operations_commercial
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rate__category_id
@@ -183,24 +185,24 @@ msgstr "الفئة"
 #. odoo-python
 #: code:addons/equipment_operations_commercial/models/rental.py:0
 msgid "Close all operating segments before rental settlement."
-msgstr ""
+msgstr "أغلق جميع فترات التشغيل قبل تسوية الاستئجار."
 
 #. module: equipment_operations_commercial
 #: model_terms:ir.ui.view,arch_db:equipment_operations_commercial.view_dashboard_commercial
 msgid "Commercial Service Queue"
-msgstr ""
+msgstr "قائمة الخدمات التجارية"
 
 #. module: equipment_operations_commercial
 #. odoo-python
 #: code:addons/equipment_operations_commercial/models/dashboard.py:0
 msgid "Commercial authorization is required."
-msgstr ""
+msgstr "تلزم صلاحية إدارة الخدمات التجارية."
 
 #. module: equipment_operations_commercial
 #. odoo-python
 #: code:addons/equipment_operations_commercial/models/commercial.py:0
 msgid "Commercial source data is frozen after quotation creation."
-msgstr ""
+msgstr "تُحمى بيانات المصدر التجاري بعد إنشاء عرض السعر."
 
 #. module: equipment_operations_commercial
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rate__company_id
@@ -217,46 +219,46 @@ msgstr "الشركة"
 #: code:addons/equipment_operations_commercial/models/commercial.py:0
 msgid ""
 "Configure a matching service rate or select a service product manually."
-msgstr ""
+msgstr "أعدّ سعر خدمة مطابقاً أو اختر منتج الخدمة يدوياً."
 
 #. module: equipment_operations_commercial
 #. odoo-python
 #: code:addons/equipment_operations_commercial/models/invoice_control.py:0
 msgid "Confirm the service sale before posting its equipment invoice."
-msgstr ""
+msgstr "أكد أمر بيع الخدمة قبل ترحيل فاتورة المعدات."
 
 #. module: equipment_operations_commercial
 #: model:ir.model.fields.selection,name:equipment_operations_commercial.selection__equipment_operation_log__billing_basis__day
 #: model:ir.model.fields.selection,name:equipment_operations_commercial.selection__equipment_operation_rate__basis__day
 #: model:ir.model.fields.selection,name:equipment_operations_commercial.selection__sale_order_line__equipment_billing_basis__day
 msgid "Contract Days"
-msgstr ""
+msgstr "أيام تعاقدية"
 
 #. module: equipment_operations_commercial
 #: model:ir.model.fields.selection,name:equipment_operations_commercial.selection__equipment_operation_log__billing_basis__month
 #: model:ir.model.fields.selection,name:equipment_operations_commercial.selection__equipment_operation_rate__basis__month
 #: model:ir.model.fields.selection,name:equipment_operations_commercial.selection__sale_order_line__equipment_billing_basis__month
 msgid "Contract Months"
-msgstr ""
+msgstr "أشهر تعاقدية"
 
 #. module: equipment_operations_commercial
 #: model:ir.model.fields.selection,name:equipment_operations_commercial.selection__equipment_operation_log__billing_basis__shift
 #: model:ir.model.fields.selection,name:equipment_operations_commercial.selection__equipment_operation_rate__basis__shift
 #: model:ir.model.fields.selection,name:equipment_operations_commercial.selection__sale_order_line__equipment_billing_basis__shift
 msgid "Contract Shifts"
-msgstr ""
+msgstr "مناوبات تعاقدية"
 
 #. module: equipment_operations_commercial
 #: model:ir.model.fields.selection,name:equipment_operations_commercial.selection__equipment_operation_log__billing_basis__week
 #: model:ir.model.fields.selection,name:equipment_operations_commercial.selection__equipment_operation_rate__basis__week
 #: model:ir.model.fields.selection,name:equipment_operations_commercial.selection__sale_order_line__equipment_billing_basis__week
 msgid "Contract Weeks"
-msgstr ""
+msgstr "أسابيع تعاقدية"
 
 #. module: equipment_operations_commercial
 #: model:ir.model.constraint,message:equipment_operations_commercial.constraint_equipment_operation_log_billing_period
 msgid "Contract period hours must be positive."
-msgstr ""
+msgstr "يجب أن تكون ساعات الفترة التعاقدية موجبة."
 
 #. module: equipment_operations_commercial
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rate__create_uid
@@ -306,6 +308,7 @@ msgid ""
 "Do not alter approved operating quantities. Use documented commercial "
 "correction procedures."
 msgstr ""
+"لا تعدّل كميات التشغيل المعتمدة. استخدم إجراءات التصحيح التجاري الموثقة."
 
 #. module: equipment_operations_commercial
 #: model:ir.model.fields.selection,name:equipment_operations_commercial.selection__equipment_operation_rental__state__draft
@@ -315,7 +318,7 @@ msgstr "مسودة"
 #. module: equipment_operations_commercial
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_dashboard__due_rental_count
 msgid "Due Rental Count"
-msgstr ""
+msgstr "عدد عقود الاستئجار المستحقة"
 
 #. module: equipment_operations_commercial
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rental__end
@@ -340,7 +343,7 @@ msgstr "مسؤول خدمات المعدات"
 #. module: equipment_operations_commercial
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_sale_order_line__equipment_fixed_order_key
 msgid "Equipment Fixed Order Key"
-msgstr ""
+msgstr "مفتاح الرسم الثابت لأمر المعدات"
 
 #. module: equipment_operations_commercial
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_purchase_order_line__equipment_fuel_responsibility
@@ -360,7 +363,7 @@ msgstr "الحد الأدنى لساعات الاستئجار"
 #. module: equipment_operations_commercial
 #: model:ir.model,name:equipment_operations_commercial.model_equipment_operation_log
 msgid "Equipment Operating Shift Log"
-msgstr ""
+msgstr "سجل مناوبة تشغيل المعدات"
 
 #. module: equipment_operations_commercial
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_purchase_order_line__equipment_operation_equipment_id
@@ -385,12 +388,12 @@ msgstr "نهاية الاستئجار"
 #. module: equipment_operations_commercial
 #: model:ir.model,name:equipment_operations_commercial.model_equipment_operation_rental
 msgid "Equipment Rental In Contract"
-msgstr ""
+msgstr "عقد استئجار المعدة"
 
 #. module: equipment_operations_commercial
 #: model:res.groups,name:equipment_operations_commercial.group_rental_officer
 msgid "Equipment Rental Officer"
-msgstr ""
+msgstr "مسؤول تأجير المعدات"
 
 #. module: equipment_operations_commercial
 #: model:ir.actions.act_window,name:equipment_operations_commercial.action_equipment_rentals
@@ -406,7 +409,7 @@ msgstr "بداية الاستئجار"
 #. module: equipment_operations_commercial
 #: model:ir.model,name:equipment_operations_commercial.model_equipment_operation_rate
 msgid "Equipment Service Price Rule"
-msgstr ""
+msgstr "قاعدة تسعير خدمات المعدات"
 
 #. module: equipment_operations_commercial
 #: model:ir.actions.act_window,name:equipment_operations_commercial.action_equipment_sales
@@ -420,6 +423,7 @@ msgid ""
 "Equipment service invoice dimensions and customer must match the approved "
 "source log."
 msgstr ""
+"يجب أن تتطابق أبعاد فاتورة خدمة المعدات والعميل مع سجل المصدر المعتمد."
 
 #. module: equipment_operations_commercial
 #: model_terms:ir.ui.view,arch_db:equipment_operations_commercial.view_commercial_log
@@ -437,7 +441,7 @@ msgstr ""
 #. module: equipment_operations_commercial
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rental__extra_hours
 msgid "Extra Hours"
-msgstr ""
+msgstr "الساعات الإضافية"
 
 #. module: equipment_operations_commercial
 #: model:ir.model.fields.selection,name:equipment_operations_commercial.selection__equipment_operation_log__billing_basis__fixed
@@ -450,7 +454,7 @@ msgstr "عملية بقيمة ثابتة"
 #. odoo-python
 #: code:addons/equipment_operations_commercial/models/commercial.py:0
 msgid "Fixed-service allocation identity is server-controlled."
-msgstr ""
+msgstr "يتحكم الخادم في هوية تخصيص الخدمة الثابتة."
 
 #. module: equipment_operations_commercial
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rate__message_follower_ids
@@ -472,7 +476,7 @@ msgstr "أيقونة من Font awesome مثال: fa-tasks"
 #. module: equipment_operations_commercial
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rental__fuel_responsibility
 msgid "Fuel Responsibility"
-msgstr ""
+msgstr "مسؤولية الوقود"
 
 #. module: equipment_operations_commercial
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rate__has_message
@@ -520,7 +524,7 @@ msgstr "إذا كان محددًا، فقد حدث خطأ في تسليم بعض
 #. module: equipment_operations_commercial
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rental__included_hours
 msgid "Included Hours"
-msgstr ""
+msgstr "الساعات المشمولة"
 
 #. module: equipment_operations_commercial
 #. odoo-python
@@ -528,7 +532,7 @@ msgstr ""
 msgid ""
 "Internal operations for the same company cannot create external service "
 "sales."
-msgstr ""
+msgstr "لا يمكن إنشاء مبيعات خدمات خارجية من عمليات داخلية للشركة نفسها."
 
 #. module: equipment_operations_commercial
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rate__message_is_follower
@@ -552,7 +556,7 @@ msgstr "سطر القيد المحاسبي"
 msgid ""
 "Keep a positive, separate invoice line linked to each approved equipment "
 "operating log."
-msgstr ""
+msgstr "احتفظ ببند فاتورة موجب ومستقل مرتبط بكل سجل تشغيل معدات معتمد."
 
 #. module: equipment_operations_commercial
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rate__write_uid
@@ -569,7 +573,7 @@ msgstr "آخر تحديث في"
 #. module: equipment_operations_commercial
 #: model:ir.model,name:equipment_operations_commercial.model_equipment_operation_dashboard
 msgid "Live Equipment Operations Overview"
-msgstr ""
+msgstr "نظرة مباشرة على تشغيل المعدات"
 
 #. module: equipment_operations_commercial
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rate__location_id
@@ -580,12 +584,12 @@ msgstr "الموقع"
 #. module: equipment_operations_commercial
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rental__lock_revision
 msgid "Lock Revision"
-msgstr ""
+msgstr "رقم مراجعة القفل"
 
 #. module: equipment_operations_commercial
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rental__maintenance_responsibility
 msgid "Maintenance Responsibility"
-msgstr ""
+msgstr "مسؤولية الصيانة"
 
 #. module: equipment_operations_commercial
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rate__message_has_error
@@ -602,7 +606,7 @@ msgstr "الرسائل"
 #. module: equipment_operations_commercial
 #: model:ir.model.constraint,message:equipment_operations_commercial.constraint_purchase_order_line_equipment_minimum_hours
 msgid "Minimum rental hours cannot be negative."
-msgstr ""
+msgstr "لا يجوز أن يكون الحد الأدنى لساعات الاستئجار سالباً."
 
 #. module: equipment_operations_commercial
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rental__my_activity_date_deadline
@@ -670,22 +674,23 @@ msgstr "يسمح لمسؤولي خدمات المعدات فقط بتخصيص ا
 #: code:addons/equipment_operations_commercial/models/commercial.py:0
 msgid "Only equipment commercial officers can prepare billable services."
 msgstr ""
+"يمكن لمسؤولي الخدمات التجارية للمعدات فقط إعداد الخدمات القابلة للفوترة."
 
 #. module: equipment_operations_commercial
 #. odoo-python
 #: code:addons/equipment_operations_commercial/models/rental.py:0
 msgid "Only equipment commercial officers may manage rental settlements."
-msgstr ""
+msgstr "يمكن لمسؤولي الخدمات التجارية للمعدات فقط إدارة تسويات الاستئجار."
 
 #. module: equipment_operations_commercial
 #: model_terms:ir.ui.view,arch_db:equipment_operations_commercial.view_dashboard_commercial
 msgid "Open Rental Settlements"
-msgstr ""
+msgstr "عرض تسويات الاستئجار"
 
 #. module: equipment_operations_commercial
 #: model_terms:ir.ui.view,arch_db:equipment_operations_commercial.view_dashboard_commercial
 msgid "Open Services Awaiting Quotation"
-msgstr ""
+msgstr "عرض الخدمات بانتظار التسعير"
 
 #. module: equipment_operations_commercial
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rental__operating_hours
@@ -703,17 +708,17 @@ msgstr "نوع العملية"
 #. module: equipment_operations_commercial
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rental__operator_amount
 msgid "Operator Amount"
-msgstr ""
+msgstr "تكلفة المشغل"
 
 #. module: equipment_operations_commercial
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rental__overtime_rate
 msgid "Overtime Rate"
-msgstr ""
+msgstr "سعر الساعة الإضافية"
 
 #. module: equipment_operations_commercial
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rate__period_hours
 msgid "Period Hours"
-msgstr ""
+msgstr "ساعات الفترة"
 
 #. module: equipment_operations_commercial
 #. odoo-python
@@ -722,11 +727,13 @@ msgid ""
 "Posted net service quantity would exceed approved operating evidence or "
 "refund more than was billed."
 msgstr ""
+"سيتجاوز صافي كمية الخدمة المرحلة الكمية التشغيلية المعتمدة أو سيعيد كمية "
+"أكبر مما فُوتر."
 
 #. module: equipment_operations_commercial
 #: model_terms:ir.ui.view,arch_db:equipment_operations_commercial.view_rental_form
 msgid "Prepare / Open Rental Settlement"
-msgstr ""
+msgstr "إعداد تسوية الاستئجار أو عرضها"
 
 #. module: equipment_operations_commercial
 #: model_terms:ir.ui.view,arch_db:equipment_operations_commercial.view_commercial_log
@@ -769,12 +776,12 @@ msgstr "معدل الاستهلاك"
 #. module: equipment_operations_commercial
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_log__rate_applied_at
 msgid "Rate Applied At"
-msgstr ""
+msgstr "تاريخ تطبيق السعر"
 
 #. module: equipment_operations_commercial
 #: model:ir.model.constraint,message:equipment_operations_commercial.constraint_equipment_operation_rate_period
 msgid "Rate dates, period hours and price must be valid."
-msgstr ""
+msgstr "يجب أن تكون تواريخ السعر وساعات الفترة وقيمة السعر صالحة."
 
 #. module: equipment_operations_commercial
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rate__rating_ids
@@ -786,13 +793,13 @@ msgstr "التقييمات"
 #. odoo-python
 #: code:addons/equipment_operations_commercial/models/dashboard.py:0
 msgid "Rental Contracts Due for Settlement"
-msgstr ""
+msgstr "عقود استئجار مستحقة التسوية"
 
 #. module: equipment_operations_commercial
 #: model:ir.actions.act_window,name:equipment_operations_commercial.action_rental
 #: model:ir.ui.menu,name:equipment_operations_commercial.menu_rental
 msgid "Rental In Contracts"
-msgstr ""
+msgstr "عقود الاستئجار من الغير"
 
 #. module: equipment_operations_commercial
 #: model:ir.ui.menu,name:equipment_operations_commercial.menu_commercial
@@ -803,34 +810,34 @@ msgstr "التأجير والخدمات"
 #: model:ir.actions.act_window,name:equipment_operations_commercial.action_dashboard_commercial
 #: model:ir.ui.menu,name:equipment_operations_commercial.menu_dashboard_commercial
 msgid "Rental and Services Dashboard"
-msgstr ""
+msgstr "لوحة التأجير والخدمات"
 
 #. module: equipment_operations_commercial
 #. odoo-python
 #: code:addons/equipment_operations_commercial/models/rental.py:0
 msgid "Rental contracts require independent commercial approval."
-msgstr ""
+msgstr "تتطلب عقود الاستئجار اعتماداً تجارياً مستقلاً."
 
 #. module: equipment_operations_commercial
 #: model:ir.model.constraint,message:equipment_operations_commercial.constraint_equipment_operation_rental_period
 msgid "Rental end must follow its start."
-msgstr ""
+msgstr "يجب أن تكون نهاية الاستئجار بعد بدايته."
 
 #. module: equipment_operations_commercial
 #: model:ir.model.constraint,message:equipment_operations_commercial.constraint_purchase_order_line_equipment_rental_period
 msgid "Rental end must follow rental start."
-msgstr ""
+msgstr "يجب أن تكون نهاية الاستئجار بعد بداية الاستئجار."
 
 #. module: equipment_operations_commercial
 #: model:ir.model.constraint,message:equipment_operations_commercial.constraint_equipment_operation_rental_positive
 msgid "Rental quantities and charges cannot be negative."
-msgstr ""
+msgstr "لا يجوز أن تكون كميات الاستئجار ورسومه سالبة."
 
 #. module: equipment_operations_commercial
 #. odoo-python
 #: code:addons/equipment_operations_commercial/models/rental.py:0
 msgid "Rental settlement evidence is action-controlled."
-msgstr ""
+msgstr "تُدار أدلة تسوية الاستئجار من خلال الإجراءات المعتمدة."
 
 #. module: equipment_operations_commercial
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rental__activity_user_id
@@ -844,6 +851,7 @@ msgid ""
 "Retain operating billing allocations for audit. Cancel the quotation "
 "instead."
 msgstr ""
+"احتفظ بتخصيصات فوترة التشغيل للمراجعة. استخدم إلغاء عرض السعر عند الحاجة."
 
 #. module: equipment_operations_commercial
 #. odoo-python
@@ -851,12 +859,12 @@ msgstr ""
 msgid ""
 "Retain posted equipment service evidence; correct it through a native credit"
 " note."
-msgstr ""
+msgstr "احتفظ بأدلة خدمة المعدات المرحلة؛ صحّحها باستخدام إشعار دائن أصلي."
 
 #. module: equipment_operations_commercial
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rate__round_up
 msgid "Round Contract Periods Up"
-msgstr ""
+msgstr "تقريب الفترات التعاقدية إلى الأعلى"
 
 #. module: equipment_operations_commercial
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rate__message_has_sms_error
@@ -867,13 +875,13 @@ msgstr "خطأ في تسليم الرسائل النصية القصيرة"
 #. module: equipment_operations_commercial
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_log__sale_line_ids
 msgid "Sale Line"
-msgstr ""
+msgstr "بند البيع"
 
 #. module: equipment_operations_commercial
 #. odoo-python
 #: code:addons/equipment_operations_commercial/models/commercial.py:0
 msgid "Sale quantity must equal the approved log billing basis."
-msgstr ""
+msgstr "يجب أن تساوي كمية البيع أساس الفوترة في السجل المعتمد."
 
 #. module: equipment_operations_commercial
 #: model:ir.model,name:equipment_operations_commercial.model_sale_order
@@ -889,7 +897,7 @@ msgstr "بند أمر المبيعات"
 #. odoo-python
 #: code:addons/equipment_operations_commercial/models/commercial.py:0
 msgid "Select the service product and billing basis."
-msgstr ""
+msgstr "اختر منتج الخدمة وأساس الفوترة."
 
 #. module: equipment_operations_commercial
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rate__sequence
@@ -900,7 +908,7 @@ msgstr "تسلسل"
 #: model:ir.actions.act_window,name:equipment_operations_commercial.action_rate
 #: model:ir.ui.menu,name:equipment_operations_commercial.menu_rate
 msgid "Service Price Rules"
-msgstr ""
+msgstr "قواعد تسعير الخدمات"
 
 #. module: equipment_operations_commercial
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_log__service_product_id
@@ -911,34 +919,34 @@ msgstr "صنف الخدمة"
 #. odoo-python
 #: code:addons/equipment_operations_commercial/models/commercial.py:0
 msgid "Service sale must match the work order and its external customer."
-msgstr ""
+msgstr "يجب أن يتطابق بيع الخدمة مع أمر التشغيل وعميله الخارجي."
 
 #. module: equipment_operations_commercial
 #. odoo-python
 #: code:addons/equipment_operations_commercial/models/commercial.py:0
 msgid "Service unit must match the approved billing basis."
-msgstr ""
+msgstr "يجب أن تتطابق وحدة الخدمة مع أساس الفوترة المعتمد."
 
 #. module: equipment_operations_commercial
 #. odoo-python
 #: code:addons/equipment_operations_commercial/models/rental.py:0
 msgid "Settle an approved rental after the contract period has ended."
-msgstr ""
+msgstr "سوِّ عقد استئجار معتمداً بعد انتهاء مدته."
 
 #. module: equipment_operations_commercial
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rental__settlement_amount
 msgid "Settlement Amount"
-msgstr ""
+msgstr "قيمة التسوية"
 
 #. module: equipment_operations_commercial
 #: model:ir.model.fields.selection,name:equipment_operations_commercial.selection__equipment_operation_rental__state__settled
 msgid "Settlement Prepared"
-msgstr ""
+msgstr "تم إعداد التسوية"
 
 #. module: equipment_operations_commercial
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rental__source_log_ids
 msgid "Source Log"
-msgstr ""
+msgstr "سجل التشغيل المصدر"
 
 #. module: equipment_operations_commercial
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rental__start
@@ -970,7 +978,7 @@ msgstr ""
 #: model:ir.model.fields.selection,name:equipment_operations_commercial.selection__purchase_order_line__equipment_fuel_responsibility__supplier
 #: model:ir.model.fields.selection,name:equipment_operations_commercial.selection__purchase_order_line__equipment_maintenance_responsibility__supplier
 msgid "Supplier"
-msgstr ""
+msgstr "المورد"
 
 #. module: equipment_operations_commercial
 #. odoo-python
@@ -979,6 +987,8 @@ msgid ""
 "The service rate does not match the approved log's company, customer, site, "
 "category or date."
 msgstr ""
+"لا يتطابق سعر الخدمة مع شركة السجل المعتمد أو عميله أو موقعه أو فئته أو "
+"تاريخه."
 
 #. module: equipment_operations_commercial
 #. odoo-python
@@ -986,12 +996,12 @@ msgstr ""
 msgid ""
 "The service sale is cancelled. Review its native cancellation before "
 "rebilling."
-msgstr ""
+msgstr "أُلغي بيع الخدمة. راجع إلغاءه في تطبيق المبيعات قبل إعادة الفوترة."
 
 #. module: equipment_operations_commercial
 #: model:ir.model.constraint,message:equipment_operations_commercial.constraint_sale_order_line_equipment_log_unique
 msgid "This approved operating log has already been billed or quoted."
-msgstr ""
+msgstr "سبق إصدار فاتورة أو عرض سعر لسجل التشغيل المعتمد هذا."
 
 #. module: equipment_operations_commercial
 #: model:ir.model.fields.selection,name:equipment_operations_commercial.selection__equipment_operation_log__billing_basis__trip
@@ -1008,25 +1018,25 @@ msgstr "نوع النشاط المستثنى في السجل."
 #. module: equipment_operations_commercial
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_dashboard__unbilled_log_count
 msgid "Unbilled Log Count"
-msgstr ""
+msgstr "عدد سجلات الخدمة غير المسعرة"
 
 #. module: equipment_operations_commercial
 #. odoo-python
 #: code:addons/equipment_operations_commercial/models/commercial.py:0
 msgid "Use an approved log and an ordered-quantity invoiced service product."
-msgstr ""
+msgstr "استخدم سجلاً معتمداً ومنتج خدمة يُفوتر وفق الكمية المطلوبة."
 
 #. module: equipment_operations_commercial
 #. odoo-python
 #: code:addons/equipment_operations_commercial/models/rental.py:0
 msgid "Use ordered-quantity invoiced service products for equipment rates."
-msgstr ""
+msgstr "استخدم منتجات خدمة تُفوتر وفق الكمية المطلوبة عند تسعير المعدات."
 
 #. module: equipment_operations_commercial
 #. odoo-python
 #: code:addons/equipment_operations_commercial/models/rental.py:0
 msgid "Use rented equipment at this site and a rental service product."
-msgstr ""
+msgstr "استخدم معدة مستأجرة في هذا الموقع ومنتج خدمة استئجار."
 
 #. module: equipment_operations_commercial
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rate__valid_from
@@ -1049,7 +1059,7 @@ msgstr "ساعات الانتظار"
 #. module: equipment_operations_commercial
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rental__waiting_rate
 msgid "Waiting Rate"
-msgstr ""
+msgstr "سعر ساعة الانتظار"
 
 #. module: equipment_operations_commercial
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rate__website_message_ids

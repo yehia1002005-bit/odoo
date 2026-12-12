@@ -26,10 +26,11 @@ Server checks prohibit self-approval of requests/operating logs/fuel authorizati
 self-review of inspections and self-receipt of dispatched handovers. Approved records
 are frozen and retained. Native invoice posting/collection roles remain native.
 
-The original 18 job titles can be mapped administratively to these capability groups;
-18 independently configurable approval tiers and monetary approval limits are not
-implemented in this release. Warehouse, Maintenance and Accounting retain their native
-Odoo groups. A configurable multi-tier approval matrix is an open item, not claimed.
+The explicit job groups below implement the requested roles through reusable
+capabilities. Sequential request tiers use company/site/operation/resource/hour
+thresholds and designated groups, with different independent actors per tier.
+Monetary procurement approvals remain native/business policy. Native Warehouse,
+Maintenance and Accounting roles remain authoritative.
 
 
 ## Explicit job-role mapping (completion update)
@@ -60,3 +61,8 @@ inspection=equipment_operations_inspection, commercial=equipment_operations_comm
 account=equipment_operations_account. Technical capability groups remain reusable.
 No job role grants the native system-administrator group automatically. Native system
 administrators assign allowed companies/sites. Optional bridges add their own roles.
+
+Allowed parent sites include descendants, intersected with company rules. Equipment
+summaries and smart-button targets obey source ACLs. Cost links remain inaccessible
+to operators even over direct RPC. Commercial queue actions require the commercial
+role on the server.

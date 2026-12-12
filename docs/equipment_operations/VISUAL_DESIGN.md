@@ -50,22 +50,22 @@ Odoo الأصلية عند مغادرة التطبيق. لم تُضف مكتبا
 والنسب نتجت عن سجلات تشغيل واعتمادات وخطط طاقة حقيقية داخل تلك القاعدة، وليست
 بيانات إنتاج ولا أرقاماً ثابتة في مكوّن الواجهة.
 
-![لوحة القيادة بالعربية](evidence/visual-1.1/dashboard-ar-desktop.png)
+![لوحة القيادة بالعربية](evidence/visual-1.2/dashboard-ar-desktop.png)
 
-![سجل المعدات](evidence/visual-1.1/equipment-ar-desktop.png)
+![سجل المعدات](evidence/visual-1.2/equipment-ar-desktop.png)
 
 | المعاينة | الصورة |
 |---|---|
-| تفاصيل المؤشرات والطاقة | [الحاسوب](evidence/visual-1.1/dashboard-ar-desktop-details.png) |
-| الجهاز اللوحي | [834 × 1194](evidence/visual-1.1/dashboard-ar-tablet.png) |
-| الهاتف | [الترويسة والفلاتر](evidence/visual-1.1/dashboard-ar-mobile.png)، [المؤشرات](evidence/visual-1.1/dashboard-ar-mobile-details.png) |
-| المعدات على الهاتف | [السجل](evidence/visual-1.1/equipment-ar-mobile.png)، [البطاقة](evidence/visual-1.1/equipment-profile-ar-mobile.png) |
-| مشغل باللغة الإنجليزية | [LTR بلا قسم مالي](evidence/visual-1.1/dashboard-en-operator.png) |
+| تفاصيل المؤشرات والطاقة | [الحاسوب](evidence/visual-1.2/dashboard-ar-desktop-details.png) |
+| الجهاز اللوحي | [834 × 1194](evidence/visual-1.2/dashboard-ar-tablet.png) |
+| الهاتف | [الترويسة والفلاتر](evidence/visual-1.2/dashboard-ar-mobile.png)، [المؤشرات](evidence/visual-1.2/dashboard-ar-mobile-details.png) |
+| المعدات على الهاتف | [السجل](evidence/visual-1.2/equipment-ar-mobile.png)، [البطاقة](evidence/visual-1.2/equipment-profile-ar-mobile.png) |
+| مشغل باللغة الإنجليزية | [LTR بلا قسم مالي](evidence/visual-1.2/dashboard-en-operator.png) |
 
 ## التحقق وإعادة التشغيل
 
 شُغلت اختبارات المتصفح `scripts/equipment_operations/visual_smoke.cjs` على Chromium
-داخل البيئة المحلية. نتائجها في [visual-result.json](evidence/visual-1.1/visual-result.json).
+داخل البيئة المحلية. نتائجها في [visual-result.json](evidence/visual-1.2/visual-result.json).
 تشمل التحقق من الأرقام مقابل ORM، التصفية، الانتقال إلى السجلات، اتجاه اللغة،
 عدم تجاوز عرض الشاشة، عزل النمط والصلاحيات المالية، وتباين النصوص الأساسية
 وحالات المعدات. هذا فحص محدد للتباين؛ لا يُعد تدقيق WCAG شاملاً.
@@ -88,3 +88,12 @@ node scripts/equipment_operations/visual_smoke.cjs
 اختُبر التثبيت/الترقية والانحدار محلياً على Odoo 19. اعتماد الشكل النهائي داخل
 Enterprise/Odoo.sh المرخص، بما فيه وضع الألوان الداكن وGantt، لم يُنفذ في هذه
 البيئة. لا يغير هذا التحديث حدود نطاق التطبيق المبينة في SCOPE_AND_RISKS.md.
+
+
+## إضافة الإصدار 1.2
+
+تتوفر تسعة منظورات للوحات التخصص، مع قوائم تشغيل حية وإنتاجية منفصلة حسب الفئة
+والوحدة، واستهلاك طاقة حسب المنتج، ومؤشرات صيانة وتجارية ومالية من مصادر فعلية.
+تُخفى المقارنات غير الصالحة عند استخدام مرشحات النشاط. يثبت perspectives.json
+عرض المنظورات، ويثبت report-smoke.json الطباعة وفك رمز QR وفتح سجل المعدة المصرح.
+تتضمن المرفقات بطاقة تعريف عربية A6 وتقرير أمر تشغيل، من بيانات تجريبية صريحة.

@@ -1,44 +1,48 @@
-# Scope, acceptance and remaining risks
+# Scope and remaining acceptance — 19.0.1.2.0
 
-This is a working **development release**, not a declaration that every item of the
-master specification has passed final enterprise acceptance. All implemented flows
-have source code, ACL/rules, server constraints and executable tests; unimplemented
-metrics are not rendered as invented values. The agent did not invoke a merge or deployment. Initial PR #1 was merged externally during development; final delivery updates are submitted independently.
+This is a tested development release. Local Odoo 19 acceptance and licensed
+Enterprise/Odoo.sh acceptance are separate. No production deployment or agent-initiated
+merge occurred. Earlier PRs were merged externally. This increment uses
+`codex/equipment-operations-release-12`, based on `19.0`.
 
-| Area | Implemented | Remaining acceptance / functionality |
+| Phase | Implemented and locally exercised | Remaining acceptance / scope |
 |---|---|---|
-| Equipment master | Native register, category Properties, companies/sites, ownership, codes, image, capacity, state history, meters, handovers | QR scanning, full acquisition/asset book value and all requested commercial/technical fields |
-| Requests/dispatch | Independent approval, multi-order/multi-equipment/operator assignments, calendar/list, concurrent conflict controls, qualifications/maintenance/site checks | Multi-category request lines, resource recommendation engine, configurable approval tiers/limits, native Enterprise Gantt/Planning |
-| Execution | Operator timers, productive/waiting/downtime segments, quantities/trips, actual overlap, immutable metering, supervisor approval and partial request continuation | Formal roster/shift calendars, offline operation, nonproductive timer UI, documented numeric reading correction workflow, late/overtime exception approvals |
-| Fuel/energy | Native authorized stock issues, measured burn/electricity/battery quantities, unique evidence, comparable rate/variance and alert | Net returns reconciliation, battery lifecycle, configurable multi-level fuel policy and purchase orchestration |
-| Safety/maintenance | Checklist snapshots, immediate critical block, native corrective request and documented release | Incidents/injuries, insurance/certificate expiry, condition/meter-triggered maintenance engine, operating-hour MTBF/MTTR |
-| Commercial/rental | Approved log allocation, native quotation/invoice/posting, no repeated log billing, PO rental fields and native vendor-bill dimensions | Rental settlement/overage engine, partial-log billing, canceled allocation correction, day/week/month pricing calculators and extra-work approval |
-| Finance | Estimates/standards separate, posted source allocation cap/rounding/reversal, native analytic distribution, external revenue and allocated result | Automated allocation rules, full asset/payroll sourcing, ROI/payback/break-even and complete cost-coverage reconciliation |
-| Dashboards | Actual live counts/hours/capacity-based ratios, company/site/equipment/period filters, source drill-down, native Pivot/Graph, finance role isolation | All nine specialized executive dashboards, customer/operator/project filters on overview, service-level/MTBF metrics |
-| Security | Capability roles, independent actors, company/site restrictions, approved-record freeze, audit chatter | Full 18 independent job-title roles, configurable branch-level approval matrix and external immutable audit archive |
-| Tests/release | Fresh Odoo 19 install, full local suite, persisted-data upgrade, real transaction races, RTL/mobile smoke, CI definition, ZIP | Licensed Enterprise/Odoo.sh execution, remote CI result, sustained multi-user/load and every master-spec acceptance scenario |
+| EQ-SP01 Analysis | Five reference source/license reviews, native-model inventory, architecture/ERD | Reference source triage is not installation/security certification; inaccessible rental source excluded |
+| EQ-SP02 Foundation | Native Maintenance register, categories/Properties, ownership/use, branch/site hierarchy and descendant access, handovers, immutable readings/corrections/replacement, QR/PDF card, Fleet odometer | Licensed Assets book value/depreciation bridge; category-specific specifications use native Properties |
+| EQ-SP03 Operations | Multi-category/unit request lines, independent approval tiers and resource/duration limits, multi-order/resource reservations, current dispatch queues, available equipment suggestions, peak authorized quantity cap | Enterprise Planning/Gantt; ranked capacity/cost optimization beyond compatible available candidates |
+| EQ-SP04 Execution | Productive/nonproductive/wait/downtime timers, actual hours/output/trips, approved rosters, qualifications/license expiry, overlap prevention, independent overtime, partial continuation | Business UAT for actual shift/overtime policies; midnight-crossing logs remain attributed to site-local start date |
+| EQ-SP05 Fuel | Approved native Stock issues/backorders/returns/net caps, separate evidenced fuel/electricity/battery consumption, variance alerts, handling transfer link | Native replenishment/Purchase setup and organization-specific approval policy UAT |
+| EQ-SP06 Safety | Checklist snapshots/critical blocks, native corrective/preventive work, meter plans/replacement carry-over, native calendar recurrence, incidents/injuries, certificates/renewal alerts, failure/recovery, operating-hour MTBF/MTTR | Actual legal certificate/inspection standards and spare/service procurement setup |
+| EQ-SP07 Commercial | Customer/site/category/date/currency price rules, hourly/output/trip/fixed/waiting/contract-period pricing, later shifts on confirmed sales, native invoices/credits with net quantity caps, rental terms/settlement/RFQ/vendor bill | Partial-log split billing and canceled quotation reallocation are not implemented; retained-document/native credit procedures apply |
+| EQ-SP08 Finance | Estimates/standards/posted actual separation, rounded distribution drivers, analytics, source caps/reversals, capital/cash allocations, independent coverage, contribution/gross/result, conditional ROI/break-even/annualized payback | Licensed asset/payroll sourcing; classified evidence coverage requires an independent attestation, not an automatic audit of the entire general ledger |
+| EQ-SP09 UI/analytics | Industrial visual identity, responsive native cards/forms, Arabic/English, nine dashboard perspectives with real dispatch/productivity/energy/reliability/commercial/finance panels, filters and source drill-down | Enterprise Spreadsheet and final business usability approval |
+| EQ-SP10 Verification | Fresh nine-addon install/63 tests, retained-data upgrade, equipment/operator/request-quota transaction races, RTL/LTR desktop/tablet/mobile, actual PDF and QR decode/navigation, CI and custom-only ZIP | Licensed Enterprise/Odoo.sh execution, sustained production-sized multi-user soak, disaster recovery and final accounting/business sign-off remain unexecuted |
 
-## Technical and accounting limits
+## Interpretation and technical limits
 
-- Tested native Odoo source is the exact 19.0 SHA in 01_analysis.md, Python 3.12.14,
-  PostgreSQL 16.2. The connected repository defaults to 20.0; use the 19.0-based
-  feature branch. Native Enterprise extensions have not been certified by local tests.
-- Empty allowed-sites means all permitted-company sites. Assign explicit scopes for
-  restricted personnel. Central handover managers require access to relevant sites.
-- Daily capacity must be approved completely for the chosen equipment/date set.
-  Whole shifts are attributed to the operator's local start date; no midnight split.
-- Current equipment counts and period hours have different time semantics. Historic
-  equipment archiving/location changes need policy review before cross-site analytics.
-- Financial result includes approved allocations, not an automatic guarantee that
-  every cost is loaded. Expenses remain native posted accounting truth. Negative
-  revenue/refunds and zero denominators do not produce a fabricated margin.
-- No automated asset, payroll or stock journal duplicates are created. Internal work
-  is not recognized as external revenue. Native tax/currency/invoice configuration
-  remains a prerequisite for accounting use.
-- Partial/canceled commercial allocations currently require retained-document review;
-  deleting a sourced sale line to rebill is deliberately rejected.
-- Translation coverage is measured in TRANSLATION_COVERAGE.json. Core navigation,
-  operating states and key errors are Arabic; remaining technical/help strings retain
-  English. Arabic catalogs are not claimed to be 100% translated.
-- The inaccessible rental reference returned 404 and was excluded. Other reference
-  reviews were source triage, not installation/security certifications.
+- Tested target: native Odoo 19.0, Python 3.12, PostgreSQL 16.2. The repository defaults
+  to 20.0; use only the 19.0-based project branch.
+- Empty allowed-sites permits all sites in allowed companies. Explicit parent sites
+  include descendants. Company rules still intersect site rules. Site hierarchy never
+  grants another company's access. Handover managers need access to both sites.
+- Equipment counts represent current status. Logs use site-local start dates;
+  request/order service cohorts use UTC dates. Historic operational locations remain
+  in their documents. Archived equipment requires capacity-calendar scope review.
+- Customer/operator/project filters apply to logs, productivity and service queues.
+  Capacity ratios, reliability and finance panels are suppressed in these activity
+  scopes because their calendar/allocations describe equipment resources.
+- Productivity is grouped by category and exact unit. Different units/products are
+  never combined. Standard attainment uses the current category benchmark, not an
+  alleged historical standard. Missing denominators remain undefined.
+- Rental days/weeks/months are explicit operating-hour contract units. Settlements
+  clip approved time segments to exact boundaries. Fixed service charges occur once
+  per work order. Calendar-month lengths are not inferred from operating hours.
+- Posted Accounting is financial truth. Allocations create no duplicate journals.
+  Internal work and asset disposal are excluded from external service revenue. Native
+  account/tax/currency setup remains authoritative.
+- ROI and break-even require matching independent coverage evidence and meaningful
+  denominators. Annualized cash payback extrapolates historical operating cash; it is
+  not a forecast or guarantee of future collection.
+- Chatter and retained evidence provide application auditability. An external immutable
+  audit archive is outside this release. Arabic catalog counts are measured in
+  TRANSLATION_COVERAGE.json; native Enterprise terminology/human review are separate.

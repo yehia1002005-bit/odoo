@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 22:17+0000\n"
-"PO-Revision-Date: 2026-12-11 22:17+0000\n"
+"POT-Creation-Date: 2026-12-11 22:22+0000\n"
+"PO-Revision-Date: 2026-12-11 22:22+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: ar_001\n"
@@ -19,17 +19,17 @@ msgstr ""
 #. module: equipment_operations_account
 #: model_terms:ir.ui.view,arch_db:equipment_operations_account.view_advanced_financial_dashboard
 msgid "<span invisible=\"break_even_defined\">—</span>"
-msgstr ""
+msgstr "<span invisible=\"break_even_defined\">—</span>"
 
 #. module: equipment_operations_account
 #: model_terms:ir.ui.view,arch_db:equipment_operations_account.view_advanced_financial_dashboard
 msgid "<span invisible=\"payback_defined\">—</span>"
-msgstr ""
+msgstr "<span invisible=\"payback_defined\">—</span>"
 
 #. module: equipment_operations_account
 #: model_terms:ir.ui.view,arch_db:equipment_operations_account.view_advanced_financial_dashboard
 msgid "<span invisible=\"roi_defined\">—</span>"
-msgstr ""
+msgstr "<span invisible=\"roi_defined\">—</span>"
 
 #. module: equipment_operations_account
 #. odoo-python
@@ -37,12 +37,13 @@ msgstr ""
 msgid ""
 "A company-wide allocation rule requires company-wide equipment visibility."
 msgstr ""
+"تتطلب قاعدة التوزيع الشاملة للشركة صلاحية الاطلاع على معدات الشركة كاملة."
 
 #. module: equipment_operations_account
 #. odoo-python
 #: code:addons/equipment_operations_account/models/investment.py:0
 msgid "A review across all sites requires company-wide equipment visibility."
-msgstr ""
+msgstr "تتطلب مراجعة جميع المواقع صلاحية الاطلاع على معدات الشركة كاملة."
 
 #. module: equipment_operations_account
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cashflow__message_needaction
@@ -109,7 +110,7 @@ msgstr "المبلغ الفعلي"
 #. odoo-python
 #: code:addons/equipment_operations_account/models/cost.py:0
 msgid "Actual amounts and allocation identity are computed from accounting."
-msgstr ""
+msgstr "تُحتسب المبالغ الفعلية وهوية التخصيص من المحاسبة."
 
 #. module: equipment_operations_account
 #. odoo-python
@@ -118,12 +119,16 @@ msgid ""
 "Actual costs require a journal source; estimates and standards must not use "
 "one."
 msgstr ""
+"تتطلب التكاليف الفعلية مرجع قيد محاسبي؛ ولا تستخدمه التكاليف المقدرة أو "
+"القياسية."
 
 #. module: equipment_operations_account
 #. odoo-python
 #: code:addons/equipment_operations_account/models/cost.py:0
 msgid "Allocate an expense journal line, not tax, payable, cash or revenue."
 msgstr ""
+"اختر بند قيد مصروف للتخصيص؛ لا يُسمح ببنود الضريبة أو الدائنين أو النقد أو "
+"الإيراد."
 
 #. module: equipment_operations_account
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_dashboard__allocated_margin
@@ -151,17 +156,17 @@ msgstr "النتيجة بعد التكاليف المخصصة"
 #: code:addons/equipment_operations_account/models/allocation.py:0
 msgid ""
 "Allocated currency amounts do not reconcile to the posted source share."
-msgstr ""
+msgstr "لا تتطابق المبالغ الموزعة بالعملة مع الحصة من المصدر المرحل."
 
 #. module: equipment_operations_account
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost__allocation_key
 msgid "Allocation Key"
-msgstr ""
+msgstr "مفتاح التخصيص"
 
 #. module: equipment_operations_account
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost__allocation_nature
 msgid "Allocation Nature"
-msgstr ""
+msgstr "طبيعة التكلفة المخصصة"
 
 #. module: equipment_operations_account
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost__allocation_ratio
@@ -171,7 +176,7 @@ msgstr "نسبة التخصيص"
 #. module: equipment_operations_account
 #: model:ir.model.constraint,message:equipment_operations_account.constraint_equipment_operation_cost_ratio
 msgid "Allocation ratio must be greater than zero and at most one."
-msgstr ""
+msgstr "يجب أن تزيد نسبة التخصيص عن صفر وألا تتجاوز واحداً."
 
 #. module: equipment_operations_account
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cashflow__amount
@@ -193,14 +198,14 @@ msgstr "الدقة التحليلية"
 #. module: equipment_operations_account
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_dashboard__annualized_cash_payback_years
 msgid "Annualized Cash Payback Years"
-msgstr ""
+msgstr "فترة الاسترداد وفق التدفق النقدي السنوي التقديري"
 
 #. module: equipment_operations_account
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cashflow__approval_key
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_investment__approval_key
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_ledger_allocation__approval_key
 msgid "Approval Key"
-msgstr ""
+msgstr "مفتاح الاعتماد"
 
 #. module: equipment_operations_account
 #: model_terms:ir.ui.view,arch_db:equipment_operations_account.view_costs_form
@@ -210,12 +215,12 @@ msgstr "اعتماد تخصيص التكلفة"
 #. module: equipment_operations_account
 #: model_terms:ir.ui.view,arch_db:equipment_operations_account.view_investment_form
 msgid "Approve Capital Allocation"
-msgstr ""
+msgstr "اعتماد تخصيص الاستثمار"
 
 #. module: equipment_operations_account
 #: model_terms:ir.ui.view,arch_db:equipment_operations_account.view_cashflow_form
 msgid "Approve Cash Allocation"
-msgstr ""
+msgstr "اعتماد تخصيص التدفق النقدي"
 
 #. module: equipment_operations_account
 #: model:ir.model.fields.selection,name:equipment_operations_account.selection__equipment_operation_cashflow__state__approved
@@ -228,7 +233,7 @@ msgstr "معتمد"
 #. module: equipment_operations_account
 #: model:ir.model.fields.selection,name:equipment_operations_account.selection__equipment_operation_cost_rule__driver__capacity
 msgid "Approved Available Capacity Hours"
-msgstr ""
+msgstr "ساعات الطاقة المتاحة المعتمدة"
 
 #. module: equipment_operations_account
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cashflow__approved_by_id
@@ -247,7 +252,7 @@ msgstr "ساعات التشغيل المعتمدة"
 #. odoo-python
 #: code:addons/equipment_operations_account/models/investment.py:0
 msgid "Approved Posted Capital"
-msgstr ""
+msgstr "الاستثمار المرحل المعتمد"
 
 #. module: equipment_operations_account
 #. odoo-python
@@ -259,7 +264,7 @@ msgstr "تخصيص المصروفات المرحلة المعتمدة"
 #. module: equipment_operations_account
 #: model:ir.model.fields.selection,name:equipment_operations_account.selection__equipment_operation_cost_rule__driver__productive
 msgid "Approved Productive Hours"
-msgstr ""
+msgstr "ساعات الإنتاج المعتمدة"
 
 #. module: equipment_operations_account
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cashflow__message_attachment_count
@@ -276,7 +281,7 @@ msgstr "عدد المرفقات"
 #. odoo-python
 #: code:addons/equipment_operations_account/models/investment.py:0
 msgid "Attest complete financial coverage and obtain independent approval."
-msgstr ""
+msgstr "أقر باكتمال التغطية المالية واحصل على اعتماد مستقل."
 
 #. module: equipment_operations_account
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost__basis
@@ -286,41 +291,41 @@ msgstr "أساس التكلفة"
 #. module: equipment_operations_account
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_dashboard__break_even_defined
 msgid "Break Even Defined"
-msgstr ""
+msgstr "يمكن احتساب نقطة التعادل"
 
 #. module: equipment_operations_account
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_dashboard__break_even_revenue
 msgid "Break Even Revenue"
-msgstr ""
+msgstr "إيرادات نقطة التعادل"
 
 #. module: equipment_operations_account
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_dashboard__capital_invested
 msgid "Capital Invested"
-msgstr ""
+msgstr "رأس المال المستثمر"
 
 #. module: equipment_operations_account
 #: model:ir.actions.act_window,name:equipment_operations_account.action_investment
 #: model:ir.ui.menu,name:equipment_operations_account.menu_investment
 msgid "Capital Investment Allocations"
-msgstr ""
+msgstr "تخصيصات الاستثمار الرأسمالي"
 
 #. module: equipment_operations_account
 #: model_terms:ir.ui.view,arch_db:equipment_operations_account.view_advanced_financial_dashboard
 msgid "Capital and Profitability"
-msgstr ""
+msgstr "الاستثمار والربحية"
 
 #. module: equipment_operations_account
 #. odoo-python
 #: code:addons/equipment_operations_account/models/investment.py:0
 msgid ""
 "Capital investment requires a positive posted asset acquisition amount."
-msgstr ""
+msgstr "يتطلب الاستثمار الرأسمالي مبلغ اقتناء أصل موجباً ومرحلاً محاسبياً."
 
 #. module: equipment_operations_account
 #: model:ir.actions.act_window,name:equipment_operations_account.action_cashflow
 #: model:ir.ui.menu,name:equipment_operations_account.menu_cashflow
 msgid "Cash Flow Allocations"
-msgstr ""
+msgstr "تخصيصات التدفقات النقدية"
 
 #. module: equipment_operations_account
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_rule__category_id
@@ -330,12 +335,12 @@ msgstr "الفئة"
 #. module: equipment_operations_account
 #: model:ir.model.fields.selection,name:equipment_operations_account.selection__equipment_operation_cost_review__state__approved
 msgid "Certified Snapshot"
-msgstr ""
+msgstr "نسخة التحقق المعتمدة"
 
 #. module: equipment_operations_account
 #: model_terms:ir.ui.view,arch_db:equipment_operations_account.view_cost_review_form
 msgid "Certify Financial Coverage"
-msgstr ""
+msgstr "اعتماد اكتمال التغطية المالية"
 
 #. module: equipment_operations_account
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cashflow__company_id
@@ -351,7 +356,7 @@ msgstr "الشركة"
 #. module: equipment_operations_account
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_review__completeness_attested
 msgid "Complete Cost, Capital and Cash Coverage Reviewed"
-msgstr ""
+msgstr "تمت مراجعة اكتمال التكاليف والاستثمار والتدفقات النقدية"
 
 #. module: equipment_operations_account
 #. odoo-python
@@ -359,17 +364,17 @@ msgstr ""
 msgid ""
 "Complete the allocation of tagged posted financial sources before "
 "certification."
-msgstr ""
+msgstr "أكمل تخصيص المصادر المالية المرحلة ذات وسوم المعدات قبل الاعتماد."
 
 #. module: equipment_operations_account
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_dashboard__contribution
 msgid "Contribution"
-msgstr ""
+msgstr "هامش المساهمة"
 
 #. module: equipment_operations_account
 #: model:ir.model,name:equipment_operations_account.model_equipment_operation_ledger_allocation
 msgid "Controlled Equipment Capital and Cash Allocation"
-msgstr ""
+msgstr "تخصيص الاستثمار والتدفقات النقدية للمعدات"
 
 #. module: equipment_operations_account
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_distribution__cost_ids
@@ -377,16 +382,21 @@ msgid "Cost"
 msgstr "التكلفة"
 
 #. module: equipment_operations_account
+#: model_terms:ir.ui.view,arch_db:equipment_operations_account.view_equipment_operational_links
+msgid "Cost Allocations"
+msgstr "تخصيصات التكاليف"
+
+#. module: equipment_operations_account
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost__cost_behavior
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_rule__cost_behavior
 msgid "Cost Behavior"
-msgstr ""
+msgstr "سلوك التكلفة"
 
 #. module: equipment_operations_account
 #: model:ir.actions.act_window,name:equipment_operations_account.action_cost_rule
 #: model:ir.ui.menu,name:equipment_operations_account.menu_cost_rule
 msgid "Cost Distribution Rules"
-msgstr ""
+msgstr "قواعد توزيع التكاليف"
 
 #. module: equipment_operations_account
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_dashboard__cost_per_hour_defined
@@ -461,7 +471,7 @@ msgstr "الإهلاك"
 #. module: equipment_operations_account
 #: model:ir.model.fields.selection,name:equipment_operations_account.selection__equipment_operation_cost__allocation_nature__direct
 msgid "Direct"
-msgstr ""
+msgstr "مباشرة"
 
 #. module: equipment_operations_account
 #: model:ir.model.fields,field_description:equipment_operations_account.field_account_move_line__display_name
@@ -473,35 +483,36 @@ msgstr ""
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_dashboard__display_name
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_investment__display_name
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_ledger_allocation__display_name
+#: model:ir.model.fields,field_description:equipment_operations_account.field_maintenance_equipment__display_name
 msgid "Display Name"
 msgstr "اسم العرض"
 
 #. module: equipment_operations_account
 #: model:ir.model.fields.selection,name:equipment_operations_account.selection__equipment_operation_cost_rule__driver__operations
 msgid "Distinct Approved Work Orders"
-msgstr ""
+msgstr "أوامر التشغيل المعتمدة دون تكرار"
 
 #. module: equipment_operations_account
 #: model_terms:ir.ui.view,arch_db:equipment_operations_account.view_cost_distribution_form
 msgid "Distribute / Open Costs"
-msgstr ""
+msgstr "توزيع التكاليف أو عرضها"
 
 #. module: equipment_operations_account
 #. odoo-python
 #: code:addons/equipment_operations_account/models/allocation.py:0
 msgid "Distribute a draft batch using an active rule."
-msgstr ""
+msgstr "وزّع دفعة في المسودة باستخدام قاعدة نشطة."
 
 #. module: equipment_operations_account
 #: model:ir.model.fields.selection,name:equipment_operations_account.selection__equipment_operation_cost_distribution__state__approved
 msgid "Distributed"
-msgstr ""
+msgstr "تم التوزيع"
 
 #. module: equipment_operations_account
 #. odoo-python
 #: code:addons/equipment_operations_account/models/allocation.py:0
 msgid "Distributed Posted Costs"
-msgstr ""
+msgstr "التكاليف المرحلة الموزعة"
 
 #. module: equipment_operations_account
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost__distribution_id
@@ -517,25 +528,25 @@ msgstr "حساب التوزيع التحليلي"
 #. odoo-python
 #: code:addons/equipment_operations_account/models/allocation.py:0
 msgid "Distribution membership is assigned only by its batch action."
-msgstr ""
+msgstr "تُحدد بنود دفعة التوزيع من خلال إجراء الدفعة فقط."
 
 #. module: equipment_operations_account
 #. odoo-python
 #: code:addons/equipment_operations_account/models/allocation.py:0
 msgid "Distribution membership is immutable."
-msgstr ""
+msgstr "لا يمكن تعديل ارتباط البنود بدفعة التوزيع."
 
 #. module: equipment_operations_account
 #. odoo-python
 #: code:addons/equipment_operations_account/models/allocation.py:0
 msgid "Distribution requires a nonzero posted expense journal line."
-msgstr ""
+msgstr "يتطلب التوزيع بند مصروف مرحلاً بقيمة غير صفرية."
 
 #. module: equipment_operations_account
 #. odoo-python
 #: code:addons/equipment_operations_account/models/allocation.py:0
 msgid "Distribution results are server-controlled."
-msgstr ""
+msgstr "يتحكم الخادم في نتائج التوزيع."
 
 #. module: equipment_operations_account
 #: model:ir.model.fields.selection,name:equipment_operations_account.selection__equipment_operation_cashflow__state__draft
@@ -555,12 +566,12 @@ msgstr "السائق"
 #. module: equipment_operations_account
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_distribution__driver_snapshot
 msgid "Driver Snapshot"
-msgstr ""
+msgstr "أساس التوزيع المحفوظ"
 
 #. module: equipment_operations_account
 #: model:ir.model.fields.selection,name:equipment_operations_account.selection__equipment_operation_cost_rule__driver__equal
 msgid "Equal Equipment Shares"
-msgstr ""
+msgstr "حصص متساوية للمعدات"
 
 #. module: equipment_operations_account
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cashflow__equipment_id
@@ -574,17 +585,17 @@ msgstr "المعدات"
 #. module: equipment_operations_account
 #: model:res.groups,name:equipment_operations_account.group_accountant
 msgid "Equipment Accountant"
-msgstr ""
+msgstr "محاسب المعدات"
 
 #. module: equipment_operations_account
 #: model:ir.model.fields,field_description:equipment_operations_account.field_account_move_line__equipment_allocation_revision
 msgid "Equipment Allocation Revision"
-msgstr ""
+msgstr "مراجعة تخصيص المعدات"
 
 #. module: equipment_operations_account
 #: model:res.groups,name:equipment_operations_account.group_cfo
 msgid "Equipment Chief Financial Officer"
-msgstr ""
+msgstr "المدير المالي للمعدات"
 
 #. module: equipment_operations_account
 #: model:res.groups,name:equipment_operations_account.group_finance
@@ -599,7 +610,7 @@ msgstr "تخصيص تكاليف المعدات"
 #. module: equipment_operations_account
 #: model:ir.model,name:equipment_operations_account.model_equipment_operation_cost
 msgid "Equipment Cost Estimate and Posted Expense Allocation"
-msgstr ""
+msgstr "تقدير تكلفة المعدة وتخصيص المصروفات المرحلة"
 
 #. module: equipment_operations_account
 #: model:ir.actions.act_window,name:equipment_operations_account.action_costs
@@ -609,12 +620,12 @@ msgstr "تكاليف المعدات"
 #. module: equipment_operations_account
 #: model:ir.model.fields.selection,name:equipment_operations_account.selection__account_move_line__equipment_revenue_kind__disposal
 msgid "Equipment Disposal"
-msgstr ""
+msgstr "استبعاد المعدة"
 
 #. module: equipment_operations_account
 #: model:res.groups,name:equipment_operations_account.group_finance_viewer
 msgid "Equipment Financial Viewer"
-msgstr ""
+msgstr "مطلع على مالية المعدات"
 
 #. module: equipment_operations_account
 #: model:ir.model.fields,field_description:equipment_operations_account.field_account_move_line__equipment_operation_equipment_id
@@ -629,18 +640,18 @@ msgstr "أمر تشغيل المعدات"
 #. module: equipment_operations_account
 #: model:ir.model,name:equipment_operations_account.model_equipment_operation_cost_rule
 msgid "Equipment Posted Cost Distribution Rule"
-msgstr ""
+msgstr "قاعدة توزيع تكاليف المعدات المرحلة"
 
 #. module: equipment_operations_account
 #: model:ir.model.fields,field_description:equipment_operations_account.field_account_move_line__equipment_revenue_kind
 msgid "Equipment Revenue Classification"
-msgstr ""
+msgstr "تصنيف إيرادات المعدات"
 
 #. module: equipment_operations_account
 #. odoo-python
 #: code:addons/equipment_operations_account/models/cost.py:0
 msgid "Equipment is not assigned to this work order."
-msgstr ""
+msgstr "المعدة غير مخصصة لأمر التشغيل هذا."
 
 #. module: equipment_operations_account
 #: model:ir.model.fields.selection,name:equipment_operations_account.selection__equipment_operation_cost__basis__estimate
@@ -655,62 +666,62 @@ msgstr "المبلغ التقديري"
 #. module: equipment_operations_account
 #: model:ir.model.constraint,message:equipment_operations_account.constraint_equipment_operation_cost_estimate
 msgid "Estimated cost cannot be negative."
-msgstr ""
+msgstr "لا يجوز أن تكون التكلفة المقدرة سالبة."
 
 #. module: equipment_operations_account
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_review__evidence_signature
 msgid "Evidence Signature"
-msgstr ""
+msgstr "بصمة الأدلة"
 
 #. module: equipment_operations_account
 #: model:ir.model.fields.selection,name:equipment_operations_account.selection__account_move_line__equipment_revenue_kind__service
 msgid "External Equipment Service"
-msgstr ""
+msgstr "خدمة معدات خارجية"
 
 #. module: equipment_operations_account
 #. odoo-python
 #: code:addons/equipment_operations_account/models/cost.py:0
 msgid "Filter one currency or group by company/currency before summing costs."
-msgstr ""
+msgstr "اختر عملة واحدة أو اجمع حسب الشركة والعملة قبل جمع التكاليف."
 
 #. module: equipment_operations_account
 #: model:ir.actions.act_window,name:equipment_operations_account.action_dashboard_finance
 #: model:ir.ui.menu,name:equipment_operations_account.menu_dashboard_finance
 msgid "Finance Dashboard"
-msgstr ""
+msgstr "لوحة الإدارة المالية"
 
 #. module: equipment_operations_account
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_dashboard__financial_coverage_current
 msgid "Financial Coverage Current"
-msgstr ""
+msgstr "التغطية المالية محدثة"
 
 #. module: equipment_operations_account
 #: model:ir.actions.act_window,name:equipment_operations_account.action_cost_review
 #: model:ir.ui.menu,name:equipment_operations_account.menu_cost_review
 msgid "Financial Coverage Reviews"
-msgstr ""
+msgstr "مراجعات التغطية المالية"
 
 #. module: equipment_operations_account
 #. odoo-python
 #: code:addons/equipment_operations_account/models/investment.py:0
 msgid "Financial coverage evidence is server-controlled."
-msgstr ""
+msgstr "يتحكم الخادم في أدلة التغطية المالية."
 
 #. module: equipment_operations_account
 #. odoo-python
 #: code:addons/equipment_operations_account/models/investment.py:0
 msgid "Financial coverage review requires the cost accountant role."
-msgstr ""
+msgstr "تتطلب مراجعة التغطية المالية صلاحية محاسب التكاليف."
 
 #. module: equipment_operations_account
 #: model:ir.model.constraint,message:equipment_operations_account.constraint_equipment_operation_cost_review_period
 msgid "Financial review end must not precede its start."
-msgstr ""
+msgstr "لا يمكن أن تسبق نهاية المراجعة المالية بدايتها."
 
 #. module: equipment_operations_account
 #: model:ir.model.fields.selection,name:equipment_operations_account.selection__equipment_operation_cashflow__purpose__financing
 msgid "Financing"
-msgstr ""
+msgstr "تمويل"
 
 #. module: equipment_operations_account
 #: model:ir.model.fields.selection,name:equipment_operations_account.selection__equipment_operation_cost__cost_behavior__fixed
@@ -721,7 +732,7 @@ msgstr "ثابت"
 #. module: equipment_operations_account
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_dashboard__fixed_cost
 msgid "Fixed Cost"
-msgstr ""
+msgstr "التكلفة الثابتة"
 
 #. module: equipment_operations_account
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cashflow__message_follower_ids
@@ -763,7 +774,7 @@ msgstr "الوقود والطاقة"
 #. module: equipment_operations_account
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_dashboard__gross_profit
 msgid "Gross Profit"
-msgstr ""
+msgstr "مجمل الربح"
 
 #. module: equipment_operations_account
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cashflow__has_message
@@ -786,6 +797,7 @@ msgstr "يحتوي على رسالة"
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_dashboard__id
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_investment__id
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_ledger_allocation__id
+#: model:ir.model.fields,field_description:equipment_operations_account.field_maintenance_equipment__id
 msgid "ID"
 msgstr "المُعرف"
 
@@ -841,12 +853,12 @@ msgstr "إذا كان محددًا، فقد حدث خطأ في تسليم بعض
 #. module: equipment_operations_account
 #: model:ir.model,name:equipment_operations_account.model_equipment_operation_cost_review
 msgid "Independent Equipment Financial Coverage Review"
-msgstr ""
+msgstr "مراجعة مستقلة للتغطية المالية للمعدات"
 
 #. module: equipment_operations_account
 #: model:ir.model.fields.selection,name:equipment_operations_account.selection__equipment_operation_cost__allocation_nature__indirect
 msgid "Indirect"
-msgstr ""
+msgstr "غير مباشرة"
 
 #. module: equipment_operations_account
 #: model:ir.model.fields.selection,name:equipment_operations_account.selection__equipment_operation_cost__kind__insurance
@@ -857,12 +869,12 @@ msgstr "التأمين"
 #. module: equipment_operations_account
 #: model:ir.model.fields.selection,name:equipment_operations_account.selection__account_move_line__equipment_revenue_kind__internal
 msgid "Internal Charge"
-msgstr ""
+msgstr "تحميل داخلي"
 
 #. module: equipment_operations_account
 #: model:ir.model.fields.selection,name:equipment_operations_account.selection__equipment_operation_cashflow__purpose__investing
 msgid "Investing"
-msgstr ""
+msgstr "استثمار"
 
 #. module: equipment_operations_account
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cashflow__message_is_follower
@@ -917,36 +929,36 @@ msgstr "آخر تحديث في"
 #: model:ir.model.constraint,message:equipment_operations_account.constraint_equipment_operation_investment_share
 #: model:ir.model.constraint,message:equipment_operations_account.constraint_equipment_operation_ledger_allocation_share
 msgid "Ledger allocation share must be between zero and one."
-msgstr ""
+msgstr "يجب أن تكون حصة تخصيص القيد أكبر من صفر وألا تتجاوز واحداً."
 
 #. module: equipment_operations_account
 #. odoo-python
 #: code:addons/equipment_operations_account/models/investment.py:0
 msgid "Ledger allocation site must match its equipment."
-msgstr ""
+msgstr "يجب أن يتطابق موقع تخصيص القيد مع موقع معدته."
 
 #. module: equipment_operations_account
 #. odoo-python
 #: code:addons/equipment_operations_account/models/investment.py:0
 msgid "Ledger allocations require independent financial approval."
-msgstr ""
+msgstr "تتطلب تخصيصات القيود اعتماداً مالياً مستقلاً."
 
 #. module: equipment_operations_account
 #. odoo-python
 #: code:addons/equipment_operations_account/models/investment.py:0
 msgid "Ledger allocations would exceed the posted source amount."
-msgstr ""
+msgstr "ستتجاوز تخصيصات القيود مبلغ المصدر المرحل."
 
 #. module: equipment_operations_account
 #. odoo-python
 #: code:addons/equipment_operations_account/models/investment.py:0
 msgid "Ledger amounts and approval evidence are controlled by the server."
-msgstr ""
+msgstr "يتحكم الخادم في مبالغ القيود وأدلة اعتمادها."
 
 #. module: equipment_operations_account
 #: model:ir.model,name:equipment_operations_account.model_equipment_operation_dashboard
 msgid "Live Equipment Operations Overview"
-msgstr ""
+msgstr "نظرة مباشرة على تشغيل المعدات"
 
 #. module: equipment_operations_account
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cashflow__location_id
@@ -967,12 +979,17 @@ msgstr "الموقع"
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_investment__lock_revision
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_ledger_allocation__lock_revision
 msgid "Lock Revision"
-msgstr ""
+msgstr "رقم مراجعة القفل"
 
 #. module: equipment_operations_account
 #: model:ir.model.fields.selection,name:equipment_operations_account.selection__equipment_operation_cost__kind__maintenance
 msgid "Maintenance"
 msgstr "الصيانة"
+
+#. module: equipment_operations_account
+#: model:ir.model,name:equipment_operations_account.model_maintenance_equipment
+msgid "Maintenance Equipment"
+msgstr "معدات الصيانة"
 
 #. module: equipment_operations_account
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_dashboard__margin_defined
@@ -1056,7 +1073,7 @@ msgstr "نوع النشاط التالي"
 #. odoo-python
 #: code:addons/equipment_operations_account/models/allocation.py:0
 msgid "No positive approved allocation drivers exist for this period."
-msgstr ""
+msgstr "لا توجد أسس توزيع معتمدة وموجبة لهذه الفترة."
 
 #. module: equipment_operations_account
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cashflow__note
@@ -1116,25 +1133,25 @@ msgstr "عدد الرسائل الحادث بها خطأ في التسليم"
 #. odoo-python
 #: code:addons/equipment_operations_account/models/cost.py:0
 msgid "Only draft cost records can be approved."
-msgstr ""
+msgstr "يمكن اعتماد سجلات التكلفة الموجودة في المسودة فقط."
 
 #. module: equipment_operations_account
 #. odoo-python
 #: code:addons/equipment_operations_account/models/investment.py:0
 msgid "Only equipment cost accountants may approve ledger allocations."
-msgstr ""
+msgstr "يمكن لمحاسبي تكاليف المعدات فقط اعتماد تخصيصات القيود."
 
 #. module: equipment_operations_account
 #. odoo-python
 #: code:addons/equipment_operations_account/models/cost.py:0
 msgid "Only equipment cost accountants may approve or reverse allocations."
-msgstr ""
+msgstr "يمكن لمحاسبي تكاليف المعدات فقط اعتماد التخصيصات أو عكسها."
 
 #. module: equipment_operations_account
 #. odoo-python
 #: code:addons/equipment_operations_account/models/allocation.py:0
 msgid "Only equipment cost accountants may distribute posted expenses."
-msgstr ""
+msgstr "يمكن لمحاسبي تكاليف المعدات فقط توزيع المصروفات المرحلة."
 
 #. module: equipment_operations_account
 #. odoo-python
@@ -1146,7 +1163,7 @@ msgstr ""
 #. module: equipment_operations_account
 #: model_terms:ir.ui.view,arch_db:equipment_operations_account.view_advanced_financial_dashboard
 msgid "Open Capital Sources"
-msgstr ""
+msgstr "عرض مصادر الاستثمار"
 
 #. module: equipment_operations_account
 #: model_terms:ir.ui.view,arch_db:equipment_operations_account.view_financial_dashboard
@@ -1161,7 +1178,7 @@ msgstr "قيد التشغيل"
 #. module: equipment_operations_account
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_dashboard__operating_cashflow
 msgid "Operating Cashflow"
-msgstr ""
+msgstr "التدفق النقدي التشغيلي"
 
 #. module: equipment_operations_account
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost__order_id
@@ -1177,7 +1194,7 @@ msgstr "غير ذلك"
 #. module: equipment_operations_account
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_dashboard__payback_defined
 msgid "Payback Defined"
-msgstr ""
+msgstr "يمكن احتساب فترة الاسترداد"
 
 #. module: equipment_operations_account
 #: model:ir.model.fields.selection,name:equipment_operations_account.selection__equipment_operation_cost__basis__actual
@@ -1192,23 +1209,23 @@ msgstr "تحليل التكاليف المرحلة"
 #. module: equipment_operations_account
 #: model:ir.model,name:equipment_operations_account.model_equipment_operation_investment
 msgid "Posted Equipment Capital Investment"
-msgstr ""
+msgstr "الاستثمار الرأسمالي المرحل للمعدات"
 
 #. module: equipment_operations_account
 #: model:ir.model,name:equipment_operations_account.model_equipment_operation_cashflow
 msgid "Posted Equipment Cash Flow Allocation"
-msgstr ""
+msgstr "تخصيص التدفقات النقدية المرحلة للمعدات"
 
 #. module: equipment_operations_account
 #: model:ir.actions.act_window,name:equipment_operations_account.action_cost_distribution
 #: model:ir.ui.menu,name:equipment_operations_account.menu_cost_distribution
 msgid "Posted Expense Distribution"
-msgstr ""
+msgstr "توزيع المصروفات المرحلة"
 
 #. module: equipment_operations_account
 #: model:ir.model,name:equipment_operations_account.model_equipment_operation_cost_distribution
 msgid "Posted Expense Distribution Batch"
-msgstr ""
+msgstr "دفعة توزيع المصروفات المرحلة"
 
 #. module: equipment_operations_account
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_dashboard__posted_external_revenue
@@ -1240,13 +1257,13 @@ msgstr "التقييمات"
 #. odoo-python
 #: code:addons/equipment_operations_account/models/allocation.py:0
 msgid "Record a reason before reversing a distributed batch."
-msgstr ""
+msgstr "سجّل السبب قبل عكس دفعة موزعة."
 
 #. module: equipment_operations_account
 #. odoo-python
 #: code:addons/equipment_operations_account/models/investment.py:0
 msgid "Record a reason before reversing an approved ledger allocation."
-msgstr ""
+msgstr "سجّل السبب قبل عكس تخصيص قيد معتمد."
 
 #. module: equipment_operations_account
 #: model:ir.model.fields.selection,name:equipment_operations_account.selection__equipment_operation_cost__kind__rental
@@ -1257,7 +1274,7 @@ msgstr "الاستئجار"
 #. odoo-python
 #: code:addons/equipment_operations_account/models/investment.py:0
 msgid "Respect the equipment dimension of the source journal line."
-msgstr ""
+msgstr "التزم بالمعدة المحددة في بند القيد المصدر."
 
 #. module: equipment_operations_account
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cashflow__activity_user_id
@@ -1299,13 +1316,13 @@ msgstr "عكس التخصيص"
 #. module: equipment_operations_account
 #: model_terms:ir.ui.view,arch_db:equipment_operations_account.view_cost_distribution_form
 msgid "Reverse Distribution"
-msgstr ""
+msgstr "عكس التوزيع"
 
 #. module: equipment_operations_account
 #. odoo-python
 #: code:addons/equipment_operations_account/models/cost.py:0
 msgid "Reverse an approved allocation with a documented reason."
-msgstr ""
+msgstr "اعكس تخصيصاً معتمداً مع توثيق السبب."
 
 #. module: equipment_operations_account
 #: model:ir.model.fields.selection,name:equipment_operations_account.selection__equipment_operation_cashflow__state__reversed
@@ -1319,19 +1336,19 @@ msgstr "معكوس"
 #. module: equipment_operations_account
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_dashboard__roi_defined
 msgid "Roi Defined"
-msgstr ""
+msgstr "يمكن احتساب العائد على الاستثمار"
 
 #. module: equipment_operations_account
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_dashboard__roi_percent
 msgid "Roi Percent"
-msgstr ""
+msgstr "العائد على الاستثمار (%)"
 
 #. module: equipment_operations_account
 #. odoo-python
 #: code:addons/equipment_operations_account/models/cost.py:0
 msgid ""
 "Rounded allocations exceed the source expense. Adjust the allocation ratios."
-msgstr ""
+msgstr "تتجاوز التخصيصات بعد التقريب المصروف المصدر. عدّل نسب التخصيص."
 
 #. module: equipment_operations_account
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_distribution__rule_id
@@ -1364,7 +1381,7 @@ msgstr "سطر القيد المصدر"
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_investment__source_share
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_ledger_allocation__source_share
 msgid "Source Share"
-msgstr ""
+msgstr "الحصة من المصدر"
 
 #. module: equipment_operations_account
 #: model:ir.model.fields.selection,name:equipment_operations_account.selection__equipment_operation_cost__basis__standard
@@ -1403,31 +1420,31 @@ msgstr ""
 #. odoo-python
 #: code:addons/equipment_operations_account/models/allocation.py:0
 msgid "The allocation amount is below the currency rounding unit."
-msgstr ""
+msgstr "مبلغ التخصيص أقل من وحدة تقريب العملة."
 
 #. module: equipment_operations_account
 #. odoo-python
 #: code:addons/equipment_operations_account/models/allocation.py:0
 msgid "The distribution site must match its rule's site."
-msgstr ""
+msgstr "يجب أن يتطابق موقع التوزيع مع موقع قاعدته."
 
 #. module: equipment_operations_account
 #. odoo-python
 #: code:addons/equipment_operations_account/models/allocation.py:0
 msgid "This distribution would exceed the source expense's remaining share."
-msgstr ""
+msgstr "سيتجاوز هذا التوزيع الحصة المتبقية من المصروف المصدر."
 
 #. module: equipment_operations_account
 #: model:ir.model.constraint,message:equipment_operations_account.constraint_equipment_operation_cost_allocation_unique
 msgid "This expense is already allocated to this equipment and order."
-msgstr ""
+msgstr "سبق تخصيص هذا المصروف لهذه المعدة وأمر التشغيل."
 
 #. module: equipment_operations_account
 #: model:ir.model.constraint,message:equipment_operations_account.constraint_equipment_operation_cashflow_key
 #: model:ir.model.constraint,message:equipment_operations_account.constraint_equipment_operation_investment_key
 #: model:ir.model.constraint,message:equipment_operations_account.constraint_equipment_operation_ledger_allocation_key
 msgid "This source is already allocated to this equipment and purpose."
-msgstr ""
+msgstr "سبق تخصيص هذا المصدر لهذه المعدة والغرض."
 
 #. module: equipment_operations_account
 #. odoo-python
@@ -1457,22 +1474,24 @@ msgid ""
 "Use a nonzero posted journal line of the required capital or cash account "
 "type."
 msgstr ""
+"استخدم بند قيد مرحلاً بقيمة غير صفرية من نوع حساب الاستثمار أو النقد "
+"المطلوب."
 
 #. module: equipment_operations_account
 #: model:ir.model.constraint,message:equipment_operations_account.constraint_equipment_operation_cost_distribution_period
 msgid "Use a valid period and a source share between zero and one."
-msgstr ""
+msgstr "استخدم فترة صالحة وحصة من المصدر أكبر من صفر ولا تتجاوز واحداً."
 
 #. module: equipment_operations_account
 #: model:ir.model.fields.selection,name:equipment_operations_account.selection__equipment_operation_cost__cost_behavior__variable
 #: model:ir.model.fields.selection,name:equipment_operations_account.selection__equipment_operation_cost_rule__cost_behavior__variable
 msgid "Variable"
-msgstr ""
+msgstr "متغيرة"
 
 #. module: equipment_operations_account
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_dashboard__variable_cost
 msgid "Variable Cost"
-msgstr ""
+msgstr "التكلفة المتغيرة"
 
 #. module: equipment_operations_account
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cashflow__website_message_ids
@@ -1500,4 +1519,4 @@ msgstr "سجل تواصل الموقع الإلكتروني"
 #. odoo-python
 #: code:addons/equipment_operations_account/models/allocation.py:0
 msgid "distribution_id"
-msgstr ""
+msgstr "دفعة التوزيع"
