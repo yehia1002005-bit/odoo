@@ -178,6 +178,7 @@ msgstr "إجراء مطلوب"
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_operator_qualification__active
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_type__active
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_policy__active
+#: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_demo_workspace__state__active
 msgid "Active"
 msgstr "نشط"
 
@@ -1514,7 +1515,7 @@ msgstr "مفتاح الاعتماد"
 #: model:ir.actions.act_window,name:equipment_operations_management.action_approval_rules
 #: model:ir.ui.menu,name:equipment_operations_management.menu_approval_rules
 msgid "Approval Tiers"
-msgstr "مستويات الاعتماد"
+msgstr "سياسات الاعتماد"
 
 #. module: equipment_operations_management
 #: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_request_planning
@@ -2626,6 +2627,7 @@ msgstr "تاريخ بدء الاستخدام"
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_change__company_id
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_event__company_id
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_policy__company_id
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_demo_workspace__company_id
 msgid "Company"
 msgstr "الشركة"
 
@@ -2735,6 +2737,7 @@ msgstr "أنشئ الطلبات باسمك."
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_change__create_uid
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_event__create_uid
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_policy__create_uid
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_demo_workspace__create_uid
 msgid "Created by"
 msgstr "أنشئ بواسطة"
 
@@ -2761,6 +2764,7 @@ msgstr "أنشئ بواسطة"
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_change__create_date
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_event__create_date
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_policy__create_date
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_demo_workspace__create_date
 msgid "Created on"
 msgstr "أنشئ في"
 
@@ -2909,6 +2913,7 @@ msgstr "سلّم المعدة"
 #: model:ir.model.fields,field_description:equipment_operations_management.field_report_equipment_operations_management_operation_request__display_name
 #: model:ir.model.fields,field_description:equipment_operations_management.field_report_equipment_operations_management_productivity__display_name
 #: model:ir.model.fields,field_description:equipment_operations_management.field_report_equipment_operations_management_transfer__display_name
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_demo_workspace__display_name
 msgid "Display Name"
 msgstr "اسم العرض"
 
@@ -3059,6 +3064,7 @@ msgstr "ساعات المحرك"
 #: model_terms:ir.ui.view,arch_db:equipment_operations_management.work_order_summary
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_change__equipment_id
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_event__equipment_id
+#: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_demo_workspace_form
 msgid "Equipment"
 msgstr "المعدات"
 
@@ -3099,6 +3105,7 @@ msgstr "ضوابط الشركة وأمن المعدات"
 
 #. module: equipment_operations_management
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request_line__equipment_count
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_demo_workspace__equipment_count
 msgid "Equipment Count"
 msgstr "عدد المعدات"
 
@@ -3226,7 +3233,7 @@ msgstr "استلام وتسليم المعدة بين المواقع"
 #: model:ir.actions.act_window,name:equipment_operations_management.action_transfers
 #: model:ir.ui.menu,name:equipment_operations_management.menu_transfers
 msgid "Equipment Site Transfers"
-msgstr "حركة المعدات بين المواقع"
+msgstr "حركة المعدات"
 
 #. module: equipment_operations_management
 #: model:ir.model,name:equipment_operations_management.model_equipment_operation_order
@@ -4031,6 +4038,7 @@ msgstr "Hongkong"
 #: model:ir.model.fields,field_description:equipment_operations_management.field_report_equipment_operations_management_operation_request__id
 #: model:ir.model.fields,field_description:equipment_operations_management.field_report_equipment_operations_management_productivity__id
 #: model:ir.model.fields,field_description:equipment_operations_management.field_report_equipment_operations_management_transfer__id
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_demo_workspace__id
 msgid "ID"
 msgstr "المُعرف"
 
@@ -4276,6 +4284,7 @@ msgstr "Kwajalein"
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_change__write_uid
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_event__write_uid
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_policy__write_uid
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_demo_workspace__write_uid
 msgid "Last Updated by"
 msgstr "آخر تحديث بواسطة"
 
@@ -4302,6 +4311,7 @@ msgstr "آخر تحديث بواسطة"
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_change__write_date
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_event__write_date
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_policy__write_date
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_demo_workspace__write_date
 msgid "Last Updated on"
 msgstr "آخر تحديث في"
 
@@ -4626,6 +4636,7 @@ msgstr "NZ-CHAT"
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_transfer__name
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_type__name
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_policy__name
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_demo_workspace__name
 msgid "Name"
 msgstr "الاسم"
 
@@ -5072,7 +5083,7 @@ msgstr "مؤهلات المشغلين"
 #: model:ir.actions.act_window,name:equipment_operations_management.action_shifts
 #: model:ir.ui.menu,name:equipment_operations_management.menu_shifts
 msgid "Operator Shifts"
-msgstr "مناوبات المشغلين"
+msgstr "المشغلون والمناوبات"
 
 #. module: equipment_operations_management
 #: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_log__downtime_reason__operator
@@ -5793,6 +5804,7 @@ msgstr "مقدم الطلب"
 
 #. module: equipment_operations_management
 #: model:ir.actions.act_window,name:equipment_operations_management.action_requests
+#: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_demo_workspace_form
 msgid "Requests"
 msgstr "طلبات التشغيل"
 
@@ -5989,6 +6001,7 @@ msgstr "قراءة البداية"
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request__state
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request_approval__state
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_transfer__state
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_demo_workspace__state
 msgid "State"
 msgstr "الحالة"
 
@@ -6724,3 +6737,210 @@ msgstr "حظر التخصيص"
 #: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_equipment_search
 msgid "Technically Available"
 msgstr "متاحة فنيًا"
+
+#: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_demo_workspace_form
+msgid "Archive Demonstration Workspace"
+msgstr "أرشفة المساحة التجريبية"
+
+#: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_demo_workspace_form
+msgid ""
+"Archive hides the training company while retaining its records. Restore "
+"reopens the same workspace without generating duplicate data. No production "
+"company is archived or deleted."
+msgstr ""
+"تُخفي الأرشفة الشركة التجريبية وتحفظ سجلاتها. تعيد الاستعادة فتح المساحة "
+"نفسها دون تكرار البيانات. لا تُؤرشف أي شركة تشغيل فعلية ولا تُحذف."
+
+#: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_demo_workspace_form
+msgid ""
+"Archive only the DEMO company? Its records and audit history will be "
+"retained and can be restored."
+msgstr ""
+"هل تريد أرشفة الشركة التجريبية فقط؟ ستُحفظ سجلاتها وسجل التدقيق ويمكن "
+"استعادتها."
+
+#: code:addons/equipment_operations_management/models/demo_workspace.py:0
+msgid "Archive the demonstration workspace to preserve its audit history."
+msgstr "استخدم أرشفة المساحة التجريبية للحفاظ على سجل التدقيق."
+
+#: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_demo_workspace__state__archived
+msgid "Archived"
+msgstr "مؤرشفة"
+
+#: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_demo_workspace_list
+msgid ""
+"Create a separate DEMO company with six equipment records and draft training"
+" documents? Repeated clicks open the existing workspace."
+msgstr ""
+"هل تريد إنشاء شركة تجريبية مستقلة تضم ست معدات ومستندات تدريب مسودة؟ يعيد "
+"الضغط المتكرر فتح المساحة الموجودة."
+
+#: code:addons/equipment_operations_management/models/demo_workspace.py:0
+msgid "DEMO Central Yard"
+msgstr "تجريبي · الساحة المركزية"
+
+#: code:addons/equipment_operations_management/models/demo_workspace.py:0
+msgid "DEMO Cranes"
+msgstr "تجريبي · الرافعات"
+
+#: code:addons/equipment_operations_management/models/demo_workspace.py:0
+msgid "DEMO Dump Truck"
+msgstr "تجريبي · شاحنة قلاب"
+
+#: code:addons/equipment_operations_management/models/demo_workspace.py:0
+msgid "DEMO Earthmoving"
+msgstr "تجريبي · معدات الأعمال الترابية"
+
+#: code:addons/equipment_operations_management/models/demo_workspace.py:0
+msgid "DEMO Engine Hours"
+msgstr "تجريبي · ساعات المحرك"
+
+#: code:addons/equipment_operations_management/models/demo_workspace.py:0
+msgid "DEMO Equipment Operations"
+msgstr "تجريبي · إدارة وتشغيل المعدات"
+
+#: code:addons/equipment_operations_management/models/demo_workspace.py:0
+msgid "DEMO Equipment Operations · %s"
+msgstr "تجريبي · إدارة وتشغيل المعدات · %s"
+
+#: code:addons/equipment_operations_management/models/demo_workspace.py:0
+msgid "DEMO Excavator"
+msgstr "تجريبي · حفار"
+
+#: code:addons/equipment_operations_management/models/demo_workspace.py:0
+msgid "DEMO Forklift 5T"
+msgstr "تجريبي · رافعة شوكية 5 طن"
+
+#: code:addons/equipment_operations_management/models/demo_workspace.py:0
+msgid "DEMO Forklifts"
+msgstr "تجريبي · الرافعات الشوكية"
+
+#: code:addons/equipment_operations_management/models/demo_workspace.py:0
+msgid "DEMO Generator 250 kVA"
+msgstr "تجريبي · مولد بقدرة 250 كيلو فولت أمبير"
+
+#: code:addons/equipment_operations_management/models/demo_workspace.py:0
+msgid "DEMO Generators"
+msgstr "تجريبي · المولدات"
+
+#: code:addons/equipment_operations_management/models/demo_workspace.py:0
+msgid "DEMO Loading Equipment"
+msgstr "تجريبي · معدات التحميل"
+
+#: code:addons/equipment_operations_management/models/demo_workspace.py:0
+msgid "DEMO Material Handling"
+msgstr "تجريبي · مناولة المواد"
+
+#: code:addons/equipment_operations_management/models/demo_workspace.py:0
+msgid "DEMO Mobile Crane 50T"
+msgstr "تجريبي · رافعة متحركة 50 طن"
+
+#: code:addons/equipment_operations_management/models/demo_workspace.py:0
+msgid "DEMO Project Site"
+msgstr "تجريبي · موقع المشروع"
+
+#: code:addons/equipment_operations_management/models/demo_workspace.py:0
+msgid "DEMO Training Request · %s"
+msgstr "طلب تدريب تجريبي · %s"
+
+#: code:addons/equipment_operations_management/models/demo_workspace.py:0
+msgid "DEMO Trucks"
+msgstr "تجريبي · الشاحنات"
+
+#: code:addons/equipment_operations_management/models/demo_workspace.py:0
+msgid "DEMO Wheel Loader"
+msgstr "تجريبي · شيول تحميل"
+
+#: code:addons/equipment_operations_management/models/demo_workspace.py:0
+msgid "DEMO Workshop"
+msgstr "تجريبي · الورشة"
+
+#: model:ir.actions.act_window,name:equipment_operations_management.action_demo_workspaces
+#: model:ir.ui.menu,name:equipment_operations_management.menu_demo_workspaces
+msgid "Demonstration Data"
+msgstr "البيانات التجريبية"
+
+#: code:addons/equipment_operations_management/models/demo_workspace.py:0
+msgid ""
+"Demonstration workspace identity and generated record references are "
+"protected."
+msgstr "هوية المساحة التجريبية ومراجع سجلاتها المنشأة محمية من التعديل."
+
+#: model:ir.model,name:equipment_operations_management.model_equipment_operation_demo_workspace
+msgid "Equipment Demonstration Workspace"
+msgstr "مساحة معدات تجريبية"
+
+#: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_demo_workspace_list
+#: model:ir.actions.server,name:equipment_operations_management.action_generate_demo_workspace
+msgid "Generate Demonstration Data"
+msgstr "إنشاء البيانات التجريبية"
+
+#: code:addons/equipment_operations_management/models/demo_workspace.py:0
+msgid ""
+"Only a system administrator with equipment manager rights may manage "
+"demonstration data."
+msgstr ""
+"تتطلب إدارة البيانات التجريبية صلاحية مدير النظام ومدير تشغيل المعدات معًا."
+
+#: model:ir.model.constraint,message:equipment_operations_management.constraint_equipment_operation_demo_workspace_owner_unique
+msgid "Only one demonstration workspace is allowed per owner."
+msgstr "يُسمح بمساحة تجريبية واحدة فقط لكل منشئ."
+
+#: code:addons/equipment_operations_management/models/demo_workspace.py:0
+msgid "Only the demonstration workspace owner may manage it."
+msgstr "يقتصر التحكم في المساحة التجريبية على منشئها."
+
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_demo_workspace__owner_id
+msgid "Owner"
+msgstr "منشئ المساحة"
+
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_demo_workspace__record_map
+msgid "Record Map"
+msgstr "مراجع السجلات المنشأة"
+
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_demo_workspace__request_count
+msgid "Request Count"
+msgstr "عدد الطلبات"
+
+#: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_demo_workspace_form
+msgid "Restore Demonstration Workspace"
+msgstr "استعادة المساحة التجريبية"
+
+#: code:addons/equipment_operations_management/models/demo_workspace.py:0
+msgid "Restore the demonstration workspace before opening its records."
+msgstr "استعد المساحة التجريبية قبل فتح سجلاتها."
+
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_demo_workspace__source_company_id
+msgid "Source Company"
+msgstr "الشركة الأصلية"
+
+#: code:addons/equipment_operations_management/models/demo_workspace.py:0
+msgid "The source company cannot be archived by this action."
+msgstr "لا يمكن أرشفة الشركة الأصلية بهذا الإجراء."
+
+#: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_demo_workspace_form
+msgid ""
+"Training data in a separate company. Documents start in draft; approvals, "
+"operating hours and financial postings are never fabricated. Select only the"
+" DEMO company when reviewing its dashboards."
+msgstr ""
+"بيانات تدريب في شركة مستقلة. تبدأ المستندات مسودات، ولا تُنشأ اعتمادات أو "
+"ساعات تشغيل أو قيود مالية وهمية. اختر الشركة التجريبية وحدها عند مراجعة "
+"لوحاتها."
+
+#: code:addons/equipment_operations_management/models/demo_workspace.py:0
+msgid "Training data only. Submit and approve through the normal workflow."
+msgstr "بيانات تدريب فقط. استخدم إجراءات الإرسال والاعتماد المعتادة."
+
+#: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_demo_workspace_form
+msgid "Transfers"
+msgstr "حركات النقل"
+
+#: code:addons/equipment_operations_management/models/demo_workspace.py:0
+msgid "Use Generate Demonstration Data to create a protected workspace."
+msgstr "استخدم إجراء إنشاء البيانات التجريبية لإنشاء مساحة محمية."
+
+#. module: equipment_operations_management
+#: model:ir.module.module,shortdesc:base.module_equipment_operations_management
+msgid "Equipment Operations Management"
+msgstr "إدارة وتشغيل المعدات"

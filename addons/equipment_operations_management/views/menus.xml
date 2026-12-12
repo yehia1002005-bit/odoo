@@ -6,7 +6,7 @@
   <menuitem id="menu_meters" name="Meters" parent="menu_equipment_root" action="action_meters"/>
   <menuitem id="menu_readings" name="Meter Readings" parent="menu_equipment_root" action="action_readings"/>
   <menuitem id="menu_settings" name="Configuration" parent="menu_root" groups="equipment_operations_management.group_manager,equipment_operations_management.group_equipment_officer,equipment_operations_management.group_policy_manager" sequence="90"/>
-  <menuitem id="menu_locations" name="Operating Locations" parent="menu_settings" action="action_locations"/>
+  <menuitem id="menu_locations" name="Operating Locations" parent="menu_equipment_root" action="action_locations"/>
   <menuitem id="menu_types" name="Operation Types" parent="menu_settings" action="action_operation_types"/>
   <menuitem id="menu_overview" name="Overview" parent="menu_root" sequence="10" groups="group_requester"/>
   <menuitem id="menu_dispatch" name="Dispatch Center" parent="menu_overview" action="action_dispatch" groups="group_dispatcher"/>
@@ -18,5 +18,5 @@
   <menuitem id="menu_logs" name="Daily Operating Logs" parent="menu_operations" action="action_logs"/>
   <menuitem id="menu_analysis" name="Approved Operating Hours" parent="menu_overview" action="action_productivity"/>
   <menuitem id="menu_transfers" name="Equipment Site Transfers" parent="menu_equipment_root" action="action_transfers"/>
-  <menuitem id="menu_categories" name="Equipment Categories" parent="menu_settings" action="maintenance.hr_equipment_category_action"/>
+  <menuitem id="menu_categories" name="Equipment Categories" parent="menu_equipment_root" action="maintenance.hr_equipment_category_action"/>
 </odoo>

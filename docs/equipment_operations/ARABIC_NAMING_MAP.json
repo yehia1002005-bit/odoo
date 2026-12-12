@@ -1,0 +1,605 @@
+{
+  "reference": "Arabic master prompt, sections 06–38 and navigation 34",
+  "technical_identifiers_renamed": false,
+  "changed_catalog_entries": 11,
+  "entries": [
+    {
+      "module": "equipment_operations_commercial",
+      "source": "Equipment",
+      "previous_arabic": "المعدات",
+      "arabic": "المعدات",
+      "changed": false
+    },
+    {
+      "module": "equipment_operations_commercial",
+      "source": "Rental and Services",
+      "previous_arabic": "التأجير والخدمات",
+      "arabic": "التأجير والخدمات",
+      "changed": false
+    },
+    {
+      "module": "equipment_operations_commercial",
+      "source": "Rental In Contracts",
+      "previous_arabic": "عقود الاستئجار من الغير",
+      "arabic": "عقود استئجار المعدات",
+      "changed": true
+    },
+    {
+      "module": "equipment_operations_commercial",
+      "source": "Service Price Rules",
+      "previous_arabic": "قواعد تسعير الخدمات",
+      "arabic": "أسعار التشغيل والخدمات",
+      "changed": true
+    },
+    {
+      "module": "equipment_operations_commercial",
+      "source": "Draft",
+      "previous_arabic": "مسودة",
+      "arabic": "مسودة",
+      "changed": false
+    },
+    {
+      "module": "equipment_operations_fuel",
+      "source": "Equipment",
+      "previous_arabic": "المعدات",
+      "arabic": "المعدات",
+      "changed": false
+    },
+    {
+      "module": "equipment_operations_fuel",
+      "source": "Fuel and Energy",
+      "previous_arabic": "الوقود والطاقة",
+      "arabic": "الوقود والطاقة",
+      "changed": false
+    },
+    {
+      "module": "equipment_operations_fuel",
+      "source": "Fuel Authorizations",
+      "previous_arabic": "اعتمادات صرف الوقود",
+      "arabic": "طلبات الوقود",
+      "changed": true
+    },
+    {
+      "module": "equipment_operations_fuel",
+      "source": "Measured Consumption",
+      "previous_arabic": "الاستهلاك المقاس",
+      "arabic": "سجلات الاستهلاك المقاس",
+      "changed": true
+    },
+    {
+      "module": "equipment_operations_fuel",
+      "source": "Draft",
+      "previous_arabic": "مسودة",
+      "arabic": "مسودة",
+      "changed": false
+    },
+    {
+      "module": "equipment_operations_fuel",
+      "source": "Submitted",
+      "previous_arabic": "مقدم للاعتماد",
+      "arabic": "مقدم للاعتماد",
+      "changed": false
+    },
+    {
+      "module": "equipment_operations_fuel",
+      "source": "Approved",
+      "previous_arabic": "معتمد",
+      "arabic": "معتمد",
+      "changed": false
+    },
+    {
+      "module": "equipment_operations_dashboard",
+      "source": "Equipment Operations",
+      "previous_arabic": "إدارة وتشغيل المعدات",
+      "arabic": "إدارة وتشغيل المعدات",
+      "changed": false
+    },
+    {
+      "module": "equipment_operations_dashboard",
+      "source": "Equipment Register",
+      "previous_arabic": "سجل المعدات",
+      "arabic": "سجل المعدات",
+      "changed": false
+    },
+    {
+      "module": "equipment_operations_dashboard",
+      "source": "Dashboard",
+      "previous_arabic": "لوحة القيادة",
+      "arabic": "لوحة القيادة",
+      "changed": false
+    },
+    {
+      "module": "equipment_operations_dashboard",
+      "source": "Dispatch Center",
+      "previous_arabic": "مركز التحكم بالتشغيل",
+      "arabic": "مركز التحكم بالتشغيل",
+      "changed": false
+    },
+    {
+      "module": "equipment_operations_dashboard",
+      "source": "Dispatch Control",
+      "previous_arabic": "التحكم بالتشغيل",
+      "arabic": "لوحة مركز التحكم بالتشغيل",
+      "changed": true
+    },
+    {
+      "module": "equipment_operations_dashboard",
+      "source": "Equipment",
+      "previous_arabic": "المعدات",
+      "arabic": "المعدات",
+      "changed": false
+    },
+    {
+      "module": "equipment_operations_dashboard",
+      "source": "Operation Requests",
+      "previous_arabic": "طلبات التشغيل",
+      "arabic": "طلبات التشغيل",
+      "changed": false
+    },
+    {
+      "module": "equipment_operations_dashboard",
+      "source": "Work Orders",
+      "previous_arabic": "أوامر التشغيل",
+      "arabic": "أوامر التشغيل",
+      "changed": false
+    },
+    {
+      "module": "equipment_operations_dashboard",
+      "source": "Scheduling and Assignments",
+      "previous_arabic": "الجدولة والتخصيص",
+      "arabic": "الجدولة والتخصيص",
+      "changed": false
+    },
+    {
+      "module": "equipment_operations_dashboard",
+      "source": "Fuel and Energy",
+      "previous_arabic": "الوقود والطاقة",
+      "arabic": "الوقود والطاقة",
+      "changed": false
+    },
+    {
+      "module": "equipment_operations_dashboard",
+      "source": "Daily Capacity Calendar",
+      "previous_arabic": "تقويم الطاقة اليومية",
+      "arabic": "الطاقة التشغيلية اليومية",
+      "changed": true
+    },
+    {
+      "module": "equipment_operations_dashboard",
+      "source": "Available",
+      "previous_arabic": "متاحة",
+      "arabic": "متاحة",
+      "changed": false
+    },
+    {
+      "module": "equipment_operations_dashboard",
+      "source": "Operating",
+      "previous_arabic": "قيد التشغيل",
+      "arabic": "قيد التشغيل",
+      "changed": false
+    },
+    {
+      "module": "equipment_operations_dashboard",
+      "source": "Broken Down",
+      "previous_arabic": "معطلة",
+      "arabic": "معطلة",
+      "changed": false
+    },
+    {
+      "module": "equipment_operations_dashboard",
+      "source": "Draft",
+      "previous_arabic": "مسودة",
+      "arabic": "مسودة",
+      "changed": false
+    },
+    {
+      "module": "equipment_operations_dashboard",
+      "source": "Approved",
+      "previous_arabic": "معتمد",
+      "arabic": "معتمد",
+      "changed": false
+    },
+    {
+      "module": "equipment_operations_account",
+      "source": "Equipment",
+      "previous_arabic": "المعدات",
+      "arabic": "المعدات",
+      "changed": false
+    },
+    {
+      "module": "equipment_operations_account",
+      "source": "Costs and Profitability",
+      "previous_arabic": "التكاليف والربحية",
+      "arabic": "التكاليف والربحية",
+      "changed": false
+    },
+    {
+      "module": "equipment_operations_account",
+      "source": "Equipment Cost Allocations",
+      "previous_arabic": "تخصيص تكاليف المعدات",
+      "arabic": "تكاليف المعدات والعمليات",
+      "changed": true
+    },
+    {
+      "module": "equipment_operations_account",
+      "source": "Operating",
+      "previous_arabic": "قيد التشغيل",
+      "arabic": "قيد التشغيل",
+      "changed": false
+    },
+    {
+      "module": "equipment_operations_account",
+      "source": "Draft",
+      "previous_arabic": "مسودة",
+      "arabic": "مسودة",
+      "changed": false
+    },
+    {
+      "module": "equipment_operations_account",
+      "source": "Approved",
+      "previous_arabic": "معتمد",
+      "arabic": "معتمد",
+      "changed": false
+    },
+    {
+      "module": "equipment_operations_management",
+      "source": "Equipment Operations",
+      "previous_arabic": "إدارة وتشغيل المعدات",
+      "arabic": "إدارة وتشغيل المعدات",
+      "changed": false
+    },
+    {
+      "module": "equipment_operations_management",
+      "source": "Equipment Register",
+      "previous_arabic": "سجل المعدات",
+      "arabic": "سجل المعدات",
+      "changed": false
+    },
+    {
+      "module": "equipment_operations_management",
+      "source": "Overview",
+      "previous_arabic": "نظرة عامة",
+      "arabic": "نظرة عامة",
+      "changed": false
+    },
+    {
+      "module": "equipment_operations_management",
+      "source": "Dispatch Center",
+      "previous_arabic": "مركز التحكم بالتشغيل",
+      "arabic": "مركز التحكم بالتشغيل",
+      "changed": false
+    },
+    {
+      "module": "equipment_operations_management",
+      "source": "Equipment",
+      "previous_arabic": "المعدات",
+      "arabic": "المعدات",
+      "changed": false
+    },
+    {
+      "module": "equipment_operations_management",
+      "source": "Operations",
+      "previous_arabic": "التشغيل",
+      "arabic": "التشغيل",
+      "changed": false
+    },
+    {
+      "module": "equipment_operations_management",
+      "source": "Operation Requests",
+      "previous_arabic": "طلبات التشغيل",
+      "arabic": "طلبات التشغيل",
+      "changed": false
+    },
+    {
+      "module": "equipment_operations_management",
+      "source": "Work Orders",
+      "previous_arabic": "أوامر التشغيل",
+      "arabic": "أوامر التشغيل",
+      "changed": false
+    },
+    {
+      "module": "equipment_operations_management",
+      "source": "Equipment Work Order",
+      "previous_arabic": "أمر تشغيل المعدات",
+      "arabic": "أمر تشغيل المعدات",
+      "changed": false
+    },
+    {
+      "module": "equipment_operations_management",
+      "source": "Scheduling and Assignments",
+      "previous_arabic": "الجدولة والتخصيص",
+      "arabic": "الجدولة والتخصيص",
+      "changed": false
+    },
+    {
+      "module": "equipment_operations_management",
+      "source": "Daily Operating Logs",
+      "previous_arabic": "سجلات التشغيل اليومية",
+      "arabic": "سجلات التشغيل اليومية",
+      "changed": false
+    },
+    {
+      "module": "equipment_operations_management",
+      "source": "Equipment Site Transfers",
+      "previous_arabic": "حركة المعدات بين المواقع",
+      "arabic": "حركة المعدات",
+      "changed": true
+    },
+    {
+      "module": "equipment_operations_management",
+      "source": "Equipment Categories",
+      "previous_arabic": "تصنيفات المعدات",
+      "arabic": "تصنيفات المعدات",
+      "changed": false
+    },
+    {
+      "module": "equipment_operations_management",
+      "source": "Operator Shifts",
+      "previous_arabic": "مناوبات المشغلين",
+      "arabic": "المشغلون والمناوبات",
+      "changed": true
+    },
+    {
+      "module": "equipment_operations_management",
+      "source": "Approval Tiers",
+      "previous_arabic": "مستويات الاعتماد",
+      "arabic": "سياسات الاعتماد",
+      "changed": true
+    },
+    {
+      "module": "equipment_operations_management",
+      "source": "Configuration",
+      "previous_arabic": "الإعدادات",
+      "arabic": "الإعدادات",
+      "changed": false
+    },
+    {
+      "module": "equipment_operations_management",
+      "source": "Available",
+      "previous_arabic": "متاحة",
+      "arabic": "متاحة",
+      "changed": false
+    },
+    {
+      "module": "equipment_operations_management",
+      "source": "Reserved",
+      "previous_arabic": "محجوزة",
+      "arabic": "محجوزة",
+      "changed": false
+    },
+    {
+      "module": "equipment_operations_management",
+      "source": "Preparing",
+      "previous_arabic": "قيد التجهيز",
+      "arabic": "قيد التجهيز",
+      "changed": false
+    },
+    {
+      "module": "equipment_operations_management",
+      "source": "Operating",
+      "previous_arabic": "قيد التشغيل",
+      "arabic": "قيد التشغيل",
+      "changed": false
+    },
+    {
+      "module": "equipment_operations_management",
+      "source": "Standby",
+      "previous_arabic": "في وضع الانتظار",
+      "arabic": "في وضع الانتظار",
+      "changed": false
+    },
+    {
+      "module": "equipment_operations_management",
+      "source": "Paused",
+      "previous_arabic": "متوقفة مؤقتاً",
+      "arabic": "متوقفة مؤقتاً",
+      "changed": false
+    },
+    {
+      "module": "equipment_operations_management",
+      "source": "Under Inspection",
+      "previous_arabic": "تحت الفحص",
+      "arabic": "تحت الفحص",
+      "changed": false
+    },
+    {
+      "module": "equipment_operations_management",
+      "source": "Under Maintenance",
+      "previous_arabic": "تحت الصيانة",
+      "arabic": "تحت الصيانة",
+      "changed": false
+    },
+    {
+      "module": "equipment_operations_management",
+      "source": "Broken Down",
+      "previous_arabic": "معطلة",
+      "arabic": "معطلة",
+      "changed": false
+    },
+    {
+      "module": "equipment_operations_management",
+      "source": "Out of Service",
+      "previous_arabic": "خارج الخدمة",
+      "arabic": "خارج الخدمة",
+      "changed": false
+    },
+    {
+      "module": "equipment_operations_management",
+      "source": "Disposed",
+      "previous_arabic": "مستبعدة",
+      "arabic": "مستبعدة",
+      "changed": false
+    },
+    {
+      "module": "equipment_operations_management",
+      "source": "Draft",
+      "previous_arabic": "مسودة",
+      "arabic": "مسودة",
+      "changed": false
+    },
+    {
+      "module": "equipment_operations_management",
+      "source": "Submitted",
+      "previous_arabic": "مقدم للاعتماد",
+      "arabic": "مقدم للاعتماد",
+      "changed": false
+    },
+    {
+      "module": "equipment_operations_management",
+      "source": "Approved",
+      "previous_arabic": "معتمد",
+      "arabic": "معتمد",
+      "changed": false
+    },
+    {
+      "module": "equipment_operations_management",
+      "source": "Scheduled",
+      "previous_arabic": "مجدول",
+      "arabic": "مجدول",
+      "changed": false
+    },
+    {
+      "module": "equipment_operations_management",
+      "source": "In Progress",
+      "previous_arabic": "قيد التنفيذ",
+      "arabic": "قيد التنفيذ",
+      "changed": false
+    },
+    {
+      "module": "equipment_operations_management",
+      "source": "Completed",
+      "previous_arabic": "مكتمل",
+      "arabic": "مكتمل",
+      "changed": false
+    },
+    {
+      "module": "equipment_operations_management",
+      "source": "Closed",
+      "previous_arabic": "مغلق",
+      "arabic": "مغلق",
+      "changed": false
+    },
+    {
+      "module": "equipment_operations_inspection",
+      "source": "Equipment",
+      "previous_arabic": "المعدات",
+      "arabic": "المعدات",
+      "changed": false
+    },
+    {
+      "module": "equipment_operations_inspection",
+      "source": "Equipment Work Order",
+      "previous_arabic": "أمر تشغيل المعدات",
+      "arabic": "أمر تشغيل المعدات",
+      "changed": false
+    },
+    {
+      "module": "equipment_operations_inspection",
+      "source": "Maintenance and Safety",
+      "previous_arabic": "الصيانة والسلامة",
+      "arabic": "الصيانة والسلامة",
+      "changed": false
+    },
+    {
+      "module": "equipment_operations_inspection",
+      "source": "Failures and Downtime",
+      "previous_arabic": "الأعطال والتوقفات",
+      "arabic": "الأعطال والتوقفات",
+      "changed": false
+    },
+    {
+      "module": "equipment_operations_inspection",
+      "source": "Inspection Templates",
+      "previous_arabic": "نماذج الفحص",
+      "arabic": "نماذج الفحص",
+      "changed": false
+    },
+    {
+      "module": "equipment_operations_inspection",
+      "source": "Inspections",
+      "previous_arabic": "الفحوصات",
+      "arabic": "الفحوصات",
+      "changed": false
+    },
+    {
+      "module": "equipment_operations_inspection",
+      "source": "Certificates and Insurance",
+      "previous_arabic": "الشهادات والتأمين",
+      "arabic": "الشهادات والتراخيص",
+      "changed": true
+    },
+    {
+      "module": "equipment_operations_inspection",
+      "source": "Draft",
+      "previous_arabic": "مسودة",
+      "arabic": "مسودة",
+      "changed": false
+    },
+    {
+      "module": "equipment_operations_inspection",
+      "source": "Submitted",
+      "previous_arabic": "مقدم للاعتماد",
+      "arabic": "مقدم للاعتماد",
+      "changed": false
+    },
+    {
+      "module": "equipment_operations_inspection",
+      "source": "Closed",
+      "previous_arabic": "مغلق",
+      "arabic": "مغلق",
+      "changed": false
+    }
+  ],
+  "precision_exceptions": [
+    "Posted cost analysis remains explicitly posted; purchase rental orders retain their purchase identity.",
+    "Measured consumption remains distinct from fuel issued.",
+    "Existing shared dashboard perspectives are not relabeled as independently implemented applications."
+  ],
+  "addon_display_names": [
+    {
+      "module": "equipment_operations_management",
+      "source": "Equipment Operations Management",
+      "arabic": "إدارة وتشغيل المعدات"
+    },
+    {
+      "module": "equipment_operations_dashboard",
+      "source": "Equipment Operations - Live Dashboard",
+      "arabic": "إدارة المعدات - لوحات المؤشرات"
+    },
+    {
+      "module": "equipment_operations_account",
+      "source": "Equipment Operations - Costs and Accounting",
+      "arabic": "إدارة المعدات - المحاسبة والتكاليف"
+    },
+    {
+      "module": "equipment_operations_commercial",
+      "source": "Equipment Operations - Commercial Services",
+      "arabic": "إدارة المعدات - التأجير والخدمات"
+    },
+    {
+      "module": "equipment_operations_fuel",
+      "source": "Equipment Operations - Fuel and Energy",
+      "arabic": "إدارة المعدات - الوقود والطاقة"
+    },
+    {
+      "module": "equipment_operations_inspection",
+      "source": "Equipment Operations - Inspection and Safety",
+      "arabic": "إدارة المعدات - الفحص والسلامة"
+    },
+    {
+      "module": "equipment_operations_hr",
+      "source": "Equipment Operations - Operators and Employees",
+      "arabic": "إدارة المعدات - المشغلون والموارد البشرية"
+    },
+    {
+      "module": "equipment_operations_project",
+      "source": "Equipment Operations - Projects and Human Timesheets",
+      "arabic": "إدارة المعدات - المشاريع وساعات العمل"
+    },
+    {
+      "module": "equipment_operations_fleet",
+      "source": "Equipment Operations - Native Fleet Links",
+      "arabic": "إدارة المعدات - الأسطول"
+    }
+  ]
+}

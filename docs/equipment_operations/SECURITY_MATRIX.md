@@ -77,3 +77,14 @@ independent managers activate/close agreements. Auditors can read agreement term
 but cannot create links or modify agreements. Ordinary requesters cannot read terms.
 Receiving requires independent arrival and acceptance, immutable inspection origin
 and reviewed safety evidence. Existing company/site rules apply to the new records.
+
+## Version 1.5.1 demonstration workspace
+
+Generation/archive/restore requires both base.group_system and the equipment
+operations manager role, and the workspace must belong to the calling user. Registry
+identity, company, owner and generated-record map cannot be retargeted through RPC.
+The native list-header server action is system-only and calls the same protected
+factory. Generation creates a separate company, ordinary master data and drafts;
+it does not create users, fake approvals or financial/stock postings. Archival uses
+the protected source-company context and native company controls; data is retained.
+Company selection uses Odoo 19's native frontend API and registered app actions.

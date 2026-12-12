@@ -34,3 +34,11 @@ render on GitHub. JSON dictionaries contain schema/coverage, not live personal d
 Current release: [1.5 behavior](RELEASE_1_5.md),
 [executed tests](TEST_RESULTS_1_5.md),
 [Arabic requirements comparison](MASTER_REQUIREMENTS_REVIEW_AR.md).
+
+[آلية البيانات التجريبية 1.5.1](DEMO_DATA_AR.md): إنشاء صريح في شركة مستقلة، ومنع التكرار، وأرشفة واستعادة دون حذف السجلات.
+
+Current increment: [1.5.1 actual tests](TEST_RESULTS_1_5_1.md),
+[Arabic naming map](ARABIC_NAMING_MAP.json), and the [44-section comparison](MASTER_REQUIREMENTS_REVIEW_AR.md).
+
+Current increment: [1.5.1 actual tests](TEST_RESULTS_1_5_1.md),
+[Arabic naming map](ARABIC_NAMING_MAP.json), and the [44-section comparison](MASTER_REQUIREMENTS_REVIEW_AR.md).

@@ -11,3 +11,5 @@ from . import meter_replacement
 from . import recommendation
 
 from . import status_policy
+
+from . import demo_workspace

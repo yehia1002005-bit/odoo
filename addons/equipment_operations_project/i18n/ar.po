@@ -72,3 +72,8 @@ msgstr "يجب أن تتبع المهمة المحددة المشروع المح
 #: model:ir.model.fields,field_description:equipment_operations_project.field_equipment_operation_request__task_id
 msgid "Task"
 msgstr "المهمة"
+
+#. module: equipment_operations_project
+#: model:ir.module.module,shortdesc:base.module_equipment_operations_project
+msgid "Equipment Operations - Projects and Human Timesheets"
+msgstr "إدارة المعدات - المشاريع وساعات العمل"

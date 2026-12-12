@@ -234,7 +234,7 @@ msgstr "يتطلب التحقق من الشهادة صلاحية مسؤول ال
 #: model:ir.actions.act_window,name:equipment_operations_inspection.action_advanced_certificate
 #: model:ir.ui.menu,name:equipment_operations_inspection.menu_advanced_certificate
 msgid "Certificates and Insurance"
-msgstr "الشهادات والتأمين"
+msgstr "الشهادات والتراخيص"
 
 #. module: equipment_operations_inspection
 #: model_terms:ir.ui.view,arch_db:equipment_operations_inspection.view_advanced_maintenance_plan_form
@@ -421,6 +421,7 @@ msgstr "الوصف"
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_transfer__display_name
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_report_equipment_operations_inspection_downtime__display_name
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_report_equipment_operations_inspection_inspection__display_name
+#: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_demo_workspace__display_name
 msgid "Display Name"
 msgstr "اسم العرض"
 
@@ -661,6 +662,7 @@ msgstr "عالية"
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_transfer__id
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_report_equipment_operations_inspection_downtime__id
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_report_equipment_operations_inspection_inspection__id
+#: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_demo_workspace__id
 msgid "ID"
 msgstr "المُعرف"
 
@@ -771,6 +773,7 @@ msgstr "يجب أن يتطابق موقع الفحص مع موقع المعدة.
 #: model:ir.actions.act_window,name:equipment_operations_inspection.action_inspections
 #: model:ir.ui.menu,name:equipment_operations_inspection.menu_inspections
 #: model_terms:ir.ui.view,arch_db:equipment_operations_inspection.view_equipment_operational_links
+#: model_terms:ir.ui.view,arch_db:equipment_operations_inspection.view_demo_workspace_inspection
 msgid "Inspections"
 msgstr "الفحوصات"
 
@@ -1959,3 +1962,36 @@ msgstr "يقتصر تغيير ارتباطات اتفاقيات الخدمة ع�
 msgid ""
 "Complete the pending equipment receipt before starting another transfer."
 msgstr "أكمل استلام المعدة المعلّق قبل بدء حركة نقل أخرى."
+
+#: code:addons/equipment_operations_inspection/models/demo_workspace.py:0
+msgid "Brakes and emergency stop"
+msgstr "المكابح والإيقاف الطارئ"
+
+#: code:addons/equipment_operations_inspection/models/demo_workspace.py:0
+msgid "DEMO Equipment Supplier"
+msgstr "تجريبي · مورد المعدات"
+
+#: code:addons/equipment_operations_inspection/models/demo_workspace.py:0
+msgid "DEMO Pre-operation Checklist"
+msgstr "تجريبي · قائمة فحص ما قبل التشغيل"
+
+#: code:addons/equipment_operations_inspection/models/demo_workspace.py:0
+msgid "DEMO Training Agreement. No supplier liability or financial posting."
+msgstr "اتفاقية تدريب تجريبية، ولا تنشئ التزامًا على المورّد أو قيدًا ماليًا."
+
+#: model:ir.model,name:equipment_operations_inspection.model_equipment_operation_demo_workspace
+msgid "Equipment Demonstration Workspace"
+msgstr "مساحة معدات تجريبية"
+
+#: code:addons/equipment_operations_inspection/models/demo_workspace.py:0
+msgid "Oil and coolant levels"
+msgstr "مستويات الزيت وسائل التبريد"
+
+#: model_terms:ir.ui.view,arch_db:equipment_operations_inspection.view_demo_workspace_inspection
+msgid "Service Agreements"
+msgstr "اتفاقيات الخدمة"
+
+#. module: equipment_operations_inspection
+#: model:ir.module.module,shortdesc:base.module_equipment_operations_inspection
+msgid "Equipment Operations - Inspection and Safety"
+msgstr "إدارة المعدات - الفحص والسلامة"

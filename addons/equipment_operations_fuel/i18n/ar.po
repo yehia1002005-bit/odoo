@@ -287,7 +287,7 @@ msgstr "الوقود"
 #. module: equipment_operations_fuel
 #: model:ir.ui.menu,name:equipment_operations_fuel.menu_fuel_requests
 msgid "Fuel Authorizations"
-msgstr "اعتمادات صرف الوقود"
+msgstr "طلبات الوقود"
 
 #. module: equipment_operations_fuel
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_fuel_request__fuel_move_ids
@@ -541,7 +541,7 @@ msgstr "وقت القياس"
 #: model:ir.ui.menu,name:equipment_operations_fuel.menu_consumption
 #: model_terms:ir.ui.view,arch_db:equipment_operations_fuel.view_equipment_operational_links
 msgid "Measured Consumption"
-msgstr "الاستهلاك المقاس"
+msgstr "سجلات الاستهلاك المقاس"
 
 #. module: equipment_operations_fuel
 #. odoo-python
@@ -911,3 +911,8 @@ msgstr "سند صرف الوقود"
 #: model:ir.model,name:equipment_operations_fuel.model_report_equipment_operations_fuel_fuel_consumption
 msgid "Fuel and Energy Consumption Report"
 msgstr "تقرير استهلاك الوقود والطاقة"
+
+#. module: equipment_operations_fuel
+#: model:ir.module.module,shortdesc:base.module_equipment_operations_fuel
+msgid "Equipment Operations - Fuel and Energy"
+msgstr "إدارة المعدات - الوقود والطاقة"

@@ -1,0 +1,48 @@
+<odoo>
+    <record id="action_generate_demo_workspace" model="ir.actions.server">
+        <field name="name">Generate Demonstration Data</field>
+        <field name="model_id" ref="model_equipment_operation_demo_workspace"/>
+        <field name="state">code</field>
+        <field name="code">action = env['equipment.operation.demo.workspace'].action_create_workspace()</field>
+        <field name="group_ids" eval="[(4, ref('base.group_system'))]"/>
+    </record>
+    <record id="view_demo_workspace_list" model="ir.ui.view">
+        <field name="name">equipment.demo.workspace.list</field>
+        <field name="model">equipment.operation.demo.workspace</field>
+        <field name="arch" type="xml">
+            <list create="0" delete="0">
+                <header><button name="%(action_generate_demo_workspace)d" type="action" display="always" string="Generate Demonstration Data" class="btn-primary" confirm="Create a separate DEMO company with six equipment records and draft training documents? Repeated clicks open the existing workspace."/></header>
+                <field name="name"/><field name="company_id"/><field name="equipment_count"/><field name="request_count"/><field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_demo_workspace_form" model="ir.ui.view">
+        <field name="name">equipment.demo.workspace.form</field>
+        <field name="model">equipment.operation.demo.workspace</field>
+        <field name="arch" type="xml">
+            <form create="0" delete="0" edit="0" class="o_equipment_workspace">
+                <header>
+                    <button name="action_archive_workspace" type="object" string="Archive Demonstration Workspace" invisible="state != 'active'" confirm="Archive only the DEMO company? Its records and audit history will be retained and can be restored."/>
+                    <button name="action_restore_workspace" type="object" string="Restore Demonstration Workspace" class="btn-primary" invisible="state != 'archived'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="alert alert-info" role="alert">Training data in a separate company. Documents start in draft; approvals, operating hours and financial postings are never fabricated. Select only the DEMO company when reviewing its dashboards.</div>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_equipment" type="object" class="oe_stat_button" icon="fa-truck" invisible="state != 'active'"><field name="equipment_count" string="Equipment" widget="statinfo"/></button>
+                        <button name="action_open_requests" type="object" class="oe_stat_button" icon="fa-list" invisible="state != 'active'"><field name="request_count" string="Requests" widget="statinfo"/></button>
+                        <button name="action_open_transfers" type="object" class="oe_stat_button" icon="fa-exchange" string="Transfers" invisible="state != 'active'"/>
+                    </div>
+                    <h1><field name="name"/></h1>
+                    <group><field name="company_id"/><field name="source_company_id"/><field name="owner_id"/></group>
+                    <p>Archive hides the training company while retaining its records. Restore reopens the same workspace without generating duplicate data. No production company is archived or deleted.</p>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_demo_workspaces" model="ir.actions.act_window">
+        <field name="name">Demonstration Data</field><field name="res_model">equipment.operation.demo.workspace</field><field name="view_mode">list,form</field>
+    </record>
+    <menuitem id="menu_demo_workspaces" name="Demonstration Data" parent="menu_settings" action="action_demo_workspaces" groups="base.group_system" sequence="99"/>
+    <record id="rule_demo_workspace_owner" model="ir.rule"><field name="name">Demonstration workspace owner</field><field name="model_id" ref="model_equipment_operation_demo_workspace"/><field name="domain_force">[('owner_id', '=', user.id)]</field></record>
+</odoo>

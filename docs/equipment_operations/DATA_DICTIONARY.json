@@ -3801,6 +3801,174 @@
       }
     }
   },
+  "equipment.operation.demo.workspace": {
+    "description": "Equipment Demonstration Workspace",
+    "fields": {
+      "company_id": {
+        "label": "Company",
+        "type": "many2one",
+        "relation": "res.company",
+        "required": true,
+        "readonly": true,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "create_date": {
+        "label": "Created on",
+        "type": "datetime",
+        "relation": null,
+        "required": false,
+        "readonly": true,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "create_uid": {
+        "label": "Created by",
+        "type": "many2one",
+        "relation": "res.users",
+        "required": false,
+        "readonly": true,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "display_name": {
+        "label": "Display Name",
+        "type": "char",
+        "relation": null,
+        "required": false,
+        "readonly": true,
+        "stored": false,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "equipment_count": {
+        "label": "Equipment Count",
+        "type": "integer",
+        "relation": null,
+        "required": false,
+        "readonly": true,
+        "stored": false,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "id": {
+        "label": "ID",
+        "type": "integer",
+        "relation": null,
+        "required": false,
+        "readonly": true,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "name": {
+        "label": "Name",
+        "type": "char",
+        "relation": null,
+        "required": true,
+        "readonly": true,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "owner_id": {
+        "label": "Owner",
+        "type": "many2one",
+        "relation": "res.users",
+        "required": true,
+        "readonly": true,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "record_map": {
+        "label": "Record Map",
+        "type": "json",
+        "relation": null,
+        "required": false,
+        "readonly": true,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "request_count": {
+        "label": "Request Count",
+        "type": "integer",
+        "relation": null,
+        "required": false,
+        "readonly": true,
+        "stored": false,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "source_company_id": {
+        "label": "Source Company",
+        "type": "many2one",
+        "relation": "res.company",
+        "required": true,
+        "readonly": true,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "state": {
+        "label": "State",
+        "type": "selection",
+        "relation": null,
+        "required": false,
+        "readonly": true,
+        "stored": false,
+        "groups": null,
+        "selection": [
+          [
+            "active",
+            "Active"
+          ],
+          [
+            "archived",
+            "Archived"
+          ]
+        ],
+        "help": null
+      },
+      "write_date": {
+        "label": "Last Updated on",
+        "type": "datetime",
+        "relation": null,
+        "required": false,
+        "readonly": true,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "write_uid": {
+        "label": "Last Updated by",
+        "type": "many2one",
+        "relation": "res.users",
+        "required": false,
+        "readonly": true,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      }
+    }
+  },
   "equipment.operation.document": {
     "description": "Controlled Equipment Workflow Document",
     "fields": {

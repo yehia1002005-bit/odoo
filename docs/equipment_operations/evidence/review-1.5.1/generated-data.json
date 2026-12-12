@@ -1,0 +1,24 @@
+{
+  "workspace_id": 1,
+  "company_id": 2,
+  "source_company_id": 1,
+  "workspace_action_id": 693,
+  "equipment_count": 6,
+  "request_count": 4,
+  "records": {
+    "res.partner": 1,
+    "maintenance.equipment": 6,
+    "equipment.operation.type": 1,
+    "equipment.operation.meter": 6,
+    "equipment.operation.request": 4,
+    "equipment.operation.capacity": 6,
+    "equipment.operation.location": 3,
+    "equipment.operation.transfer": 2,
+    "equipment.operation.inspection": 1,
+    "maintenance.equipment.category": 6,
+    "equipment.operation.service.agreement": 1,
+    "equipment.operation.inspection.template": 1
+  },
+  "idempotent_repeated_click": "passed",
+  "data_language": "ar_001"
+}

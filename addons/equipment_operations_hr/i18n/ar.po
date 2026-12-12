@@ -67,3 +67,8 @@ msgstr "اشتراط مشغل مرتبط بموظف"
 #: code:addons/equipment_operations_hr/models/hr.py:0
 msgid "This equipment category requires an employee operator."
 msgstr "تتطلب فئة المعدات هذه مشغلاً مرتبطاً بسجل موظف."
+
+#. module: equipment_operations_hr
+#: model:ir.module.module,shortdesc:base.module_equipment_operations_hr
+msgid "Equipment Operations - Operators and Employees"
+msgstr "إدارة المعدات - المشغلون والموارد البشرية"

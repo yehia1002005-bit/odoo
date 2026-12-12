@@ -7,3 +7,5 @@ from . import test_planning
 from . import test_printing
 
 from . import test_status_policy
+
+from . import test_demo_workspace

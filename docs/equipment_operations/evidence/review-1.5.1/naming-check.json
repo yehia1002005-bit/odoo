@@ -1,0 +1,31 @@
+{
+  "menus": {
+    "equipment_operations_management.menu_root": "إدارة وتشغيل المعدات",
+    "equipment_operations_management.menu_orders": "أوامر التشغيل",
+    "equipment_operations_management.menu_shifts": "المشغلون والمناوبات",
+    "equipment_operations_management.menu_approval_rules": "سياسات الاعتماد",
+    "equipment_operations_fuel.menu_fuel_requests": "طلبات الوقود",
+    "equipment_operations_fuel.menu_consumption": "سجلات الاستهلاك المقاس",
+    "equipment_operations_commercial.menu_rate": "أسعار التشغيل والخدمات",
+    "equipment_operations_inspection.menu_advanced_certificate": "الشهادات والتراخيص",
+    "equipment_operations_management.menu_transfers": "حركة المعدات",
+    "equipment_operations_dashboard.menu_dashboard_dispatch": "لوحة مركز التحكم بالتشغيل",
+    "equipment_operations_commercial.menu_rental": "عقود استئجار المعدات",
+    "equipment_operations_account.menu_cost_records": "تكاليف المعدات والعمليات",
+    "equipment_operations_dashboard.menu_capacity": "الطاقة التشغيلية اليومية"
+  },
+  "category_and_location_parent": "equipment",
+  "technical_identifiers_renamed": false,
+  "result": "passed",
+  "addon_display_names": {
+    "equipment_operations_management": "إدارة وتشغيل المعدات",
+    "equipment_operations_account": "إدارة المعدات - المحاسبة والتكاليف",
+    "equipment_operations_commercial": "إدارة المعدات - التأجير والخدمات",
+    "equipment_operations_dashboard": "إدارة المعدات - لوحات المؤشرات",
+    "equipment_operations_fleet": "إدارة المعدات - الأسطول",
+    "equipment_operations_fuel": "إدارة المعدات - الوقود والطاقة",
+    "equipment_operations_hr": "إدارة المعدات - المشغلون والموارد البشرية",
+    "equipment_operations_inspection": "إدارة المعدات - الفحص والسلامة",
+    "equipment_operations_project": "إدارة المعدات - المشاريع وساعات العمل"
+  }
+}

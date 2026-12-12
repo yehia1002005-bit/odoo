@@ -945,7 +945,7 @@ msgstr "عقود استئجار مستحقة التسوية"
 #: model:ir.actions.act_window,name:equipment_operations_commercial.action_rental
 #: model:ir.ui.menu,name:equipment_operations_commercial.menu_rental
 msgid "Rental In Contracts"
-msgstr "عقود الاستئجار من الغير"
+msgstr "عقود استئجار المعدات"
 
 #. module: equipment_operations_commercial
 #: model:ir.ui.menu,name:equipment_operations_commercial.menu_commercial
@@ -1065,7 +1065,7 @@ msgstr "تسلسل"
 #: model:ir.actions.act_window,name:equipment_operations_commercial.action_rate
 #: model:ir.ui.menu,name:equipment_operations_commercial.menu_rate
 msgid "Service Price Rules"
-msgstr "قواعد تسعير الخدمات"
+msgstr "أسعار التشغيل والخدمات"
 
 #. module: equipment_operations_commercial
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_log__service_product_id
@@ -1234,3 +1234,8 @@ msgstr "رسائل الموقع الإلكتروني"
 #: model:ir.model.fields,help:equipment_operations_commercial.field_equipment_operation_rental__website_message_ids
 msgid "Website communication history"
 msgstr "سجل تواصل الموقع الإلكتروني"
+
+#. module: equipment_operations_commercial
+#: model:ir.module.module,shortdesc:base.module_equipment_operations_commercial
+msgid "Equipment Operations - Commercial Services"
+msgstr "إدارة المعدات - التأجير والخدمات"
