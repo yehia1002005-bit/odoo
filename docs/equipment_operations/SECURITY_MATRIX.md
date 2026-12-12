@@ -66,3 +66,14 @@ Allowed parent sites include descendants, intersected with company rules. Equipm
 summaries and smart-button targets obey source ACLs. Cost links remain inaccessible
 to operators even over direct RPC. Commercial queue actions require the commercial
 role on the server.
+
+## Version 1.5 additions
+
+Status policy configuration is restricted to operations managers; audit events are
+read-only and appended through the documented internal action. Manual transitions
+require a manager, a reason and an allowed company-scoped graph edge. Maintenance
+officers manage agreement drafts and explicit native maintenance coverage links;
+independent managers activate/close agreements. Auditors can read agreement terms
+but cannot create links or modify agreements. Ordinary requesters cannot read terms.
+Receiving requires independent arrival and acceptance, immutable inspection origin
+and reviewed safety evidence. Existing company/site rules apply to the new records.

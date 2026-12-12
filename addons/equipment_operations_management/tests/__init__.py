@@ -5,3 +5,5 @@ from . import test_transfer
 from . import test_planning
 
 from . import test_printing
+
+from . import test_status_policy

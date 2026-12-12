@@ -167,6 +167,8 @@ msgstr "موقع الاستلام"
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_maintenance_request__display_name
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_stock_move__display_name
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_stock_picking__display_name
+#: model:ir.model.fields,field_description:equipment_operations_fuel.field_report_equipment_operations_fuel_fuel_consumption__display_name
+#: model:ir.model.fields,field_description:equipment_operations_fuel.field_report_equipment_operations_fuel_fuel_issue__display_name
 msgid "Display Name"
 msgstr "اسم العرض"
 
@@ -431,6 +433,8 @@ msgstr "يحتوي على رسالة"
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_maintenance_request__id
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_stock_move__id
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_stock_picking__id
+#: model:ir.model.fields,field_description:equipment_operations_fuel.field_report_equipment_operations_fuel_fuel_consumption__id
+#: model:ir.model.fields,field_description:equipment_operations_fuel.field_report_equipment_operations_fuel_fuel_issue__id
 msgid "ID"
 msgstr "المُعرف"
 
@@ -897,11 +901,13 @@ msgstr "تحويل المخزون"
 #. module: equipment_operations_fuel
 #: model:ir.actions.report,name:equipment_operations_fuel.action_report_fuel_issue
 #: model_terms:ir.ui.view,arch_db:equipment_operations_fuel.fuel_issue
+#: model:ir.model,name:equipment_operations_fuel.model_report_equipment_operations_fuel_fuel_issue
 msgid "Fuel Issue Voucher"
 msgstr "سند صرف الوقود"
 
 #. module: equipment_operations_fuel
 #: model:ir.actions.report,name:equipment_operations_fuel.action_report_fuel_consumption
 #: model_terms:ir.ui.view,arch_db:equipment_operations_fuel.fuel_consumption
+#: model:ir.model,name:equipment_operations_fuel.model_report_equipment_operations_fuel_fuel_consumption
 msgid "Fuel and Energy Consumption Report"
 msgstr "تقرير استهلاك الوقود والطاقة"

@@ -199,13 +199,16 @@ export class EquipmentOverview extends Component {
         return;
       }
       const method =
-        kind === "logs" ? "action_open_logs" : "action_open_equipment";
+        kind === "logs" ? "action_open_logs" :
+          (states.length === 1 && states[0] === "available" ?
+            "action_open_available_equipment" :
+            (states.includes("disposed") ? "action_open_other_equipment" : "action_open_equipment"));
       const action = await this.orm.call(
         "equipment.operation.dashboard",
         method,
         [[this.props.record.resId]],
       );
-      if (states.length) {
+      if (states.length && method !== "action_open_other_equipment") {
         action.domain.push(["operation_state", "in", states]);
       }
       await this.action.doAction(action);

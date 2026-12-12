@@ -97,3 +97,12 @@ Enterprise/Odoo.sh المرخص، بما فيه وضع الألوان الداك
 تُخفى المقارنات غير الصالحة عند استخدام مرشحات النشاط. يثبت perspectives.json
 عرض المنظورات، ويثبت report-smoke.json الطباعة وفك رمز QR وفتح سجل المعدة المصرح.
 تتضمن المرفقات بطاقة تعريف عربية A6 وتقرير أمر تشغيل، من بيانات تجريبية صريحة.
+
+## Version 1.5 verification
+
+New native forms use the existing `o_equipment_workspace` scope and navy/orange
+identity. Arabic RTL screenshots in `evidence/review-1.5/` cover status hold/release,
+service agreements on desktop/390px phone and pending receipt. The browser check
+reports no JavaScript errors or horizontal phone overflow. Available-equipment
+counters/drill-downs exclude technical, business and pending-receipt holds. These
+automated checks do not replace field-device or human Arabic UAT.

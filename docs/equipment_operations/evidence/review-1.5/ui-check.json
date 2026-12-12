@@ -1,0 +1,11 @@
+{
+  "arabic_rtl": "passed",
+  "status_wizard_transition": "passed",
+  "dispatch_hold_before_after": "passed",
+  "service_agreement_desktop_mobile": "passed",
+  "receipt_gate_form": "passed",
+  "mobile_horizontal_overflow": false,
+  "javascript_errors": [],
+  "database": "equipment_accept14",
+  "fixtures": "isolated DEMO only"
+}

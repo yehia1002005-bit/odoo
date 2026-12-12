@@ -36,3 +36,9 @@ staging restore drill before requesting production approval.
 
 Odoo.sh access/build identifiers and licensed integration execution are unavailable
 in this Cloud task. These instructions are a runbook, not an executed deployment.
+
+## Current development candidate
+
+Version 19.0.1.5.0 is prepared on `feature/equipment-operations-1.5-19` against
+`19.0`. Execute the staging acceptance gates on licensed Odoo.sh before production.
+The local results do not close Enterprise integration or Odoo.sh acceptance gates.

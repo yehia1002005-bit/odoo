@@ -71,3 +71,16 @@ Production dashboards contain no hardcoded hours, equipment or revenue.
 Do not install these addons into Odoo 20. Early unreleased local field names are not
 a deployed schema contract; upgrade evidence concerns the final schema with persisted
 fixtures. Licensed Enterprise/Odoo.sh validation is separate from local native Odoo tests.
+
+## Current Cloud workspace (1.5)
+
+The managed Odoo 19 development instance uses `/workspace/odoo19`, database
+`equipment_operations`, and `/workspace/odoo-runtime/equipment.conf`. Start/status
+commands are `/workspace/odoo-runtime/manage.py start` and `... status`. Access
+credentials are stored outside the repository in `/workspace/odoo-runtime/ACCESS.md`.
+Do not apply legacy `scripts/dev setup` database assumptions to this managed instance.
+For upgrades, back up database and matching filestore, stop the server, then update
+all nine installed addons with the same addons path and `--stop-after-init`. Restore
+database, filestore and matching code together to roll back. No credentials belong
+in release packages. Odoo.sh instructions remain a deployment runbook, not evidence
+of an actual Odoo.sh deployment.

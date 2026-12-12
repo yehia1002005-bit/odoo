@@ -1,5 +1,5 @@
 {'name': 'Equipment Operations - Commercial Services',
- 'version': '19.0.1.4.0',
+ 'version': '19.0.1.5.0',
  'author': 'Equipment Operations Project',
  'license': 'LGPL-3',
  'depends': ['equipment_operations_account', 'sale_management', 'purchase'],

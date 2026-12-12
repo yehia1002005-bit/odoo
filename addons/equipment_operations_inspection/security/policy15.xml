@@ -1,0 +1,12 @@
+<odoo>
+  <record id="rule_equipment_operation_service_agreement_company" model="ir.rule">
+    <field name="name">equipment.operation.service.agreement company</field>
+    <field name="model_id" ref="model_equipment_operation_service_agreement"/>
+    <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+  </record>
+  <record id="rule_equipment_operation_service_agreement_site" model="ir.rule">
+    <field name="name">equipment.operation.service.agreement site</field>
+    <field name="model_id" ref="model_equipment_operation_service_agreement"/>
+    <field name="domain_force">[('location_id', 'child_of', user.equipment_location_ids.ids)] if user.equipment_location_ids else [(1, '=', 1)]</field>
+  </record>
+</odoo>

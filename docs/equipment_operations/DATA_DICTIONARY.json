@@ -88,6 +88,99 @@
       }
     }
   },
+  "equipment.operation.agreement.close": {
+    "description": "Close Service Agreement With Reason",
+    "fields": {
+      "agreement_id": {
+        "label": "Agreement",
+        "type": "many2one",
+        "relation": "equipment.operation.service.agreement",
+        "required": true,
+        "readonly": false,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "create_date": {
+        "label": "Created on",
+        "type": "datetime",
+        "relation": null,
+        "required": false,
+        "readonly": true,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "create_uid": {
+        "label": "Created by",
+        "type": "many2one",
+        "relation": "res.users",
+        "required": false,
+        "readonly": true,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "display_name": {
+        "label": "Display Name",
+        "type": "char",
+        "relation": null,
+        "required": false,
+        "readonly": true,
+        "stored": false,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "id": {
+        "label": "ID",
+        "type": "integer",
+        "relation": null,
+        "required": false,
+        "readonly": true,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "reason": {
+        "label": "Reason",
+        "type": "text",
+        "relation": null,
+        "required": true,
+        "readonly": false,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "write_date": {
+        "label": "Last Updated on",
+        "type": "datetime",
+        "relation": null,
+        "required": false,
+        "readonly": true,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "write_uid": {
+        "label": "Last Updated by",
+        "type": "many2one",
+        "relation": "res.users",
+        "required": false,
+        "readonly": true,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      }
+    }
+  },
   "equipment.operation.approval.rule": {
     "description": "Equipment Request Approval Tier",
     "fields": {
@@ -5783,6 +5876,17 @@
         "readonly": false,
         "stored": true,
         "groups": "base.group_user",
+        "selection": null,
+        "help": null
+      },
+      "receiving_transfer_id": {
+        "label": "Receiving Transfer",
+        "type": "many2one",
+        "relation": "equipment.operation.transfer",
+        "required": false,
+        "readonly": true,
+        "stored": true,
+        "groups": null,
         "selection": null,
         "help": null
       },
@@ -14138,6 +14242,1051 @@
       }
     }
   },
+  "equipment.operation.service.agreement": {
+    "description": "Equipment Warranty and Maintenance Agreement",
+    "fields": {
+      "approved_at": {
+        "label": "Approved At",
+        "type": "datetime",
+        "relation": null,
+        "required": false,
+        "readonly": true,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "approved_by_id": {
+        "label": "Approved By",
+        "type": "many2one",
+        "relation": "res.users",
+        "required": false,
+        "readonly": true,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "closed_reason": {
+        "label": "Closed Reason",
+        "type": "text",
+        "relation": null,
+        "required": false,
+        "readonly": true,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "company_id": {
+        "label": "Company",
+        "type": "many2one",
+        "relation": "res.company",
+        "required": true,
+        "readonly": false,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "contract_reference": {
+        "label": "Contract Reference",
+        "type": "char",
+        "relation": null,
+        "required": true,
+        "readonly": false,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "coverage_limit": {
+        "label": "Coverage Limit",
+        "type": "monetary",
+        "relation": null,
+        "required": false,
+        "readonly": false,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": "Contractual limit; not a posted expense."
+      },
+      "coverage_status": {
+        "label": "Coverage Status",
+        "type": "selection",
+        "relation": null,
+        "required": false,
+        "readonly": true,
+        "stored": false,
+        "groups": null,
+        "selection": [
+          [
+            "future",
+            "Not Started"
+          ],
+          [
+            "covered",
+            "Covered"
+          ],
+          [
+            "expired",
+            "Expired"
+          ],
+          [
+            "inactive",
+            "Inactive"
+          ]
+        ],
+        "help": null
+      },
+      "create_date": {
+        "label": "Created on",
+        "type": "datetime",
+        "relation": null,
+        "required": false,
+        "readonly": true,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "create_uid": {
+        "label": "Created by",
+        "type": "many2one",
+        "relation": "res.users",
+        "required": false,
+        "readonly": true,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "currency_id": {
+        "label": "Currency",
+        "type": "many2one",
+        "relation": "res.currency",
+        "required": true,
+        "readonly": false,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "date_end": {
+        "label": "Date End",
+        "type": "date",
+        "relation": null,
+        "required": true,
+        "readonly": false,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "date_start": {
+        "label": "Date Start",
+        "type": "date",
+        "relation": null,
+        "required": true,
+        "readonly": false,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "display_name": {
+        "label": "Display Name",
+        "type": "char",
+        "relation": null,
+        "required": false,
+        "readonly": true,
+        "stored": false,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "equipment_id": {
+        "label": "Equipment",
+        "type": "many2one",
+        "relation": "maintenance.equipment",
+        "required": true,
+        "readonly": false,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "has_message": {
+        "label": "Has Message",
+        "type": "boolean",
+        "relation": null,
+        "required": false,
+        "readonly": true,
+        "stored": false,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "id": {
+        "label": "ID",
+        "type": "integer",
+        "relation": null,
+        "required": false,
+        "readonly": true,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "kind": {
+        "label": "Kind",
+        "type": "selection",
+        "relation": null,
+        "required": true,
+        "readonly": false,
+        "stored": true,
+        "groups": null,
+        "selection": [
+          [
+            "warranty",
+            "Warranty"
+          ],
+          [
+            "maintenance",
+            "Maintenance Contract"
+          ]
+        ],
+        "help": null
+      },
+      "location_id": {
+        "label": "Location",
+        "type": "many2one",
+        "relation": "equipment.operation.location",
+        "required": true,
+        "readonly": false,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "lock_revision": {
+        "label": "Lock Revision",
+        "type": "integer",
+        "relation": null,
+        "required": false,
+        "readonly": true,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "maintenance_request_ids": {
+        "label": "Maintenance Request",
+        "type": "one2many",
+        "relation": "maintenance.request",
+        "required": false,
+        "readonly": false,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "my_activity_date_deadline": {
+        "label": "My Activity Deadline",
+        "type": "date",
+        "relation": null,
+        "required": false,
+        "readonly": true,
+        "stored": false,
+        "groups": "base.group_user",
+        "selection": null,
+        "help": null
+      },
+      "name": {
+        "label": "Name",
+        "type": "char",
+        "relation": null,
+        "required": true,
+        "readonly": true,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "note": {
+        "label": "Note",
+        "type": "text",
+        "relation": null,
+        "required": false,
+        "readonly": false,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "rating_ids": {
+        "label": "Ratings",
+        "type": "one2many",
+        "relation": "rating.rating",
+        "required": false,
+        "readonly": false,
+        "stored": true,
+        "groups": "base.group_user",
+        "selection": null,
+        "help": null
+      },
+      "renewed_from_id": {
+        "label": "Renewed From",
+        "type": "many2one",
+        "relation": "equipment.operation.service.agreement",
+        "required": false,
+        "readonly": true,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "state": {
+        "label": "State",
+        "type": "selection",
+        "relation": null,
+        "required": true,
+        "readonly": true,
+        "stored": true,
+        "groups": null,
+        "selection": [
+          [
+            "draft",
+            "Draft"
+          ],
+          [
+            "active",
+            "Active"
+          ],
+          [
+            "closed",
+            "Closed"
+          ],
+          [
+            "cancelled",
+            "Cancelled"
+          ]
+        ],
+        "help": null
+      },
+      "supplier_id": {
+        "label": "Supplier",
+        "type": "many2one",
+        "relation": "res.partner",
+        "required": true,
+        "readonly": false,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "terms": {
+        "label": "Terms",
+        "type": "text",
+        "relation": null,
+        "required": true,
+        "readonly": false,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "website_message_ids": {
+        "label": "Website Messages",
+        "type": "one2many",
+        "relation": "mail.message",
+        "required": false,
+        "readonly": false,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": "Website communication history"
+      },
+      "write_date": {
+        "label": "Last Updated on",
+        "type": "datetime",
+        "relation": null,
+        "required": false,
+        "readonly": true,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "write_uid": {
+        "label": "Last Updated by",
+        "type": "many2one",
+        "relation": "res.users",
+        "required": false,
+        "readonly": true,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      }
+    }
+  },
+  "equipment.operation.status.change": {
+    "description": "Change Equipment Status With Reason",
+    "fields": {
+      "company_id": {
+        "label": "Company",
+        "type": "many2one",
+        "relation": "res.company",
+        "required": false,
+        "readonly": true,
+        "stored": false,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "create_date": {
+        "label": "Created on",
+        "type": "datetime",
+        "relation": null,
+        "required": false,
+        "readonly": true,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "create_uid": {
+        "label": "Created by",
+        "type": "many2one",
+        "relation": "res.users",
+        "required": false,
+        "readonly": true,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "display_name": {
+        "label": "Display Name",
+        "type": "char",
+        "relation": null,
+        "required": false,
+        "readonly": true,
+        "stored": false,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "equipment_id": {
+        "label": "Equipment",
+        "type": "many2one",
+        "relation": "maintenance.equipment",
+        "required": true,
+        "readonly": false,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "id": {
+        "label": "ID",
+        "type": "integer",
+        "relation": null,
+        "required": false,
+        "readonly": true,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "reason": {
+        "label": "Reason",
+        "type": "text",
+        "relation": null,
+        "required": true,
+        "readonly": false,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "status_id": {
+        "label": "Status",
+        "type": "many2one",
+        "relation": "equipment.operation.status.policy",
+        "required": true,
+        "readonly": false,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "write_date": {
+        "label": "Last Updated on",
+        "type": "datetime",
+        "relation": null,
+        "required": false,
+        "readonly": true,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "write_uid": {
+        "label": "Last Updated by",
+        "type": "many2one",
+        "relation": "res.users",
+        "required": false,
+        "readonly": true,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      }
+    }
+  },
+  "equipment.operation.status.event": {
+    "description": "Immutable Equipment Status History",
+    "fields": {
+      "actor_id": {
+        "label": "Actor",
+        "type": "many2one",
+        "relation": "res.users",
+        "required": true,
+        "readonly": false,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "changed_at": {
+        "label": "Changed At",
+        "type": "datetime",
+        "relation": null,
+        "required": true,
+        "readonly": false,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "company_id": {
+        "label": "Company",
+        "type": "many2one",
+        "relation": "res.company",
+        "required": true,
+        "readonly": false,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "create_date": {
+        "label": "Created on",
+        "type": "datetime",
+        "relation": null,
+        "required": false,
+        "readonly": true,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "create_uid": {
+        "label": "Created by",
+        "type": "many2one",
+        "relation": "res.users",
+        "required": false,
+        "readonly": true,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "display_name": {
+        "label": "Display Name",
+        "type": "char",
+        "relation": null,
+        "required": false,
+        "readonly": true,
+        "stored": false,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "equipment_id": {
+        "label": "Equipment",
+        "type": "many2one",
+        "relation": "maintenance.equipment",
+        "required": true,
+        "readonly": false,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "id": {
+        "label": "ID",
+        "type": "integer",
+        "relation": null,
+        "required": false,
+        "readonly": true,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "location_id": {
+        "label": "Location",
+        "type": "many2one",
+        "relation": "equipment.operation.location",
+        "required": false,
+        "readonly": false,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "new_state": {
+        "label": "New State",
+        "type": "selection",
+        "relation": null,
+        "required": true,
+        "readonly": false,
+        "stored": true,
+        "groups": null,
+        "selection": [
+          [
+            "available",
+            "Available"
+          ],
+          [
+            "reserved",
+            "Reserved"
+          ],
+          [
+            "preparing",
+            "Preparing"
+          ],
+          [
+            "operating",
+            "Operating"
+          ],
+          [
+            "standby",
+            "Standby"
+          ],
+          [
+            "paused",
+            "Paused"
+          ],
+          [
+            "inspection",
+            "Under Inspection"
+          ],
+          [
+            "maintenance",
+            "Under Maintenance"
+          ],
+          [
+            "broken",
+            "Broken Down"
+          ],
+          [
+            "out_of_service",
+            "Out of Service"
+          ],
+          [
+            "disposed",
+            "Disposed"
+          ]
+        ],
+        "help": null
+      },
+      "new_status": {
+        "label": "New Status",
+        "type": "char",
+        "relation": null,
+        "required": false,
+        "readonly": false,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "previous_state": {
+        "label": "Previous State",
+        "type": "selection",
+        "relation": null,
+        "required": true,
+        "readonly": false,
+        "stored": true,
+        "groups": null,
+        "selection": [
+          [
+            "available",
+            "Available"
+          ],
+          [
+            "reserved",
+            "Reserved"
+          ],
+          [
+            "preparing",
+            "Preparing"
+          ],
+          [
+            "operating",
+            "Operating"
+          ],
+          [
+            "standby",
+            "Standby"
+          ],
+          [
+            "paused",
+            "Paused"
+          ],
+          [
+            "inspection",
+            "Under Inspection"
+          ],
+          [
+            "maintenance",
+            "Under Maintenance"
+          ],
+          [
+            "broken",
+            "Broken Down"
+          ],
+          [
+            "out_of_service",
+            "Out of Service"
+          ],
+          [
+            "disposed",
+            "Disposed"
+          ]
+        ],
+        "help": null
+      },
+      "previous_status": {
+        "label": "Previous Status",
+        "type": "char",
+        "relation": null,
+        "required": false,
+        "readonly": false,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "reason": {
+        "label": "Reason",
+        "type": "text",
+        "relation": null,
+        "required": true,
+        "readonly": false,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "source_id": {
+        "label": "Source",
+        "type": "integer",
+        "relation": null,
+        "required": false,
+        "readonly": true,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "source_model": {
+        "label": "Source Model",
+        "type": "char",
+        "relation": null,
+        "required": false,
+        "readonly": true,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "write_date": {
+        "label": "Last Updated on",
+        "type": "datetime",
+        "relation": null,
+        "required": false,
+        "readonly": true,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "write_uid": {
+        "label": "Last Updated by",
+        "type": "many2one",
+        "relation": "res.users",
+        "required": false,
+        "readonly": true,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      }
+    }
+  },
+  "equipment.operation.status.policy": {
+    "description": "Configurable Equipment Status",
+    "fields": {
+      "active": {
+        "label": "Active",
+        "type": "boolean",
+        "relation": null,
+        "required": false,
+        "readonly": false,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "allowed_next_ids": {
+        "label": "Allowed Next Statuses",
+        "type": "many2many",
+        "relation": "equipment.operation.status.policy",
+        "required": false,
+        "readonly": false,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "block_dispatch": {
+        "label": "Block Dispatch",
+        "type": "boolean",
+        "relation": null,
+        "required": false,
+        "readonly": false,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "canonical_state": {
+        "label": "Canonical State",
+        "type": "selection",
+        "relation": null,
+        "required": true,
+        "readonly": false,
+        "stored": true,
+        "groups": null,
+        "selection": [
+          [
+            "available",
+            "Available"
+          ],
+          [
+            "reserved",
+            "Reserved"
+          ],
+          [
+            "preparing",
+            "Preparing"
+          ],
+          [
+            "operating",
+            "Operating"
+          ],
+          [
+            "standby",
+            "Standby"
+          ],
+          [
+            "paused",
+            "Paused"
+          ],
+          [
+            "inspection",
+            "Under Inspection"
+          ],
+          [
+            "maintenance",
+            "Under Maintenance"
+          ],
+          [
+            "broken",
+            "Broken Down"
+          ],
+          [
+            "out_of_service",
+            "Out of Service"
+          ],
+          [
+            "disposed",
+            "Disposed"
+          ]
+        ],
+        "help": null
+      },
+      "code": {
+        "label": "Code",
+        "type": "char",
+        "relation": null,
+        "required": true,
+        "readonly": false,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "company_id": {
+        "label": "Company",
+        "type": "many2one",
+        "relation": "res.company",
+        "required": true,
+        "readonly": false,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "create_date": {
+        "label": "Created on",
+        "type": "datetime",
+        "relation": null,
+        "required": false,
+        "readonly": true,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "create_uid": {
+        "label": "Created by",
+        "type": "many2one",
+        "relation": "res.users",
+        "required": false,
+        "readonly": true,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "display_name": {
+        "label": "Display Name",
+        "type": "char",
+        "relation": null,
+        "required": false,
+        "readonly": true,
+        "stored": false,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "has_message": {
+        "label": "Has Message",
+        "type": "boolean",
+        "relation": null,
+        "required": false,
+        "readonly": true,
+        "stored": false,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "id": {
+        "label": "ID",
+        "type": "integer",
+        "relation": null,
+        "required": false,
+        "readonly": true,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "lock_revision": {
+        "label": "Lock Revision",
+        "type": "integer",
+        "relation": null,
+        "required": false,
+        "readonly": true,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "name": {
+        "label": "Name",
+        "type": "char",
+        "relation": null,
+        "required": true,
+        "readonly": false,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "rating_ids": {
+        "label": "Ratings",
+        "type": "one2many",
+        "relation": "rating.rating",
+        "required": false,
+        "readonly": false,
+        "stored": true,
+        "groups": "base.group_user",
+        "selection": null,
+        "help": null
+      },
+      "sequence": {
+        "label": "Sequence",
+        "type": "integer",
+        "relation": null,
+        "required": false,
+        "readonly": false,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "website_message_ids": {
+        "label": "Website Messages",
+        "type": "one2many",
+        "relation": "mail.message",
+        "required": false,
+        "readonly": false,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": "Website communication history"
+      },
+      "write_date": {
+        "label": "Last Updated on",
+        "type": "datetime",
+        "relation": null,
+        "required": false,
+        "readonly": true,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "write_uid": {
+        "label": "Last Updated by",
+        "type": "many2one",
+        "relation": "res.users",
+        "required": false,
+        "readonly": true,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      }
+    }
+  },
   "equipment.operation.time.segment": {
     "description": "Immutable Equipment Time Segment",
     "fields": {
@@ -14317,6 +15466,28 @@
   "equipment.operation.transfer": {
     "description": "Equipment Site Handover",
     "fields": {
+      "arrived_at": {
+        "label": "Arrived At",
+        "type": "datetime",
+        "relation": null,
+        "required": false,
+        "readonly": true,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "arrived_by_id": {
+        "label": "Arrived By",
+        "type": "many2one",
+        "relation": "res.users",
+        "required": false,
+        "readonly": true,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
       "company_id": {
         "label": "Company",
         "type": "many2one",
@@ -14504,6 +15675,17 @@
         "selection": null,
         "help": null
       },
+      "receipt_inspection_id": {
+        "label": "Receipt Inspection",
+        "type": "many2one",
+        "relation": "equipment.operation.inspection",
+        "required": false,
+        "readonly": false,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
       "received_at": {
         "label": "Received At",
         "type": "datetime",
@@ -14519,6 +15701,17 @@
         "label": "Received By",
         "type": "many2one",
         "relation": "res.users",
+        "required": false,
+        "readonly": true,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "requires_receipt_inspection": {
+        "label": "Requires Receipt Inspection",
+        "type": "boolean",
+        "relation": null,
         "required": false,
         "readonly": true,
         "stored": true,
@@ -14550,6 +15743,10 @@
           [
             "cancelled",
             "Cancelled"
+          ],
+          [
+            "arrived",
+            "Arrived / Awaiting Inspection"
           ]
         ],
         "help": null
@@ -14925,6 +16122,17 @@
         "selection": null,
         "help": null
       },
+      "operation_dispatch_blocked": {
+        "label": "Dispatch Hold",
+        "type": "boolean",
+        "relation": null,
+        "required": false,
+        "readonly": true,
+        "stored": false,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
       "operation_enabled": {
         "label": "Managed in Operations",
         "type": "boolean",
@@ -15023,6 +16231,28 @@
             "Disposed"
           ]
         ],
+        "help": null
+      },
+      "operation_status_event_ids": {
+        "label": "Operation Status Event",
+        "type": "one2many",
+        "relation": "equipment.operation.status.event",
+        "required": false,
+        "readonly": false,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "operation_status_id": {
+        "label": "Operation Status",
+        "type": "many2one",
+        "relation": "equipment.operation.status.policy",
+        "required": false,
+        "readonly": true,
+        "stored": true,
+        "groups": null,
+        "selection": null,
         "help": null
       },
       "operation_use": {
@@ -15219,6 +16449,17 @@
         "selection": null,
         "help": null
       },
+      "receiving_inspection_required": {
+        "label": "Require Receiving Inspection",
+        "type": "boolean",
+        "relation": null,
+        "required": false,
+        "readonly": false,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
       "required_certificate_type_ids": {
         "label": "Required Operating Certificates",
         "type": "many2many",
@@ -15268,6 +16509,17 @@
   "maintenance.request": {
     "description": "Maintenance Request",
     "fields": {
+      "equipment_service_agreement_id": {
+        "label": "Equipment Service Agreement",
+        "type": "many2one",
+        "relation": "equipment.operation.service.agreement",
+        "required": false,
+        "readonly": false,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
       "equipment_spare_picking_ids": {
         "label": "Spare Part Transfers",
         "type": "one2many",

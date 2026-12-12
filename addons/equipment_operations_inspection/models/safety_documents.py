@@ -218,7 +218,7 @@ class Incident(models.Model):
         self._workflow_write({"reported_at": fields.Datetime.now()})
         self.filtered(
             lambda incident: incident.severity == "critical"
-        ).equipment_id.sudo()._set_operation_state("inspection")
+        ).equipment_id.sudo()._set_operation_state("inspection", source=self)
         return True
 
     def action_close(self):
@@ -243,7 +243,7 @@ class Incident(models.Model):
                 incident.severity == "critical"
                 and incident.equipment_id.operation_state == "inspection"
             ):
-                incident.equipment_id.sudo()._set_operation_state("available")
+                incident.equipment_id.sudo()._set_operation_state("available", source=incident)
         return True
 
 

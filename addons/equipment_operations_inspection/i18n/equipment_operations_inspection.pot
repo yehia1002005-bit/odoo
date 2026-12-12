@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 17:05+0000\n"
-"PO-Revision-Date: 2026-12-12 17:05+0000\n"
+"POT-Creation-Date: 2026-12-12 20:06+0000\n"
+"PO-Revision-Date: 2026-12-12 20:06+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -39,6 +39,17 @@ msgstr ""
 
 #. module: equipment_operations_inspection
 #. odoo-python
+#: code:addons/equipment_operations_inspection/models/service_agreement.py:0
+msgid "A reason is required to close an agreement."
+msgstr ""
+
+#. module: equipment_operations_inspection
+#: model:ir.model.constraint,message:equipment_operations_inspection.constraint_equipment_operation_transfer_inspection_unique
+msgid "A receiving inspection can confirm only one transfer."
+msgstr ""
+
+#. module: equipment_operations_inspection
+#. odoo-python
 #: code:addons/equipment_operations_inspection/models/inspection.py:0
 msgid "A reported critical defect must retain its inspection history."
 msgstr ""
@@ -57,12 +68,19 @@ msgstr ""
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_incident__message_needaction
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_inspection__message_needaction
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_maintenance_plan__message_needaction
+#: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_service_agreement__message_needaction
 msgid "Action Needed"
+msgstr ""
+
+#. module: equipment_operations_inspection
+#: model_terms:ir.ui.view,arch_db:equipment_operations_inspection.view_service_agreement_form
+msgid "Activate Agreement"
 msgstr ""
 
 #. module: equipment_operations_inspection
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_inspection_template__active
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_maintenance_plan__active
+#: model:ir.model.fields.selection,name:equipment_operations_inspection.selection__equipment_operation_service_agreement__state__active
 msgid "Active"
 msgstr ""
 
@@ -77,6 +95,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_incident__activity_ids
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_inspection__activity_ids
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_maintenance_plan__activity_ids
+#: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_service_agreement__activity_ids
 msgid "Activities"
 msgstr ""
 
@@ -86,6 +105,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_incident__activity_exception_decoration
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_inspection__activity_exception_decoration
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_maintenance_plan__activity_exception_decoration
+#: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_service_agreement__activity_exception_decoration
 msgid "Activity Exception Decoration"
 msgstr ""
 
@@ -95,6 +115,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_incident__activity_state
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_inspection__activity_state
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_maintenance_plan__activity_state
+#: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_service_agreement__activity_state
 msgid "Activity State"
 msgstr ""
 
@@ -104,6 +125,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_incident__activity_type_icon
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_inspection__activity_type_icon
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_maintenance_plan__activity_type_icon
+#: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_service_agreement__activity_type_icon
 msgid "Activity Type Icon"
 msgstr ""
 
@@ -118,6 +140,33 @@ msgid "After Operation"
 msgstr ""
 
 #. module: equipment_operations_inspection
+#: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_agreement_close__agreement_id
+msgid "Agreement"
+msgstr ""
+
+#. module: equipment_operations_inspection
+#. odoo-python
+#: code:addons/equipment_operations_inspection/models/service_agreement.py:0
+msgid "Agreement approval evidence is action-controlled."
+msgstr ""
+
+#. module: equipment_operations_inspection
+#: model:ir.model.constraint,message:equipment_operations_inspection.constraint_equipment_operation_service_agreement_period
+msgid "Agreement end cannot precede its start."
+msgstr ""
+
+#. module: equipment_operations_inspection
+#: model:ir.model.constraint,message:equipment_operations_inspection.constraint_equipment_operation_service_agreement_reference
+msgid "Agreement reference must be unique per supplier and company."
+msgstr ""
+
+#. module: equipment_operations_inspection
+#. odoo-python
+#: code:addons/equipment_operations_inspection/models/service_agreement.py:0
+msgid "Agreement site must match the equipment site when configured."
+msgstr ""
+
+#. module: equipment_operations_inspection
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_certificate_type__alert_days
 msgid "Alert Days"
 msgstr ""
@@ -126,6 +175,20 @@ msgstr ""
 #. odoo-python
 #: code:addons/equipment_operations_inspection/models/safety_documents.py:0
 msgid "An incident needs corrective action and independent safety review."
+msgstr ""
+
+#. module: equipment_operations_inspection
+#. odoo-python
+#: code:addons/equipment_operations_inspection/models/service_agreement.py:0
+msgid "An independent manager must activate a draft agreement."
+msgstr ""
+
+#. module: equipment_operations_inspection
+#. odoo-python
+#: code:addons/equipment_operations_inspection/models/receiving.py:0
+msgid ""
+"An independent recipient must confirm arrival of a transfer requiring "
+"inspection."
 msgstr ""
 
 #. module: equipment_operations_inspection
@@ -151,7 +214,13 @@ msgid "Approve Recovery"
 msgstr ""
 
 #. module: equipment_operations_inspection
+#: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_service_agreement__approved_at
+msgid "Approved At"
+msgstr ""
+
+#. module: equipment_operations_inspection
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_downtime__approved_by_id
+#: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_service_agreement__approved_by_id
 msgid "Approved By"
 msgstr ""
 
@@ -167,11 +236,27 @@ msgid "Approved Recovery"
 msgstr ""
 
 #. module: equipment_operations_inspection
+#: model:ir.model.fields.selection,name:equipment_operations_inspection.selection__equipment_operation_transfer__state__arrived
+msgid "Arrived / Awaiting Inspection"
+msgstr ""
+
+#. module: equipment_operations_inspection
+#: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_transfer__arrived_at
+msgid "Arrived At"
+msgstr ""
+
+#. module: equipment_operations_inspection
+#: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_transfer__arrived_by_id
+msgid "Arrived By"
+msgstr ""
+
+#. module: equipment_operations_inspection
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_certificate__message_attachment_count
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_downtime__message_attachment_count
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_incident__message_attachment_count
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_inspection__message_attachment_count
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_maintenance_plan__message_attachment_count
+#: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_service_agreement__message_attachment_count
 msgid "Attachment Count"
 msgstr ""
 
@@ -188,8 +273,18 @@ msgstr ""
 #. module: equipment_operations_inspection
 #: model:ir.actions.report,name:equipment_operations_inspection.action_report_downtime
 #: model:ir.model,name:equipment_operations_inspection.model_report_equipment_operations_inspection_downtime
-#: model_terms:ir.ui.view,arch_db:equipment_operations_inspection.downtime
 msgid "Breakdown and Downtime Report"
+msgstr ""
+
+#. module: equipment_operations_inspection
+#: model_terms:ir.ui.view,arch_db:equipment_operations_inspection.view_agreement_close
+#: model_terms:ir.ui.view,arch_db:equipment_operations_inspection.view_service_agreement_form
+msgid "Cancel"
+msgstr ""
+
+#. module: equipment_operations_inspection
+#: model:ir.model.fields.selection,name:equipment_operations_inspection.selection__equipment_operation_service_agreement__state__cancelled
+msgid "Cancelled"
 msgstr ""
 
 #. module: equipment_operations_inspection
@@ -261,6 +356,27 @@ msgid "Checklists"
 msgstr ""
 
 #. module: equipment_operations_inspection
+#: model_terms:ir.ui.view,arch_db:equipment_operations_inspection.view_agreement_close
+#: model_terms:ir.ui.view,arch_db:equipment_operations_inspection.view_service_agreement_form
+msgid "Close Agreement"
+msgstr ""
+
+#. module: equipment_operations_inspection
+#: model:ir.model,name:equipment_operations_inspection.model_equipment_operation_agreement_close
+msgid "Close Service Agreement With Reason"
+msgstr ""
+
+#. module: equipment_operations_inspection
+#: model:ir.model.fields.selection,name:equipment_operations_inspection.selection__equipment_operation_service_agreement__state__closed
+msgid "Closed"
+msgstr ""
+
+#. module: equipment_operations_inspection
+#: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_service_agreement__closed_reason
+msgid "Closed Reason"
+msgstr ""
+
+#. module: equipment_operations_inspection
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_certificate__company_id
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_downtime__company_id
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_incident__company_id
@@ -269,7 +385,16 @@ msgstr ""
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_inspection_template__company_id
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_inspection_template_line__company_id
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_maintenance_plan__company_id
+#: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_service_agreement__company_id
 msgid "Company"
+msgstr ""
+
+#. module: equipment_operations_inspection
+#. odoo-python
+#: code:addons/equipment_operations_inspection/models/receiving.py:0
+msgid ""
+"Complete an independently reviewed receiving inspection before confirming "
+"receipt."
 msgstr ""
 
 #. module: equipment_operations_inspection
@@ -295,6 +420,27 @@ msgid "Completed Request"
 msgstr ""
 
 #. module: equipment_operations_inspection
+#. odoo-python
+#: code:addons/equipment_operations_inspection/models/service_agreement.py:0
+msgid "Completed maintenance coverage cannot be reassigned."
+msgstr ""
+
+#. module: equipment_operations_inspection
+#: model_terms:ir.ui.view,arch_db:equipment_operations_inspection.view_transfer_receiving
+msgid "Confirm Arrival"
+msgstr ""
+
+#. module: equipment_operations_inspection
+#: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_service_agreement__contract_reference
+msgid "Contract Reference"
+msgstr ""
+
+#. module: equipment_operations_inspection
+#: model:ir.model.fields,help:equipment_operations_inspection.field_equipment_operation_service_agreement__coverage_limit
+msgid "Contractual limit; not a posted expense."
+msgstr ""
+
+#. module: equipment_operations_inspection
 #: model:ir.model.fields.selection,name:equipment_operations_inspection.selection__equipment_operation_inspection__state__resolved
 msgid "Corrected and Released"
 msgstr ""
@@ -313,6 +459,26 @@ msgid "Corrective action requires a supervisor or maintenance officer."
 msgstr ""
 
 #. module: equipment_operations_inspection
+#: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_service_agreement__coverage_limit
+msgid "Coverage Limit"
+msgstr ""
+
+#. module: equipment_operations_inspection
+#: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_service_agreement__coverage_status
+msgid "Coverage Status"
+msgstr ""
+
+#. module: equipment_operations_inspection
+#: model:ir.model.constraint,message:equipment_operations_inspection.constraint_equipment_operation_service_agreement_limit
+msgid "Coverage limit cannot be negative."
+msgstr ""
+
+#. module: equipment_operations_inspection
+#: model:ir.model.fields.selection,name:equipment_operations_inspection.selection__equipment_operation_service_agreement__coverage_status__covered
+msgid "Covered"
+msgstr ""
+
+#. module: equipment_operations_inspection
 #: model_terms:ir.ui.view,arch_db:equipment_operations_inspection.view_inspections_form
 msgid "Create / Open Maintenance"
 msgstr ""
@@ -326,6 +492,15 @@ msgid ""
 msgstr ""
 
 #. module: equipment_operations_inspection
+#. odoo-python
+#: code:addons/equipment_operations_inspection/models/receiving.py:0
+msgid ""
+"Create the receiving inspection only after arrival, for the transfer "
+"equipment and destination."
+msgstr ""
+
+#. module: equipment_operations_inspection
+#: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_agreement_close__create_uid
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_certificate__create_uid
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_certificate_type__create_uid
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_downtime__create_uid
@@ -335,6 +510,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_inspection_template__create_uid
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_inspection_template_line__create_uid
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_maintenance_plan__create_uid
+#: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_service_agreement__create_uid
 msgid "Created by"
 msgstr ""
 
@@ -345,6 +521,7 @@ msgid "Created native maintenance request: %s"
 msgstr ""
 
 #. module: equipment_operations_inspection
+#: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_agreement_close__create_date
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_certificate__create_date
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_certificate_type__create_date
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_downtime__create_date
@@ -354,6 +531,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_inspection_template__create_date
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_inspection_template_line__create_date
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_maintenance_plan__create_date
+#: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_service_agreement__create_date
 msgid "Created on"
 msgstr ""
 
@@ -367,6 +545,11 @@ msgstr ""
 #. module: equipment_operations_inspection
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_inspection__critical_failure
 msgid "Critical Failure"
+msgstr ""
+
+#. module: equipment_operations_inspection
+#: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_service_agreement__currency_id
+msgid "Currency"
 msgstr ""
 
 #. module: equipment_operations_inspection
@@ -385,11 +568,22 @@ msgid "Date"
 msgstr ""
 
 #. module: equipment_operations_inspection
+#: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_service_agreement__date_end
+msgid "Date End"
+msgstr ""
+
+#. module: equipment_operations_inspection
+#: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_service_agreement__date_start
+msgid "Date Start"
+msgstr ""
+
+#. module: equipment_operations_inspection
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_incident__description
 msgid "Description"
 msgstr ""
 
 #. module: equipment_operations_inspection
+#: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_agreement_close__display_name
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_assignment__display_name
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_certificate__display_name
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_certificate_type__display_name
@@ -403,6 +597,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_maintenance_plan__display_name
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_meter__display_name
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_order__display_name
+#: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_service_agreement__display_name
+#: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_transfer__display_name
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_maintenance_equipment__display_name
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_maintenance_equipment_category__display_name
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_maintenance_request__display_name
@@ -439,6 +635,7 @@ msgstr ""
 #: model:ir.model.fields.selection,name:equipment_operations_inspection.selection__equipment_operation_downtime__state__draft
 #: model:ir.model.fields.selection,name:equipment_operations_inspection.selection__equipment_operation_incident__state__draft
 #: model:ir.model.fields.selection,name:equipment_operations_inspection.selection__equipment_operation_inspection__state__draft
+#: model:ir.model.fields.selection,name:equipment_operations_inspection.selection__equipment_operation_service_agreement__state__draft
 msgid "Draft"
 msgstr ""
 
@@ -464,6 +661,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_incident__equipment_id
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_inspection__equipment_id
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_maintenance_plan__equipment_id
+#: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_service_agreement__equipment_id
 msgid "Equipment"
 msgstr ""
 
@@ -495,7 +693,6 @@ msgstr ""
 #. module: equipment_operations_inspection
 #: model:ir.actions.report,name:equipment_operations_inspection.action_report_inspection
 #: model:ir.model,name:equipment_operations_inspection.model_report_equipment_operations_inspection_inspection
-#: model_terms:ir.ui.view,arch_db:equipment_operations_inspection.inspection
 msgid "Equipment Inspection Report"
 msgstr ""
 
@@ -535,13 +732,39 @@ msgid "Equipment Safety Officer"
 msgstr ""
 
 #. module: equipment_operations_inspection
+#: model:ir.model.fields,field_description:equipment_operations_inspection.field_maintenance_request__equipment_service_agreement_id
+msgid "Equipment Service Agreement"
+msgstr ""
+
+#. module: equipment_operations_inspection
+#: model:ir.model,name:equipment_operations_inspection.model_equipment_operation_transfer
+msgid "Equipment Site Handover"
+msgstr ""
+
+#. module: equipment_operations_inspection
+#: model:ir.model,name:equipment_operations_inspection.model_equipment_operation_service_agreement
+msgid "Equipment Warranty and Maintenance Agreement"
+msgstr ""
+
+#. module: equipment_operations_inspection
 #: model:ir.model,name:equipment_operations_inspection.model_equipment_operation_order
 msgid "Equipment Work Order"
 msgstr ""
 
 #. module: equipment_operations_inspection
+#: model:ir.actions.server,name:equipment_operations_inspection.cron_service_agreement_renewals_ir_actions_server
+msgid "Equipment agreement renewal reminders"
+msgstr ""
+
+#. module: equipment_operations_inspection
 #: model:ir.model,name:equipment_operations_inspection.model_equipment_operation_assignment
 msgid "Equipment and Operator Reservation"
+msgstr ""
+
+#. module: equipment_operations_inspection
+#. odoo-python
+#: code:addons/equipment_operations_inspection/models/receiving.py:0
+msgid "Equipment awaiting receiving inspection cannot be dispatched."
 msgstr ""
 
 #. module: equipment_operations_inspection
@@ -552,6 +775,11 @@ msgstr ""
 #. module: equipment_operations_inspection
 #: model:ir.actions.server,name:equipment_operations_inspection.cron_meter_due_ir_actions_server
 msgid "Equipment: meter_due"
+msgstr ""
+
+#. module: equipment_operations_inspection
+#: model:ir.model.fields.selection,name:equipment_operations_inspection.selection__equipment_operation_service_agreement__coverage_status__expired
+msgid "Expired"
 msgstr ""
 
 #. module: equipment_operations_inspection
@@ -577,6 +805,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_incident__message_follower_ids
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_inspection__message_follower_ids
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_maintenance_plan__message_follower_ids
+#: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_service_agreement__message_follower_ids
 msgid "Followers"
 msgstr ""
 
@@ -586,6 +815,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_incident__message_partner_ids
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_inspection__message_partner_ids
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_maintenance_plan__message_partner_ids
+#: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_service_agreement__message_partner_ids
 msgid "Followers (Partners)"
 msgstr ""
 
@@ -595,6 +825,7 @@ msgstr ""
 #: model:ir.model.fields,help:equipment_operations_inspection.field_equipment_operation_incident__activity_type_icon
 #: model:ir.model.fields,help:equipment_operations_inspection.field_equipment_operation_inspection__activity_type_icon
 #: model:ir.model.fields,help:equipment_operations_inspection.field_equipment_operation_maintenance_plan__activity_type_icon
+#: model:ir.model.fields,help:equipment_operations_inspection.field_equipment_operation_service_agreement__activity_type_icon
 msgid "Font awesome icon e.g. fa-tasks"
 msgstr ""
 
@@ -614,6 +845,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_incident__has_message
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_inspection__has_message
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_maintenance_plan__has_message
+#: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_service_agreement__has_message
 msgid "Has Message"
 msgstr ""
 
@@ -628,6 +860,7 @@ msgid "High"
 msgstr ""
 
 #. module: equipment_operations_inspection
+#: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_agreement_close__id
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_assignment__id
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_certificate__id
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_certificate_type__id
@@ -641,6 +874,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_maintenance_plan__id
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_meter__id
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_order__id
+#: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_service_agreement__id
+#: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_transfer__id
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_maintenance_equipment__id
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_maintenance_equipment_category__id
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_maintenance_request__id
@@ -655,6 +890,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_incident__activity_exception_icon
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_inspection__activity_exception_icon
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_maintenance_plan__activity_exception_icon
+#: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_service_agreement__activity_exception_icon
 msgid "Icon"
 msgstr ""
 
@@ -664,6 +900,7 @@ msgstr ""
 #: model:ir.model.fields,help:equipment_operations_inspection.field_equipment_operation_incident__activity_exception_icon
 #: model:ir.model.fields,help:equipment_operations_inspection.field_equipment_operation_inspection__activity_exception_icon
 #: model:ir.model.fields,help:equipment_operations_inspection.field_equipment_operation_maintenance_plan__activity_exception_icon
+#: model:ir.model.fields,help:equipment_operations_inspection.field_equipment_operation_service_agreement__activity_exception_icon
 msgid "Icon to indicate an exception activity."
 msgstr ""
 
@@ -673,6 +910,7 @@ msgstr ""
 #: model:ir.model.fields,help:equipment_operations_inspection.field_equipment_operation_incident__message_needaction
 #: model:ir.model.fields,help:equipment_operations_inspection.field_equipment_operation_inspection__message_needaction
 #: model:ir.model.fields,help:equipment_operations_inspection.field_equipment_operation_maintenance_plan__message_needaction
+#: model:ir.model.fields,help:equipment_operations_inspection.field_equipment_operation_service_agreement__message_needaction
 msgid "If checked, new messages require your attention."
 msgstr ""
 
@@ -687,7 +925,14 @@ msgstr ""
 #: model:ir.model.fields,help:equipment_operations_inspection.field_equipment_operation_inspection__message_has_sms_error
 #: model:ir.model.fields,help:equipment_operations_inspection.field_equipment_operation_maintenance_plan__message_has_error
 #: model:ir.model.fields,help:equipment_operations_inspection.field_equipment_operation_maintenance_plan__message_has_sms_error
+#: model:ir.model.fields,help:equipment_operations_inspection.field_equipment_operation_service_agreement__message_has_error
+#: model:ir.model.fields,help:equipment_operations_inspection.field_equipment_operation_service_agreement__message_has_sms_error
 msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: equipment_operations_inspection
+#: model:ir.model.fields.selection,name:equipment_operations_inspection.selection__equipment_operation_service_agreement__coverage_status__inactive
+msgid "Inactive"
 msgstr ""
 
 #. module: equipment_operations_inspection
@@ -776,6 +1021,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_incident__message_is_follower
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_inspection__message_is_follower
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_maintenance_plan__message_is_follower
+#: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_service_agreement__message_is_follower
 msgid "Is Follower"
 msgstr ""
 
@@ -787,6 +1033,7 @@ msgstr ""
 #. module: equipment_operations_inspection
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_incident__kind
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_inspection__kind
+#: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_service_agreement__kind
 msgid "Kind"
 msgstr ""
 
@@ -796,6 +1043,7 @@ msgid "Last Request"
 msgstr ""
 
 #. module: equipment_operations_inspection
+#: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_agreement_close__write_uid
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_certificate__write_uid
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_certificate_type__write_uid
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_downtime__write_uid
@@ -805,10 +1053,12 @@ msgstr ""
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_inspection_template__write_uid
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_inspection_template_line__write_uid
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_maintenance_plan__write_uid
+#: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_service_agreement__write_uid
 msgid "Last Updated by"
 msgstr ""
 
 #. module: equipment_operations_inspection
+#: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_agreement_close__write_date
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_certificate__write_date
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_certificate_type__write_date
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_downtime__write_date
@@ -818,6 +1068,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_inspection_template__write_date
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_inspection_template_line__write_date
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_maintenance_plan__write_date
+#: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_service_agreement__write_date
 msgid "Last Updated on"
 msgstr ""
 
@@ -825,6 +1076,18 @@ msgstr ""
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_inspection__line_ids
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_inspection_template__line_ids
 msgid "Line"
+msgstr ""
+
+#. module: equipment_operations_inspection
+#. odoo-python
+#: code:addons/equipment_operations_inspection/models/receiving.py:0
+msgid "Link receiving inspection only after confirmed arrival."
+msgstr ""
+
+#. module: equipment_operations_inspection
+#. odoo-python
+#: code:addons/equipment_operations_inspection/models/receiving.py:0
+msgid "Link receiving inspection separately from other edits."
 msgstr ""
 
 #. module: equipment_operations_inspection
@@ -838,6 +1101,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_incident__location_id
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_inspection__location_id
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_inspection_line__location_id
+#: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_service_agreement__location_id
 msgid "Location"
 msgstr ""
 
@@ -847,6 +1111,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_incident__lock_revision
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_inspection__lock_revision
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_maintenance_plan__lock_revision
+#: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_service_agreement__lock_revision
 msgid "Lock Revision"
 msgstr ""
 
@@ -860,6 +1125,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_inspection__maintenance_id
 #: model_terms:ir.ui.view,arch_db:equipment_operations_inspection.view_equipment_operational_links
 msgid "Maintenance"
+msgstr ""
+
+#. module: equipment_operations_inspection
+#: model:ir.model.fields.selection,name:equipment_operations_inspection.selection__equipment_operation_service_agreement__kind__maintenance
+msgid "Maintenance Contract"
 msgstr ""
 
 #. module: equipment_operations_inspection
@@ -880,6 +1150,7 @@ msgstr ""
 
 #. module: equipment_operations_inspection
 #: model:ir.model,name:equipment_operations_inspection.model_maintenance_request
+#: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_service_agreement__maintenance_request_ids
 msgid "Maintenance Request"
 msgstr ""
 
@@ -910,6 +1181,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_incident__message_has_error
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_inspection__message_has_error
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_maintenance_plan__message_has_error
+#: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_service_agreement__message_has_error
 msgid "Message Delivery error"
 msgstr ""
 
@@ -919,6 +1191,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_incident__message_ids
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_inspection__message_ids
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_maintenance_plan__message_ids
+#: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_service_agreement__message_ids
 msgid "Messages"
 msgstr ""
 
@@ -976,6 +1249,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_incident__my_activity_date_deadline
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_inspection__my_activity_date_deadline
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_maintenance_plan__my_activity_date_deadline
+#: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_service_agreement__my_activity_date_deadline
 msgid "My Activity Deadline"
 msgstr ""
 
@@ -989,6 +1263,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_inspection_template__name
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_inspection_template_line__name
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_maintenance_plan__name
+#: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_service_agreement__name
 msgid "Name"
 msgstr ""
 
@@ -998,11 +1273,23 @@ msgid "Near Miss"
 msgstr ""
 
 #. module: equipment_operations_inspection
+#: model_terms:ir.ui.view,arch_db:equipment_operations_inspection.view_service_agreement_form
+msgid "New Maintenance Request"
+msgstr ""
+
+#. module: equipment_operations_inspection
+#. odoo-python
+#: code:addons/equipment_operations_inspection/models/service_agreement.py:0
+msgid "New maintenance associations require an active agreement."
+msgstr ""
+
+#. module: equipment_operations_inspection
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_certificate__activity_date_deadline
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_downtime__activity_date_deadline
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_incident__activity_date_deadline
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_inspection__activity_date_deadline
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_maintenance_plan__activity_date_deadline
+#: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_service_agreement__activity_date_deadline
 msgid "Next Activity Deadline"
 msgstr ""
 
@@ -1012,6 +1299,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_incident__activity_summary
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_inspection__activity_summary
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_maintenance_plan__activity_summary
+#: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_service_agreement__activity_summary
 msgid "Next Activity Summary"
 msgstr ""
 
@@ -1021,6 +1309,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_incident__activity_type_id
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_inspection__activity_type_id
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_maintenance_plan__activity_type_id
+#: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_service_agreement__activity_type_id
 msgid "Next Activity Type"
 msgstr ""
 
@@ -1035,11 +1324,17 @@ msgid "Not Applicable"
 msgstr ""
 
 #. module: equipment_operations_inspection
+#: model:ir.model.fields.selection,name:equipment_operations_inspection.selection__equipment_operation_service_agreement__coverage_status__future
+msgid "Not Started"
+msgstr ""
+
+#. module: equipment_operations_inspection
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_certificate__note
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_downtime__note
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_incident__note
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_inspection__note
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_inspection_line__note
+#: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_service_agreement__note
 msgid "Note"
 msgstr ""
 
@@ -1049,6 +1344,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_incident__message_needaction_counter
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_inspection__message_needaction_counter
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_maintenance_plan__message_needaction_counter
+#: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_service_agreement__message_needaction_counter
 msgid "Number of Actions"
 msgstr ""
 
@@ -1058,6 +1354,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_incident__message_has_error_counter
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_inspection__message_has_error_counter
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_maintenance_plan__message_has_error_counter
+#: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_service_agreement__message_has_error_counter
 msgid "Number of errors"
 msgstr ""
 
@@ -1067,6 +1364,7 @@ msgstr ""
 #: model:ir.model.fields,help:equipment_operations_inspection.field_equipment_operation_incident__message_needaction_counter
 #: model:ir.model.fields,help:equipment_operations_inspection.field_equipment_operation_inspection__message_needaction_counter
 #: model:ir.model.fields,help:equipment_operations_inspection.field_equipment_operation_maintenance_plan__message_needaction_counter
+#: model:ir.model.fields,help:equipment_operations_inspection.field_equipment_operation_service_agreement__message_needaction_counter
 msgid "Number of messages requiring action"
 msgstr ""
 
@@ -1076,7 +1374,21 @@ msgstr ""
 #: model:ir.model.fields,help:equipment_operations_inspection.field_equipment_operation_incident__message_has_error_counter
 #: model:ir.model.fields,help:equipment_operations_inspection.field_equipment_operation_inspection__message_has_error_counter
 #: model:ir.model.fields,help:equipment_operations_inspection.field_equipment_operation_maintenance_plan__message_has_error_counter
+#: model:ir.model.fields,help:equipment_operations_inspection.field_equipment_operation_service_agreement__message_has_error_counter
 msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: equipment_operations_inspection
+#. odoo-python
+#: code:addons/equipment_operations_inspection/models/service_agreement.py:0
+msgid "Only active or closed agreements can be renewed."
+msgstr ""
+
+#. module: equipment_operations_inspection
+#. odoo-python
+#: code:addons/equipment_operations_inspection/models/service_agreement.py:0
+msgid ""
+"Only an equipment operations manager may approve or close an agreement."
 msgstr ""
 
 #. module: equipment_operations_inspection
@@ -1109,6 +1421,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/equipment_operations_inspection/models/maintenance_plan.py:0
 msgid "Only maintenance officers can record repair work."
+msgstr ""
+
+#. module: equipment_operations_inspection
+#. odoo-python
+#: code:addons/equipment_operations_inspection/models/service_agreement.py:0
+msgid "Only maintenance officers may change service agreement associations."
 msgstr ""
 
 #. module: equipment_operations_inspection
@@ -1180,12 +1498,35 @@ msgstr ""
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_incident__rating_ids
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_inspection__rating_ids
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_maintenance_plan__rating_ids
+#: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_service_agreement__rating_ids
 msgid "Ratings"
 msgstr ""
 
 #. module: equipment_operations_inspection
+#: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_agreement_close__reason
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_downtime__reason
 msgid "Reason"
+msgstr ""
+
+#. module: equipment_operations_inspection
+#: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_transfer__receipt_inspection_id
+msgid "Receipt Inspection"
+msgstr ""
+
+#. module: equipment_operations_inspection
+#: model_terms:ir.ui.view,arch_db:equipment_operations_inspection.view_transfer_receiving
+msgid "Receiving Inspection"
+msgstr ""
+
+#. module: equipment_operations_inspection
+#: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_inspection__receiving_transfer_id
+msgid "Receiving Transfer"
+msgstr ""
+
+#. module: equipment_operations_inspection
+#. odoo-python
+#: code:addons/equipment_operations_inspection/models/receiving.py:0
+msgid "Receiving evidence is action-controlled."
 msgstr ""
 
 #. module: equipment_operations_inspection
@@ -1233,6 +1574,11 @@ msgid "Released By"
 msgstr ""
 
 #. module: equipment_operations_inspection
+#: model_terms:ir.ui.view,arch_db:equipment_operations_inspection.view_service_agreement_form
+msgid "Renew Agreement"
+msgstr ""
+
+#. module: equipment_operations_inspection
 #. odoo-python
 #: code:addons/equipment_operations_inspection/models/safety_documents.py:0
 msgid "Renew equipment certificate"
@@ -1246,6 +1592,19 @@ msgstr ""
 #. module: equipment_operations_inspection
 #: model:ir.model.constraint,message:equipment_operations_inspection.constraint_equipment_operation_certificate_type_alert_days
 msgid "Renewal alert days cannot be negative."
+msgstr ""
+
+#. module: equipment_operations_inspection
+#. odoo-python
+#: code:addons/equipment_operations_inspection/models/service_agreement.py:0
+msgid ""
+"Renewals must continue the same equipment, company, supplier and coverage "
+"kind after the previous period."
+msgstr ""
+
+#. module: equipment_operations_inspection
+#: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_service_agreement__renewed_from_id
+msgid "Renewed From"
 msgstr ""
 
 #. module: equipment_operations_inspection
@@ -1299,6 +1658,11 @@ msgid "Reported At"
 msgstr ""
 
 #. module: equipment_operations_inspection
+#: model:ir.model.fields,field_description:equipment_operations_inspection.field_maintenance_equipment_category__receiving_inspection_required
+msgid "Require Receiving Inspection"
+msgstr ""
+
+#. module: equipment_operations_inspection
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_maintenance_equipment_category__required_certificate_type_ids
 msgid "Required Operating Certificates"
 msgstr ""
@@ -1309,6 +1673,11 @@ msgstr ""
 msgid ""
 "Required verified certificates must cover the entire assignment in the "
 "operating site's timezone."
+msgstr ""
+
+#. module: equipment_operations_inspection
+#: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_transfer__requires_receipt_inspection
+msgid "Requires Receipt Inspection"
 msgstr ""
 
 #. module: equipment_operations_inspection
@@ -1323,6 +1692,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_incident__activity_user_id
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_inspection__activity_user_id
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_maintenance_plan__activity_user_id
+#: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_service_agreement__activity_user_id
 msgid "Responsible User"
 msgstr ""
 
@@ -1355,6 +1725,12 @@ msgstr ""
 #. module: equipment_operations_inspection
 #: model_terms:ir.ui.view,arch_db:equipment_operations_inspection.view_inspections_form
 msgid "Review"
+msgstr ""
+
+#. module: equipment_operations_inspection
+#. odoo-python
+#: code:addons/equipment_operations_inspection/models/service_agreement.py:0
+msgid "Review equipment service agreement renewal"
 msgstr ""
 
 #. module: equipment_operations_inspection
@@ -1395,6 +1771,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_incident__message_has_sms_error
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_inspection__message_has_sms_error
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_maintenance_plan__message_has_sms_error
+#: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_service_agreement__message_has_sms_error
 msgid "SMS Delivery error"
 msgstr ""
 
@@ -1414,9 +1791,20 @@ msgid "Safety Reviewed"
 msgstr ""
 
 #. module: equipment_operations_inspection
+#. odoo-python
+#: code:addons/equipment_operations_inspection/models/service_agreement.py:0
+msgid "Select an active agreement covering the maintenance date."
+msgstr ""
+
+#. module: equipment_operations_inspection
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_inspection_line__sequence
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_inspection_template_line__sequence
 msgid "Sequence"
+msgstr ""
+
+#. module: equipment_operations_inspection
+#: model_terms:ir.ui.view,arch_db:equipment_operations_inspection.view_maintenance_agreement
+msgid "Service Agreement Coverage"
 msgstr ""
 
 #. module: equipment_operations_inspection
@@ -1450,6 +1838,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_downtime__state
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_incident__state
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_inspection__state
+#: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_service_agreement__state
+#: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_transfer__state
 msgid "State"
 msgstr ""
 
@@ -1459,6 +1849,7 @@ msgstr ""
 #: model:ir.model.fields,help:equipment_operations_inspection.field_equipment_operation_incident__activity_state
 #: model:ir.model.fields,help:equipment_operations_inspection.field_equipment_operation_inspection__activity_state
 #: model:ir.model.fields,help:equipment_operations_inspection.field_equipment_operation_maintenance_plan__activity_state
+#: model:ir.model.fields,help:equipment_operations_inspection.field_equipment_operation_service_agreement__activity_state
 msgid ""
 "Status based on activities\n"
 "Overdue: Due date is already passed\n"
@@ -1488,6 +1879,11 @@ msgid "Submitted"
 msgstr ""
 
 #. module: equipment_operations_inspection
+#: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_service_agreement__supplier_id
+msgid "Supplier"
+msgstr ""
+
+#. module: equipment_operations_inspection
 #: model:ir.model.fields.selection,name:equipment_operations_inspection.selection__equipment_operation_downtime__reason__technical
 msgid "Technical Failure"
 msgstr ""
@@ -1499,6 +1895,17 @@ msgid "Template"
 msgstr ""
 
 #. module: equipment_operations_inspection
+#: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_service_agreement__terms
+msgid "Terms"
+msgstr ""
+
+#. module: equipment_operations_inspection
+#. odoo-python
+#: code:addons/equipment_operations_inspection/models/service_agreement.py:0
+msgid "The agreement must cover this equipment and maintenance date."
+msgstr ""
+
+#. module: equipment_operations_inspection
 #: model:ir.model.constraint,message:equipment_operations_inspection.constraint_equipment_operation_downtime_active_unique
 msgid "The equipment already has an unresolved downtime case."
 msgstr ""
@@ -1507,6 +1914,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/equipment_operations_inspection/models/maintenance_plan.py:0
 msgid "The maintenance meter must belong to the equipment."
+msgstr ""
+
+#. module: equipment_operations_inspection
+#. odoo-python
+#: code:addons/equipment_operations_inspection/models/receiving.py:0
+msgid "The originating receiving transfer cannot be changed."
 msgstr ""
 
 #. module: equipment_operations_inspection
@@ -1525,7 +1938,16 @@ msgstr ""
 #: model:ir.model.fields,help:equipment_operations_inspection.field_equipment_operation_incident__activity_exception_decoration
 #: model:ir.model.fields,help:equipment_operations_inspection.field_equipment_operation_inspection__activity_exception_decoration
 #: model:ir.model.fields,help:equipment_operations_inspection.field_equipment_operation_maintenance_plan__activity_exception_decoration
+#: model:ir.model.fields,help:equipment_operations_inspection.field_equipment_operation_service_agreement__activity_exception_decoration
 msgid "Type of the exception activity on record."
+msgstr ""
+
+#. module: equipment_operations_inspection
+#. odoo-python
+#: code:addons/equipment_operations_inspection/models/receiving.py:0
+msgid ""
+"Use a new handover inspection for this equipment at its confirmed "
+"destination."
 msgstr ""
 
 #. module: equipment_operations_inspection
@@ -1570,11 +1992,23 @@ msgid "Waiting for Goods"
 msgstr ""
 
 #. module: equipment_operations_inspection
+#: model:ir.actions.act_window,name:equipment_operations_inspection.action_service_agreements
+#: model:ir.ui.menu,name:equipment_operations_inspection.menu_service_agreements
+msgid "Warranties and Maintenance Agreements"
+msgstr ""
+
+#. module: equipment_operations_inspection
+#: model:ir.model.fields.selection,name:equipment_operations_inspection.selection__equipment_operation_service_agreement__kind__warranty
+msgid "Warranty"
+msgstr ""
+
+#. module: equipment_operations_inspection
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_certificate__website_message_ids
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_downtime__website_message_ids
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_incident__website_message_ids
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_inspection__website_message_ids
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_maintenance_plan__website_message_ids
+#: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_service_agreement__website_message_ids
 msgid "Website Messages"
 msgstr ""
 
@@ -1584,5 +2018,6 @@ msgstr ""
 #: model:ir.model.fields,help:equipment_operations_inspection.field_equipment_operation_incident__website_message_ids
 #: model:ir.model.fields,help:equipment_operations_inspection.field_equipment_operation_inspection__website_message_ids
 #: model:ir.model.fields,help:equipment_operations_inspection.field_equipment_operation_maintenance_plan__website_message_ids
+#: model:ir.model.fields,help:equipment_operations_inspection.field_equipment_operation_service_agreement__website_message_ids
 msgid "Website communication history"
 msgstr ""

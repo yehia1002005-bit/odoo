@@ -450,7 +450,7 @@ class Downtime(models.Model):
                 vals["maintenance_id"] = request.id
             case._workflow_write(vals)
             case.equipment_id.sudo()._set_operation_state(
-                "broken" if case.reason == "technical" else "paused"
+                "broken" if case.reason == "technical" else "paused", source=case
             )
         return True
 
@@ -517,7 +517,7 @@ class Downtime(models.Model):
                 )
             case._workflow_write({"state": "approved", "approved_by_id": self.env.uid})
             if case.equipment_id.operation_state in ("broken", "paused", "maintenance"):
-                case.equipment_id.sudo()._set_operation_state("available")
+                case.equipment_id.sudo()._set_operation_state("available", source=case)
         return True
 
 

@@ -74,3 +74,10 @@ that are not yet implemented or have not received final enterprise acceptance.
 - Added idempotent qualification-expiry activities; inactive operators are excluded.
 - Added requirement-by-requirement comparison and explicit Odoo.sh rollback runbook.
 - Enterprise bridges, configurable state-transition design and full maintenance-contract lifecycle remain open.
+
+## 19.0.1.5.0 — operational control gap closure
+
+- Configurable company business statuses, allowed transitions and dispatch blocks with immutable, source-linked history.
+- Supplier/equipment warranty and maintenance agreements with independent activation, frozen terms, native job coverage, closure and traceable renewal.
+- Category receiving-inspection snapshots and independent physical arrival/inspection/receipt, with server-side dispatch gates.
+- Arabic catalogs, company/site rules, auditor permissions and context-injection regression tests.
