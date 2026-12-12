@@ -37,7 +37,10 @@ class TestControlledPrinting(TransactionCase):
         })
         with self.assertRaises(AccessError):
             service.with_user(outsider)._get_report_values(request.ids)
-        html, _ = self.env['ir.actions.report'].with_context(lang='ar_001')._render_qweb_html(
+        # Fresh Odoo databases do not have Arabic activated by default.
+        arabic = self.env['res.lang']._activate_lang('ar_001')
+        self.assertTrue(arabic.active, 'Arabic must be active before rendering the RTL report')
+        html, _ = self.env['ir.actions.report'].with_context(lang=arabic.code)._render_qweb_html(
             'equipment_operations_management.operation_request', request.ids)
         self.assertIn(b'Print verification', html)
         self.assertIn(b'dir="rtl"', html)
