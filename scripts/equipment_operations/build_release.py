@@ -1,14 +1,17 @@
 """Build and read back a custom-addon-only development release ZIP."""
 
+import argparse
 import ast
 import hashlib
 import json
 import zipfile
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 root = Path(__file__).resolve().parents[2]
-output = Path("/workspace/releases")
-output.mkdir(exist_ok=True)
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--output-dir", type=Path, default=Path("/workspace/releases"))
+output = parser.parse_args().output_dir
+output.mkdir(parents=True, exist_ok=True)
 version = ast.literal_eval(
     (root / "addons/equipment_operations_management/__manifest__.py").read_text()
 )["version"]
@@ -40,7 +43,7 @@ manifest = {
 files["SOURCE_SHA256.json"] = (json.dumps(manifest, indent=2) + "\n").encode()
 with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as release:
     for name, content in sorted(files.items()):
-        item = zipfile.ZipInfo(name)
+        item = zipfile.ZipInfo(PurePosixPath(name).as_posix())
         item.create_system = 3
         item.external_attr = (0o100755 if name == "scripts/dev" else 0o100644) << 16
         item.compress_type = zipfile.ZIP_DEFLATED

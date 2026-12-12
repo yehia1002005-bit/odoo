@@ -2,7 +2,7 @@
 
 Odoo **19.0.1.2.0** development release: nine installable addons for equipment
 operations, native integrations, cost accounting and Arabic/English analytics.
-Use **codex/equipment-operations-completion**, based on **19.0**. The repository
+Use **codex/equipment-operations-release-12**, based on **19.0**. The repository
 default branch targets Odoo 20.
 
 The application extends the native Maintenance equipment register. It includes

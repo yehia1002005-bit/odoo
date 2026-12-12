@@ -3,7 +3,7 @@
 This is a tested development release. Local Odoo 19 acceptance and licensed
 Enterprise/Odoo.sh acceptance are separate. No production deployment or agent-initiated
 merge occurred. Earlier PRs were merged externally. This increment uses
-`codex/equipment-operations-completion`, based on `19.0`.
+`codex/equipment-operations-release-12`, based on `19.0`.
 
 | Phase | Implemented and locally exercised | Remaining acceptance / scope |
 |---|---|---|
