@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 22:17+0000\n"
-"PO-Revision-Date: 2026-12-11 22:17+0000\n"
+"POT-Creation-Date: 2026-12-11 22:22+0000\n"
+"PO-Revision-Date: 2026-12-11 22:22+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -38,9 +38,8 @@ msgstr ""
 #. module: equipment_operations_management
 #: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_equipment_kanban
 msgid ""
-"<span class=\"o_equipment_card_open\">Equipment profile<i class=\"fa fa-"
-"angle-left o_equipment_directional\" role=\"img\" aria-"
-"hidden=\"true\"/></span>"
+"<span class=\"o_equipment_card_open\">Equipment profile<i class=\"fa fa-angle-left o_equipment_directional\" role=\"img\" aria-hidden=\"true\"/>\n"
+"                  </span>"
 msgstr ""
 
 #. module: equipment_operations_management
@@ -174,6 +173,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_operator_qualification__active
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_type__active
 msgid "Active"
+msgstr ""
+
+#. module: equipment_operations_management
+#: model:ir.model.fields,field_description:equipment_operations_management.field_maintenance_equipment__active_operation_order_id
+msgid "Active Work Order"
 msgstr ""
 
 #. module: equipment_operations_management
@@ -1606,6 +1610,7 @@ msgstr ""
 
 #. module: equipment_operations_management
 #: model:ir.actions.act_window,name:equipment_operations_management.action_productivity
+#: model:ir.model.fields,field_description:equipment_operations_management.field_maintenance_equipment__approved_operating_hours
 #: model:ir.ui.menu,name:equipment_operations_management.menu_analysis
 #: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_log_hours_graph
 #: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_log_hours_pivot
@@ -2722,6 +2727,11 @@ msgstr ""
 #. module: equipment_operations_management
 #: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_location__timezone__cuba
 msgid "Cuba"
+msgstr ""
+
+#. module: equipment_operations_management
+#: model:ir.model.fields,field_description:equipment_operations_management.field_maintenance_equipment__current_operation_operator_id
+msgid "Current Operator"
 msgstr ""
 
 #. module: equipment_operations_management

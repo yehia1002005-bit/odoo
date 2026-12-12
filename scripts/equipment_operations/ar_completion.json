@@ -336,5 +336,16 @@
   "<strong>Operation: </strong>": "<strong>العملية: </strong>",
   "<strong>Productive Hours</strong>": "<strong>ساعات التشغيل المنتجة</strong>",
   "<strong>Serial Number: </strong>": "<strong>الرقم التسلسلي: </strong>",
-  "<strong>Supervisor: </strong>": "<strong>المشرف: </strong>"
+  "<strong>Supervisor: </strong>": "<strong>المشرف: </strong>",
+  "<i class=\"fa fa-map-marker\" role=\"img\" aria-hidden=\"true\" title=\"Location\"/>": "<i class=\"fa fa-map-marker\" role=\"img\" aria-hidden=\"true\" title=\"الموقع\"/>",
+  "<i class=\"fa fa-tag\" role=\"img\" aria-hidden=\"true\" title=\"Ownership\"/>": "<i class=\"fa fa-tag\" role=\"img\" aria-hidden=\"true\" title=\"الملكية\"/>",
+  "<span class=\"o_equipment_card_open\">Equipment profile<i class=\"fa fa-angle-left o_equipment_directional\" role=\"img\" aria-hidden=\"true\"/>\n                  </span>": "<span class=\"o_equipment_card_open\">بطاقة المعدة<i class=\"fa fa-angle-left o_equipment_directional\" role=\"img\" aria-hidden=\"true\"/>\n                  </span>",
+  "<span invisible=\"break_even_defined\">—</span>": "<span invisible=\"break_even_defined\">—</span>",
+  "<span invisible=\"payback_defined\">—</span>": "<span invisible=\"payback_defined\">—</span>",
+  "<span invisible=\"roi_defined\">—</span>": "<span invisible=\"roi_defined\">—</span>",
+  "<span class=\"o_equipment_hero_badge\">\n              <i class=\"fa fa-shield\" role=\"img\" aria-hidden=\"true\"/>Your authorized operating scope</span>": "<span class=\"o_equipment_hero_badge\">\n              <i class=\"fa fa-shield\" role=\"img\" aria-hidden=\"true\"/>نطاق التشغيل المصرح لك</span>",
+  "<span invisible=\"mtbf_defined\">—</span>": "<span invisible=\"mtbf_defined\">—</span>",
+  "<span invisible=\"mttr_defined\">—</span>": "<span invisible=\"mttr_defined\">—</span>",
+  "'Equipment - %s' % object.operation_code": "'معدة - %s' % object.operation_code",
+  "'Work Order - %s' % object.name": "'أمر تشغيل - %s' % object.name"
 }

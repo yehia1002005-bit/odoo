@@ -1,47 +1,44 @@
 # Equipment Operations Management — إدارة وتشغيل المعدات
 
-Odoo **19.0** modular development release for equipment operations, built with native
-ORM/views/security and tested on PostgreSQL 16.2. This repository defaults to Odoo
-20.0: use branch **19.0**; the visual update is on
-**codex/equipment-operations-visual-design**, based on **19.0**.
+Odoo **19.0.1.2.0** development release: nine installable addons for equipment
+operations, native integrations, cost accounting and Arabic/English analytics.
+Use **codex/equipment-operations-completion**, based on **19.0**. The repository
+default branch targets Odoo 20.
 
-The implementation includes a canonical Maintenance equipment register; company/site
-controls and handovers; sequential immutable meters; independent request/log approval;
-concurrent-safe equipment/operator reservations; operator timers and production logs;
-critical inspection blocks and native maintenance; authorized native stock fuel issues;
-measured energy consumption; approved-log service sales/native invoices; posted-expense
-cost allocation/reversal; native HR/Project/Timesheet/Fleet bridges; and live dashboards.
+The application extends the native Maintenance equipment register. It includes
+multi-category requests/approval tiers; concurrent-safe dispatch; qualified
+operators/approved rosters; timers/overtime; protected meters/corrections/replacements;
+fuel issues/returns and separate measured energy; inspections/certificates/incidents;
+native maintenance; pricing/service invoices/rental settlement; actual expense,
+capital and cash allocations; conditional profitability KPIs; and nine dashboard
+perspectives using authorized source records.
 
 | Addon | Purpose |
 |---|---|
-| equipment_operations_management | Standalone application/core and native equipment extension |
-| equipment_operations_dashboard | Actual approved execution/capacity KPIs and drill-down |
-| equipment_operations_account | Posted cost allocations and company-currency finance overview |
-| equipment_operations_commercial | Approved services → native Sales; rental PO/bill dimensions |
-| equipment_operations_fuel | Approved native Stock issue and independently measured energy |
-| equipment_operations_inspection | Checklist snapshots, critical block, native repair/release |
-| equipment_operations_hr | Public employee identity and employee qualification policy |
-| equipment_operations_project | Project/task consistency and human timesheet order link |
-| equipment_operations_fleet | Unique canonical Fleet vehicle association |
+| equipment_operations_management | Standalone core, native register, controlled workflows, security, meters and QR/PDF reports |
+| equipment_operations_dashboard | Dispatch, unit-safe productivity, service/capacity KPIs, industrial responsive UI |
+| equipment_operations_account | Posted expense distribution, analytics, capital/cash coverage and profitability |
+| equipment_operations_commercial | Pricing, services → native Sales/invoices/credits, rental → Purchase/bills |
+| equipment_operations_fuel | Stock issues/backorders/returns, measured energy and handling links |
+| equipment_operations_inspection | Critical inspections, native maintenance plans, incidents, certificates and reliability |
+| equipment_operations_hr | Public employee identity and qualification policy |
+| equipment_operations_project | Projects/tasks, human timesheets and activity filters |
+| equipment_operations_fleet | Canonical vehicle association and native odometer display |
 
-Arabic catalogs, RTL/native responsive screens, demo-only XML, an application icon,
-27 behavior/integration tests, independent transaction races and a GitHub CI workflow
-are included. No native Odoo source is modified. No external reference addon is a
-runtime dependency. No production deployment is part of this work.
-
-**This is a development baseline, not completion of every master-spec requirement.**
-See [scope and remaining risks](docs/equipment_operations/SCOPE_AND_RISKS.md), including
-unimplemented advanced policies and unexecuted licensed Enterprise/Odoo.sh acceptance.
-Do not infer a completed feature from a proposed ERD or an empty financial denominator.
+Fresh installation passed **63 automated tests**. Actual supplementary evidence covers
+retained-data upgrade, independent transaction races, RTL/LTR desktop/tablet/phone,
+native PDF generation and QR decoding/navigation. See the exact
+[test results](docs/equipment_operations/TEST_RESULTS.md).
 
 Start with [installation](docs/equipment_operations/INSTALLATION.md),
-[Arabic user guide](docs/equipment_operations/USER_GUIDE_AR.md), and
+[Arabic user guide](docs/equipment_operations/USER_GUIDE_AR.md),
+[developer guide](docs/equipment_operations/TECHNICAL_GUIDE.md), and the
 [documentation index](docs/equipment_operations/README.md).
+The custom-only ZIP includes source, catalogs, demo data, documentation, evidence and
+per-file SHA-256 hashes. Native Enterprise source is not redistributed.
 
-Version **19.0.1.1.0** adds a navy/orange industrial visual identity, interactive
-equipment status and operating-hour charts, responsive equipment cards and a unified
-native form/list style. Metrics still use the existing approved operational records;
-undefined ratios display an em dash. See the [visual design and actual screenshots](docs/equipment_operations/VISUAL_DESIGN.md)
-for the design rules, role checks and desktop/tablet/phone evidence.
-
-License: LGPL-3 for custom addons. Native Enterprise source is not bundled.
+Licensed Enterprise/Odoo.sh acceptance and functional limits are explicit in
+[scope and risks](docs/equipment_operations/SCOPE_AND_RISKS.md).
+No production deployment or production merge is included. Native application code
+is unchanged; project requirements add the QR rendering dependency. No reference
+repository addon is a runtime dependency. Custom addon license: LGPL-3.

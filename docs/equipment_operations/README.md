@@ -11,7 +11,7 @@ boundaries rather than an assertion that the complete master scope is finished.
 | Installation/configuration/upgrade | [INSTALLATION.md](INSTALLATION.md) |
 | Arabic user guide | [USER_GUIDE_AR.md](USER_GUIDE_AR.md) |
 | Administration guide | [ADMIN_GUIDE_AR.md](ADMIN_GUIDE_AR.md) |
-| Technical/developer guide and architecture diagram | [ARCHITECTURE.md](ARCHITECTURE.md) |
+| Technical/developer guide and architecture diagram | [TECHNICAL_GUIDE.md](TECHNICAL_GUIDE.md), [ARCHITECTURE.md](ARCHITECTURE.md) |
 | ERD and process flow | [ERD.md](ERD.md), [PROCESS_FLOWS.md](PROCESS_FLOWS.md) |
 | Permission matrix | [SECURITY_MATRIX.md](SECURITY_MATRIX.md) |
 | Native integration matrix | [INTEGRATION_MATRIX.md](INTEGRATION_MATRIX.md) |
@@ -25,7 +25,7 @@ boundaries rather than an assertion that the complete master scope is finished.
 | Dependencies/licenses/reference audit | [DEPENDENCIES_AND_LICENSES.md](DEPENDENCIES_AND_LICENSES.md), [01_analysis.md](01_analysis.md) |
 | Remaining risks and complete-scope gaps | [SCOPE_AND_RISKS.md](SCOPE_AND_RISKS.md) |
 | Security review | [SECURITY_REVIEW.md](SECURITY_REVIEW.md) |
-| Visual identity, responsive design and actual screenshots | [VISUAL_DESIGN.md](VISUAL_DESIGN.md), `evidence/visual-1.1/` |
+| Visual identity, responsive design and actual screenshots | [VISUAL_DESIGN.md](VISUAL_DESIGN.md), `evidence/visual-1.2/` |
 
 The original Odoo README and native code remain unchanged. Linked Mermaid diagrams
 render on GitHub. JSON dictionaries contain schema/coverage, not live personal data.

@@ -2,7 +2,7 @@
 
 Owner is the accountable role, not a hardcoded user. Period filters are inclusive
 reporting dates; currency is the selected company currency. Logs are attributed to
-the shift-start local date, not split automatically across midnight. Current equipment
+the site-local shift-start date, not split automatically across midnight. Current equipment
 counts are snapshots, independent of period totals. Refresh timestamp is displayed.
 Targets and alert thresholds require business configuration; none are invented.
 
@@ -24,11 +24,9 @@ Targets and alert thresholds require business configuration; none are invented.
 | Allocated result | External posted revenue − approved allocated posted cost | company currency; Cost Accountant | A partial-allocation result, not automatically a complete net operating profit |
 | Allocated margin | Allocated result / positive external posted revenue × 100 | %; Cost Accountant | Undefined with zero/negative revenue |
 
-The native Maintenance MTBF/MTTR fields use native calendar-day definitions and are
-not relabeled as operating-hour MTBF/MTTR. The requested operating-hour versions,
-ROI, payback, break-even and response/schedule service metrics are not implemented
-without the required failure/repair/capital/availability definitions. They are open
-requirements, not zeros on a dashboard. See SCOPE_AND_RISKS.md.
+Native Maintenance MTBF/MTTR retains its native calendar-day definition. The
+application's operating-hour reliability, certified financial and service measures
+below are separate, with explicit evidence and undefined-denominator rules.
 
 Numeric productivity and quantity aggregation is disabled on heterogeneous report
 fields. Cost aggregation rejects mixed currencies without currency/company grouping.
@@ -87,3 +85,31 @@ ratio and nonnegative fixed costs. Annualized cash payback (years) = invested ca
 explicit constant historical run-rate assumption. These measures are undefined when
 coverage or denominators are missing; they are displayed as an em dash. Untagged
 shared expenses and cash classification require the independent human attestation.
+
+### Dispatch, productivity and filtered scopes
+
+| Metric | Definition / period | Owner / unit / undefined case |
+|---|---|---|
+| Awaiting approval | Current submitted requests in authorized company/site/activity scope, independent of selected dates | Dispatcher; requests; zero is a real count |
+| Awaiting allocation | Current approved requests with no assignments on their orders | Dispatcher; requests; equipment/operator filters can match only requests already linked to those resources |
+| Active / overdue orders | Current running orders; scheduled/running orders whose planned end precedes refresh time | Dispatcher; orders; canceled/completed orders excluded |
+| Request completion | Completed/closed requests divided by all requests created within inclusive selected UTC dates × 100 | Operations Director; %; includes draft/rejected/canceled in created cohort; undefined for empty cohort |
+| First response | Mean(first noncanceled order actual start − request creation) for started requests in created cohort | Operations Director; hours; unstarted requests excluded, not counted as zero response |
+| Schedule adherence | Completed orders with actual end ≤ planned end / completed orders with actual end, whose planned start falls in selected UTC dates × 100 | Supervisor; %; empty completed cohort undefined |
+| Category/unit productivity | Approved output sum / approved productive-hour sum within each exact request category and output unit | Supervisor; unit/h; zero productive hours undefined; no grand quantity total |
+| Current standard attainment | Actual category/unit output / (productive hours × current category standard) × 100 | Equipment Officer; %; undefined for missing/zero or different-unit benchmark; not a historical standard snapshot |
+| Measured energy | Approved measured quantities grouped by exact product and its native unit, scoped by related log's site-local date | Fuel Officer; product unit; issues/returns do not stand in for measured consumption |
+| Services awaiting quotation | Approved customer logs in selected activity/date scope with no sourced sale line | Commercial Officer; logs; not a claim that every quoted service has been paid |
+| Rental settlements due | Current approved rental contracts whose contractual end has passed | Commercial Officer; contracts; scope uses equipment/site, independent of customer/operator activity |
+
+Current equipment counts remain physical snapshots when activity filters are set.
+Customer/operator/project filters apply to operating logs, productivity, service
+cohorts and energy evidence. Capacity/reliability/financial panels are suppressed
+because activity-filtered hours do not have a comparable equipment-calendar or
+financial allocation denominator. Location filters include descendants; company and
+record permissions still apply without dashboard sudo aggregation.
+
+Business targets are configured as request-line output, category productivity/fuel
+standards, fuel variance thresholds and contractual planned end dates. There is no
+invented universal MTBF/ROI/service target. Alerts use those approved/configured
+sources; organization-specific executive target thresholds require business UAT.

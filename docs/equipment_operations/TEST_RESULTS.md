@@ -277,3 +277,47 @@ records are explicitly DEMO-only workflow fixtures in isolated eq_visual_review.
   Includes a real executive user with financial read/no cost write and a native
   accountant with no equipment role posting an unrelated invoice successfully.
 - Evidence: evidence/completion-authority.log.gz.
+
+
+## Release 19.0.1.2.0 — final local acceptance
+
+- Fresh nine-addon installation: **63 tests, zero failures/errors**, 2026-12-11
+  22:23:36 UTC, eq_release_clean. Final update regression: **63 tests, zero
+  failures/errors**, 22:38:03 UTC. Both summaries were checked with assert_test_result.py.
+- Retained upgrade fixture preserved equipment code, site, 7.5 daily hours and raw
+  meter reading 123.125. Evidence: completion-upgrade-preservation.log.gz.
+- Four independent-cursor transaction races passed: both resources, equipment only,
+  operator only, and request quantity with different equipment/operators. Each committed
+  exactly one reservation; the other retried serialization then rejected the conflict.
+- Actual Arabic HTML/PDF routes passed for the one-page A6 equipment card and one-page
+  work-order report. Native ReportLab QR decoded to the authenticated equipment URL;
+  browser navigation opened the correct record. Cross-company report access was rejected.
+  Actual PDF testing exposed a QWeb td-widget error, fixed with nested span widgets;
+  the expanded HTML regression test passed before final full-suite validation.
+- All nine dashboard perspectives rendered with zero browser exceptions. Arabic RTL,
+  English LTR, desktop 1440×1080, tablet 834×1194 and phone 390×844 passed without
+  document overflow. Real ORM counters, filters/drill-down, keyboard/reduced motion,
+  empty ratios, theme isolation and financial role isolation passed.
+- All **2,099 / 2,099** exported custom catalog entries have translations. This includes
+  shared terms and unchanged symbolic markup; it is catalog completeness, not a claim
+  of formal human linguistic certification or Enterprise translation coverage.
+- Synthetic benchmark: 5,000 new equipment records, 1 existing / 5,001 total; batch
+  creation 1.551 s and dashboard count 0.009 s. This is a single-session local baseline,
+  not a sustained multi-user SLA. The benchmark now explicitly rolls back its own
+  cursor; an earlier disposable run exposed native cursor-context commit behavior.
+- GitHub Actions run **48888250664** succeeded for commit 2ea35b4da813c29042a9727c6adbf6267abd8585
+  (fresh install / 63 tests). Final branch checks are reviewed separately after push.
+- Local development setup is reproducible with ./scripts/dev setup; the login route
+  http://127.0.0.1:8069/web/login returned HTTP 200. The helper retains local data,
+  uses private ignored configuration and controls only its own server process.
+
+Evidence: completion-clean-install.log.gz, completion-upgrade-regression.log.gz,
+completion-concurrency.log.gz, completion-report-regression.log.gz,
+completion-benchmark.log.gz and visual-1.2/ JSON, screenshots and native PDFs.
+Licensed Enterprise/Odoo.sh, production-sized soak and recovery acceptance remain
+unexecuted and are explicitly listed in SCOPE_AND_RISKS.md.
+
+- Extracted ZIP installation passed on a separate fresh eq_zip12 database: all nine
+  equipment addons installed, 110 native/custom modules loaded, no install errors.
+  Packaged application files matched the tested working source byte-for-byte.
+  Evidence: completion-zip-install.json and completion-zip-install.log.gz.

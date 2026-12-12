@@ -1,0 +1,41 @@
+{
+  "perspectives": [
+    {
+      "perspective": "executive",
+      "rendered": "PASS"
+    },
+    {
+      "perspective": "dispatch",
+      "rendered": "PASS"
+    },
+    {
+      "perspective": "equipment",
+      "rendered": "PASS"
+    },
+    {
+      "perspective": "maintenance",
+      "rendered": "PASS"
+    },
+    {
+      "perspective": "yard",
+      "rendered": "PASS"
+    },
+    {
+      "perspective": "fuel",
+      "rendered": "PASS"
+    },
+    {
+      "perspective": "finance",
+      "rendered": "PASS"
+    },
+    {
+      "perspective": "operators",
+      "rendered": "PASS"
+    },
+    {
+      "perspective": "commercial",
+      "rendered": "PASS"
+    }
+  ],
+  "browserExceptions": 0
+}

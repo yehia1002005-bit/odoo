@@ -2,7 +2,7 @@ name: Equipment Operations / Odoo 19
 on:
   pull_request:
     branches: ['19.0']
-    paths: ['addons/equipment_operations_*/**', 'scripts/equipment_operations/**', '*requirements*.txt', '.github/workflows/equipment-operations.yml']
+    paths: ['addons/equipment_operations_*/**', 'scripts/equipment_operations/**', 'scripts/dev', '*requirements*.txt', '.github/workflows/equipment-operations.yml']
   push:
     branches: ['codex/equipment-operations-*']
 permissions:
@@ -44,6 +44,10 @@ jobs:
           python -c "from pathlib import Path; from lxml import etree; [etree.parse(str(p)) for p in Path('addons').glob('equipment_operations_*/**/*.xml')]"
           node --input-type=module --check < addons/equipment_operations_dashboard/static/src/overview/overview.js
           node --check scripts/equipment_operations/visual_smoke.cjs
+          node --check scripts/equipment_operations/report_smoke.cjs
+          node --check scripts/equipment_operations/perspective_smoke.cjs
+          bash -n scripts/dev
+          python -m compileall -q scripts/equipment_operations
       - name: Install and test all equipment addons
         run: |
           modules=$(find addons -maxdepth 2 -path '*/equipment_operations_*/__manifest__.py' -printf '%h\n' | sed 's|addons/||' | sort | paste -sd,)
@@ -53,7 +57,9 @@ jobs:
       - name: Verify independent transaction race
         run: |
           python -c "import psycopg2; c=psycopg2.connect(host='127.0.0.1', user='eq_ci', password='eq_ci', dbname='postgres'); c.autocommit=True; c.cursor().execute('CREATE DATABASE eq_concurrency TEMPLATE eq_ci'); c.close()"
-          PYTHONPATH=. python scripts/equipment_operations/test_concurrency.py -d eq_concurrency --db_host=127.0.0.1 --db_user=eq_ci --db_password=eq_ci --addons-path=addons > eq-concurrency.log 2>&1
+          for resource in both equipment operator request_quota; do
+            EQ_CONCURRENCY_RESOURCE="$resource" PYTHONPATH=. python scripts/equipment_operations/test_concurrency.py -d eq_concurrency --db_host=127.0.0.1 --db_user=eq_ci --db_password=eq_ci --addons-path=addons >> eq-concurrency.log 2>&1
+          done
       - uses: actions/upload-artifact@v4
         if: always()
         with:

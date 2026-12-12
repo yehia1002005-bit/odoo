@@ -33,3 +33,32 @@ Python/XML/manifest parsing; PO syntax; security-pattern sweep; ZIP integrity/re
 GitHub workflow is provided but its remote run must be reported separately from local runs.
 Licensed Enterprise, Odoo.sh deployment, sustained load, incident management and
 contract edge cases need the remaining acceptance scenarios in SCOPE_AND_RISKS.md.
+
+
+## Completion regression cases
+
+- Different category/output units remain on separate request lines and work orders.
+- Sequential approval snapshots retain cycles and require different designated actors.
+- Independent approved rosters cover assignment periods; overlapping/canceled reserved
+  shifts and request-wide peak quantity excess are rejected.
+- Actual overtime remains recorded; independent exception approval gates submission.
+- Raw readings survive correction and replacement; replacement carries remaining
+  maintenance threshold and cannot reset due work.
+- Native fuel partial/backorder/return/return-of-return net quantities reconcile and
+  cannot exceed authorization/source caps. Stock handling links create no duplicate move.
+- Certificates cover the entire site-local assignment; expiry alerts are idempotent;
+  critical incidents/failures block until independent corrective release.
+- Rental segments clip contract boundaries; confirmed sales accept later approved
+  shifts; native invoice/credit net quantities cannot exceed approved source evidence.
+- Currency remainders reconcile exactly; allocation/capital/cash sources are capped;
+  coverage changes invalidate ROI/payback certification; executive read cannot approve.
+- Parent-site scope includes children but excludes unrelated sites/foreign companies.
+- Live dispatch/productivity/energy drill-downs match ORM; unit totals remain separate;
+  activity filters disable incomparable equipment capacity/financial ratios.
+- Native authenticated Arabic PDF routes, one-page A6 label, decoded QR payload and
+  record navigation; cross-company report access rejected.
+- All nine perspective forms render; RTL/LTR, desktop/tablet/phone, keyboard, reduced
+  motion, theme/financial isolation and zero browser exceptions are checked.
+
+Evidence and exact executed results are in TEST_RESULTS.md. Enterprise/Odoo.sh,
+sustained production concurrency and disaster recovery remain separate unexecuted gates.

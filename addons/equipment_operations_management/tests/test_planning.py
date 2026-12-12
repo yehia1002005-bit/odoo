@@ -323,6 +323,15 @@ class TestEquipmentPlanning(TestEquipmentExecution):
         self.assertIn(b"data:image/png;base64,", html)
         self.assertIn(self.equipment.operation_code.encode(), html)
         self.assertIn(str(self.equipment.id), self.equipment.operation_qr_url)
+        order = self._order()
+        self._assign(order)
+        report = self.env.ref(
+            "equipment_operations_management.action_report_work_order"
+        )
+        work_html, kind = report._render_qweb_html(report.report_name, order.ids)
+        self.assertEqual(kind, "html")
+        self.assertIn(order.name.encode(), work_html)
+        self.assertIn(self.equipment.name.encode(), work_html)
         hidden = self.env["res.company"].create({"name": "Foreign report company"})
         hidden_equipment = self.env["maintenance.equipment"].create(
             {"name": "Foreign report asset", "company_id": hidden.id}

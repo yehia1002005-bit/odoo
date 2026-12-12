@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 22:17+0000\n"
-"PO-Revision-Date: 2026-12-11 22:17+0000\n"
+"POT-Creation-Date: 2026-12-11 22:22+0000\n"
+"PO-Revision-Date: 2026-12-11 22:22+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -160,6 +160,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_fuel_log__display_name
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_fuel_request__display_name
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_request__display_name
+#: model:ir.model.fields,field_description:equipment_operations_fuel.field_maintenance_equipment__display_name
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_maintenance_equipment_category__display_name
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_stock_move__display_name
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_stock_picking__display_name
@@ -411,6 +412,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_fuel_log__id
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_fuel_request__id
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_request__id
+#: model:ir.model.fields,field_description:equipment_operations_fuel.field_maintenance_equipment__id
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_maintenance_equipment_category__id
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_stock_move__id
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_stock_picking__id
@@ -491,6 +493,11 @@ msgid "Lock Revision"
 msgstr ""
 
 #. module: equipment_operations_fuel
+#: model:ir.model,name:equipment_operations_fuel.model_maintenance_equipment
+msgid "Maintenance Equipment"
+msgstr ""
+
+#. module: equipment_operations_fuel
 #: model:ir.model,name:equipment_operations_fuel.model_maintenance_equipment_category
 msgid "Maintenance Equipment Category"
 msgstr ""
@@ -502,6 +509,7 @@ msgstr ""
 
 #. module: equipment_operations_fuel
 #: model:ir.ui.menu,name:equipment_operations_fuel.menu_consumption
+#: model_terms:ir.ui.view,arch_db:equipment_operations_fuel.view_equipment_operational_links
 msgid "Measured Consumption"
 msgstr ""
 

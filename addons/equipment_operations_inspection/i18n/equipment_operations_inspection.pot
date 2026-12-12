@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 22:17+0000\n"
-"PO-Revision-Date: 2026-12-11 22:17+0000\n"
+"POT-Creation-Date: 2026-12-11 22:22+0000\n"
+"PO-Revision-Date: 2026-12-11 22:22+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -545,6 +545,7 @@ msgstr ""
 #. module: equipment_operations_inspection
 #: model:ir.actions.act_window,name:equipment_operations_inspection.action_advanced_downtime
 #: model:ir.ui.menu,name:equipment_operations_inspection.menu_advanced_downtime
+#: model_terms:ir.ui.view,arch_db:equipment_operations_inspection.view_equipment_operational_links
 msgid "Failures and Downtime"
 msgstr ""
 
@@ -724,6 +725,7 @@ msgstr ""
 #. module: equipment_operations_inspection
 #: model:ir.actions.act_window,name:equipment_operations_inspection.action_inspections
 #: model:ir.ui.menu,name:equipment_operations_inspection.menu_inspections
+#: model_terms:ir.ui.view,arch_db:equipment_operations_inspection.view_equipment_operational_links
 msgid "Inspections"
 msgstr ""
 
@@ -831,6 +833,7 @@ msgstr ""
 #. module: equipment_operations_inspection
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_downtime__maintenance_id
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_inspection__maintenance_id
+#: model_terms:ir.ui.view,arch_db:equipment_operations_inspection.view_equipment_operational_links
 msgid "Maintenance"
 msgstr ""
 

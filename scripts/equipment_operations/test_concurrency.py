@@ -22,14 +22,14 @@ config.parse_config(sys.argv[1:])
 odoo.modules.module.initialize_sys_path()
 registry = Registry(config["db_name"][0])
 resource = os.environ.get("EQ_CONCURRENCY_RESOURCE", "both")
-assert resource in ("both", "equipment", "operator")
+assert resource in ("both", "equipment", "operator", "request_quota")
 start = datetime(2027, 2, 1, 8)
 end = start + timedelta(hours=4)
 with registry.cursor() as cr:
     env = api.Environment(cr, SUPERUSER_ID, {})
     company = env.company
     location = env["equipment.operation.location"].create(
-        {"name": "Concurrent Yard", "code": "CONCURRENT"}
+        {"name": "Concurrent Yard", "code": f"CONCURRENT-{resource}"}
     )
     category = env["maintenance.equipment.category"].create(
         {"name": "Concurrent Forklifts"}
@@ -40,7 +40,7 @@ with registry.cursor() as cr:
     equipment = env["maintenance.equipment"].create(
         {
             "name": "Concurrent FL",
-            "operation_code": "CFL",
+            "operation_code": f"CFL-{resource}",
             "operation_enabled": True,
             "company_id": company.id,
             "operation_location_id": location.id,
@@ -50,44 +50,45 @@ with registry.cursor() as cr:
     operator = env["res.users"].create(
         {
             "name": "Concurrent Operator",
-            "login": "eq-concurrent",
+            "login": f"eq-concurrent-{resource}",
             "company_id": company.id,
             "company_ids": [Command.set(company.ids)],
         }
     )
     equipment2 = (
-        equipment.copy({"operation_code": "CFL-SECOND", "serial_no": False})
-        if resource == "operator"
+        equipment.copy({"operation_code": f"CFL-SECOND-{resource}", "serial_no": False})
+        if resource in ("operator", "request_quota")
         else equipment
     )
     operator2 = (
         env["res.users"].create(
             {
                 "name": "Other Concurrent Operator",
-                "login": "eq-concurrent-other",
+                "login": f"eq-concurrent-other-{resource}",
                 "company_id": company.id,
                 "company_ids": [Command.set(company.ids)],
             }
         )
-        if resource == "equipment"
+        if resource in ("equipment", "request_quota")
         else operator
     )
     ids = []
     for index in range(2):
-        request = env["equipment.operation.request"].create(
-            {
-                "requester_id": operator.id,
-                "location_id": location.id,
-                "operation_type_id": operation.id,
-                "category_id": category.id,
-                "purpose": "Concurrency test",
-                "planned_start": start,
-                "planned_end": end,
-                "uom_id": env.ref("uom.product_uom_unit").id,
-            }
-        )
-        request.action_submit()
-        request.action_approve()
+        if resource != "request_quota" or index == 0:
+            request = env["equipment.operation.request"].create(
+                {
+                    "requester_id": operator.id,
+                    "location_id": location.id,
+                    "operation_type_id": operation.id,
+                    "category_id": category.id,
+                    "purpose": "Concurrency test",
+                    "planned_start": start,
+                    "planned_end": end,
+                    "uom_id": env.ref("uom.product_uom_unit").id,
+                }
+            )
+            request.action_submit()
+            request.action_approve()
         ids.append(
             (
                 request.action_create_order()["res_id"],

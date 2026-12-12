@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 22:17+0000\n"
-"PO-Revision-Date: 2026-12-11 22:17+0000\n"
+"POT-Creation-Date: 2026-12-11 22:22+0000\n"
+"PO-Revision-Date: 2026-12-11 22:22+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: ar_001\n"
@@ -34,11 +34,12 @@ msgid ""
 "Employee must be active in this company and linked to the assigned operator "
 "user."
 msgstr ""
+"يجب أن يكون الموظف نشطاً في هذه الشركة ومرتبطاً بمستخدم المشغل المخصص."
 
 #. module: equipment_operations_hr
 #: model:ir.model,name:equipment_operations_hr.model_equipment_operation_assignment
 msgid "Equipment and Operator Reservation"
-msgstr ""
+msgstr "حجز المعدة والمشغل"
 
 #. module: equipment_operations_hr
 #: model:ir.model.fields,field_description:equipment_operations_hr.field_equipment_operation_assignment__id
@@ -54,7 +55,7 @@ msgstr "فئة معدات الصيانة"
 #. module: equipment_operations_hr
 #: model:ir.model.fields,help:equipment_operations_hr.field_equipment_operation_assignment__operation_employee_id
 msgid "Public work identity; no payroll or private employee information."
-msgstr ""
+msgstr "هوية العمل العامة دون بيانات الرواتب أو المعلومات الشخصية للموظف."
 
 #. module: equipment_operations_hr
 #: model:ir.model.fields,field_description:equipment_operations_hr.field_maintenance_equipment_category__operation_employee_required
@@ -65,4 +66,4 @@ msgstr "اشتراط مشغل مرتبط بموظف"
 #. odoo-python
 #: code:addons/equipment_operations_hr/models/hr.py:0
 msgid "This equipment category requires an employee operator."
-msgstr ""
+msgstr "تتطلب فئة المعدات هذه مشغلاً مرتبطاً بسجل موظف."

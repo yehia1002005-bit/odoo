@@ -1,12 +1,13 @@
 # Equipment Operations - Native Fleet Links
 
-Odoo 19.0.1.0.0, LGPL-3.
+Odoo 19.0.1.2.0, LGPL-3.
 
 Native/addon dependencies: equipment_operations_management, fleet.
 
-See [installation and configuration](../../docs/equipment_operations/INSTALLATION.md),
+See [installation](../../docs/equipment_operations/INSTALLATION.md),
 [Arabic user guide](../../docs/equipment_operations/USER_GUIDE_AR.md),
-[actual test results](../../docs/equipment_operations/TEST_RESULTS.md) and
-[scope/remaining risks](../../docs/equipment_operations/SCOPE_AND_RISKS.md).
+[developer guide](../../docs/equipment_operations/TECHNICAL_GUIDE.md),
+[actual test results](../../docs/equipment_operations/TEST_RESULTS.md), and
+[scope and remaining acceptance](../../docs/equipment_operations/SCOPE_AND_RISKS.md).
 
-This is a development release. Enterprise/Odoo.sh final acceptance is not implied.
+Development release; licensed Enterprise/Odoo.sh acceptance is separate.

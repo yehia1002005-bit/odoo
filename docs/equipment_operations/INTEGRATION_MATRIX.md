@@ -2,15 +2,15 @@
 
 | Native app | Actual implemented integration | Boundary |
 |---|---|---|
-| Maintenance | Canonical equipment/category; native corrective requests from inspections; open corrective/overlapping preventive block | Meter-triggered plan engine remains open |
-| Fleet | Unique vehicle/equipment link | Fleet remains distance-odometer source; no silent unit conversion |
-| Inventory | Approved fuel request creates native picking; done quantities are issued quantities; over-issue blocked | Native returns/net issue reconciliation remains open |
-| Purchase | Equipment rental dimensions on PO lines; equipment reaches vendor bill line | Minimum hours/overage are contract fields, not automatic settlement |
+| Maintenance | Native equipment/category, corrective/preventive requests, calendar recurrence, meter-triggered plans and dispatch blocks | Spare/service procurement remains native; operating-hour reliability is separate from native day metrics |
+| Fleet | Unique vehicle/equipment link and native odometer/unit display | Fleet remains distance source; no silent conversion to engine hours |
+| Inventory | Native fuel issues/backorders/returns with lineage/net caps; handling transfer links | Consumption measured separately; handling links create no extra stock moves |
+| Purchase | Rental contract settlement clips approved segments and creates one RFQ; dimensions reach native vendor bills | Native approvals, tax/currency and posting remain authoritative |
 | Sales | Approved log to one unique sale line; native pricing/taxes/invoicing | No partial allocation or canceled-source rebilling workflow |
-| Accounting | Equipment/order dimensions on invoice lines; posted expense source allocation; no duplicate journals | Asset book value requires Enterprise bridge |
-| Analytic | Native analytic.mixin distribution on cost allocations; standard sale/purchase distributions remain native | Automated multidimensional overhead policy remains open |
+| Accounting | Posted expense/capital/cash allocations and coverage; native service invoice/credit controls; no duplicate journals | Asset book value requires licensed Enterprise bridge |
+| Analytic | Native distributions preserved on source expense distributions and individual allocations | Native plan/account configuration required |
 | Employees | Optional public work identity and category employee requirement | Payroll/private records never duplicated |
-| Project | Request project/task consistency | Standard project security applies |
+| Project | Request project/task consistency and activity filters | Standard project security; activity filters do not invent equipment capacity denominators |
 | Timesheets | Human analytic line can reference order; project must match | Machine hours never auto-create human hours |
 | Planning/Gantt | Not declared | Licensed runtime validation needed before implementing native fields/views |
 | Documents/Approvals/Enterprise Spreadsheet | Not declared | Chatter attachments, native workflow and Pivot/Graph provide current core paths |

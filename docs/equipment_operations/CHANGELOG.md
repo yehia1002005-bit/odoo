@@ -1,5 +1,26 @@
 # Changelog
 
+## 19.0.1.2.0 — operational completion increment, 2026-12-11
+
+- Added multi-category request lines, sequential approval policies, peak concurrent
+  request resource limits, approved rosters and independent actual-overtime review.
+- Added protected meter correction/replacement, maintenance interval carry-over,
+  primary counters, operational summary/smart links and authenticated QR/PDF reports.
+- Added native fuel backorder/return lineage and net caps; measured energy dashboards
+  and Inventory handling references without duplicate stock transactions.
+- Added meter-triggered native maintenance, certificate/insurance renewal, protected
+  incidents/injury information, independent failure recovery and reliability KPIs.
+- Added price snapshots/contract periods, later-shift billing, rental settlement and
+  source-controlled native customer/vendor invoices with net service quantity caps.
+- Added exact expense distributions, native analytics, capital/cash allocations,
+  independent financial completeness reviews and conditional ROI/payback/break-even.
+- Added 18 job roles with executive financial read/approval separation, site hierarchy
+  access, nine dashboard perspectives, service queues and unit-safe productivity.
+- Completed custom Arabic catalogs, registry dictionary, guides, regression/concurrency,
+  native PDF/QR and responsive RTL/LTR evidence. Fresh installation passed 63 tests.
+- Licensed Enterprise/Odoo.sh acceptance and specific scope limits remain documented;
+  this release does not claim production acceptance.
+
 ## 19.0.1.1.0 — visual design update, 2026-12-11
 
 - Replaced the dashboard count list with a native OWL field component: interactive
