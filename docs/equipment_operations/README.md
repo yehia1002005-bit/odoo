@@ -24,6 +24,7 @@ boundaries rather than an assertion that the complete master scope is finished.
 | Release history | [CHANGELOG.md](CHANGELOG.md) |
 | Dependencies/licenses/reference audit | [DEPENDENCIES_AND_LICENSES.md](DEPENDENCIES_AND_LICENSES.md), [01_analysis.md](01_analysis.md) |
 | Remaining risks and complete-scope gaps | [SCOPE_AND_RISKS.md](SCOPE_AND_RISKS.md) |
+| 19.0.1.2.0 acceptance and release gates (Arabic) | [RELEASE_ACCEPTANCE_AR.md](RELEASE_ACCEPTANCE_AR.md) |
 | Security review | [SECURITY_REVIEW.md](SECURITY_REVIEW.md) |
 | Visual identity, responsive design and actual screenshots | [VISUAL_DESIGN.md](VISUAL_DESIGN.md), `evidence/visual-1.1/` |
 
