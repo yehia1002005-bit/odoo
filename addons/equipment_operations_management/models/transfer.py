@@ -95,7 +95,7 @@ class EquipmentTransfer(models.Model):
                 )
             ):
                 raise UserError(_("Release reservations before moving equipment."))
-            equipment._set_operation_state("out_of_service")
+            equipment._set_operation_state("out_of_service", source=transfer)
             transfer._workflow_write(
                 {
                     "state": "dispatched",
@@ -127,7 +127,7 @@ class EquipmentTransfer(models.Model):
             transfer.equipment_id.write(
                 {"operation_location_id": transfer.destination_id.id}
             )
-            transfer.equipment_id._set_operation_state("available")
+            transfer.equipment_id._set_operation_state("available", source=transfer)
         return True
 
     def action_cancel(self):

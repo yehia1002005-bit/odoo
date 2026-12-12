@@ -256,7 +256,7 @@ class Inspection(models.Model):
                 inspection.equipment_id.operation_state == "inspection"
                 and not inspection.equipment_id._has_critical_defect()
             ):
-                inspection.equipment_id.sudo()._set_operation_state("available")
+                inspection.equipment_id.sudo()._set_operation_state("available", source=inspection)
         return True
 
 
@@ -324,7 +324,7 @@ class InspectionLine(models.Model):
         result = super().write(vals)
         for line in self.filtered(lambda r: r.critical and r.result == "fail"):
             # A reported critical defect immediately blocks service, before review.
-            line.inspection_id.equipment_id.sudo()._set_operation_state("inspection")
+            line.inspection_id.equipment_id.sudo()._set_operation_state("inspection", source=line.inspection_id)
         return result
 
     @api.ondelete(at_uninstall=False)
@@ -352,12 +352,12 @@ class Equipment(models.Model):
             )
         )
 
-    def _set_operation_state(self, state):
+    def _set_operation_state(self, state, source=None):
         if state == "available" and self._has_critical_defect():
             raise ValidationError(
                 _("A critical defect requires safety release before return to service.")
             )
-        return super()._set_operation_state(state)
+        return super()._set_operation_state(state, source=source)
 
 
 class Assignment(models.Model):

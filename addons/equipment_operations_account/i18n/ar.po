@@ -484,6 +484,8 @@ msgstr "مباشرة"
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_investment__display_name
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_ledger_allocation__display_name
 #: model:ir.model.fields,field_description:equipment_operations_account.field_maintenance_equipment__display_name
+#: model:ir.model.fields,field_description:equipment_operations_account.field_report_equipment_operations_account_equipment_cost__display_name
+#: model:ir.model.fields,field_description:equipment_operations_account.field_report_equipment_operations_account_profitability__display_name
 msgid "Display Name"
 msgstr "اسم العرض"
 
@@ -803,6 +805,8 @@ msgstr "يحتوي على رسالة"
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_investment__id
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_ledger_allocation__id
 #: model:ir.model.fields,field_description:equipment_operations_account.field_maintenance_equipment__id
+#: model:ir.model.fields,field_description:equipment_operations_account.field_report_equipment_operations_account_equipment_cost__id
+#: model:ir.model.fields,field_description:equipment_operations_account.field_report_equipment_operations_account_profitability__id
 msgid "ID"
 msgstr "المُعرف"
 
@@ -1542,12 +1546,14 @@ msgstr "دفعة التوزيع"
 #. module: equipment_operations_account
 #: model:ir.actions.report,name:equipment_operations_account.action_report_equipment_cost
 #: model_terms:ir.ui.view,arch_db:equipment_operations_account.equipment_cost
+#: model:ir.model,name:equipment_operations_account.model_report_equipment_operations_account_equipment_cost
 msgid "Equipment Cost Statement"
 msgstr "كشف تكاليف المعدات"
 
 #. module: equipment_operations_account
 #: model:ir.actions.report,name:equipment_operations_account.action_report_profitability
 #: model_terms:ir.ui.view,arch_db:equipment_operations_account.profitability
+#: model:ir.model,name:equipment_operations_account.model_report_equipment_operations_account_profitability
 msgid "Equipment Profitability Report"
 msgstr "تقرير ربحية المعدات"
 
@@ -1556,3 +1562,7 @@ msgstr "تقرير ربحية المعدات"
 #: model:ir.model.fields.selection,name:equipment_operations_account.selection__equipment_operation_dashboard__perspective__cost
 msgid "Cost Accounting"
 msgstr "محاسبة التكاليف"
+
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_dashboard__perspective
+msgid "Perspective"
+msgstr "منظور العرض"

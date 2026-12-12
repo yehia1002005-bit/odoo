@@ -366,6 +366,7 @@ msgstr "قائمة التشغيل"
 #. module: equipment_operations_dashboard
 #: model:ir.model.fields,field_description:equipment_operations_dashboard.field_equipment_operation_capacity__display_name
 #: model:ir.model.fields,field_description:equipment_operations_dashboard.field_equipment_operation_dashboard__display_name
+#: model:ir.model.fields,field_description:equipment_operations_dashboard.field_report_equipment_operations_dashboard_executive__display_name
 msgid "Display Name"
 msgstr "اسم العرض"
 
@@ -495,6 +496,7 @@ msgstr "ساعة"
 #. module: equipment_operations_dashboard
 #: model:ir.model.fields,field_description:equipment_operations_dashboard.field_equipment_operation_capacity__id
 #: model:ir.model.fields,field_description:equipment_operations_dashboard.field_equipment_operation_dashboard__id
+#: model:ir.model.fields,field_description:equipment_operations_dashboard.field_report_equipment_operations_dashboard_executive__id
 msgid "ID"
 msgstr "المُعرف"
 
@@ -1059,6 +1061,7 @@ msgstr "أوامر التشغيل"
 #. module: equipment_operations_dashboard
 #: model:ir.actions.report,name:equipment_operations_dashboard.action_report_executive
 #: model_terms:ir.ui.view,arch_db:equipment_operations_dashboard.executive
+#: model:ir.model,name:equipment_operations_dashboard.model_report_equipment_operations_dashboard_executive
 msgid "Executive Equipment Performance Report"
 msgstr "التقرير التنفيذي لأداء المعدات"
 

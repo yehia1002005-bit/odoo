@@ -158,7 +158,7 @@
         <field name="operation_code"/>
         <field name="category_id"/>
         <field name="operation_location_id"/>
-        <filter name="available" string="Available" domain="[('operation_state', '=', 'available')]"/>
+        <filter name="available" string="Technically Available" domain="[('operation_state', '=', 'available')]"/>
         <filter name="operating" string="Operating" domain="[('operation_state', '=', 'operating')]"/>
         <filter name="maintenance" string="Maintenance and inspection" domain="[('operation_state', 'in', ['maintenance', 'inspection'])]"/>
         <filter name="broken" string="Broken Down" domain="[('operation_state', '=', 'broken')]"/>

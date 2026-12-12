@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 17:05+0000\n"
-"PO-Revision-Date: 2026-12-12 17:05+0000\n"
+"POT-Creation-Date: 2026-12-12 20:06+0000\n"
+"PO-Revision-Date: 2026-12-12 20:06+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -114,6 +114,12 @@ msgstr ""
 
 #. module: equipment_operations_management
 #. odoo-python
+#: code:addons/equipment_operations_management/models/status_policy.py:0
+msgid "A reason is required for a status change."
+msgstr ""
+
+#. module: equipment_operations_management
+#. odoo-python
 #: code:addons/equipment_operations_management/models/meter.py:0
 msgid "A replacement requires the same equipment and a documented reason."
 msgstr ""
@@ -172,6 +178,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_operator_shift__message_needaction
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_order__message_needaction
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request__message_needaction
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_policy__message_needaction
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_transfer__message_needaction
 msgid "Action Needed"
 msgstr ""
@@ -181,6 +188,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_location__active
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_meter__active
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_operator_qualification__active
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_policy__active
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_type__active
 msgid "Active"
 msgstr ""
@@ -248,6 +256,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request__activity_type_icon
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_transfer__activity_type_icon
 msgid "Activity Type Icon"
+msgstr ""
+
+#. module: equipment_operations_management
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_event__actor_id
+msgid "Actor"
 msgstr ""
 
 #. module: equipment_operations_management
@@ -552,6 +565,11 @@ msgstr ""
 #. module: equipment_operations_management
 #: model:ir.model.fields,field_description:equipment_operations_management.field_res_users__equipment_location_ids
 msgid "Allowed Equipment Locations"
+msgstr ""
+
+#. module: equipment_operations_management
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_policy__allowed_next_ids
+msgid "Allowed Next Statuses"
 msgstr ""
 
 #. module: equipment_operations_management
@@ -1500,6 +1518,11 @@ msgid "Antarctica/Vostok"
 msgstr ""
 
 #. module: equipment_operations_management
+#: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_status_change
+msgid "Apply Status"
+msgstr ""
+
+#. module: equipment_operations_management
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request__approval_ids
 msgid "Approval"
 msgstr ""
@@ -2262,6 +2285,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_operator_shift__message_attachment_count
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_order__message_attachment_count
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request__message_attachment_count
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_policy__message_attachment_count
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_transfer__message_attachment_count
 msgid "Attachment Count"
 msgstr ""
@@ -2382,9 +2406,16 @@ msgid "Australia/Yancowinna"
 msgstr ""
 
 #. module: equipment_operations_management
+#: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_status_event__new_state__available
+#: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_status_event__previous_state__available
+#: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_status_policy__canonical_state__available
 #: model:ir.model.fields.selection,name:equipment_operations_management.selection__maintenance_equipment__operation_state__available
-#: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_equipment_search
 msgid "Available"
+msgstr ""
+
+#. module: equipment_operations_management
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_policy__block_dispatch
+msgid "Block Dispatch"
 msgstr ""
 
 #. module: equipment_operations_management
@@ -2413,6 +2444,9 @@ msgid "Brazil/West"
 msgstr ""
 
 #. module: equipment_operations_management
+#: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_status_event__new_state__broken
+#: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_status_event__previous_state__broken
+#: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_status_policy__canonical_state__broken
 #: model:ir.model.fields.selection,name:equipment_operations_management.selection__maintenance_equipment__operation_state__broken
 #: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_equipment_search
 msgid "Broken Down"
@@ -2477,6 +2511,7 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_assignments_form
 #: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_requests_form
 #: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_shift_form
+#: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_status_change
 #: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_transfers_form
 #: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_work_orders_form
 msgid "Cancel"
@@ -2516,6 +2551,11 @@ msgid "Cancelled"
 msgstr ""
 
 #. module: equipment_operations_management
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_policy__canonical_state
+msgid "Canonical State"
+msgstr ""
+
+#. module: equipment_operations_management
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_operator_qualification__category_id
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request__category_id
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request_line__category_id
@@ -2527,6 +2567,22 @@ msgstr ""
 #. module: equipment_operations_management
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_operator_qualification__certificate
 msgid "Certificate"
+msgstr ""
+
+#. module: equipment_operations_management
+#: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_equipment_status_policy
+#: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_status_change
+msgid "Change Equipment Status"
+msgstr ""
+
+#. module: equipment_operations_management
+#: model:ir.model,name:equipment_operations_management.model_equipment_operation_status_change
+msgid "Change Equipment Status With Reason"
+msgstr ""
+
+#. module: equipment_operations_management
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_event__changed_at
+msgid "Changed At"
 msgstr ""
 
 #. module: equipment_operations_management
@@ -2587,6 +2643,7 @@ msgstr ""
 
 #. module: equipment_operations_management
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_location__code
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_policy__code
 msgid "Code"
 msgstr ""
 
@@ -2613,6 +2670,9 @@ msgstr ""
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request__company_id
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request_approval__company_id
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request_line__company_id
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_change__company_id
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_event__company_id
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_policy__company_id
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_time_segment__company_id
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_transfer__company_id
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_type__company_id
@@ -2651,8 +2711,19 @@ msgid "Concurrent equipment assignments exceed the approved request quantity."
 msgstr ""
 
 #. module: equipment_operations_management
+#: model:ir.model,name:equipment_operations_management.model_equipment_operation_status_policy
+msgid "Configurable Equipment Status"
+msgstr ""
+
+#. module: equipment_operations_management
 #: model:ir.ui.menu,name:equipment_operations_management.menu_settings
 msgid "Configuration"
+msgstr ""
+
+#. module: equipment_operations_management
+#. odoo-python
+#: code:addons/equipment_operations_management/models/status_policy.py:0
+msgid "Configured-status equipment must remain in its original company."
 msgstr ""
 
 #. module: equipment_operations_management
@@ -2663,6 +2734,12 @@ msgstr ""
 #. module: equipment_operations_management
 #: model:ir.model,name:equipment_operations_management.model_equipment_operation_document
 msgid "Controlled Equipment Workflow Document"
+msgstr ""
+
+#. module: equipment_operations_management
+#. odoo-python
+#: code:addons/equipment_operations_management/models/status_policy.py:0
+msgid "Controlled operational workflow"
 msgstr ""
 
 #. module: equipment_operations_management
@@ -2699,6 +2776,14 @@ msgstr ""
 
 #. module: equipment_operations_management
 #. odoo-python
+#: code:addons/equipment_operations_management/models/status_policy.py:0
+msgid ""
+"Create a new status instead of changing the safety meaning of a status in "
+"use."
+msgstr ""
+
+#. module: equipment_operations_management
+#. odoo-python
 #: code:addons/equipment_operations_management/models/operation.py:0
 msgid "Create requests in your own name."
 msgstr ""
@@ -2720,6 +2805,9 @@ msgstr ""
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request__create_uid
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request_approval__create_uid
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request_line__create_uid
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_change__create_uid
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_event__create_uid
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_policy__create_uid
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_time_segment__create_uid
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_transfer__create_uid
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_type__create_uid
@@ -2743,6 +2831,9 @@ msgstr ""
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request__create_date
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request_approval__create_date
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request_line__create_date
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_change__create_date
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_event__create_date
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_policy__create_date
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_time_segment__create_date
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_transfer__create_date
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_type__create_date
@@ -2797,7 +2888,6 @@ msgstr ""
 #. module: equipment_operations_management
 #: model:ir.actions.report,name:equipment_operations_management.action_report_daily_log
 #: model:ir.model,name:equipment_operations_management.model_report_equipment_operations_management_daily_log
-#: model_terms:ir.ui.view,arch_db:equipment_operations_management.daily_log
 msgid "Daily Equipment Operation Log"
 msgstr ""
 
@@ -2846,6 +2936,17 @@ msgid "Dispatch Cost Estimated"
 msgstr ""
 
 #. module: equipment_operations_management
+#: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_equipment_status_policy
+msgid "Dispatch Eligibility"
+msgstr ""
+
+#. module: equipment_operations_management
+#: model:ir.model.fields,field_description:equipment_operations_management.field_maintenance_equipment__operation_dispatch_blocked
+#: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_equipment_policy_kanban
+msgid "Dispatch Hold"
+msgstr ""
+
+#. module: equipment_operations_management
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_order__dispatch_preference
 msgid "Dispatch Preference"
 msgstr ""
@@ -2886,6 +2987,9 @@ msgstr ""
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request__display_name
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request_approval__display_name
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request_line__display_name
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_change__display_name
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_event__display_name
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_policy__display_name
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_time_segment__display_name
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_transfer__display_name
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_type__display_name
@@ -2902,6 +3006,9 @@ msgid "Display Name"
 msgstr ""
 
 #. module: equipment_operations_management
+#: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_status_event__new_state__disposed
+#: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_status_event__previous_state__disposed
+#: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_status_policy__canonical_state__disposed
 #: model:ir.model.fields.selection,name:equipment_operations_management.selection__maintenance_equipment__operation_state__disposed
 msgid "Disposed"
 msgstr ""
@@ -3038,6 +3145,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_meter__equipment_id
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_meter_replacement__equipment_id
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_recommendation__equipment_id
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_change__equipment_id
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_event__equipment_id
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_transfer__equipment_id
 #: model:ir.ui.menu,name:equipment_operations_management.menu_equipment_root
 #: model_terms:ir.ui.view,arch_db:equipment_operations_management.work_order_summary
@@ -3133,7 +3242,6 @@ msgstr ""
 #: model:ir.actions.report,name:equipment_operations_management.action_report_operation_request
 #: model:ir.model,name:equipment_operations_management.model_equipment_operation_request
 #: model:ir.model,name:equipment_operations_management.model_report_equipment_operations_management_operation_request
-#: model_terms:ir.ui.view,arch_db:equipment_operations_management.operation_request
 msgid "Equipment Operation Request"
 msgstr ""
 
@@ -3171,7 +3279,6 @@ msgstr ""
 #. module: equipment_operations_management
 #: model:ir.actions.report,name:equipment_operations_management.action_report_productivity
 #: model:ir.model,name:equipment_operations_management.model_report_equipment_operations_management_productivity
-#: model_terms:ir.ui.view,arch_db:equipment_operations_management.productivity
 msgid "Equipment Productivity Report"
 msgstr ""
 
@@ -3218,9 +3325,14 @@ msgid "Equipment Site Transfers"
 msgstr ""
 
 #. module: equipment_operations_management
+#: model:ir.actions.act_window,name:equipment_operations_management.action_status_policies
+#: model:ir.ui.menu,name:equipment_operations_management.menu_status_policies
+msgid "Equipment Status Policies"
+msgstr ""
+
+#. module: equipment_operations_management
 #: model:ir.actions.report,name:equipment_operations_management.action_report_transfer
 #: model:ir.model,name:equipment_operations_management.model_report_equipment_operations_management_transfer
-#: model_terms:ir.ui.view,arch_db:equipment_operations_management.transfer
 msgid "Equipment Transfer Report"
 msgstr ""
 
@@ -3876,6 +3988,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_operator_shift__message_follower_ids
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_order__message_follower_ids
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request__message_follower_ids
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_policy__message_follower_ids
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_transfer__message_follower_ids
 msgid "Followers"
 msgstr ""
@@ -3892,6 +4005,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_operator_shift__message_partner_ids
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_order__message_partner_ids
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request__message_partner_ids
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_policy__message_partner_ids
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_transfer__message_partner_ids
 msgid "Followers (Partners)"
 msgstr ""
@@ -3974,6 +4088,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_operator_shift__has_message
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_order__has_message
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request__has_message
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_policy__has_message
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_transfer__has_message
 msgid "Has Message"
 msgstr ""
@@ -4008,6 +4123,9 @@ msgstr ""
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request__id
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request_approval__id
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request_line__id
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_change__id
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_event__id
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_policy__id
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_time_segment__id
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_transfer__id
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_type__id
@@ -4070,6 +4188,7 @@ msgstr ""
 #: model:ir.model.fields,help:equipment_operations_management.field_equipment_operation_operator_shift__message_needaction
 #: model:ir.model.fields,help:equipment_operations_management.field_equipment_operation_order__message_needaction
 #: model:ir.model.fields,help:equipment_operations_management.field_equipment_operation_request__message_needaction
+#: model:ir.model.fields,help:equipment_operations_management.field_equipment_operation_status_policy__message_needaction
 #: model:ir.model.fields,help:equipment_operations_management.field_equipment_operation_transfer__message_needaction
 msgid "If checked, new messages require your attention."
 msgstr ""
@@ -4086,6 +4205,7 @@ msgstr ""
 #: model:ir.model.fields,help:equipment_operations_management.field_equipment_operation_operator_shift__message_has_error
 #: model:ir.model.fields,help:equipment_operations_management.field_equipment_operation_order__message_has_error
 #: model:ir.model.fields,help:equipment_operations_management.field_equipment_operation_request__message_has_error
+#: model:ir.model.fields,help:equipment_operations_management.field_equipment_operation_status_policy__message_has_error
 #: model:ir.model.fields,help:equipment_operations_management.field_equipment_operation_transfer__message_has_error
 msgid "If checked, some messages have a delivery error."
 msgstr ""
@@ -4098,6 +4218,11 @@ msgstr ""
 #. module: equipment_operations_management
 #: model:ir.model,name:equipment_operations_management.model_equipment_operation_meter_reading
 msgid "Immutable Equipment Meter Reading"
+msgstr ""
+
+#. module: equipment_operations_management
+#: model:ir.model,name:equipment_operations_management.model_equipment_operation_status_event
+msgid "Immutable Equipment Status History"
 msgstr ""
 
 #. module: equipment_operations_management
@@ -4208,6 +4333,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_operator_shift__message_is_follower
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_order__message_is_follower
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request__message_is_follower
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_policy__message_is_follower
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_transfer__message_is_follower
 msgid "Is Follower"
 msgstr ""
@@ -4256,6 +4382,9 @@ msgstr ""
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request__write_uid
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request_approval__write_uid
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request_line__write_uid
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_change__write_uid
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_event__write_uid
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_policy__write_uid
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_time_segment__write_uid
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_transfer__write_uid
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_type__write_uid
@@ -4279,6 +4408,9 @@ msgstr ""
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request__write_date
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request_approval__write_date
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request_line__write_date
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_change__write_date
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_event__write_date
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_policy__write_date
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_time_segment__write_date
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_transfer__write_date
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_type__write_date
@@ -4308,6 +4440,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request__location_id
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request_approval__location_id
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request_line__location_id
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_event__location_id
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_time_segment__location_id
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_transfer__location_id
 #: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_equipment_search
@@ -4335,6 +4468,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_operator_shift__lock_revision
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_order__lock_revision
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request__lock_revision
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_policy__lock_revision
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_transfer__lock_revision
 #: model:ir.model.fields,field_description:equipment_operations_management.field_maintenance_equipment__lock_revision
 msgid "Lock Revision"
@@ -4436,6 +4570,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_operator_shift__message_has_error
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_order__message_has_error
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request__message_has_error
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_policy__message_has_error
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_transfer__message_has_error
 msgid "Message Delivery error"
 msgstr ""
@@ -4452,6 +4587,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_operator_shift__message_ids
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_order__message_ids
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request__message_ids
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_policy__message_ids
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_transfer__message_ids
 msgid "Messages"
 msgstr ""
@@ -4599,6 +4735,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_order__name
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request__name
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request_approval__name
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_policy__name
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_transfer__name
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_type__name
 msgid "Name"
@@ -4617,6 +4754,16 @@ msgstr ""
 #. module: equipment_operations_management
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_meter_replacement__new_meter_name
 msgid "New Meter Name"
+msgstr ""
+
+#. module: equipment_operations_management
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_event__new_state
+msgid "New State"
+msgstr ""
+
+#. module: equipment_operations_management
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_event__new_status
+msgid "New Status"
 msgstr ""
 
 #. module: equipment_operations_management
@@ -4731,6 +4878,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_operator_shift__message_needaction_counter
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_order__message_needaction_counter
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request__message_needaction_counter
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_policy__message_needaction_counter
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_transfer__message_needaction_counter
 msgid "Number of Actions"
 msgstr ""
@@ -4747,6 +4895,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_operator_shift__message_has_error_counter
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_order__message_has_error_counter
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request__message_has_error_counter
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_policy__message_has_error_counter
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_transfer__message_has_error_counter
 msgid "Number of errors"
 msgstr ""
@@ -4763,6 +4912,7 @@ msgstr ""
 #: model:ir.model.fields,help:equipment_operations_management.field_equipment_operation_operator_shift__message_needaction_counter
 #: model:ir.model.fields,help:equipment_operations_management.field_equipment_operation_order__message_needaction_counter
 #: model:ir.model.fields,help:equipment_operations_management.field_equipment_operation_request__message_needaction_counter
+#: model:ir.model.fields,help:equipment_operations_management.field_equipment_operation_status_policy__message_needaction_counter
 #: model:ir.model.fields,help:equipment_operations_management.field_equipment_operation_transfer__message_needaction_counter
 msgid "Number of messages requiring action"
 msgstr ""
@@ -4779,6 +4929,7 @@ msgstr ""
 #: model:ir.model.fields,help:equipment_operations_management.field_equipment_operation_operator_shift__message_has_error_counter
 #: model:ir.model.fields,help:equipment_operations_management.field_equipment_operation_order__message_has_error_counter
 #: model:ir.model.fields,help:equipment_operations_management.field_equipment_operation_request__message_has_error_counter
+#: model:ir.model.fields,help:equipment_operations_management.field_equipment_operation_status_policy__message_has_error_counter
 #: model:ir.model.fields,help:equipment_operations_management.field_equipment_operation_transfer__message_has_error_counter
 msgid "Number of messages with delivery error"
 msgstr ""
@@ -4870,6 +5021,9 @@ msgid "Open corrective or overlapping planned maintenance prevents operation."
 msgstr ""
 
 #. module: equipment_operations_management
+#: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_status_event__new_state__operating
+#: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_status_event__previous_state__operating
+#: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_status_policy__canonical_state__operating
 #: model:ir.model.fields.selection,name:equipment_operations_management.selection__maintenance_equipment__operation_state__operating
 #: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_equipment_search
 msgid "Operating"
@@ -4967,6 +5121,16 @@ msgstr ""
 #. module: equipment_operations_management
 #: model:ir.model.fields,field_description:equipment_operations_management.field_maintenance_equipment__operation_state
 msgid "Operation State"
+msgstr ""
+
+#. module: equipment_operations_management
+#: model:ir.model.fields,field_description:equipment_operations_management.field_maintenance_equipment__operation_status_id
+msgid "Operation Status"
+msgstr ""
+
+#. module: equipment_operations_management
+#: model:ir.model.fields,field_description:equipment_operations_management.field_maintenance_equipment__operation_status_event_ids
+msgid "Operation Status Event"
 msgstr ""
 
 #. module: equipment_operations_management
@@ -5073,6 +5237,9 @@ msgid "Other"
 msgstr ""
 
 #. module: equipment_operations_management
+#: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_status_event__new_state__out_of_service
+#: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_status_event__previous_state__out_of_service
+#: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_status_policy__canonical_state__out_of_service
 #: model:ir.model.fields.selection,name:equipment_operations_management.selection__maintenance_equipment__operation_state__out_of_service
 msgid "Out of Service"
 msgstr ""
@@ -5378,6 +5545,9 @@ msgid "Pause / Wait"
 msgstr ""
 
 #. module: equipment_operations_management
+#: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_status_event__new_state__paused
+#: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_status_event__previous_state__paused
+#: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_status_policy__canonical_state__paused
 #: model:ir.model.fields.selection,name:equipment_operations_management.selection__maintenance_equipment__operation_state__paused
 msgid "Paused"
 msgstr ""
@@ -5429,8 +5599,21 @@ msgid "Portugal"
 msgstr ""
 
 #. module: equipment_operations_management
+#: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_status_event__new_state__preparing
+#: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_status_event__previous_state__preparing
+#: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_status_policy__canonical_state__preparing
 #: model:ir.model.fields.selection,name:equipment_operations_management.selection__maintenance_equipment__operation_state__preparing
 msgid "Preparing"
+msgstr ""
+
+#. module: equipment_operations_management
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_event__previous_state
+msgid "Previous State"
+msgstr ""
+
+#. module: equipment_operations_management
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_event__previous_status
+msgid "Previous Status"
 msgstr ""
 
 #. module: equipment_operations_management
@@ -5547,6 +5730,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_operator_shift__rating_ids
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_order__rating_ids
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request__rating_ids
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_policy__rating_ids
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_transfer__rating_ids
 msgid "Ratings"
 msgstr ""
@@ -5578,6 +5762,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_execution_exception__reason
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_meter_correction__reason
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_meter_replacement__reason
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_change__reason
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_event__reason
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_time_segment__reason
 msgid "Reason"
 msgstr ""
@@ -5790,6 +5976,9 @@ msgstr ""
 
 #. module: equipment_operations_management
 #: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_assignment__state__reserved
+#: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_status_event__new_state__reserved
+#: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_status_event__previous_state__reserved
+#: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_status_policy__canonical_state__reserved
 #: model:ir.model.fields.selection,name:equipment_operations_management.selection__maintenance_equipment__operation_state__reserved
 msgid "Reserved"
 msgstr ""
@@ -5868,9 +6057,16 @@ msgid "Segment"
 msgstr ""
 
 #. module: equipment_operations_management
+#. odoo-python
+#: code:addons/equipment_operations_management/models/status_policy.py:0
+msgid "Select an active status from the equipment company."
+msgstr ""
+
+#. module: equipment_operations_management
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_approval_rule__sequence
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request_approval__sequence
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request_line__sequence
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_policy__sequence
 msgid "Sequence"
 msgstr ""
 
@@ -5896,7 +6092,13 @@ msgstr ""
 
 #. module: equipment_operations_management
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_meter_reading__source
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_event__source_id
 msgid "Source"
+msgstr ""
+
+#. module: equipment_operations_management
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_event__source_model
+msgid "Source Model"
 msgstr ""
 
 #. module: equipment_operations_management
@@ -5915,6 +6117,9 @@ msgid "Standard Quantity per Productive Hour"
 msgstr ""
 
 #. module: equipment_operations_management
+#: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_status_event__new_state__standby
+#: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_status_event__previous_state__standby
+#: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_status_policy__canonical_state__standby
 #: model:ir.model.fields.selection,name:equipment_operations_management.selection__maintenance_equipment__operation_state__standby
 msgid "Standby"
 msgstr ""
@@ -5951,6 +6156,16 @@ msgid "State"
 msgstr ""
 
 #. module: equipment_operations_management
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_change__status_id
+msgid "Status"
+msgstr ""
+
+#. module: equipment_operations_management
+#: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_equipment_status_policy
+msgid "Status History"
+msgstr ""
+
+#. module: equipment_operations_management
 #: model:ir.model.fields,help:equipment_operations_management.field_equipment_operation_assignment__activity_state
 #: model:ir.model.fields,help:equipment_operations_management.field_equipment_operation_document__activity_state
 #: model:ir.model.fields,help:equipment_operations_management.field_equipment_operation_execution_exception__activity_state
@@ -5967,6 +6182,29 @@ msgid ""
 "Overdue: Due date is already passed\n"
 "Today: Activity date is today\n"
 "Planned: Future activities."
+msgstr ""
+
+#. module: equipment_operations_management
+#: model:ir.model.constraint,message:equipment_operations_management.constraint_equipment_operation_status_policy_code_unique
+msgid "Status code must be unique per company."
+msgstr ""
+
+#. module: equipment_operations_management
+#. odoo-python
+#: code:addons/equipment_operations_management/models/status_policy.py:0
+msgid "Status history cannot be changed."
+msgstr ""
+
+#. module: equipment_operations_management
+#. odoo-python
+#: code:addons/equipment_operations_management/models/status_policy.py:0
+msgid "Status history cannot be deleted."
+msgstr ""
+
+#. module: equipment_operations_management
+#. odoo-python
+#: code:addons/equipment_operations_management/models/status_policy.py:0
+msgid "Status transitions must remain within one company."
 msgstr ""
 
 #. module: equipment_operations_management
@@ -6038,6 +6276,11 @@ msgid "Technical specifications"
 msgstr ""
 
 #. module: equipment_operations_management
+#: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_equipment_search
+msgid "Technically Available"
+msgstr ""
+
+#. module: equipment_operations_management
 #: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_location__kind__temporary
 msgid "Temporary Storage"
 msgstr ""
@@ -6052,6 +6295,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/equipment_operations_management/models/operation_log.py:0
 msgid "The authorized period has ended. Finish the log."
+msgstr ""
+
+#. module: equipment_operations_management
+#. odoo-python
+#: code:addons/equipment_operations_management/models/status_policy.py:0
+msgid "The configured equipment status blocks dispatch."
 msgstr ""
 
 #. module: equipment_operations_management
@@ -6121,6 +6370,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/equipment_operations_management/models/operation_log.py:0
 msgid "The supervisor must start the work order first."
+msgstr ""
+
+#. module: equipment_operations_management
+#. odoo-python
+#: code:addons/equipment_operations_management/models/status_policy.py:0
+msgid "This configured status transition is not permitted."
 msgstr ""
 
 #. module: equipment_operations_management
@@ -6286,11 +6541,17 @@ msgid "UTC"
 msgstr ""
 
 #. module: equipment_operations_management
+#: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_status_event__new_state__inspection
+#: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_status_event__previous_state__inspection
+#: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_status_policy__canonical_state__inspection
 #: model:ir.model.fields.selection,name:equipment_operations_management.selection__maintenance_equipment__operation_state__inspection
 msgid "Under Inspection"
 msgstr ""
 
 #. module: equipment_operations_management
+#: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_status_event__new_state__maintenance
+#: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_status_event__previous_state__maintenance
+#: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_status_policy__canonical_state__maintenance
 #: model:ir.model.fields.selection,name:equipment_operations_management.selection__maintenance_equipment__operation_state__maintenance
 msgid "Under Maintenance"
 msgstr ""
@@ -6330,6 +6591,12 @@ msgstr ""
 msgid ""
 "Use an active meter and a closing reading no lower than its effective "
 "current value."
+msgstr ""
+
+#. module: equipment_operations_management
+#. odoo-python
+#: code:addons/equipment_operations_management/models/status_policy.py:0
+msgid "Use the controlled status action to assign a configured status."
 msgstr ""
 
 #. module: equipment_operations_management

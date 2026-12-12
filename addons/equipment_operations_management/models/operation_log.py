@@ -259,7 +259,7 @@ class OperationLog(models.Model):
                 log, now, "productive"
             )
             # A validated operator action may change only this equipment's status.
-            log.equipment_id.sudo()._set_operation_state("operating")
+            log.equipment_id.sudo()._set_operation_state("operating", source=log)
         return True
 
     def _change_segment(self, kind, target):
@@ -281,7 +281,7 @@ class OperationLog(models.Model):
             self.env["equipment.operation.time.segment"]._start_segment(log, now, kind)
             log._workflow_write({"state": target})
             log.equipment_id.sudo()._set_operation_state(
-                "operating" if target == "running" else "paused"
+                "operating" if target == "running" else "paused", source=log
             )
         return True
 
@@ -323,7 +323,7 @@ class OperationLog(models.Model):
             log._workflow_write({"state": "finished", "actual_end": now})
             # A failure reported during execution must not be cleared by finishing.
             if log.equipment_id.operation_state in ("operating", "paused"):
-                log.equipment_id.sudo()._set_operation_state("available")
+                log.equipment_id.sudo()._set_operation_state("available", source=log)
         return True
 
     def action_submit(self):

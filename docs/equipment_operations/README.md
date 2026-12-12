@@ -30,3 +30,7 @@ boundaries rather than an assertion that the complete master scope is finished.
 
 The original Odoo README and native code remain unchanged. Linked Mermaid diagrams
 render on GitHub. JSON dictionaries contain schema/coverage, not live personal data.
+
+Current release: [1.5 behavior](RELEASE_1_5.md),
+[executed tests](TEST_RESULTS_1_5.md),
+[Arabic requirements comparison](MASTER_REQUIREMENTS_REVIEW_AR.md).

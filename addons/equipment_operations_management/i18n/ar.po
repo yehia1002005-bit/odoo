@@ -167,6 +167,7 @@ msgstr "يتطلب استبدال العداد المرسل اعتماد مسؤ�
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_order__message_needaction
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request__message_needaction
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_transfer__message_needaction
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_policy__message_needaction
 msgid "Action Needed"
 msgstr "إجراء مطلوب"
 
@@ -176,6 +177,7 @@ msgstr "إجراء مطلوب"
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_meter__active
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_operator_qualification__active
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_type__active
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_policy__active
 msgid "Active"
 msgstr "نشط"
 
@@ -194,6 +196,8 @@ msgstr "أمر التشغيل النشط"
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_order__activity_ids
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request__activity_ids
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_transfer__activity_ids
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_assignment__activity_ids
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_operator_qualification__activity_ids
 msgid "Activities"
 msgstr "الأنشطة"
 
@@ -207,6 +211,8 @@ msgstr "الأنشطة"
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_order__activity_exception_decoration
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request__activity_exception_decoration
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_transfer__activity_exception_decoration
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_assignment__activity_exception_decoration
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_operator_qualification__activity_exception_decoration
 msgid "Activity Exception Decoration"
 msgstr "زخرفة استثناء النشاط"
 
@@ -220,6 +226,8 @@ msgstr "زخرفة استثناء النشاط"
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_order__activity_state
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request__activity_state
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_transfer__activity_state
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_assignment__activity_state
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_operator_qualification__activity_state
 msgid "Activity State"
 msgstr "حالة النشاط"
 
@@ -233,6 +241,8 @@ msgstr "حالة النشاط"
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_order__activity_type_icon
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request__activity_type_icon
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_transfer__activity_type_icon
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_assignment__activity_type_icon
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_operator_qualification__activity_type_icon
 msgid "Activity Type Icon"
 msgstr "أيقونة نوع النشاط"
 
@@ -2250,6 +2260,7 @@ msgstr "Atlantic/Stanley"
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_order__message_attachment_count
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request__message_attachment_count
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_transfer__message_attachment_count
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_policy__message_attachment_count
 msgid "Attachment Count"
 msgstr "عدد المرفقات"
 
@@ -2371,6 +2382,9 @@ msgstr "Australia/Yancowinna"
 #. module: equipment_operations_management
 #: model:ir.model.fields.selection,name:equipment_operations_management.selection__maintenance_equipment__operation_state__available
 #: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_equipment_search
+#: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_status_event__new_state__available
+#: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_status_event__previous_state__available
+#: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_status_policy__canonical_state__available
 msgid "Available"
 msgstr "متاحة"
 
@@ -2402,6 +2416,9 @@ msgstr "Brazil/West"
 #. module: equipment_operations_management
 #: model:ir.model.fields.selection,name:equipment_operations_management.selection__maintenance_equipment__operation_state__broken
 #: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_equipment_search
+#: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_status_event__new_state__broken
+#: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_status_event__previous_state__broken
+#: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_status_policy__canonical_state__broken
 msgid "Broken Down"
 msgstr "معطلة"
 
@@ -2466,6 +2483,7 @@ msgstr "Canada/Yukon"
 #: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_shift_form
 #: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_transfers_form
 #: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_work_orders_form
+#: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_status_change
 msgid "Cancel"
 msgstr "إلغاء"
 
@@ -2574,6 +2592,7 @@ msgstr "القراءة الختامية"
 
 #. module: equipment_operations_management
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_location__code
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_policy__code
 msgid "Code"
 msgstr "رمز"
 
@@ -2604,6 +2623,9 @@ msgstr "تاريخ بدء الاستخدام"
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_transfer__company_id
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_type__company_id
 #: model:ir.model.fields,field_description:equipment_operations_management.field_maintenance_equipment__company_id
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_change__company_id
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_event__company_id
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_policy__company_id
 msgid "Company"
 msgstr "الشركة"
 
@@ -2710,6 +2732,9 @@ msgstr "أنشئ الطلبات باسمك."
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_time_segment__create_uid
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_transfer__create_uid
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_type__create_uid
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_change__create_uid
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_event__create_uid
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_policy__create_uid
 msgid "Created by"
 msgstr "أنشئ بواسطة"
 
@@ -2733,6 +2758,9 @@ msgstr "أنشئ بواسطة"
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_time_segment__create_date
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_transfer__create_date
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_type__create_date
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_change__create_date
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_event__create_date
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_policy__create_date
 msgid "Created on"
 msgstr "أنشئ في"
 
@@ -2873,11 +2901,22 @@ msgstr "سلّم المعدة"
 #: model:ir.model.fields,field_description:equipment_operations_management.field_report_equipment_operations_management_equipment_identity__display_name
 #: model:ir.model.fields,field_description:equipment_operations_management.field_report_equipment_operations_management_work_order_summary__display_name
 #: model:ir.model.fields,field_description:equipment_operations_management.field_res_users__display_name
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_print_base__display_name
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_change__display_name
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_event__display_name
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_policy__display_name
+#: model:ir.model.fields,field_description:equipment_operations_management.field_report_equipment_operations_management_daily_log__display_name
+#: model:ir.model.fields,field_description:equipment_operations_management.field_report_equipment_operations_management_operation_request__display_name
+#: model:ir.model.fields,field_description:equipment_operations_management.field_report_equipment_operations_management_productivity__display_name
+#: model:ir.model.fields,field_description:equipment_operations_management.field_report_equipment_operations_management_transfer__display_name
 msgid "Display Name"
 msgstr "اسم العرض"
 
 #. module: equipment_operations_management
 #: model:ir.model.fields.selection,name:equipment_operations_management.selection__maintenance_equipment__operation_state__disposed
+#: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_status_event__new_state__disposed
+#: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_status_event__previous_state__disposed
+#: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_status_policy__canonical_state__disposed
 msgid "Disposed"
 msgstr "مستبعدة"
 
@@ -3018,6 +3057,8 @@ msgstr "ساعات المحرك"
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_transfer__equipment_id
 #: model:ir.ui.menu,name:equipment_operations_management.menu_equipment_root
 #: model_terms:ir.ui.view,arch_db:equipment_operations_management.work_order_summary
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_change__equipment_id
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_event__equipment_id
 msgid "Equipment"
 msgstr "المعدات"
 
@@ -3110,6 +3151,7 @@ msgstr "سجل مناوبة تشغيل المعدات"
 #: model:ir.model,name:equipment_operations_management.model_equipment_operation_request
 #: model:ir.actions.report,name:equipment_operations_management.action_report_operation_request
 #: model_terms:ir.ui.view,arch_db:equipment_operations_management.operation_request
+#: model:ir.model,name:equipment_operations_management.model_report_equipment_operations_management_operation_request
 msgid "Equipment Operation Request"
 msgstr "طلب تشغيل المعدات"
 
@@ -3840,6 +3882,7 @@ msgstr "منتهٍ"
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_order__message_follower_ids
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request__message_follower_ids
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_transfer__message_follower_ids
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_policy__message_follower_ids
 msgid "Followers"
 msgstr "المتابعين"
 
@@ -3856,6 +3899,7 @@ msgstr "المتابعين"
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_order__message_partner_ids
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request__message_partner_ids
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_transfer__message_partner_ids
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_policy__message_partner_ids
 msgid "Followers (Partners)"
 msgstr "المتابعين (الشركاء)"
 
@@ -3869,6 +3913,8 @@ msgstr "المتابعين (الشركاء)"
 #: model:ir.model.fields,help:equipment_operations_management.field_equipment_operation_order__activity_type_icon
 #: model:ir.model.fields,help:equipment_operations_management.field_equipment_operation_request__activity_type_icon
 #: model:ir.model.fields,help:equipment_operations_management.field_equipment_operation_transfer__activity_type_icon
+#: model:ir.model.fields,help:equipment_operations_management.field_equipment_operation_assignment__activity_type_icon
+#: model:ir.model.fields,help:equipment_operations_management.field_equipment_operation_operator_qualification__activity_type_icon
 msgid "Font awesome icon e.g. fa-tasks"
 msgstr "أيقونة من Font awesome مثال: fa-tasks"
 
@@ -3936,6 +3982,7 @@ msgstr "ضريبة المبيعات المنسقة (HST)"
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_order__has_message
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request__has_message
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_transfer__has_message
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_policy__has_message
 msgid "Has Message"
 msgstr "يحتوي على رسالة"
 
@@ -3976,6 +4023,14 @@ msgstr "Hongkong"
 #: model:ir.model.fields,field_description:equipment_operations_management.field_report_equipment_operations_management_equipment_identity__id
 #: model:ir.model.fields,field_description:equipment_operations_management.field_report_equipment_operations_management_work_order_summary__id
 #: model:ir.model.fields,field_description:equipment_operations_management.field_res_users__id
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_print_base__id
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_change__id
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_event__id
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_policy__id
+#: model:ir.model.fields,field_description:equipment_operations_management.field_report_equipment_operations_management_daily_log__id
+#: model:ir.model.fields,field_description:equipment_operations_management.field_report_equipment_operations_management_operation_request__id
+#: model:ir.model.fields,field_description:equipment_operations_management.field_report_equipment_operations_management_productivity__id
+#: model:ir.model.fields,field_description:equipment_operations_management.field_report_equipment_operations_management_transfer__id
 msgid "ID"
 msgstr "المُعرف"
 
@@ -3994,6 +4049,8 @@ msgstr "آيسلندا"
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_order__activity_exception_icon
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request__activity_exception_icon
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_transfer__activity_exception_icon
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_assignment__activity_exception_icon
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_operator_qualification__activity_exception_icon
 msgid "Icon"
 msgstr "الأيقونة"
 
@@ -4007,6 +4064,8 @@ msgstr "الأيقونة"
 #: model:ir.model.fields,help:equipment_operations_management.field_equipment_operation_order__activity_exception_icon
 #: model:ir.model.fields,help:equipment_operations_management.field_equipment_operation_request__activity_exception_icon
 #: model:ir.model.fields,help:equipment_operations_management.field_equipment_operation_transfer__activity_exception_icon
+#: model:ir.model.fields,help:equipment_operations_management.field_equipment_operation_assignment__activity_exception_icon
+#: model:ir.model.fields,help:equipment_operations_management.field_equipment_operation_operator_qualification__activity_exception_icon
 msgid "Icon to indicate an exception activity."
 msgstr "الأيقونة للإشارة إلى النشاط المستثنى."
 
@@ -4023,6 +4082,7 @@ msgstr "الأيقونة للإشارة إلى النشاط المستثنى."
 #: model:ir.model.fields,help:equipment_operations_management.field_equipment_operation_order__message_needaction
 #: model:ir.model.fields,help:equipment_operations_management.field_equipment_operation_request__message_needaction
 #: model:ir.model.fields,help:equipment_operations_management.field_equipment_operation_transfer__message_needaction
+#: model:ir.model.fields,help:equipment_operations_management.field_equipment_operation_status_policy__message_needaction
 msgid "If checked, new messages require your attention."
 msgstr "إذا كان محددًا، فهناك رسائل جديدة عليك رؤيتها."
 
@@ -4039,6 +4099,7 @@ msgstr "إذا كان محددًا، فهناك رسائل جديدة عليك �
 #: model:ir.model.fields,help:equipment_operations_management.field_equipment_operation_order__message_has_error
 #: model:ir.model.fields,help:equipment_operations_management.field_equipment_operation_request__message_has_error
 #: model:ir.model.fields,help:equipment_operations_management.field_equipment_operation_transfer__message_has_error
+#: model:ir.model.fields,help:equipment_operations_management.field_equipment_operation_status_policy__message_has_error
 msgid "If checked, some messages have a delivery error."
 msgstr "إذا كان محددًا، فقد حدث خطأ في تسليم بعض الرسائل."
 
@@ -4161,6 +4222,7 @@ msgstr "إيران"
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_order__message_is_follower
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request__message_is_follower
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_transfer__message_is_follower
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_policy__message_is_follower
 msgid "Is Follower"
 msgstr "متابع"
 
@@ -4211,6 +4273,9 @@ msgstr "Kwajalein"
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_time_segment__write_uid
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_transfer__write_uid
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_type__write_uid
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_change__write_uid
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_event__write_uid
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_policy__write_uid
 msgid "Last Updated by"
 msgstr "آخر تحديث بواسطة"
 
@@ -4234,6 +4299,9 @@ msgstr "آخر تحديث بواسطة"
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_time_segment__write_date
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_transfer__write_date
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_type__write_date
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_change__write_date
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_event__write_date
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_policy__write_date
 msgid "Last Updated on"
 msgstr "آخر تحديث في"
 
@@ -4263,6 +4331,7 @@ msgstr "البند"
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_time_segment__location_id
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_transfer__location_id
 #: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_equipment_search
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_event__location_id
 msgid "Location"
 msgstr "الموقع"
 
@@ -4289,6 +4358,7 @@ msgstr "المواقع"
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request__lock_revision
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_transfer__lock_revision
 #: model:ir.model.fields,field_description:equipment_operations_management.field_maintenance_equipment__lock_revision
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_policy__lock_revision
 msgid "Lock Revision"
 msgstr "رقم مراجعة القفل"
 
@@ -4389,6 +4459,7 @@ msgstr "الحمولة القصوى"
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_order__message_has_error
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request__message_has_error
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_transfer__message_has_error
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_policy__message_has_error
 msgid "Message Delivery error"
 msgstr "خطأ في تسليم الرسائل"
 
@@ -4405,6 +4476,7 @@ msgstr "خطأ في تسليم الرسائل"
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_order__message_ids
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request__message_ids
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_transfer__message_ids
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_policy__message_ids
 msgid "Messages"
 msgstr "الرسائل"
 
@@ -4523,6 +4595,8 @@ msgstr "الحد الأدنى للساعات"
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_order__my_activity_date_deadline
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request__my_activity_date_deadline
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_transfer__my_activity_date_deadline
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_assignment__my_activity_date_deadline
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_operator_qualification__my_activity_date_deadline
 msgid "My Activity Deadline"
 msgstr "الموعد النهائي لنشاطاتي"
 
@@ -4551,6 +4625,7 @@ msgstr "NZ-CHAT"
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request_approval__name
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_transfer__name
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_type__name
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_policy__name
 msgid "Name"
 msgstr "الاسم"
 
@@ -4597,6 +4672,8 @@ msgstr "تتطلب أوامر التشغيل الجديدة طلباً معتم�
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_order__activity_date_deadline
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request__activity_date_deadline
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_transfer__activity_date_deadline
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_assignment__activity_date_deadline
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_operator_qualification__activity_date_deadline
 msgid "Next Activity Deadline"
 msgstr "الموعد النهائي للنشاط التالي"
 
@@ -4610,6 +4687,8 @@ msgstr "الموعد النهائي للنشاط التالي"
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_order__activity_summary
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request__activity_summary
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_transfer__activity_summary
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_assignment__activity_summary
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_operator_qualification__activity_summary
 msgid "Next Activity Summary"
 msgstr "ملخص النشاط التالي"
 
@@ -4623,6 +4702,8 @@ msgstr "ملخص النشاط التالي"
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_order__activity_type_id
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request__activity_type_id
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_transfer__activity_type_id
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_assignment__activity_type_id
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_operator_qualification__activity_type_id
 msgid "Next Activity Type"
 msgstr "نوع النشاط التالي"
 
@@ -4676,6 +4757,7 @@ msgstr "الملاحظات"
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_order__message_needaction_counter
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request__message_needaction_counter
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_transfer__message_needaction_counter
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_policy__message_needaction_counter
 msgid "Number of Actions"
 msgstr "عدد الإجراءات"
 
@@ -4692,6 +4774,7 @@ msgstr "عدد الإجراءات"
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_order__message_has_error_counter
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request__message_has_error_counter
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_transfer__message_has_error_counter
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_policy__message_has_error_counter
 msgid "Number of errors"
 msgstr "عدد الأخطاء"
 
@@ -4708,6 +4791,7 @@ msgstr "عدد الأخطاء"
 #: model:ir.model.fields,help:equipment_operations_management.field_equipment_operation_order__message_needaction_counter
 #: model:ir.model.fields,help:equipment_operations_management.field_equipment_operation_request__message_needaction_counter
 #: model:ir.model.fields,help:equipment_operations_management.field_equipment_operation_transfer__message_needaction_counter
+#: model:ir.model.fields,help:equipment_operations_management.field_equipment_operation_status_policy__message_needaction_counter
 msgid "Number of messages requiring action"
 msgstr "عدد الرسائل التي تتطلب اتخاذ إجراء"
 
@@ -4724,6 +4808,7 @@ msgstr "عدد الرسائل التي تتطلب اتخاذ إجراء"
 #: model:ir.model.fields,help:equipment_operations_management.field_equipment_operation_order__message_has_error_counter
 #: model:ir.model.fields,help:equipment_operations_management.field_equipment_operation_request__message_has_error_counter
 #: model:ir.model.fields,help:equipment_operations_management.field_equipment_operation_transfer__message_has_error_counter
+#: model:ir.model.fields,help:equipment_operations_management.field_equipment_operation_status_policy__message_has_error_counter
 msgid "Number of messages with delivery error"
 msgstr "عدد الرسائل الحادث بها خطأ في التسليم"
 
@@ -4817,6 +4902,9 @@ msgstr ""
 #. module: equipment_operations_management
 #: model:ir.model.fields.selection,name:equipment_operations_management.selection__maintenance_equipment__operation_state__operating
 #: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_equipment_search
+#: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_status_event__new_state__operating
+#: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_status_event__previous_state__operating
+#: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_status_policy__canonical_state__operating
 msgid "Operating"
 msgstr "قيد التشغيل"
 
@@ -5014,6 +5102,9 @@ msgstr "غير ذلك"
 
 #. module: equipment_operations_management
 #: model:ir.model.fields.selection,name:equipment_operations_management.selection__maintenance_equipment__operation_state__out_of_service
+#: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_status_event__new_state__out_of_service
+#: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_status_event__previous_state__out_of_service
+#: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_status_policy__canonical_state__out_of_service
 msgid "Out of Service"
 msgstr "خارج الخدمة"
 
@@ -5319,6 +5410,9 @@ msgstr "إيقاف مؤقت / انتظار"
 
 #. module: equipment_operations_management
 #: model:ir.model.fields.selection,name:equipment_operations_management.selection__maintenance_equipment__operation_state__paused
+#: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_status_event__new_state__paused
+#: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_status_event__previous_state__paused
+#: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_status_policy__canonical_state__paused
 msgid "Paused"
 msgstr "متوقفة مؤقتاً"
 
@@ -5370,6 +5464,9 @@ msgstr "البرتغال"
 
 #. module: equipment_operations_management
 #: model:ir.model.fields.selection,name:equipment_operations_management.selection__maintenance_equipment__operation_state__preparing
+#: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_status_event__new_state__preparing
+#: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_status_event__previous_state__preparing
+#: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_status_policy__canonical_state__preparing
 msgid "Preparing"
 msgstr "قيد التجهيز"
 
@@ -5488,6 +5585,7 @@ msgstr "اقتراحات المعدات المرتبة"
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_order__rating_ids
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request__rating_ids
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_transfer__rating_ids
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_policy__rating_ids
 msgid "Ratings"
 msgstr "التقييمات"
 
@@ -5519,6 +5617,8 @@ msgstr "لا يمكن إضافة قراءات إلى عداد مؤرشف."
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_meter_correction__reason
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_meter_replacement__reason
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_time_segment__reason
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_change__reason
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_event__reason
 msgid "Reason"
 msgstr "السبب"
 
@@ -5725,6 +5825,9 @@ msgstr "احجز تخصيصاً واحداً على الأقل لمعدة ومش
 #. module: equipment_operations_management
 #: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_assignment__state__reserved
 #: model:ir.model.fields.selection,name:equipment_operations_management.selection__maintenance_equipment__operation_state__reserved
+#: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_status_event__new_state__reserved
+#: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_status_event__previous_state__reserved
+#: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_status_policy__canonical_state__reserved
 msgid "Reserved"
 msgstr "محجوزة"
 
@@ -5743,6 +5846,8 @@ msgstr "المسؤول"
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_order__activity_user_id
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request__activity_user_id
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_transfer__activity_user_id
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_assignment__activity_user_id
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_operator_qualification__activity_user_id
 msgid "Responsible User"
 msgstr "المستخدم المسؤول"
 
@@ -5803,6 +5908,7 @@ msgstr "الفترة الزمنية"
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_approval_rule__sequence
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request_approval__sequence
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request_line__sequence
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_policy__sequence
 msgid "Sequence"
 msgstr "تسلسل"
 
@@ -5828,6 +5934,7 @@ msgstr "حركة المواقع"
 
 #. module: equipment_operations_management
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_meter_reading__source
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_event__source_id
 msgid "Source"
 msgstr "المصدر"
 
@@ -5848,6 +5955,9 @@ msgstr "الكمية القياسية لكل ساعة منتجة"
 
 #. module: equipment_operations_management
 #: model:ir.model.fields.selection,name:equipment_operations_management.selection__maintenance_equipment__operation_state__standby
+#: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_status_event__new_state__standby
+#: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_status_event__previous_state__standby
+#: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_status_policy__canonical_state__standby
 msgid "Standby"
 msgstr "في وضع الانتظار"
 
@@ -5892,6 +6002,8 @@ msgstr "الحالة"
 #: model:ir.model.fields,help:equipment_operations_management.field_equipment_operation_order__activity_state
 #: model:ir.model.fields,help:equipment_operations_management.field_equipment_operation_request__activity_state
 #: model:ir.model.fields,help:equipment_operations_management.field_equipment_operation_transfer__activity_state
+#: model:ir.model.fields,help:equipment_operations_management.field_equipment_operation_assignment__activity_state
+#: model:ir.model.fields,help:equipment_operations_management.field_equipment_operation_operator_qualification__activity_state
 msgid ""
 "Status based on activities\n"
 "Overdue: Due date is already passed\n"
@@ -6144,6 +6256,8 @@ msgstr "تركيا"
 #: model:ir.model.fields,help:equipment_operations_management.field_equipment_operation_order__activity_exception_decoration
 #: model:ir.model.fields,help:equipment_operations_management.field_equipment_operation_request__activity_exception_decoration
 #: model:ir.model.fields,help:equipment_operations_management.field_equipment_operation_transfer__activity_exception_decoration
+#: model:ir.model.fields,help:equipment_operations_management.field_equipment_operation_assignment__activity_exception_decoration
+#: model:ir.model.fields,help:equipment_operations_management.field_equipment_operation_operator_qualification__activity_exception_decoration
 msgid "Type of the exception activity on record."
 msgstr "نوع النشاط المستثنى في السجل."
 
@@ -6219,11 +6333,17 @@ msgstr "التوقيت العالمي المنسق"
 
 #. module: equipment_operations_management
 #: model:ir.model.fields.selection,name:equipment_operations_management.selection__maintenance_equipment__operation_state__inspection
+#: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_status_event__new_state__inspection
+#: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_status_event__previous_state__inspection
+#: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_status_policy__canonical_state__inspection
 msgid "Under Inspection"
 msgstr "تحت الفحص"
 
 #. module: equipment_operations_management
 #: model:ir.model.fields.selection,name:equipment_operations_management.selection__maintenance_equipment__operation_state__maintenance
+#: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_status_event__new_state__maintenance
+#: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_status_event__previous_state__maintenance
+#: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_status_policy__canonical_state__maintenance
 msgid "Under Maintenance"
 msgstr "تحت الصيانة"
 
@@ -6403,18 +6523,21 @@ msgstr "المعرف"
 #. module: equipment_operations_management
 #: model:ir.actions.report,name:equipment_operations_management.action_report_daily_log
 #: model_terms:ir.ui.view,arch_db:equipment_operations_management.daily_log
+#: model:ir.model,name:equipment_operations_management.model_report_equipment_operations_management_daily_log
 msgid "Daily Equipment Operation Log"
 msgstr "سجل التشغيل اليومي"
 
 #. module: equipment_operations_management
 #: model:ir.actions.report,name:equipment_operations_management.action_report_productivity
 #: model_terms:ir.ui.view,arch_db:equipment_operations_management.productivity
+#: model:ir.model,name:equipment_operations_management.model_report_equipment_operations_management_productivity
 msgid "Equipment Productivity Report"
 msgstr "تقرير إنتاجية المعدات"
 
 #. module: equipment_operations_management
 #: model:ir.actions.report,name:equipment_operations_management.action_report_transfer
 #: model_terms:ir.ui.view,arch_db:equipment_operations_management.transfer
+#: model:ir.model,name:equipment_operations_management.model_report_equipment_operations_management_transfer
 msgid "Equipment Transfer Report"
 msgstr "تقرير حركة المعدات"
 
@@ -6440,9 +6563,164 @@ msgstr "تجديد مؤهل المشغّل"
 
 #. module: equipment_operations_management
 #: model:ir.cron,name:equipment_operations_management.cron_qualification_renewal
+#: model:ir.actions.server,name:equipment_operations_management.cron_qualification_renewal_ir_actions_server
 msgid "Operator qualification renewal reminders"
 msgstr "تذكيرات تجديد مؤهلات المشغّلين"
 
 #: model_terms:ir.ui.view,arch_db:equipment_operations_management.controlled_document_layout
 msgid "<strong>Document: </strong>"
 msgstr "<strong>المستند: </strong>"
+
+#: code:addons/equipment_operations_management/models/status_policy.py:0
+msgid "A reason is required for a status change."
+msgstr "يجب تحديد سبب تغيير الحالة."
+
+#: model:ir.model,name:equipment_operations_management.model_equipment_operation_print_base
+msgid "Access-controlled equipment document printing"
+msgstr "طباعة مستندات المعدات وفق الصلاحيات"
+
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_event__actor_id
+msgid "Actor"
+msgstr "المستخدم المنفّذ"
+
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_policy__allowed_next_ids
+msgid "Allowed Next Statuses"
+msgstr "الحالات التالية المسموح بها"
+
+#: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_status_change
+msgid "Apply Status"
+msgstr "تطبيق الحالة"
+
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_policy__block_dispatch
+msgid "Block Dispatch"
+msgstr "حظر التخصيص"
+
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_policy__canonical_state
+msgid "Canonical State"
+msgstr "الحالة التقنية المرجعية"
+
+#: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_equipment_status_policy
+#: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_status_change
+msgid "Change Equipment Status"
+msgstr "تغيير حالة المعدة"
+
+#: model:ir.model,name:equipment_operations_management.model_equipment_operation_status_change
+msgid "Change Equipment Status With Reason"
+msgstr "تغيير حالة المعدة مع توثيق السبب"
+
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_event__changed_at
+msgid "Changed At"
+msgstr "وقت التغيير"
+
+#: code:addons/equipment_operations_management/models/status_policy.py:0
+msgid ""
+"Clear the configured status through its workflow before changing company."
+msgstr "لا يمكن تغيير شركة معدة مرتبطة بسياسة حالة مخصصة."
+
+#: model:ir.model,name:equipment_operations_management.model_equipment_operation_status_policy
+msgid "Configurable Equipment Status"
+msgstr "حالة معدات قابلة للتهيئة"
+
+#: code:addons/equipment_operations_management/models/status_policy.py:0
+msgid "Controlled operational workflow"
+msgstr "إجراء تشغيلي خاضع للضوابط"
+
+#: code:addons/equipment_operations_management/models/status_policy.py:0
+msgid ""
+"Create a new status instead of changing the safety meaning of a status in "
+"use."
+msgstr "أنشئ حالة جديدة بدلًا من تغيير الدلالة التشغيلية لحالة مستخدمة."
+
+#: model:ir.actions.act_window,name:equipment_operations_management.action_status_policies
+#: model:ir.ui.menu,name:equipment_operations_management.menu_status_policies
+msgid "Equipment Status Policies"
+msgstr "سياسات حالات المعدات"
+
+#: model:ir.model,name:equipment_operations_management.model_equipment_operation_status_event
+msgid "Immutable Equipment Status History"
+msgstr "سجل حالات المعدات المحمي من التعديل"
+
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_event__new_state
+msgid "New State"
+msgstr "الحالة التقنية الجديدة"
+
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_event__new_status
+msgid "New Status"
+msgstr "الحالة المخصصة الجديدة"
+
+#: model:ir.model.fields,field_description:equipment_operations_management.field_maintenance_equipment__operation_status_id
+msgid "Operation Status"
+msgstr "الحالة التشغيلية المخصصة"
+
+#: model:ir.model.fields,field_description:equipment_operations_management.field_maintenance_equipment__operation_status_event_ids
+msgid "Operation Status Event"
+msgstr "سجل تغيير الحالة"
+
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_event__previous_state
+msgid "Previous State"
+msgstr "الحالة التقنية السابقة"
+
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_event__previous_status
+msgid "Previous Status"
+msgstr "الحالة المخصصة السابقة"
+
+#: code:addons/equipment_operations_management/models/status_policy.py:0
+msgid "Select an active status from the equipment company."
+msgstr "اختر حالة مفعّلة تابعة لشركة المعدة."
+
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_event__source_model
+msgid "Source Model"
+msgstr "نوع المستند المرجعي"
+
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_change__status_id
+msgid "Status"
+msgstr "الحالة"
+
+#: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_equipment_status_policy
+msgid "Status History"
+msgstr "سجل الحالات"
+
+#: model:ir.model.constraint,message:equipment_operations_management.constraint_equipment_operation_status_policy_code_unique
+msgid "Status code must be unique per company."
+msgstr "يجب أن يكون رمز الحالة فريدًا داخل الشركة."
+
+#: code:addons/equipment_operations_management/models/status_policy.py:0
+msgid "Status history cannot be changed."
+msgstr "لا يمكن تعديل سجل الحالات."
+
+#: code:addons/equipment_operations_management/models/status_policy.py:0
+msgid "Status history cannot be deleted."
+msgstr "لا يمكن حذف سجل الحالات."
+
+#: code:addons/equipment_operations_management/models/status_policy.py:0
+msgid "Status transitions must remain within one company."
+msgstr "يجب أن تكون انتقالات الحالات ضمن الشركة نفسها."
+
+#: code:addons/equipment_operations_management/models/status_policy.py:0
+msgid "The configured equipment status blocks dispatch."
+msgstr "تحظر الحالة المخصصة للمعدة تخصيصها للتشغيل."
+
+#: code:addons/equipment_operations_management/models/status_policy.py:0
+msgid "This configured status transition is not permitted."
+msgstr "هذا الانتقال بين الحالات المخصصة غير مسموح."
+
+#: code:addons/equipment_operations_management/models/status_policy.py:0
+msgid "Use the controlled status action to assign a configured status."
+msgstr "استخدم إجراء تغيير الحالة المعتمد لتعيين الحالة المخصصة."
+
+#: code:addons/equipment_operations_management/models/status_policy.py:0
+msgid "Configured-status equipment must remain in its original company."
+msgstr "يجب أن تبقى المعدة المرتبطة بحالة مخصصة ضمن شركتها الأصلية."
+
+#: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_equipment_status_policy
+msgid "Dispatch Eligibility"
+msgstr "أهلية التخصيص"
+
+#: model:ir.model.fields,field_description:equipment_operations_management.field_maintenance_equipment__operation_dispatch_blocked
+#: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_equipment_policy_kanban
+msgid "Dispatch Hold"
+msgstr "حظر التخصيص"
+
+#: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_equipment_search
+msgid "Technically Available"
+msgstr "متاحة فنيًا"

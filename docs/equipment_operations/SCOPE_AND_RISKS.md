@@ -63,3 +63,10 @@ supervisor approval authority preserved. Native stock transfers can reference a
 maintenance job; external maintenance purchase lines pass job/equipment references
 to posted native vendor bills. Stock location usage and native valuation determine
 the financial effect; these links create no extra journal or duplicate stock move.
+
+## Current 1.5 scope update
+
+See RELEASE_1_5.md and TEST_RESULTS_1_5.md for the current baseline. Configurable
+statuses, service coverage and receiving inspection gates are now implemented and
+tested locally. Enterprise bridges, Odoo.sh acceptance and customer UAT remain open.
+Earlier version-specific counts and evidence below remain historical.

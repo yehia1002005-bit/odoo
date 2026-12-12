@@ -19,3 +19,11 @@
 The source audit was performed on actual 19.0 checkout, including discovery/testing
 of the auto-installed stock_maintenance field collision. See 01_analysis.md for hashes,
 reference repository licenses and security triage. No reference module code is imported.
+
+## Version 1.5 coverage
+
+Warranty/maintenance agreements reference native `maintenance.request` and use its
+`request_date`; no duplicate work order, liability or journal is created. Coverage
+limits are descriptive, not automatic bill caps. Duplication and recurrence clear
+the association for explicit revalidation. Enterprise-only integrations remain
+unimplemented until licensed models and APIs can be tested.

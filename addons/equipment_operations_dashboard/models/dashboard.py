@@ -146,7 +146,7 @@ class EquipmentDashboard(models.TransientModel):
                 Equipment._read_group(domain, ["operation_state"], ["__count"])
             )
             dashboard.equipment_count = sum(counts.values())
-            dashboard.available_count = counts.get("available", 0)
+            dashboard.available_count = Equipment.search_count(Equipment._available_for_dispatch_domain(domain))
             dashboard.operating_count = counts.get("operating", 0)
             dashboard.maintenance_count = counts.get("maintenance", 0) + counts.get(
                 "inspection", 0
@@ -258,3 +258,21 @@ class EquipmentDashboard(models.TransientModel):
             ],
             "domain": self._equipment_domain(),
         }
+
+
+    def action_open_available_equipment(self):
+        self.ensure_one()
+        action = self.action_open_equipment()
+        action['domain'] = self.env['maintenance.equipment']._available_for_dispatch_domain(action['domain'])
+        return action
+
+
+    def action_open_other_equipment(self):
+        self.ensure_one()
+        action = self.action_open_equipment()
+        equipment = self.env['maintenance.equipment']
+        classified = equipment.search(action['domain'] + [('operation_state', 'in',
+            ['operating', 'maintenance', 'inspection', 'broken'])])
+        classified |= equipment.search(equipment._available_for_dispatch_domain(action['domain']))
+        action['domain'] += [('id', 'not in', classified.ids)]
+        return action
