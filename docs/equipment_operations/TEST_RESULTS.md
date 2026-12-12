@@ -362,3 +362,10 @@ sufficient native quantity precision for fractional calendar contracts.
 Final 1.3 regression after precision hardening: **72 tests, zero failures/errors**,
 eq_gap_clean, 2026-12-12 15:00:34 UTC. All installed equipment addons were updated
 before the run. Evidence: evidence/gap-1.3/final-regression-72.log.gz.
+
+The 1.3 extracted ZIP installed successfully on the separate fresh eq_zip13 database:
+all nine equipment addons and 110 native/custom modules loaded. Packaged addon bytes
+matched the working source. See gap-1.3/zip-install.json and zip-install.log.gz.
+GitHub Actions run 48988882189 succeeded for functional commit
+c6dd627dd9a0883c4921f46eb74f022ebfad6ee4 (fresh installation, 72 tests and independent
+transaction races). Local login remained HTTP 200 at port 8069.
