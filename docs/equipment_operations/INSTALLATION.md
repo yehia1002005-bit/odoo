@@ -49,7 +49,7 @@ all installed/updated equipment addons. The GitHub workflow contains the full co
 and rejects missing/zero-test summaries. Cloud verification uses Python 3.12.14,
 PostgreSQL 16.2, `/workspace/eq-venv`, `/workspace/eq-pgdata`, role `eq_odoo`.
 
-For the 19.0.1.2.0 update, upgrade all installed equipment addons together
+For the current 19.0.1.6.0 update, upgrade all installed equipment addons together
 (in particular Management, Dashboard, Accounting, Fuel and Inspection), then reload
 the browser to fetch the new backend asset bundle. Use `--i18n-overwrite` only when
 the supplied Arabic catalogs should replace database-local translation edits.
@@ -72,7 +72,7 @@ Do not install these addons into Odoo 20. Early unreleased local field names are
 a deployed schema contract; upgrade evidence concerns the final schema with persisted
 fixtures. Licensed Enterprise/Odoo.sh validation is separate from local native Odoo tests.
 
-## Current Cloud workspace (1.5)
+## Current Cloud workspace (1.6)
 
 The managed Odoo 19 development instance uses `/workspace/odoo19`, database
 `equipment_operations`, and `/workspace/odoo-runtime/equipment.conf`. Start/status
@@ -84,3 +84,5 @@ all nine installed addons with the same addons path and `--stop-after-init`. Res
 database, filestore and matching code together to roll back. No credentials belong
 in release packages. Odoo.sh instructions remain a deployment runbook, not evidence
 of an actual Odoo.sh deployment.
+
+The current feature branch is `feature/equipment-control-workspaces-19`. Use the exact release and rollback notes in RELEASE_1_6.md; current execution evidence is in TEST_RESULTS_1_6.md.
