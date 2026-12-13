@@ -46,10 +46,10 @@ python odoo-bin -d equipment_test --db_host=127.0.0.1 --db_user=odoo \
 
 Use `-u` instead of `-i` for upgrade. Add `--test-enable` and `/module` test tags for
 all installed/updated equipment addons. The GitHub workflow contains the full command
-and rejects missing/zero-test summaries. Cloud verification uses Python 3.12.14,
-PostgreSQL 16.2, `/workspace/eq-venv`, `/workspace/eq-pgdata`, role `eq_odoo`.
+and rejects missing/zero-test summaries. Current Cloud verification uses Python 3.12.14, PostgreSQL 17 in the managed
+Docker database and `/workspace/odoo-runtime/.venv19`; CI uses PostgreSQL 16.
 
-For the current 19.0.1.7.0 update, upgrade all installed equipment addons together
+For the current 19.0.1.8.0 update, upgrade all installed equipment addons together
 (in particular Management, Dashboard, Accounting, Fuel and Inspection), then reload
 the browser to fetch the new backend asset bundle. Use `--i18n-overwrite` only when
 the supplied Arabic catalogs should replace database-local translation edits.
@@ -72,7 +72,7 @@ Do not install these addons into Odoo 20. Early unreleased local field names are
 a deployed schema contract; upgrade evidence concerns the final schema with persisted
 fixtures. Licensed Enterprise/Odoo.sh validation is separate from local native Odoo tests.
 
-## Current Cloud workspace (1.7)
+## Current Cloud workspace (1.8)
 
 The managed Odoo 19 development instance uses `/workspace/odoo19`, database
 `equipment_operations`, and `/workspace/odoo-runtime/equipment.conf`. Start/status
@@ -85,6 +85,11 @@ database, filestore and matching code together to roll back. No credentials belo
 in release packages. Odoo.sh instructions remain a deployment runbook, not evidence
 of an actual Odoo.sh deployment.
 
-The current feature branch is `feature/equipment-model-governance-19`. Use the exact release and rollback notes in RELEASE_1_6.md; current execution evidence is in TEST_RESULTS_1_6.md.
+The current feature branch is `feature/equipment-release-acceptance-19`. Use the exact release and rollback notes in RELEASE_1_6.md; current execution evidence is in REVIEW_1_8_AR.md.
 
 For 1.7 run the read-only identity/pricing preflight before upgrade. See REVIEW_1_7_AR.md for conflict handling, actual tests and rollback; preserve links and obtain reviewed data corrections instead of automatic merging.
+
+The 1.8 post-migration derives Scheduled/Assigned from existing dated orders and
+released reservations; running and terminal requests retain their stages. Back up
+the database and matching filestore first. The executable isolated migration
+acceptance and complete workflow reproduction are in ACCEPTANCE_RUNBOOK.md.

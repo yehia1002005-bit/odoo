@@ -7092,3 +7092,7 @@ msgid ""
 msgstr ""
 "يجب أن يكون رمز الحالة فريدًا داخل الشركة، بصرف النظر عن حالة الأحرف "
 "والمسافات الطرفية."
+
+#: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_request__state__assigned
+msgid "Assigned"
+msgstr "مخصص"

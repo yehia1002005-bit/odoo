@@ -1,0 +1,18 @@
+{
+  "reports_reviewed": 13,
+  "pages_each": 1,
+  "review_method": "Rendered first-page PNG inspected by development assistant for connected Arabic text, RTL alignment, clipping and table layout",
+  "result": "PASS",
+  "human_customer_signoff": false,
+  "ui_reviewed": [
+    "finance desktop",
+    "fuel phone",
+    "billing tablet",
+    "assigned request phone"
+  ],
+  "automated_responsive_sizes": [
+    1440,
+    390,
+    768
+  ]
+}

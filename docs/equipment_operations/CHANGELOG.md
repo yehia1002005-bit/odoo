@@ -1,5 +1,14 @@
 # Changelog
 
+## 19.0.1.8.0 — explicit dispatch stage and release acceptance, 2026-12-13
+
+- Added the Scheduled → Assigned request stage with source-derived transitions and link-preserving migration.
+- Fixed ordinary accountant invoice posting without Commercial access; protected source service units.
+- Added isolated role-based request-to-posted-invoice, security, Arabic report/UI and migration acceptance tools.
+- Executed 114 clean/upgrade tests, seven races, 23 HTTP checks, thirteen PDF reviews and current load/financial restore.
+- Updated integration/source-of-truth documentation; licensed Enterprise and Odoo.sh gates remain open.
+- See REVIEW_1_8_AR.md and ACCEPTANCE_RUNBOOK.md for evidence and reproduction.
+
 ## 19.0.1.7.0 — model integrity and simplification, 2026-12-13
 
 - One repeat-safe order factory, company-scoped normalized code indexes and non-destructive upgrade preflight.

@@ -136,7 +136,8 @@ class EquipmentOperationalInsights(models.TransientModel):
             )
             dashboard.unallocated_request_count = Request.search_count(
                 request_domain
-                + [("state", "=", "approved"), ("order_ids.assignment_ids", "=", False)]
+                + [("state", "in", ["approved", "scheduled"]),
+                   ("order_ids.assignment_ids", "not any", [("state", "=", "reserved")])]
             )
             order_domain = dashboard._order_domain()
             dashboard.active_order_count = Order.search_count(
@@ -229,8 +230,8 @@ class EquipmentOperationalInsights(models.TransientModel):
                 "equipment.operation.request",
                 self._request_domain()
                 + [
-                    ("state", "=", "approved"),
-                    ("order_ids.assignment_ids", "=", False),
+                    ("state", "in", ["approved", "scheduled"]),
+                    ("order_ids.assignment_ids", "not any", [("state", "=", "reserved")]),
                 ],
             ),
             "active": (

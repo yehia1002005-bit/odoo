@@ -1,9 +1,9 @@
-# Scope and remaining acceptance — 19.0.1.7.0
+# Scope and remaining acceptance — 19.0.1.8.0
 
 This is a tested development release. Local Odoo 19 acceptance and licensed
 Enterprise/Odoo.sh acceptance are separate. No production deployment or agent-initiated
 merge occurred. Earlier PRs were merged externally. This increment uses
-`feature/equipment-model-governance-19`, based on `19.0`.
+`feature/equipment-release-acceptance-19`, based on `19.0`.
 
 | Phase | Implemented and locally exercised | Remaining acceptance / scope |
 |---|---|---|
@@ -15,12 +15,12 @@ merge occurred. Earlier PRs were merged externally. This increment uses
 | EQ-SP06 Safety | Checklist snapshots/critical blocks, native corrective/preventive work, meter plans/replacement carry-over, native calendar recurrence, incidents/injuries, certificates/renewal alerts, failure/recovery, operating-hour MTBF/MTTR | Actual legal certificate/inspection standards and spare/service procurement setup |
 | EQ-SP07 Commercial | Customer/site/category/date/currency price rules, hourly/output/trip/fixed/waiting/contract-period pricing, later shifts on confirmed sales, native invoices/credits with net quantity caps, rental terms/settlement/RFQ/vendor bill | Partial invoices now retain draft quantities and enforce remaining approved quantities; uninvoiced cancelled quotations can be restored with reasons while retaining source allocations. Posted corrections remain native credits. |
 | EQ-SP08 Finance | Estimates/standards/posted actual separation, rounded distribution drivers, analytics, source caps/reversals, capital/cash allocations, independent coverage, contribution/gross/result, conditional ROI/break-even/annualized payback | Licensed asset/payroll sourcing; classified evidence coverage requires an independent attestation, not an automatic audit of the entire general ledger |
-| EQ-SP09 UI/analytics | Industrial visual identity, responsive native cards/forms, Arabic/English, nine dashboard perspectives with real dispatch/productivity/energy/reliability/commercial/finance panels, filters and source drill-down | Native Spreadsheet is integrated with live approved-hour pivots and a period filter. Final business usability approval remains. |
-| EQ-SP10 Verification | Fresh nine-addon install/63 tests, retained-data upgrade, equipment/operator/request-quota transaction races, RTL/LTR desktop/tablet/mobile, actual PDF and QR decode/navigation, CI and custom-only ZIP | A local 5,000-equipment / ten-user / 200-request test and database/filestore restore passed. Licensed Enterprise/Odoo.sh execution, full operational soak and final accounting/business sign-off remain unexecuted. |
+| EQ-SP09 UI/analytics | Industrial visual identity, responsive native cards/forms, Arabic/English, eleven dashboard perspectives with real dispatch/productivity/energy/reliability/commercial/finance panels, filters and source drill-down | Native Spreadsheet is integrated with live approved-hour pivots and a period filter. Final business usability approval remains. |
+| EQ-SP10 Verification | Fresh nine-addon install/114 tests, retained-data upgrade, equipment/operator/request-quota transaction races, RTL/LTR desktop/tablet/mobile, actual PDF and QR decode/navigation, CI and custom-only ZIP | A local 5,000-equipment / ten-user / 200-request test and database/filestore restore passed. Licensed Enterprise/Odoo.sh execution, full operational soak and final accounting/business sign-off remain unexecuted. |
 
 ## Interpretation and technical limits
 
-- Tested target: native Odoo 19.0, Python 3.12, PostgreSQL 16.2. The repository defaults
+- Tested target: native Odoo 19.0, Python 3.12, PostgreSQL 17 locally and 16 in CI. The repository defaults
   to 20.0; use only the 19.0-based project branch.
 - Empty allowed-sites permits all sites in allowed companies. Explicit parent sites
   include descendants. Company rules still intersect site rules. Site hierarchy never
@@ -82,3 +82,12 @@ open; shared dashboard perspectives do not imply installed licensed integrations
 ## Current 1.7 acceptance
 
 REVIEW_1_7_AR.md supersedes earlier numeric/current-release summaries: 110 tests on clean install and upgrade, seven independent races, all thirteen Arabic PDFs rendered, and simplified RTL UI verified. Earlier 63/98/103-test and load/restore evidence is historical. Licensed Enterprise bridges and Odoo.sh/customer acceptance remain open.
+
+## Current 1.8 acceptance
+
+REVIEW_1_8_AR.md is the current evidence summary: 114 install/upgrade tests, seven
+races, ordinary-role posted billing, 23 HTTP denials/controls, Bandit, all thirteen
+Arabic PDFs and 5,000-equipment / ten-user load plus restored financial references.
+Explicit Assigned-stage migration preserves links and terminal states. This supersedes
+earlier numeric summaries; licensed bridges, Odoo.sh and customer/independent UAT
+remain open. Synthetic workload results do not establish a production SLA.

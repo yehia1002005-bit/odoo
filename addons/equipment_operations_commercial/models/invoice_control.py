@@ -50,7 +50,14 @@ class AccountMove(models.Model):
                 )
         posted = super()._post(soft=soft)
         for log in logs:
-            source = log.sale_line_ids
+            # Each source line was validated against an approved log on creation
+            # and its quantity/unit/basis are immutable. Accounting can validate
+            # that authoritative cap without commercial-only fields on the log.
+            source = lines.sale_line_ids.filtered(lambda sale_line: sale_line.equipment_operation_log_id == log)
+            if len(source) != 1 or log.state != "approved" or source.product_id.type != "service" or source.product_id.invoice_policy != "order":
+                raise ValidationError(_("Use an approved log and an ordered-quantity invoiced service product."))
+            if source.product_uom_id != source.product_id.uom_id:
+                raise ValidationError(_("Service sale unit must match the approved source product unit."))
             invoices = (
                 self.env["account.move.line"]
                 .sudo()
@@ -69,9 +76,7 @@ class AccountMove(models.Model):
                 * (-1 if line.move_id.move_type == "out_refund" else 1)
                 for line in invoices
             )
-            allowed = log._billable_quantity(
-                source.product_id, source.equipment_billing_basis
-            )
+            allowed = source.product_uom_qty
             if (
                 float_compare(
                     net_quantity,

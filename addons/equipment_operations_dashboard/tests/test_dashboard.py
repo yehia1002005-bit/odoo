@@ -114,9 +114,12 @@ class TestEquipmentDashboard(TestEquipmentExecution):
         self.assertIn(
             order.request_id, self.env[action["res_model"]].search(action["domain"])
         )
-        self._assign(order)
+        reservation = self._assign(order)
         dashboard.invalidate_recordset()
         self.assertEqual(dashboard.unallocated_request_count, 0)
+        reservation.action_cancel()
+        dashboard.invalidate_recordset()
+        self.assertEqual(dashboard.unallocated_request_count, 1)
         with self.assertRaises(ValidationError):
             dashboard.action_open_queue("__arbitrary_model__")
 

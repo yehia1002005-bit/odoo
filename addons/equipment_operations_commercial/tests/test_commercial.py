@@ -1,7 +1,7 @@
 from datetime import timedelta
 from freezegun import freeze_time
 from odoo import Command
-from odoo.exceptions import UserError, ValidationError
+from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tests import tagged
 from odoo.addons.account.tests.common import AccountTestInvoicingCommon
 from odoo.addons.equipment_operations_management.tests.test_execution import (
@@ -147,3 +147,35 @@ class TestEquipmentCommercial(TestEquipmentExecution, AccountTestInvoicingCommon
         log.action_apply_rate()
         self.assertEqual(log.rate_id, specific)
         self.assertEqual(log.applied_rate_price, 150)
+
+    def test_equipment_accountant_posts_without_commercial_field_access(self):
+        order, log = self._approved_billable_log()
+        customer = self.env['res.partner'].create({'name': 'Independent posting customer'})
+        order.request_id._workflow_write({'customer_id': customer.id})
+        log.action_prepare_sale()
+        sale = log.sale_line_ids.order_id
+        sale.action_confirm()
+        invoice = sale._create_invoices()
+        accountant = self.env['res.users'].create({'name': 'Independent equipment accountant',
+            'login': 'equipment-accountant-no-commercial', 'company_id': self.company.id,
+            'company_ids': [Command.set(self.company.ids)],
+            'group_ids': [Command.set(self.env.ref('equipment_operations_account.group_accountant').ids)]})
+        self.assertFalse(accountant.has_group('equipment_operations_commercial.group_commercial'))
+        with self.assertRaises(AccessError):
+            log.with_user(accountant).read(['sale_line_ids'])
+        invoice.with_user(accountant).action_post()
+        self.assertEqual(invoice.state, 'posted')
+        self.assertEqual(log.sale_line_ids.qty_invoiced, 2)
+
+    def test_service_sale_cannot_change_approved_quantity_unit(self):
+        order, log = self._approved_billable_log()
+        customer = self.env['res.partner'].create({'name': 'Unit validation customer'})
+        order.request_id._workflow_write({'customer_id': customer.id})
+        sale = self.env['sale.order'].create({'partner_id': customer.id,
+                    'equipment_operation_order_id': order.id})
+        with self.assertRaises(ValidationError), self.cr.savepoint():
+            self.env['sale.order.line'].create({'order_id': sale.id,
+                'equipment_operation_log_id': log.id, 'product_id': log.service_product_id.id,
+                'product_uom_id': self.env.ref('uom.product_uom_day').id,
+                'product_uom_qty': 2, 'price_unit': 100})
+        self.assertFalse(log.sale_line_ids)

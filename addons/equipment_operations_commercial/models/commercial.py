@@ -374,12 +374,15 @@ class SaleOrderLine(models.Model):
         "equipment_billing_basis",
         "product_id",
         "product_uom_qty",
+        "product_uom_id",
         "order_id",
         "company_id",
     )
     def _check_equipment_billing(self):
         for line in self.filtered("equipment_operation_log_id"):
             log = line.equipment_operation_log_id
+            if line.product_uom_id != line.product_id.uom_id:
+                raise ValidationError(_("Service sale unit must match the approved source product unit."))
             expected = log._billable_quantity(
                 line.product_id, line.equipment_billing_basis
             )

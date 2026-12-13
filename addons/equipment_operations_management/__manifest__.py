@@ -1,6 +1,6 @@
 {'name': 'Equipment Operations Management',
  'summary': 'Equipment register, dispatch, operating logs and control',
- 'version': '19.0.1.7.0',
+ 'version': '19.0.1.8.0',
  'category': 'Services/Equipment Operations',
  'license': 'LGPL-3',
  'depends': ['maintenance', 'uom'],

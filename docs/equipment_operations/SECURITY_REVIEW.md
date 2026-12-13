@@ -56,3 +56,19 @@ private company revision after ordinary ACL/rule checks; its SQL update changes 
 technical counter and grants no commercial company-write rights. Hidden conflicting rates
 are checked for existence only; runtime pricing does not expose hidden prices. No automatic
 merge/deletion or posting occurs in migrations. UI aliases are inactive, not deleted.
+
+## 1.8 role separation and executed checks
+
+A positive posting scenario exposed a restricted commercial-field read inside invoice
+posting. Posting now derives the unique approved source line from the validated
+native invoice's sale lines and uses the immutable approved sale quantity. It grants
+no Commercial group, reads no restricted log sale relationship and uses no new sudo.
+Tagged service lines must retain the source product unit; native credit/net caps remain.
+
+The final upgrade and clean suites each passed 114 tests. Twenty-three ordinary-role
+HTTP authorization/control cases passed, including site/company/context injection,
+protected finance/log/state/fuel fields, self-approval, duplicate quantity rejection,
+and anonymous/outsider document access. Bandit 1.8.6 scanned 9,436 non-test Python
+lines across nine addons: no findings or errors. These are automated application
+checks, not independent penetration testing or full 18-role customer certification.
+Evidence: `evidence/review-1.8/`; reproduction: ACCEPTANCE_RUNBOOK.md.

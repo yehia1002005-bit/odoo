@@ -76,7 +76,7 @@ class TestEquipmentDispatch(TestEquipmentFoundation):
         order = self._order()
         self._assign(order)
         order.action_schedule()
-        self.assertEqual(order.request_id.state, "scheduled")
+        self.assertEqual(order.request_id.state, "assigned")
         order.action_start()
         self.assertEqual(order.state, "running")
         with self.assertRaises(AccessError):
@@ -153,3 +153,40 @@ class TestEquipmentDispatch(TestEquipmentFoundation):
         self.env.invalidate_all()
         with self.assertRaises(AccessError):
             order.with_user(self.requester).action_start()
+
+    def test_request_planning_and_assigned_stages_follow_actual_orders(self):
+        request = self._request()
+        request.action_submit()
+        request.action_approve()
+        self.assertEqual(request.state, 'approved')
+        order = self.env['equipment.operation.order'].browse(request.action_create_order()['res_id'])
+        self.assertEqual(request.state, 'scheduled')
+        self.assertEqual(request.action_create_order()['res_id'], order.id)
+        self._assign(order)
+        self.assertEqual(request.state, 'scheduled')
+        order.action_schedule()
+        self.assertEqual(request.state, 'assigned')
+        self.assertEqual(dict(request._fields['state']._description_selection(self.env))['assigned'], 'Assigned')
+        with self.assertRaises(AccessError):
+            request.write({'state': 'assigned'})
+        order.action_cancel()
+        self.assertEqual(request.state, 'approved')
+        next_order = self.env['equipment.operation.order'].browse(request.action_create_order()['res_id'])
+        self.assertEqual(request.state, 'scheduled')
+        self.assertNotEqual(order, next_order)
+
+    def test_assigned_stage_preserves_released_orders_and_running_work(self):
+        order = self._order()
+        request = order.request_id
+        self._assign(order)
+        order.action_schedule()
+        self.assertEqual(request.state, 'assigned')
+        extra = self.env['equipment.operation.order'].browse(request.action_create_order()['res_id'])
+        self.assertEqual(request.state, 'assigned')
+        extra.action_cancel()
+        self.assertEqual(request.state, 'assigned')
+        order.action_start()
+        self.assertEqual(request.state, 'running')
+        continuation = self.env['equipment.operation.order'].browse(request.action_create_order()['res_id'])
+        continuation.action_cancel()
+        self.assertEqual(request.state, 'running')

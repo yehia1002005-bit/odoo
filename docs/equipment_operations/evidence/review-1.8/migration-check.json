@@ -1,0 +1,7 @@
+{
+  "legacy_scheduled_to_assigned": "PASS",
+  "closed_request_preserved": "PASS",
+  "existing_order_links_preserved": "PASS",
+  "posted_invoices_preserved": "PASS",
+  "transaction_rolled_back": true
+}

@@ -15,3 +15,5 @@ from . import status_policy
 from . import demo_workspace
 
 from . import equipment_card
+
+from . import request_dispatch

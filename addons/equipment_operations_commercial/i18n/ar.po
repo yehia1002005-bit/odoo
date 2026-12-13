@@ -1188,6 +1188,7 @@ msgstr "الوحدة"
 #. module: equipment_operations_commercial
 #. odoo-python
 #: code:addons/equipment_operations_commercial/models/commercial.py:0
+#: code:addons/equipment_operations_commercial/models/invoice_control.py:0
 msgid "Use an approved log and an ordered-quantity invoiced service product."
 msgstr "استخدم سجلاً معتمداً ومنتج خدمة يُفوتر وفق الكمية المطلوبة."
 
@@ -1348,3 +1349,8 @@ msgid ""
 msgstr ""
 "تطابق عدة قواعد أسعار هذا التشغيل بالأولوية نفسها. حدّد أولويات مختلفة قبل "
 "تطبيق السعر."
+
+#: code:addons/equipment_operations_commercial/models/commercial.py:0
+#: code:addons/equipment_operations_commercial/models/invoice_control.py:0
+msgid "Service sale unit must match the approved source product unit."
+msgstr "يجب أن تتطابق وحدة بند خدمة المعدات مع وحدة المنتج المعتمدة."

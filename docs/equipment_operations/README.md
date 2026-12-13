@@ -31,7 +31,7 @@ boundaries rather than an assertion that the complete master scope is finished.
 The original Odoo README and native code remain unchanged. Linked Mermaid diagrams
 render on GitHub. JSON dictionaries contain schema/coverage, not live personal data.
 
-Current release: [1.7 model review, actual tests, upgrade and remaining gates (Arabic)](REVIEW_1_7_AR.md).
+Current release: [1.8 workflow, positive financial acceptance, security, load/restore and remaining gates (Arabic)](REVIEW_1_8_AR.md).
 [44-section comparison](MASTER_REQUIREMENTS_REVIEW_AR.md) remains the detailed scope reference.
 [Sample-data guide](DEMO_DATA_AR.md): explicit isolated company, repeat-safe generation and archival.
 Earlier release evidence retains its actual execution date.

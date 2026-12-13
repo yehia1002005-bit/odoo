@@ -14022,6 +14022,10 @@
             "Scheduled"
           ],
           [
+            "assigned",
+            "Assigned"
+          ],
+          [
             "running",
             "In Progress"
           ],

@@ -1,3 +1,8 @@
+# Current release evidence
+
+See [1.8 actual acceptance](REVIEW_1_8_AR.md) and `evidence/review-1.8/` for current
+results. The phase-by-phase execution below is historical and retains its actual runtime.
+
 # Executed test evidence
 
 Runtime: checked-out Odoo 19.0 at 82f6b4675db56be3328e5450885d823023339017,

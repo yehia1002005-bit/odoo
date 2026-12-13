@@ -75,6 +75,7 @@ class OperationRequest(models.Model):
             ("submitted", "Submitted"),
             ("approved", "Approved"),
             ("scheduled", "Scheduled"),
+            ("assigned", "Assigned"),
             ("running", "In Progress"),
             ("completed", "Completed"),
             ("closed", "Closed"),
@@ -195,7 +196,7 @@ class OperationRequest(models.Model):
             raise UserError(_("Cancel work orders before cancelling their request."))
         return self._transition(
             "cancelled",
-            {"draft", "submitted", "approved", "scheduled"},
+            {"draft", "submitted", "approved", "scheduled", "assigned"},
             "group_supervisor",
         )
 
@@ -213,7 +214,7 @@ class OperationRequest(models.Model):
         self.ensure_one()
         self._require_group("group_dispatcher")
         self._lock()
-        if self.state not in ("approved", "scheduled", "running"):
+        if self.state not in ("approved", "scheduled", "assigned", "running"):
             raise UserError(_("An approved request is required."))
         orders = self.env["equipment.operation.order"]
         for values in self._order_creation_values():
@@ -285,7 +286,7 @@ class OperationOrder(models.Model):
         values = super()._prepare_create_values(vals_list)
         for vals in values:
             request = self.env["equipment.operation.request"].browse(vals["request_id"])
-            if request.state not in ("approved", "scheduled", "running"):
+            if request.state not in ("approved", "scheduled", "assigned", "running"):
                 raise ValidationError(
                     _("New work orders require an active approved request.")
                 )
@@ -297,6 +298,7 @@ class OperationOrder(models.Model):
             if order.request_id.state not in (
                 "approved",
                 "scheduled",
+                "assigned",
                 "running",
                 "completed",
                 "closed",
@@ -335,9 +337,6 @@ class OperationOrder(models.Model):
             lambda a: a.state == "reserved"
         )._validate_reservation()
         self._transition("scheduled", {"draft"}, "group_dispatcher")
-        self.request_id.filtered(lambda r: r.state == "approved")._workflow_write(
-            {"state": "scheduled"}
-        )
         return True
 
     def action_start(self):

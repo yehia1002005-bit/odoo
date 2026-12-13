@@ -36,9 +36,10 @@
           <button name="action_approve" type="object" string="Approve" invisible="state not in ['submitted']" groups="equipment_operations_management.group_supervisor"/>
           <button name="action_reject" type="object" string="Reject" invisible="state not in ['submitted']" groups="equipment_operations_management.group_supervisor"/>
           <button name="action_return_to_draft" type="object" string="Return for Amendment" invisible="state not in ['submitted', 'rejected', 'approved']" groups="equipment_operations_management.group_supervisor"/>
-          <button name="action_create_order" type="object" string="Create Work Order" invisible="state not in ['approved', 'scheduled', 'running']" groups="equipment_operations_management.group_dispatcher"/>
-          <button name="action_cancel" type="object" string="Cancel" invisible="state not in ['draft', 'submitted', 'approved', 'scheduled']" groups="equipment_operations_management.group_supervisor"/>
+          <button name="action_create_order" type="object" string="Create Work Order" invisible="state not in ['approved', 'scheduled', 'assigned', 'running']" groups="equipment_operations_management.group_dispatcher"/>
+          <button name="action_cancel" type="object" string="Cancel" invisible="state not in ['draft', 'submitted', 'approved', 'scheduled', 'assigned']" groups="equipment_operations_management.group_supervisor"/>
           <button name="action_close" type="object" string="Close" invisible="state not in ['completed']" groups="equipment_operations_management.group_supervisor"/>
+          <field name="state" widget="statusbar" readonly="1" statusbar_visible="draft,submitted,approved,scheduled,assigned,running,completed,closed"/>
         </header>
         <sheet>
           <group>
@@ -59,7 +60,6 @@
             <field name="approver_id"/>
             <field name="approved_at"/>
             <field name="decision_reason"/>
-            <field name="state" readonly="1"/>
           </group>
           <notebook>
             <page string="Work Orders">

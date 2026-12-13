@@ -5,8 +5,8 @@
 | Maintenance | Native equipment/category, corrective/preventive requests, calendar recurrence, meter-triggered plans and dispatch blocks | Spare/service procurement remains native; operating-hour reliability is separate from native day metrics |
 | Fleet | Unique vehicle/equipment link and native odometer/unit display | Fleet remains distance source; no silent conversion to engine hours |
 | Inventory | Native fuel issues/backorders/returns with lineage/net caps; handling transfer links | Consumption measured separately; handling links create no extra stock moves |
-| Purchase | Rental contract settlement clips approved segments and creates one RFQ; dimensions reach native vendor bills | Native approvals, tax/currency and posting remain authoritative |
-| Sales | Approved log to one unique sale line; native pricing/taxes/invoicing | No partial allocation or canceled-source rebilling workflow |
+| Purchase | Rental contract settlement clips approved segments and creates one RFQ; dimensions reach native vendor bills | Native approvals, tax/currency and posting remain authoritative; generic-chart acceptance is not customer tax validation |
+| Sales | Approved log to one unique sale line; partial native draft reservations/invoices/credits with net caps; cancelled uninvoiced quotation recovery | A cancelled quote is restored with a reason and original allocations, never rebound silently; posted corrections use native credits |
 | Accounting | Posted expense/capital/cash allocations and coverage; native service invoice/credit controls; no duplicate journals | Asset book value requires licensed Enterprise bridge |
 | Analytic | Native distributions preserved on source expense distributions and individual allocations | Native plan/account configuration required |
 | Employees | Optional public work identity and category employee requirement | Payroll/private records never duplicated |

@@ -1,0 +1,27 @@
+{
+  "request_stages": [
+    "draft",
+    "submitted",
+    "approved",
+    "scheduled",
+    "assigned",
+    "running",
+    "completed",
+    "closed"
+  ],
+  "request": "closed",
+  "order": "closed",
+  "log": "approved",
+  "operating_hours": 2,
+  "completed_quantity": 10,
+  "fuel_issued": 8.0,
+  "fuel_measured": 4.0,
+  "posted_invoices": 2,
+  "external_revenue": 200.0,
+  "allocated_posted_cost": 100.0,
+  "allocated_result": 100.0,
+  "duplicate_quote_invoice_and_stock_actions": "reused source records",
+  "cost_allocation_created_journals": 0,
+  "independent_approval_users": 2,
+  "scope": "isolated generic chart and synthetic operation; not customer accounting/tax acceptance"
+}
