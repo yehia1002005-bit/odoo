@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+  <record id="view_equipment_utilization_card" model="ir.ui.view">
+    <field name="name">equipment.month.utilization.card</field>
+    <field name="model">maintenance.equipment</field>
+    <field name="inherit_id" ref="equipment_operations_management.view_equipment_kanban"/>
+    <field name="arch" type="xml">
+      <xpath expr="//kanban/templates" position="before">
+        <field name="operation_month_utilization"/>
+        <field name="operation_month_utilization_defined"/>
+      </xpath>
+      <xpath expr="//div[hasclass('o_equipment_card_facts')]" position="inside">
+        <div>
+          <span>Month-to-date Utilization (%)</span>
+          <strong t-if="record.operation_month_utilization_defined.raw_value">
+            <field name="operation_month_utilization"/> %</strong>
+          <strong t-else="" title="Complete daily capacity and access to the full equipment log scope are required.">—</strong>
+        </div>
+      </xpath>
+    </field>
+  </record>
+</odoo>

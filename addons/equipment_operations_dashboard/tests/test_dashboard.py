@@ -56,6 +56,14 @@ class TestEquipmentDashboard(TestEquipmentExecution):
         self.assertTrue(dashboard.capacity_complete)
         self.assertEqual(dashboard.utilization, 50)
         self.assertEqual(dashboard.availability, 50)
+        with freeze_time(self.start):
+            self.equipment.invalidate_recordset()
+            self.assertTrue(self.equipment.operation_month_utilization_defined)
+            self.assertEqual(self.equipment.operation_month_utilization, 50)
+            self.assertFalse(self.equipment.with_user(self.operator).operation_month_utilization_defined)
+        with freeze_time(self.start + timedelta(days=1)):
+            self.equipment.invalidate_recordset()
+            self.assertFalse(self.equipment.operation_month_utilization_defined)
         action = dashboard.action_open_logs()
         self.assertIn(log, self.env[action["res_model"]].search(action["domain"]))
 

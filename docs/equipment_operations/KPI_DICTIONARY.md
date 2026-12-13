@@ -126,3 +126,19 @@ smallest excess capacity then estimated cost; cost preference uses known lower c
 then capacity fit. Unknown costs sort after known values and are not shown as zero.
 These estimates never create accounting entries. Final reservation validation remains
 mandatory, including operator qualifications, certificates and due maintenance.
+
+## Version 1.6 workspace cohorts
+
+Fuel submitted/approved cards count current authorized root requests (no period cohort).
+Completed issues count done outbound stock moves in selected UTC dates, with root-request
+record-rule authorization; returns are separate quantities grouped by product/movement UOM.
+Measured abnormal consumption requires an approved log and matching positive product
+standard/rate with positive relevant hours. Operator filtering leaves request counters undefined.
+Invoice counts are distinct account moves whose **same** tagged journal line matches all
+selected dimensions; dates are accounting dates. Ready lines use approved log dates and native
+positive `qty_to_invoice` on confirmed Sales. Unauthorized source access yields null.
+Cost composition uses the same approved posted cost-allocation domain as the financial total;
+shares require positive total and no negative categories. Credits remain signed amounts.
+Card month-to-date utilization uses approved hours / approved available capacity, only with
+one approved capacity row for every elapsed calendar day and full equipment-log scope.
+Missing denominators/coverage are undefined, never successful zero percentages.

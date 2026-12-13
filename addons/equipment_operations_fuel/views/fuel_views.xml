@@ -88,9 +88,9 @@
         <field name="measured_quantity"/>
         <field name="evidence_reference"/>
         <field name="measured_at"/>
-        <field name="rate"/>
+        <field name="rate" widget="equipment_defined_number" options="{'defined_field': 'rate_defined'}"/>
         <field name="rate_defined"/>
-        <field name="variance_percent"/>
+        <field name="variance_defined" column_invisible="1"/><field name="variance_percent" widget="equipment_defined_number" options="{'defined_field': 'variance_defined'}"/>
         <field name="excess_consumption"/>
       </list>
     </field>
@@ -117,9 +117,9 @@
             <field name="measured_quantity"/>
             <field name="evidence_reference"/>
             <field name="measured_at"/>
-            <field name="rate"/>
+            <field name="rate" widget="equipment_defined_number" options="{'defined_field': 'rate_defined'}"/>
             <field name="rate_defined"/>
-            <field name="variance_percent"/>
+            <field name="variance_defined" invisible="1"/><field name="variance_percent" widget="equipment_defined_number" options="{'defined_field': 'variance_defined'}"/>
             <field name="excess_consumption"/>
           </group>
           <field name="note"/>

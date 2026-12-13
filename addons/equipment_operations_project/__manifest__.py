@@ -1,5 +1,5 @@
 {'name': 'Equipment Operations - Projects and Human Timesheets',
- 'version': '19.0.1.5.1',
+ 'version': '19.0.1.6.0',
  'author': 'Equipment Operations Project',
  'license': 'LGPL-3',
  'depends': ['equipment_operations_dashboard', 'hr_timesheet'],

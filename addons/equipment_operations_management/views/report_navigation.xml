@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+  <menuitem id="menu_reports_root" name="Reports" parent="menu_root" sequence="80" groups="equipment_operations_management.group_requester"/>
+  <menuitem id="menu_operational_reports" name="Operational Reports" parent="menu_reports_root" sequence="10"/>
+  <menuitem id="menu_report_requests" name="Equipment Operation Requests" parent="menu_operational_reports" action="action_requests"/>
+  <menuitem id="menu_report_orders" name="Equipment Work Orders" parent="menu_operational_reports" action="action_work_orders"/>
+  <menuitem id="menu_report_logs" name="Daily Operation Reports" parent="menu_operational_reports" action="action_logs"/>
+  <menuitem id="menu_report_transfers" name="Equipment Movement Reports" parent="menu_operational_reports" action="action_transfers"/>
+  <menuitem id="menu_productivity_reports" name="Productivity Reports" parent="menu_reports_root" action="action_productivity" sequence="20"/>
+</odoo>

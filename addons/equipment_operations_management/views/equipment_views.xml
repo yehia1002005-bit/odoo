@@ -12,7 +12,7 @@
         <field name="operation_location_id"/>
         <field name="operation_state" widget="badge" decoration-success="operation_state == 'available'" decoration-warning="operation_state in ['operating', 'reserved', 'preparing', 'standby', 'paused']" decoration-danger="operation_state in ['broken', 'out_of_service', 'disposed']" decoration-info="operation_state in ['inspection', 'maintenance']"/>
         <field name="ownership"/>
-      </list>
+      <field name="current_operation_operator_id" optional="hide"/><field name="active_operation_order_id" optional="hide"/><field name="approved_operating_hours" optional="hide"/><field name="operation_next_maintenance_at" optional="hide"/><field name="operation_dispatch_ready" optional="hide"/></list>
     </field>
   </record>
   <record id="view_equipment_form" model="ir.ui.view">
@@ -57,7 +57,7 @@
               <field name="approved_operating_hours"/>
               <field name="primary_operation_meter_uom_id"/>
               <field name="owner_user_id"/>
-            </group>
+            <field name="operation_next_maintenance_at" readonly="1"/><field name="operation_dispatch_ready" readonly="1"/></group>
             <group string="Technical specifications">
               <field name="manufacturer_id"/>
               <field name="model"/>
@@ -134,7 +134,13 @@
                   <i class="fa fa-map-marker" role="img" aria-hidden="true" title="Location"/>
                   <field name="operation_location_id"/>
                 </div>
-                <div class="o_equipment_card_footer">
+                <div class="o_equipment_card_facts" groups="equipment_operations_management.group_requester">
+ <div><span>Current Operator</span><strong><field name="current_operation_operator_id"/><span t-if="!record.current_operation_operator_id.raw_value">Not assigned or not visible</span></strong></div>
+ <div><span>Active Work Order</span><strong><field name="active_operation_order_id"/><span t-if="!record.active_operation_order_id.raw_value">No Visible Active Work Order</span></strong></div>
+ <div><span>Approved Operating Hours</span><strong><field name="approved_operating_hours" widget="float_time"/></strong></div>
+ <div><span>Next Scheduled Maintenance</span><strong><field name="operation_next_maintenance_at"/><span t-if="!record.operation_next_maintenance_at.raw_value">Not scheduled or not visible</span></strong></div>
+ <div class="o_equipment_card_readiness"><span>Current Technical Readiness</span><strong t-if="record.operation_dispatch_ready.raw_value" class="text-success"><i class="fa fa-check-circle"/> Ready</strong><strong t-else="" class="text-danger"><i class="fa fa-ban"/> Not Ready</strong></div>
+</div><div class="o_equipment_card_footer">
                   <span>
                     <i class="fa fa-tag" role="img" aria-hidden="true" title="Ownership"/>
                     <field name="ownership"/>
@@ -146,7 +152,7 @@
             </div>
           </t>
         </templates>
-      </kanban>
+      <field name="approved_operating_hours"/><field name="current_operation_operator_id"/><field name="active_operation_order_id"/><field name="operation_next_maintenance_at"/><field name="operation_dispatch_ready"/></kanban>
     </field>
   </record>
   <record id="view_equipment_search" model="ir.ui.view">

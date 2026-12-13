@@ -237,6 +237,7 @@ msgstr "قائمة الخدمات التجارية"
 #. module: equipment_operations_commercial
 #. odoo-python
 #: code:addons/equipment_operations_commercial/models/dashboard.py:0
+#: code:addons/equipment_operations_commercial/models/workspace.py:0
 msgid "Commercial authorization is required."
 msgstr "تلزم صلاحية إدارة الخدمات التجارية."
 
@@ -1239,3 +1240,84 @@ msgstr "سجل تواصل الموقع الإلكتروني"
 #: model:ir.module.module,shortdesc:base.module_equipment_operations_commercial
 msgid "Equipment Operations - Commercial Services"
 msgstr "إدارة المعدات - التأجير والخدمات"
+
+#. module: equipment_operations_commercial
+#. odoo-python
+#: code:addons/equipment_operations_commercial/models/workspace.py:0
+msgid "Approved Services Ready for Invoicing"
+msgstr "خدمات معتمدة جاهزة للفوترة"
+
+#. module: equipment_operations_commercial
+#: model:ir.ui.menu,name:equipment_operations_commercial.menu_billing_root
+msgid "Billing"
+msgstr "الفوترة"
+
+#. module: equipment_operations_commercial
+#: model:ir.actions.act_window,name:equipment_operations_commercial.action_billing_workspace
+#: model:ir.ui.menu,name:equipment_operations_commercial.menu_billing_workspace
+msgid "Billing Dashboard"
+msgstr "لوحة الفوترة"
+
+#. module: equipment_operations_commercial
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_dashboard__billing_workspace
+msgid "Billing Workspace"
+msgstr "مساحة عمل الفوترة"
+
+#. module: equipment_operations_commercial
+#. odoo-python
+#: code:addons/equipment_operations_commercial/models/workspace.py:0
+msgid "Draft Equipment Customer Invoices"
+msgstr "فواتير خدمات المعدات المسودة"
+
+#. module: equipment_operations_commercial
+#. odoo-python
+#: code:addons/equipment_operations_commercial/models/workspace.py:0
+#: model:ir.actions.server,name:equipment_operations_commercial.action_equipment_customer_invoices
+#: model:ir.ui.menu,name:equipment_operations_commercial.menu_customer_invoices
+#: model:ir.ui.menu,name:equipment_operations_commercial.menu_finance_customer_invoices
+msgid "Equipment Service Invoices"
+msgstr "فواتير خدمات المعدات"
+
+#. module: equipment_operations_commercial
+#. odoo-python
+#: code:addons/equipment_operations_commercial/models/workspace.py:0
+#: model:ir.actions.server,name:equipment_operations_commercial.action_equipment_supplier_bills
+#: model:ir.ui.menu,name:equipment_operations_commercial.menu_equipment_supplier_bills
+msgid "Equipment Supplier Bills"
+msgstr "فواتير المورّدين المرتبطة بالمعدات"
+
+#. module: equipment_operations_commercial
+#. odoo-python
+#: code:addons/equipment_operations_commercial/models/workspace.py:0
+msgid "Equipment billing or financial authorization is required."
+msgstr "يتطلب هذا الإجراء صلاحية الفوترة أو الإدارة المالية للمعدات."
+
+#. module: equipment_operations_commercial
+#. odoo-python
+#: code:addons/equipment_operations_commercial/models/workspace.py:0
+msgid "Posted Equipment Credit Notes"
+msgstr "الإشعارات الدائنة المرحلة للمعدات"
+
+#. module: equipment_operations_commercial
+#. odoo-python
+#: code:addons/equipment_operations_commercial/models/workspace.py:0
+msgid "Posted Equipment Customer Invoices"
+msgstr "فواتير خدمات المعدات المرحلة"
+
+#. module: equipment_operations_commercial
+#: model:ir.actions.act_window,name:equipment_operations_commercial.action_pending_billing
+#: model:ir.ui.menu,name:equipment_operations_commercial.menu_pending_billing
+msgid "Services Ready for Invoicing"
+msgstr "الخدمات الجاهزة للفوترة"
+
+#. module: equipment_operations_commercial
+#. odoo-python
+#: code:addons/equipment_operations_commercial/models/workspace.py:0
+msgid "Unknown billing workspace queue."
+msgstr "قائمة الفوترة المطلوبة غير معروفة."
+
+#. module: equipment_operations_commercial
+#. odoo-python
+#: code:addons/equipment_operations_commercial/models/workspace.py:0
+msgid "id"
+msgstr "المعرّف"

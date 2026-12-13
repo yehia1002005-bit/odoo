@@ -312,6 +312,7 @@ msgstr "الوقود والطاقة"
 #. module: equipment_operations_fuel
 #: model:ir.actions.act_window,name:equipment_operations_fuel.action_dashboard_fuel
 #: model:ir.ui.menu,name:equipment_operations_fuel.menu_dashboard_fuel
+#: model:ir.ui.menu,name:equipment_operations_fuel.menu_fuel_workspace
 msgid "Fuel and Energy Dashboard"
 msgstr "لوحة الوقود والطاقة"
 
@@ -916,3 +917,104 @@ msgstr "تقرير استهلاك الوقود والطاقة"
 #: model:ir.module.module,shortdesc:base.module_equipment_operations_fuel
 msgid "Equipment Operations - Fuel and Energy"
 msgstr "إدارة المعدات - الوقود والطاقة"
+
+#. module: equipment_operations_fuel
+#. odoo-python
+#: code:addons/equipment_operations_fuel/models/workspace.py:0
+msgid "Abnormal Measured Consumption"
+msgstr "الاستهلاك المقاس المتجاوز للمعيار"
+
+#. module: equipment_operations_fuel
+#. odoo-python
+#: code:addons/equipment_operations_fuel/models/workspace.py:0
+msgid "Approved Fuel Awaiting Issue"
+msgstr "طلبات وقود معتمدة بانتظار الصرف"
+
+#. module: equipment_operations_fuel
+#. odoo-python
+#: code:addons/equipment_operations_fuel/models/workspace.py:0
+msgid "Awaiting Fuel Approval"
+msgstr "طلبات وقود بانتظار الاعتماد"
+
+#. module: equipment_operations_fuel
+#. odoo-javascript
+#: code:addons/equipment_operations_fuel/static/src/defined_number.js:0
+msgid "Comparable operating hours or a matching standard are unavailable."
+msgstr "لا تتوفر ساعات تشغيل قابلة للمقارنة أو معيار استهلاك مطابق."
+
+#. module: equipment_operations_fuel
+#. odoo-python
+#: code:addons/equipment_operations_fuel/models/workspace.py:0
+msgid "Completed Fuel Issue Operations"
+msgstr "عمليات صرف الوقود المنفذة"
+
+#. module: equipment_operations_fuel
+#: model:ir.ui.menu,name:equipment_operations_fuel.menu_fuel_variances
+msgid "Consumption Variance Analysis"
+msgstr "تحليل انحرافات الاستهلاك"
+
+#. module: equipment_operations_fuel
+#. odoo-python
+#: code:addons/equipment_operations_fuel/models/fuel.py:0
+msgid ""
+"Consumption rates and variance are computed from measurement and operating "
+"evidence."
+msgstr ""
+"تُحتسب معدلات الاستهلاك والانحراف آليًا من أدلة القياس والتشغيل ولا تُعدّل "
+"مباشرة."
+
+#. module: equipment_operations_fuel
+#: model:ir.ui.menu,name:equipment_operations_fuel.menu_report_consumption
+msgid "Fuel Consumption Reports"
+msgstr "تقارير استهلاك الوقود"
+
+#. module: equipment_operations_fuel
+#: model:ir.actions.act_window,name:equipment_operations_fuel.action_fuel_variances
+msgid "Fuel Consumption Variance Analysis"
+msgstr "تحليل انحراف استهلاك الوقود"
+
+#. module: equipment_operations_fuel
+#. odoo-python
+#: code:addons/equipment_operations_fuel/models/workspace.py:0
+#: model:ir.actions.server,name:equipment_operations_fuel.action_fuel_issues
+#: model:ir.ui.menu,name:equipment_operations_fuel.menu_fuel_issues
+msgid "Fuel Issue Operations"
+msgstr "عمليات صرف الوقود"
+
+#. module: equipment_operations_fuel
+#: model:ir.ui.menu,name:equipment_operations_fuel.menu_report_fuel_issues
+msgid "Fuel Issue Vouchers"
+msgstr "سندات صرف الوقود"
+
+#. module: equipment_operations_fuel
+#: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_dashboard__fuel_workspace
+msgid "Fuel Workspace"
+msgstr "مساحة عمل الوقود"
+
+#. module: equipment_operations_fuel
+#: model:ir.ui.menu,name:equipment_operations_fuel.menu_fuel_reports
+msgid "Fuel and Energy Reports"
+msgstr "تقارير الوقود والطاقة"
+
+#. module: equipment_operations_fuel
+#. odoo-python
+#: code:addons/equipment_operations_fuel/models/workspace.py:0
+msgid "Fuel and Energy Source Records"
+msgstr "السجلات المصدرية للوقود والطاقة"
+
+#. module: equipment_operations_fuel
+#. odoo-python
+#: code:addons/equipment_operations_fuel/models/workspace.py:0
+msgid "Remove the operator filter to review fuel requests and stock issues."
+msgstr "أزل مرشّح المشغّل لمراجعة طلبات الوقود وحركات الصرف المخزني."
+
+#. module: equipment_operations_fuel
+#. odoo-python
+#: code:addons/equipment_operations_fuel/models/workspace.py:0
+msgid "Unknown fuel workspace queue."
+msgstr "قائمة الوقود المطلوبة غير معروفة."
+
+#. module: equipment_operations_fuel
+#: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_fuel_log__variance_defined
+msgid "Variance Defined"
+msgstr "قابلية احتساب الانحراف"

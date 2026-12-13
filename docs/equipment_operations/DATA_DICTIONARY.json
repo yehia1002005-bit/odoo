@@ -3006,6 +3006,17 @@
         "selection": null,
         "help": null
       },
+      "billing_workspace": {
+        "label": "Billing Workspace",
+        "type": "json",
+        "relation": null,
+        "required": false,
+        "readonly": true,
+        "stored": false,
+        "groups": "equipment_operations_commercial.group_commercial,equipment_operations_account.group_finance_viewer",
+        "selection": null,
+        "help": null
+      },
       "break_even_defined": {
         "label": "Break Even Defined",
         "type": "boolean",
@@ -3281,6 +3292,17 @@
         "selection": null,
         "help": null
       },
+      "finance_workspace": {
+        "label": "Finance Workspace",
+        "type": "json",
+        "relation": null,
+        "required": false,
+        "readonly": true,
+        "stored": false,
+        "groups": "equipment_operations_account.group_finance_viewer",
+        "selection": null,
+        "help": null
+      },
       "financial_coverage_current": {
         "label": "Financial Coverage Current",
         "type": "boolean",
@@ -3300,6 +3322,17 @@
         "readonly": true,
         "stored": false,
         "groups": "equipment_operations_account.group_finance_viewer",
+        "selection": null,
+        "help": null
+      },
+      "fuel_workspace": {
+        "label": "Fuel Workspace",
+        "type": "json",
+        "relation": null,
+        "required": false,
+        "readonly": true,
+        "stored": false,
+        "groups": null,
         "selection": null,
         "help": null
       },
@@ -3769,6 +3802,28 @@
       "waiting_hours": {
         "label": "Waiting Hours",
         "type": "float",
+        "relation": null,
+        "required": false,
+        "readonly": true,
+        "stored": false,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "workspace_description": {
+        "label": "Workspace Description",
+        "type": "char",
+        "relation": null,
+        "required": false,
+        "readonly": true,
+        "stored": false,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "workspace_title": {
+        "label": "Workspace Title",
+        "type": "char",
         "relation": null,
         "required": false,
         "readonly": true,
@@ -5058,6 +5113,17 @@
         "groups": null,
         "selection": null,
         "help": "Default unit of measure used for all stock operations."
+      },
+      "variance_defined": {
+        "label": "Variance Defined",
+        "type": "boolean",
+        "relation": null,
+        "required": false,
+        "readonly": true,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
       },
       "variance_percent": {
         "label": "Variance Percent",
@@ -16279,6 +16345,28 @@
         "selection": null,
         "help": null
       },
+      "operation_capacity_ids": {
+        "label": "Operation Capacity",
+        "type": "one2many",
+        "relation": "equipment.operation.capacity",
+        "required": false,
+        "readonly": false,
+        "stored": true,
+        "groups": "equipment_operations_management.group_requester",
+        "selection": null,
+        "help": null
+      },
+      "operation_card_log_ids": {
+        "label": "Operation Card Log",
+        "type": "one2many",
+        "relation": "equipment.operation.log",
+        "required": false,
+        "readonly": false,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
       "operation_code": {
         "label": "Operation Code",
         "type": "char",
@@ -16300,6 +16388,17 @@
         "groups": null,
         "selection": null,
         "help": null
+      },
+      "operation_dispatch_ready": {
+        "label": "Current Technical Readiness",
+        "type": "boolean",
+        "relation": null,
+        "required": false,
+        "readonly": true,
+        "stored": false,
+        "groups": null,
+        "selection": null,
+        "help": "Current equipment condition only. Scheduling still validates reservations, qualifications and the requested time interval."
       },
       "operation_enabled": {
         "label": "Managed in Operations",
@@ -16334,9 +16433,75 @@
         "selection": null,
         "help": null
       },
+      "operation_maintenance_plan_ids": {
+        "label": "Operation Maintenance Plan",
+        "type": "one2many",
+        "relation": "equipment.operation.maintenance.plan",
+        "required": false,
+        "readonly": false,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "operation_meter_maintenance_due": {
+        "label": "Meter Maintenance Due",
+        "type": "boolean",
+        "relation": null,
+        "required": false,
+        "readonly": true,
+        "stored": false,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "operation_month_utilization": {
+        "label": "Month-to-date Utilization (%)",
+        "type": "float",
+        "relation": null,
+        "required": false,
+        "readonly": true,
+        "stored": false,
+        "groups": "equipment_operations_management.group_requester",
+        "selection": null,
+        "help": null
+      },
+      "operation_month_utilization_defined": {
+        "label": "Operation Month Utilization Defined",
+        "type": "boolean",
+        "relation": null,
+        "required": false,
+        "readonly": true,
+        "stored": false,
+        "groups": "equipment_operations_management.group_requester",
+        "selection": null,
+        "help": null
+      },
+      "operation_next_maintenance_at": {
+        "label": "Next Scheduled Maintenance",
+        "type": "datetime",
+        "relation": null,
+        "required": false,
+        "readonly": true,
+        "stored": false,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
       "operation_qr_url": {
         "label": "Equipment QR Link",
         "type": "char",
+        "relation": null,
+        "required": false,
+        "readonly": true,
+        "stored": false,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "operation_safety_blocked": {
+        "label": "Critical Safety Hold",
+        "type": "boolean",
         "relation": null,
         "required": false,
         "readonly": true,

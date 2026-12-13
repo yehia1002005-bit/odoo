@@ -1,0 +1,78 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+  <record id="view_equipment_invoice_list" model="ir.ui.view">
+    <field name="name">equipment.linked.invoice.list</field>
+    <field name="model">account.move</field>
+    <field name="arch" type="xml">
+      <list create="0" delete="0" class="o_equipment_workspace">
+        <field name="name"/>
+        <field name="partner_id"/>
+        <field name="invoice_date"/>
+        <field name="date" optional="hide"/>
+        <field name="currency_id"/>
+        <field name="amount_untaxed"/>
+        <field name="amount_total"/>
+        <field name="amount_residual"/>
+        <field name="payment_state"/>
+        <field name="state"/>
+      </list>
+    </field>
+  </record>
+  <record id="view_pending_billing_lines" model="ir.ui.view">
+    <field name="name">equipment.pending.billing.lines</field>
+    <field name="model">sale.order.line</field>
+    <field name="arch" type="xml">
+      <list create="0" edit="0" delete="0" class="o_equipment_workspace">
+        <field name="order_id"/>
+        <field name="equipment_operation_log_id"/>
+        <field name="product_id"/>
+        <field name="product_uom_qty"/>
+        <field name="qty_invoiced"/>
+        <field name="qty_to_invoice"/>
+      </list>
+    </field>
+  </record>
+  <record id="action_pending_billing" model="ir.actions.act_window">
+    <field name="name">Services Ready for Invoicing</field>
+    <field name="res_model">sale.order.line</field>
+    <field name="view_mode">list</field>
+    <field name="view_id" ref="view_pending_billing_lines"/>
+    <field name="domain">[('order_id.state','=','sale'),('qty_to_invoice','&gt;',0),('equipment_operation_log_id.state','=','approved')]</field>
+  </record>
+  <record id="action_equipment_customer_invoices" model="ir.actions.server">
+    <field name="name">Equipment Service Invoices</field>
+    <field name="model_id" ref="equipment_operations_dashboard.model_equipment_operation_dashboard"/>
+    <field name="state">code</field>
+    <field name="code">action = env['equipment.operation.dashboard'].action_open_equipment_invoice_library()</field>
+    <field name="group_ids" eval="[Command.link(ref('equipment_operations_account.group_finance_viewer')),Command.link(ref('account.group_account_invoice'))]"/>
+  </record>
+  <record id="action_billing_workspace" model="ir.actions.act_window">
+    <field name="name">Billing Dashboard</field>
+    <field name="res_model">equipment.operation.dashboard</field>
+    <field name="view_mode">form</field>
+    <field name="context">{'default_perspective':'commercial'}</field>
+  </record>
+  <menuitem id="menu_billing_root" name="Billing" parent="menu_commercial" sequence="50" groups="equipment_operations_commercial.group_commercial"/>
+  <menuitem id="menu_billing_workspace" name="Billing Dashboard" parent="menu_billing_root" action="action_billing_workspace" sequence="1"/>
+  <menuitem id="menu_pending_billing" name="Services Ready for Invoicing" parent="menu_billing_root" action="action_pending_billing" sequence="10"/>
+  <menuitem id="menu_customer_invoices" name="Equipment Service Invoices" parent="menu_billing_root" action="action_equipment_customer_invoices" groups="equipment_operations_account.group_finance_viewer,account.group_account_invoice" sequence="20"/>
+  <menuitem id="menu_finance_customer_invoices" name="Equipment Service Invoices" parent="equipment_operations_account.menu_finance_root" action="action_equipment_customer_invoices" groups="equipment_operations_account.group_finance_viewer" sequence="50"/>
+  <record id="view_billing_workspace_payload" model="ir.ui.view">
+    <field name="name">equipment.billing.workspace.payload</field>
+    <field name="model">equipment.operation.dashboard</field>
+    <field name="inherit_id" ref="equipment_operations_dashboard.view_dashboard_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet" position="inside">
+        <field name="billing_workspace" invisible="1" groups="equipment_operations_commercial.group_commercial,equipment_operations_account.group_finance_viewer"/>
+      </xpath>
+    </field>
+  </record>
+  <record id="action_equipment_supplier_bills" model="ir.actions.server">
+    <field name="name">Equipment Supplier Bills</field>
+    <field name="model_id" ref="equipment_operations_dashboard.model_equipment_operation_dashboard"/>
+    <field name="state">code</field>
+    <field name="code">action = env['equipment.operation.dashboard'].action_open_equipment_supplier_bills()</field>
+    <field name="group_ids" eval="[Command.link(ref('equipment_operations_account.group_finance_viewer'))]"/>
+  </record>
+  <menuitem id="menu_equipment_supplier_bills" name="Equipment Supplier Bills" parent="equipment_operations_account.menu_finance_root" action="action_equipment_supplier_bills" groups="equipment_operations_account.group_finance_viewer" sequence="60"/>
+</odoo>

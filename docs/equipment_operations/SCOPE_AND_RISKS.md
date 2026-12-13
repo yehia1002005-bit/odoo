@@ -1,4 +1,4 @@
-# Scope and remaining acceptance — 19.0.1.3.0
+# Scope and remaining acceptance — 19.0.1.6.0
 
 This is a tested development release. Local Odoo 19 acceptance and licensed
 Enterprise/Odoo.sh acceptance are separate. No production deployment or agent-initiated
@@ -70,3 +70,11 @@ See RELEASE_1_5.md and TEST_RESULTS_1_5.md for the current baseline. Configurabl
 statuses, service coverage and receiving inspection gates are now implemented and
 tested locally. Enterprise bridges, Odoo.sh acceptance and customer UAT remain open.
 Earlier version-specific counts and evidence below remain historical.
+
+## Current 1.6 scope update
+
+Dedicated fuel, finance and billing workspaces, source libraries, Reports navigation
+and live readiness cards are implemented; see RELEASE_1_6.md and TEST_RESULTS_1_6.md.
+Fresh installation and upgrade each passed 103 tests. Earlier numeric results remain
+historical. Native Enterprise bridge and customer/Odoo.sh acceptance gaps above remain
+open; shared dashboard perspectives do not imply installed licensed integrations.

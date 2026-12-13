@@ -266,6 +266,8 @@ class FuelConsumption(models.Model):
     @api.model
     def _prepare_create_values(self, vals_list):
         values = super()._prepare_create_values(vals_list)
+        if any(set(vals) & {'rate', 'rate_defined', 'variance_defined', 'variance_percent', 'excess_consumption'} for vals in values):
+            raise AccessError(_('Consumption rates and variance are computed from measurement and operating evidence.'))
         self._check_measurement_actor(
             self.env["equipment.operation.log"].browse(
                 [v["operation_log_id"] for v in values if v.get("operation_log_id")]
@@ -274,6 +276,8 @@ class FuelConsumption(models.Model):
         return values
 
     def write(self, vals):
+        if set(vals) & {'rate', 'rate_defined', 'variance_defined', 'variance_percent', 'excess_consumption'}:
+            raise AccessError(_('Consumption rates and variance are computed from measurement and operating evidence.'))
         logs = self.operation_log_id
         if vals.get("operation_log_id"):
             logs |= self.env["equipment.operation.log"].browse(vals["operation_log_id"])
@@ -313,6 +317,7 @@ class FuelConsumption(models.Model):
     rate = fields.Float(compute="_compute_rate", store=True, aggregator=False)
     rate_defined = fields.Boolean(compute="_compute_rate", store=True)
     excess_consumption = fields.Boolean(compute="_compute_rate", store=True)
+    variance_defined = fields.Boolean(compute="_compute_rate", store=True)
     variance_percent = fields.Float(
         compute="_compute_rate", store=True, aggregator=False
     )
@@ -346,6 +351,7 @@ class FuelConsumption(models.Model):
                 and record.product_id == category.standard_fuel_product_id
                 and category.standard_fuel_rate > 0
             )
+            record.variance_defined = bool(comparable)
             record.variance_percent = (
                 (record.rate / category.standard_fuel_rate - 1) * 100
                 if comparable

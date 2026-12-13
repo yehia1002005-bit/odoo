@@ -35,6 +35,8 @@ class TestEnergyDashboard(TestEquipmentExecution):
         measurement.measured_quantity = 6
         self.assertEqual(measurement.measured_quantity, 6)
         with self.assertRaises(AccessError):
+            measurement.write({'variance_defined': True})
+        with self.assertRaises(AccessError):
             measurement.action_approve()
         self.requester.group_ids = [
             Command.link(
@@ -71,6 +73,7 @@ class TestEnergyDashboard(TestEquipmentExecution):
                     "evidence_reference": f"Measured dashboard {index}",
                 }
             )
+            self.assertFalse(measurement.variance_defined)
             measurement.action_approve()
         dashboard = self.env["equipment.operation.dashboard"].create(
             {
@@ -80,6 +83,7 @@ class TestEnergyDashboard(TestEquipmentExecution):
                 "perspective": "fuel",
             }
         )
+        self.assertEqual(dashboard.fuel_workspace['uncomparable_measurements'], 2)
         self.assertEqual(len(dashboard.energy_rows), 2)
         self.assertEqual(
             sorted(row["quantity"] for row in dashboard.energy_rows), [4, 30]

@@ -1,5 +1,13 @@
 # Changelog
 
+## 19.0.1.6.0 — control workspaces, 2026-12-13
+
+- Dedicated Arabic fuel/finance/billing dashboards and actual source libraries.
+- Posted cost distribution, controlled invoice queues and root-request stock authorization.
+- Reports navigation, live readiness/maintenance/assignment/utilization equipment cards.
+- Explicit undefined fuel variance and protected derived fields; native RPC action views.
+- Clean installation and upgrade: 103 tests each; see TEST_RESULTS_1_6.md for UI evidence and limits.
+
 ## 19.0.1.3.0 — remaining functional gaps, 2026-12-12
 
 - Added partial service invoicing with native draft quantity reservations and idempotent billing requests.

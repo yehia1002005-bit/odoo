@@ -173,6 +173,9 @@ class Equipment(models.Model):
         groups="equipment_operations_management.group_requester",
     )
 
+    @api.depends_context("uid", "allowed_company_ids")
+    @api.depends("operation_card_log_ids.state", "operation_card_log_ids.operating_hours",
+                 "operation_card_log_ids.actual_start", "operation_card_log_ids.operator_id")
     def _compute_operation_summary(self):
         totals = dict(
             self.env["equipment.operation.log"]._read_group(

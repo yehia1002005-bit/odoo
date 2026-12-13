@@ -754,3 +754,63 @@
     transform: none;
   }
 }
+
+.o_equipment_overview {
+    .o_equipment_workspace_intro {
+        display: flex; justify-content: space-between; gap: 24px; padding: 28px;
+        margin-block-end: 22px; border-radius: 18px; color: #fff;
+        background: linear-gradient(115deg, #102a43, #243b53);
+        h2 { color: #fff; font-size: 26px; font-weight: 750; margin-block: 9px; }
+        p { color: #d8e3eb; margin: 0; max-width: 760px; line-height: 1.8; }
+        .o_equipment_eyebrow { color: #f59e0b; }
+    }
+    .o_equipment_workspace_stamp { display: grid; align-content: center; gap: 9px; font-size: 12px; min-width: 220px; }
+    .o_equipment_workspace_block { margin-block-end: 24px; }
+    .o_equipment_workspace_kpis {
+        display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-block-end: 16px;
+    }
+    .o_equipment_workspace_kpi {
+        display: flex; flex-direction: column; align-items: flex-start; gap: 12px;
+        padding: 22px; border: 1px solid #dbe5ed; border-radius: 16px; background: #fff;
+        text-align: start; color: #243b53; transition: box-shadow .15s, border-color .15s;
+        > span:not(.o_equipment_workspace_kpi_icon) { min-height: 36px; font-size: 13px; font-weight: 600; }
+        strong { font-size: clamp(23px, 2.3vw, 35px); color: #102a43; font-weight: 750; direction: ltr; }
+        small { color: #64748b; font-size: 11px; }
+        &:not(:disabled):hover { border-color: #f59e0b; box-shadow: 0 7px 20px #102a4312; }
+        &:focus-visible { outline: 3px solid #f59e0b; outline-offset: 3px; }
+        &:disabled { cursor: default; opacity: .75; }
+    }
+    .o_equipment_workspace_kpi_icon { display: grid; place-items: center; width: 38px; height: 38px; background: #e8eff5; border-radius: 12px; color: #243b53; font-size: 18px; }
+    .o_equipment_workspace_kpi_revenue .o_equipment_workspace_kpi_icon { background: #e6f5ef; color: #047857; }
+    .o_equipment_workspace_kpi_cost .o_equipment_workspace_kpi_icon { background: #fff3df; color: #a65c05; }
+    .o_equipment_data_quality { display: flex; align-items: center; gap: 12px; padding: 15px 18px; background: #edf4f8; border-inline-start: 3px solid #507ca8; border-radius: 10px; color: #243b53; font-size: 12px; line-height: 1.8; }
+    .o_equipment_workspace_empty { display: flex; align-items: center; gap: 16px; padding: 24px; color: #64748b; border: 1px dashed #dbe5ed; border-radius: 12px; p { margin: 0; } .fa { font-size: 24px; } }
+    @media (max-width: 1100px) { .o_equipment_workspace_kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .o_equipment_workspace_intro { flex-direction: column; } }
+    @media (max-width: 575px) { .o_equipment_workspace_intro { padding: 20px; h2 { font-size: 23px; } } .o_equipment_workspace_kpis { gap: 10px; } .o_equipment_workspace_kpi { padding: 14px; strong { font-size: 23px; } } }
+}
+
+.o_equipment_hero .o_field_char { white-space: normal; }
+.o_equipment_overview .o_equipment_workspace_context {
+    margin-block-end: 18px;
+    .o_equipment_workspace_stamp { display: flex; flex-wrap: wrap; gap: 14px 24px; color: #64748b; }
+}
+.o_equipment_overview {
+    .o_equipment_workspace_kpi strong { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .o_equipment_cost_mix { display: grid; gap: 14px; }
+    .o_equipment_cost_mix button {
+        display: grid; grid-template-columns: minmax(120px, 1fr) auto; gap: 10px 20px;
+        width: 100%; border: 0; border-block-end: 1px solid #e7edf2; padding: 10px 0 16px;
+        background: transparent; text-align: start; color: #243b53;
+        strong { direction: ltr; font-variant-numeric: tabular-nums; }
+        .o_equipment_bar_track { align-self: center; }
+        small { text-align: end; color: #64748b; }
+        &:focus-visible { outline: 3px solid #f59e0b; outline-offset: 3px; }
+    }
+}
+
+.o_equipment_workspace .o_equipment_advanced_filters {
+    margin-block: 0 18px; padding: 12px 18px; border: 1px solid #dbe5ed; border-radius: 12px;
+    summary { cursor: pointer; color: #243b53; font-weight: 600; padding-block: 4px; }
+    &[open] summary { margin-block-end: 12px; }
+    summary:focus-visible { outline: 3px solid #f59e0b; outline-offset: 3px; }
+}

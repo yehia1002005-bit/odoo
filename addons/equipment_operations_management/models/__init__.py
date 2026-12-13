@@ -13,3 +13,5 @@ from . import recommendation
 from . import status_policy
 
 from . import demo_workspace
+
+from . import equipment_card

@@ -2,7 +2,7 @@
 
 Target Odoo **19 Enterprise**. The default GitHub branch is 20.0; do not use it for
 this application. The implementation branch is
-`feature/equipment-operations-management-19`, based on `19.0`.
+`feature/equipment-control-workspaces-19`, based on `19.0`.
 
 1. A licensed project owner connects the GitHub repository to the intended Odoo.sh
    project and creates a **development** branch/build using Odoo 19. Record its build
@@ -39,6 +39,8 @@ in this Cloud task. These instructions are a runbook, not an executed deployment
 
 ## Current development candidate
 
-Version 19.0.1.5.0 is prepared on `feature/equipment-operations-1.5-19` against
+Version 19.0.1.6.0 is prepared on `feature/equipment-control-workspaces-19` against
 `19.0`. Execute the staging acceptance gates on licensed Odoo.sh before production.
 The local results do not close Enterprise integration or Odoo.sh acceptance gates.
+
+See RELEASE_1_6.md for retained-data upgrade/rollback and TEST_RESULTS_1_6.md for the actual local results. The release ZIP contains nine custom addons and no licensed native source.

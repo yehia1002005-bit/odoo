@@ -1,7 +1,7 @@
 import { Component, useState } from "@odoo/owl";
 import { registry } from "@web/core/registry";
 import { _t } from "@web/core/l10n/translation";
-import { formatDateTime } from "@web/core/l10n/dates";
+import { formatDateTime, formatDate } from "@web/core/l10n/dates";
 import { useService } from "@web/core/utils/hooks";
 import { formatFloat } from "@web/views/fields/formatters";
 import { standardFieldProps } from "@web/views/fields/standard_field_props";
@@ -14,6 +14,11 @@ export class EquipmentOverview extends Component {
     this.orm = useService("orm");
     this.action = useService("action");
     this.state = useState({ busy: false });
+  }
+
+  scopePeriod() {
+    const { date_from, date_to } = this.props.record.data;
+    return date_from && date_to ? `${formatDate(date_from)} – ${formatDate(date_to)}` : _t("Select a reporting period");
   }
 
   value(name) {
@@ -211,10 +216,20 @@ export class EquipmentOverview extends Component {
       if (states.length && method !== "action_open_other_equipment") {
         action.domain.push(["operation_state", "in", states]);
       }
-      await this.action.doAction(action);
+      await this.openWindowAction(action);
     } finally {
       this.state.busy = false;
     }
+  }
+
+  openWindowAction(action) {
+    // Model RPCs return an action dictionary without the controller's clean_action.
+    // Odoo's action service expects explicit views for in-memory window actions.
+    if (action.type === "ir.actions.act_window" && !action.views) {
+      action = { ...action, views: (action.view_mode || "list,form").split(",")
+        .map((type, index) => [index === 0 ? (action.view_id || false) : false, type]) };
+    }
+    return this.action.doAction(action);
   }
 
   openAction(xmlid) {
@@ -262,7 +277,7 @@ export class EquipmentOverview extends Component {
           method,
           [[this.props.record.resId], ...args],
         );
-        await this.action.doAction(action);
+        await this.openWindowAction(action);
       }
     } finally {
       this.state.busy = false;

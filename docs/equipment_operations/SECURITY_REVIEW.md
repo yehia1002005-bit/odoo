@@ -35,3 +35,15 @@ Residual controls needing wider acceptance: full 18-role/tier/limit matrix, long
 concurrency/load, licensed Enterprise extensions, external tamper-proof audit retention,
 and exceptional commercial/meter correction workflows. This source review is not a
 third-party penetration-test or Enterprise security certification.
+
+## Version 1.6 review
+
+Workspace action methods validate transient ownership/read access, model access and role.
+Fuel movement scopes use the supported relational `any` subquery on root requests, retaining
+site/company request rules even when native Stock access is broader (regression covered).
+Billing dimensions intersect on the same journal line, then distinct parent invoices are read
+under native Accounting rules. Invoice/bill libraries do not grant accounting permissions.
+Derived fuel rate/variance fields reject injected create/write values while retaining the
+original operator identity check. Equipment-card safety elevation exposes only a boolean
+critical-hold/due threshold; no hidden inspection, incident or employee details are returned.
+Full log-access roles and complete daily capacity are mandatory for card utilization.

@@ -8,7 +8,7 @@ class EquipmentPrintBase(models.AbstractModel):
     _report_model = None
     _report_fields = ()
     _undefined_flags = {
-        "productivity": "productivity_defined", "variance_percent": "rate_defined", "rate": "rate_defined",
+        "productivity": "productivity_defined", "variance_percent": "variance_defined", "rate": "rate_defined",
         "utilization": "utilization_defined", "availability": "availability_defined",
         "cost_per_operating_hour": "cost_per_hour_defined", "allocated_margin": "margin_defined",
         "roi_percent": "roi_defined", "annualized_cash_payback_years": "payback_defined",
