@@ -65,6 +65,9 @@ jobs:
           for resource in order_factory order_factory_lines rate_scope; do
             EQ_MODEL_RACE="$resource" PYTHONPATH=. python scripts/equipment_operations/test_model_concurrency.py -d eq_concurrency --db_host=127.0.0.1 --db_user=eq_ci --db_password=eq_ci --addons-path=addons >> eq-concurrency.log 2>&1
           done
+      - name: Verify repeat-safe company reference setup
+        run: |
+          PYTHONPATH=. python scripts/equipment_operations/test_master_data.py -d eq_ci --db_host=127.0.0.1 --db_user=eq_ci --db_password=eq_ci --addons-path=addons --output=eq-master-data.json > eq-master-data.log 2>&1
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -72,3 +75,5 @@ jobs:
           path: |
             eq-ci.log
             eq-concurrency.log
+            eq-master-data.log
+            eq-master-data.json

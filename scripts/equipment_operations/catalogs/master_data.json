@@ -1,0 +1,748 @@
+{
+  "version": "1.0",
+  "description": "Conservative equipment operations reference catalog; organization-specific commercial and physical settings remain explicit.",
+  "native_units": {
+    "hour": "uom.product_uom_hour",
+    "unit": "uom.product_uom_unit",
+    "kg": "uom.product_uom_kgm",
+    "ton": "uom.product_uom_ton",
+    "meter": "uom.product_uom_meter",
+    "square_meter": "uom.product_uom_square_meter",
+    "cubic_meter": "uom.product_uom_cubic_meter",
+    "kilometer": "uom.product_uom_km",
+    "litre": "uom.product_uom_litre",
+    "kwh": "uom.product_uom_kwh"
+  },
+  "custom_units": [
+    {
+      "key": "trip",
+      "name": "Trips",
+      "ar": "الرحلات"
+    },
+    {
+      "key": "cycle",
+      "name": "Operating Cycles",
+      "ar": "دورات التشغيل"
+    },
+    {
+      "key": "pallet",
+      "name": "Pallets",
+      "ar": "الطبليات"
+    },
+    {
+      "key": "container",
+      "name": "Containers",
+      "ar": "الحاويات"
+    }
+  ],
+  "groups": [
+    {
+      "key": "handling",
+      "name": "Warehouse and Yard Handling",
+      "ar": "مناولة المستودعات والساحات"
+    },
+    {
+      "key": "lifting",
+      "name": "Lifting Equipment",
+      "ar": "معدات الرفع"
+    },
+    {
+      "key": "earthmoving",
+      "name": "Earthmoving Equipment",
+      "ar": "معدات الأعمال الترابية"
+    },
+    {
+      "key": "transport",
+      "name": "Transport Equipment",
+      "ar": "معدات النقل"
+    },
+    {
+      "key": "power_industry",
+      "name": "Power and Industrial Equipment",
+      "ar": "معدات الطاقة والمعدات الصناعية"
+    }
+  ],
+  "categories": [
+    {
+      "key": "forklift",
+      "name": "Forklifts",
+      "ar": "الرافعات الشوكية",
+      "group": "handling"
+    },
+    {
+      "key": "reach_truck",
+      "name": "Reach Trucks",
+      "ar": "رافعات الوصول للمستودعات",
+      "group": "handling"
+    },
+    {
+      "key": "pallet_truck",
+      "name": "Pallet Trucks",
+      "ar": "عربات نقل الطبليات",
+      "group": "handling"
+    },
+    {
+      "key": "telehandler",
+      "name": "Telescopic Handlers",
+      "ar": "مناولات تلسكوبية",
+      "group": "handling"
+    },
+    {
+      "key": "mobile_crane",
+      "name": "Mobile Cranes",
+      "ar": "الرافعات المتحركة",
+      "group": "lifting"
+    },
+    {
+      "key": "tower_crane",
+      "name": "Tower Cranes",
+      "ar": "الرافعات البرجية",
+      "group": "lifting"
+    },
+    {
+      "key": "excavator",
+      "name": "Excavators",
+      "ar": "الحفارات",
+      "group": "earthmoving"
+    },
+    {
+      "key": "wheel_loader",
+      "name": "Wheel Loaders",
+      "ar": "اللوادر ذات العجلات",
+      "group": "earthmoving"
+    },
+    {
+      "key": "bulldozer",
+      "name": "Bulldozers",
+      "ar": "الجرافات",
+      "group": "earthmoving"
+    },
+    {
+      "key": "backhoe",
+      "name": "Backhoe Loaders",
+      "ar": "الحفارات متعددة الاستخدامات",
+      "group": "earthmoving"
+    },
+    {
+      "key": "truck",
+      "name": "Trucks",
+      "ar": "الشاحنات",
+      "group": "transport"
+    },
+    {
+      "key": "dump_truck",
+      "name": "Dump Trucks",
+      "ar": "الشاحنات القلابة",
+      "group": "transport"
+    },
+    {
+      "key": "trailer",
+      "name": "Trailers",
+      "ar": "المقطورات",
+      "group": "transport"
+    },
+    {
+      "key": "generator",
+      "name": "Generators",
+      "ar": "المولدات الكهربائية",
+      "group": "power_industry"
+    },
+    {
+      "key": "compressor",
+      "name": "Air Compressors",
+      "ar": "ضواغط الهواء",
+      "group": "power_industry"
+    },
+    {
+      "key": "industrial",
+      "name": "Industrial Machinery",
+      "ar": "الآلات الصناعية",
+      "group": "power_industry"
+    },
+    {
+      "key": "workshop",
+      "name": "Workshop Equipment",
+      "ar": "معدات الورش",
+      "group": "power_industry"
+    },
+    {
+      "key": "fixed",
+      "name": "Fixed Machinery",
+      "ar": "الآلات الثابتة",
+      "group": "power_industry"
+    },
+    {
+      "key": "specialized",
+      "name": "Specialized Equipment",
+      "ar": "المعدات المتخصصة",
+      "group": "power_industry"
+    }
+  ],
+  "operations": [
+    {
+      "key": "loading",
+      "name": "Loading",
+      "ar": "تحميل البضائع",
+      "categories": [
+        "forklift",
+        "reach_truck",
+        "pallet_truck",
+        "telehandler",
+        "wheel_loader",
+        "mobile_crane"
+      ]
+    },
+    {
+      "key": "unloading",
+      "name": "Unloading",
+      "ar": "تفريغ البضائع",
+      "categories": [
+        "forklift",
+        "reach_truck",
+        "pallet_truck",
+        "telehandler",
+        "wheel_loader",
+        "mobile_crane"
+      ]
+    },
+    {
+      "key": "internal_transport",
+      "name": "Internal Transportation",
+      "ar": "النقل الداخلي",
+      "categories": [
+        "forklift",
+        "reach_truck",
+        "pallet_truck",
+        "telehandler",
+        "truck",
+        "dump_truck",
+        "trailer"
+      ]
+    },
+    {
+      "key": "handling",
+      "name": "Material Handling",
+      "ar": "مناولة المواد",
+      "categories": [
+        "forklift",
+        "reach_truck",
+        "pallet_truck",
+        "telehandler",
+        "wheel_loader"
+      ]
+    },
+    {
+      "key": "lifting",
+      "name": "Lifting Operations",
+      "ar": "عمليات الرفع",
+      "categories": [
+        "forklift",
+        "telehandler",
+        "mobile_crane",
+        "tower_crane"
+      ]
+    },
+    {
+      "key": "warehouse",
+      "name": "Warehouse Rearrangement",
+      "ar": "ترتيب المستودعات",
+      "categories": [
+        "forklift",
+        "reach_truck",
+        "pallet_truck"
+      ]
+    },
+    {
+      "key": "yard",
+      "name": "Yard Operations",
+      "ar": "عمليات الساحات",
+      "categories": [
+        "forklift",
+        "reach_truck",
+        "pallet_truck",
+        "telehandler",
+        "wheel_loader",
+        "truck",
+        "dump_truck"
+      ]
+    },
+    {
+      "key": "production",
+      "name": "Production Operations",
+      "ar": "العمليات الإنتاجية",
+      "categories": [
+        "industrial",
+        "fixed",
+        "workshop",
+        "generator",
+        "compressor"
+      ]
+    },
+    {
+      "key": "construction",
+      "name": "Construction Operations",
+      "ar": "الأعمال الإنشائية",
+      "categories": [
+        "excavator",
+        "wheel_loader",
+        "bulldozer",
+        "backhoe",
+        "mobile_crane",
+        "tower_crane",
+        "telehandler",
+        "truck",
+        "dump_truck",
+        "generator",
+        "compressor"
+      ]
+    },
+    {
+      "key": "customer",
+      "name": "Customer Equipment Services",
+      "ar": "خدمات المعدات للعملاء",
+      "categories": [
+        "forklift",
+        "reach_truck",
+        "pallet_truck",
+        "telehandler",
+        "mobile_crane",
+        "tower_crane",
+        "excavator",
+        "wheel_loader",
+        "bulldozer",
+        "backhoe",
+        "truck",
+        "dump_truck",
+        "trailer",
+        "generator",
+        "compressor",
+        "industrial",
+        "workshop",
+        "fixed",
+        "specialized"
+      ]
+    },
+    {
+      "key": "external",
+      "name": "External Equipment Services",
+      "ar": "خدمات التشغيل الخارجية",
+      "categories": [
+        "forklift",
+        "reach_truck",
+        "pallet_truck",
+        "telehandler",
+        "mobile_crane",
+        "tower_crane",
+        "excavator",
+        "wheel_loader",
+        "bulldozer",
+        "backhoe",
+        "truck",
+        "dump_truck",
+        "trailer",
+        "generator",
+        "compressor",
+        "industrial",
+        "workshop",
+        "fixed",
+        "specialized"
+      ]
+    },
+    {
+      "key": "other",
+      "name": "Other Equipment Operations",
+      "ar": "عمليات المعدات الأخرى",
+      "categories": [
+        "forklift",
+        "reach_truck",
+        "pallet_truck",
+        "telehandler",
+        "mobile_crane",
+        "tower_crane",
+        "excavator",
+        "wheel_loader",
+        "bulldozer",
+        "backhoe",
+        "truck",
+        "dump_truck",
+        "trailer",
+        "generator",
+        "compressor",
+        "industrial",
+        "workshop",
+        "fixed",
+        "specialized"
+      ]
+    }
+  ],
+  "statuses": [
+    {
+      "key": "available",
+      "name": "Available",
+      "ar": "متاحة",
+      "next": [
+        "reserved",
+        "preparing",
+        "inspection",
+        "maintenance",
+        "broken",
+        "out_of_service",
+        "disposed"
+      ],
+      "block_dispatch": false
+    },
+    {
+      "key": "reserved",
+      "name": "Reserved",
+      "ar": "محجوزة",
+      "next": [
+        "available",
+        "preparing",
+        "operating",
+        "inspection",
+        "maintenance",
+        "broken",
+        "out_of_service"
+      ],
+      "block_dispatch": true
+    },
+    {
+      "key": "preparing",
+      "name": "Preparing",
+      "ar": "قيد التجهيز",
+      "next": [
+        "available",
+        "reserved",
+        "operating",
+        "inspection",
+        "maintenance",
+        "broken",
+        "out_of_service"
+      ],
+      "block_dispatch": true
+    },
+    {
+      "key": "operating",
+      "name": "Operating",
+      "ar": "قيد التشغيل",
+      "next": [
+        "standby",
+        "paused",
+        "inspection",
+        "maintenance",
+        "broken",
+        "out_of_service",
+        "available"
+      ],
+      "block_dispatch": true
+    },
+    {
+      "key": "standby",
+      "name": "Waiting",
+      "ar": "في وضع الانتظار",
+      "next": [
+        "operating",
+        "paused",
+        "available",
+        "maintenance",
+        "broken",
+        "out_of_service"
+      ],
+      "block_dispatch": true
+    },
+    {
+      "key": "paused",
+      "name": "Paused",
+      "ar": "متوقفة مؤقتاً",
+      "next": [
+        "operating",
+        "standby",
+        "available",
+        "inspection",
+        "maintenance",
+        "broken",
+        "out_of_service"
+      ],
+      "block_dispatch": true
+    },
+    {
+      "key": "inspection",
+      "name": "Under Inspection",
+      "ar": "تحت الفحص",
+      "next": [
+        "available",
+        "maintenance",
+        "broken",
+        "out_of_service"
+      ],
+      "block_dispatch": true
+    },
+    {
+      "key": "maintenance",
+      "name": "Under Maintenance",
+      "ar": "تحت الصيانة",
+      "next": [
+        "inspection",
+        "available",
+        "broken",
+        "out_of_service",
+        "disposed"
+      ],
+      "block_dispatch": true
+    },
+    {
+      "key": "broken",
+      "name": "Breakdown",
+      "ar": "معطلة",
+      "next": [
+        "maintenance",
+        "inspection",
+        "out_of_service",
+        "disposed"
+      ],
+      "block_dispatch": true
+    },
+    {
+      "key": "out_of_service",
+      "name": "Out of Service",
+      "ar": "خارج الخدمة",
+      "next": [
+        "inspection",
+        "maintenance",
+        "disposed"
+      ],
+      "block_dispatch": true
+    },
+    {
+      "key": "disposed",
+      "name": "Retired",
+      "ar": "مستبعدة",
+      "next": [],
+      "block_dispatch": true
+    }
+  ],
+  "inspection_items": {
+    "common": [
+      {
+        "key": "identity",
+        "name": "Equipment identity and capacity plate are legible",
+        "ar": "وضوح هوية المعدة ولوحة الحمولة",
+        "critical": false
+      },
+      {
+        "key": "structure",
+        "name": "No structural damage or unsafe loose parts",
+        "ar": "سلامة الهيكل وعدم وجود أجزاء مفكوكة خطرة",
+        "critical": true
+      },
+      {
+        "key": "guards",
+        "name": "Guards and protective covers are fitted",
+        "ar": "تثبيت الحواجز والأغطية الواقية",
+        "critical": true
+      },
+      {
+        "key": "leaks",
+        "name": "No hazardous fuel, oil or hydraulic leaks",
+        "ar": "عدم وجود تسربات خطرة للوقود أو الزيوت أو الهيدروليك",
+        "critical": true
+      },
+      {
+        "key": "warning",
+        "name": "Warning devices and emergency stop function",
+        "ar": "سلامة أجهزة التحذير والإيقاف الطارئ",
+        "critical": true
+      },
+      {
+        "key": "readings",
+        "name": "Meter and warning indicators are readable",
+        "ar": "وضوح قراءة العداد ومؤشرات التحذير",
+        "critical": false
+      },
+      {
+        "key": "housekeeping",
+        "name": "Access and working area are clear and safe",
+        "ar": "خلو مناطق الوصول والعمل من العوائق والمخاطر",
+        "critical": false
+      }
+    ],
+    "handling": [
+      {
+        "key": "brakes",
+        "name": "Brakes, steering and tyres are safe",
+        "ar": "سلامة المكابح والتوجيه والإطارات",
+        "critical": true
+      },
+      {
+        "key": "forks",
+        "name": "Forks, mast and load-retention devices are sound",
+        "ar": "سلامة الشوك والسارية ووسائل تثبيت الحمولة",
+        "critical": true
+      }
+    ],
+    "lifting": [
+      {
+        "key": "load_safety",
+        "name": "Load limiter, lifting gear and safety interlocks are serviceable",
+        "ar": "سلامة محدد الحمولة ومهمات الرفع وأقفال الأمان",
+        "critical": true
+      },
+      {
+        "key": "stability",
+        "name": "Stabilizers, foundations and operating exclusion zone are safe",
+        "ar": "سلامة الدعامات والأساسات ومنطقة عزل التشغيل",
+        "critical": true
+      }
+    ],
+    "earthmoving": [
+      {
+        "key": "travel",
+        "name": "Travel brakes, steering and tracks or tyres are safe",
+        "ar": "سلامة مكابح الحركة والتوجيه والجنازير أو الإطارات",
+        "critical": true
+      },
+      {
+        "key": "attachment",
+        "name": "Boom, bucket, attachment pins and hydraulic controls are secure",
+        "ar": "سلامة الذراع والدلو ومسامير التثبيت والتحكم الهيدروليكي",
+        "critical": true
+      }
+    ],
+    "transport": [
+      {
+        "key": "road_safety",
+        "name": "Brakes, steering, tyres and lights are safe",
+        "ar": "سلامة المكابح والتوجيه والإطارات والإنارة",
+        "critical": true
+      },
+      {
+        "key": "load_security",
+        "name": "Coupling and load-restraint systems are serviceable",
+        "ar": "سلامة الاقتران وأنظمة تثبيت الحمولة",
+        "critical": true
+      }
+    ],
+    "power_industry": [
+      {
+        "key": "isolation",
+        "name": "Electrical isolation, earthing and protective devices are sound",
+        "ar": "سلامة العزل والتأريض وأجهزة الحماية الكهربائية",
+        "critical": true
+      },
+      {
+        "key": "energy",
+        "name": "Cooling, pressure containment and energy isolation are safe",
+        "ar": "سلامة التبريد واحتواء الضغط وعزل مصادر الطاقة",
+        "critical": true
+      }
+    ]
+  },
+  "location_templates": [
+    {
+      "key": "branch",
+      "name": "Branch Location Template",
+      "ar": "قالب موقع الفرع",
+      "kind": "branch"
+    },
+    {
+      "key": "warehouse",
+      "name": "Warehouse Location Template",
+      "ar": "قالب موقع المستودع",
+      "kind": "warehouse"
+    },
+    {
+      "key": "yard",
+      "name": "Yard Location Template",
+      "ar": "قالب موقع الساحة",
+      "kind": "yard"
+    },
+    {
+      "key": "workshop",
+      "name": "Workshop Location Template",
+      "ar": "قالب موقع الورشة",
+      "kind": "workshop"
+    }
+  ],
+  "products": [
+    {
+      "key": "diesel",
+      "name": "Diesel Fuel",
+      "ar": "وقود الديزل",
+      "unit": "litre",
+      "storable": true,
+      "service": false,
+      "active": true,
+      "sale_ok": false
+    },
+    {
+      "key": "gasoline",
+      "name": "Gasoline Fuel",
+      "ar": "وقود البنزين",
+      "unit": "litre",
+      "storable": true,
+      "service": false,
+      "active": true,
+      "sale_ok": false
+    },
+    {
+      "key": "electricity",
+      "name": "Equipment Electricity",
+      "ar": "طاقة كهربائية للمعدات",
+      "unit": "kwh",
+      "storable": false,
+      "service": true,
+      "active": true,
+      "sale_ok": false
+    },
+    {
+      "key": "hour_service",
+      "name": "Equipment Operating Hour Service",
+      "ar": "خدمة ساعة تشغيل المعدات",
+      "unit": "hour",
+      "storable": false,
+      "service": true,
+      "active": false,
+      "sale_ok": false
+    },
+    {
+      "key": "output_service",
+      "name": "Equipment Output Service",
+      "ar": "خدمة إنتاجية المعدات بالوحدة",
+      "unit": "unit",
+      "storable": false,
+      "service": true,
+      "active": false,
+      "sale_ok": false
+    },
+    {
+      "key": "trip_service",
+      "name": "Equipment Trip Service",
+      "ar": "خدمة رحلة معدات",
+      "unit": "trip",
+      "storable": false,
+      "service": true,
+      "active": false,
+      "sale_ok": false
+    }
+  ],
+  "cost_rules": [
+    {
+      "key": "operating",
+      "name": "Shared Equipment Overhead by Operating Hours",
+      "ar": "توزيع المصروفات المشتركة بحسب ساعات التشغيل",
+      "driver": "operating"
+    },
+    {
+      "key": "productive",
+      "name": "Shared Equipment Overhead by Productive Hours",
+      "ar": "توزيع المصروفات المشتركة بحسب الساعات المنتجة",
+      "driver": "productive"
+    },
+    {
+      "key": "operations",
+      "name": "Shared Equipment Overhead by Work Orders",
+      "ar": "توزيع المصروفات المشتركة بحسب أوامر التشغيل",
+      "driver": "operations"
+    }
+  ]
+}

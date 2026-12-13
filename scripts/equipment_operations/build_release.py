@@ -20,7 +20,7 @@ files = {}
 for pattern in (
     "addons/equipment_operations_*/**/*",
     "docs/equipment_operations/**/*",
-    "scripts/equipment_operations/*",
+    "scripts/equipment_operations/**/*",
 ):
     for file in root.glob(pattern):
         if file.is_file() and "__pycache__" not in file.parts and file.suffix != ".pyc":

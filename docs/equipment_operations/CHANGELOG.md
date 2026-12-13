@@ -1,5 +1,13 @@
 # Changelog
 
+## Company reference profile 1.0 — compatible with 19.0.1.8.0, 2026-12-13
+
+- Added explicit-company bilingual reference import with native units and stable import identities.
+- Seeded hierarchical categories, scoped operations, controlled statuses, checklists, approval tiers, energy products and cost drivers.
+- Kept unverified physical-site and service templates inactive; preserved local edits and rejected unmapped collisions.
+- Twelve isolated ORM acceptance cases passed; actual company import and zero-create repeat were verified.
+- No runtime addon schema/version change; see MASTER_DATA_SETUP_AR.md.
+
 ## 19.0.1.8.0 — explicit dispatch stage and release acceptance, 2026-12-13
 
 - Added the Scheduled → Assigned request stage with source-derived transitions and link-preserving migration.

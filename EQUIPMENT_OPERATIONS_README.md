@@ -51,3 +51,7 @@ repository addon is a runtime dependency. Custom addon license: LGPL-3.
 Version 1.5.1 adds administrator-operated isolated sample data: see
 [Arabic demonstration guide](docs/equipment_operations/DEMO_DATA_AR.md).
 The generator preserves real approval and accounting workflows.
+
+A repeat-safe bilingual company reference catalog is available in
+[master-data setup](docs/equipment_operations/MASTER_DATA_SETUP_AR.md). It preserves
+local edits and keeps unverified site/service templates inactive.

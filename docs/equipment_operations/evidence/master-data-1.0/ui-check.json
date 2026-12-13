@@ -1,0 +1,23 @@
+{
+  "checks": [
+    {
+      "screen": "categories",
+      "rows": 24,
+      "arabic": true,
+      "company_scope": 1
+    },
+    {
+      "screen": "operation-types",
+      "rows": 12,
+      "arabic": true,
+      "company_scope": 1
+    },
+    {
+      "screen": "statuses",
+      "rows": 11,
+      "arabic": true,
+      "company_scope": 1
+    }
+  ],
+  "javascript_errors": []
+}

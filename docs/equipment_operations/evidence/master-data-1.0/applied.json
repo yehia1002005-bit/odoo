@@ -1,0 +1,36 @@
+{
+  "catalog_version": "1.0",
+  "catalog_sha256": "fbc335e5f0ccab4a4dc2688392b1a368272c145d6b9a90790baf5c8df400b70a",
+  "company_id": 1,
+  "created": {
+    "uom.uom": 4,
+    "maintenance.equipment.category": 24,
+    "equipment.operation.type": 12,
+    "equipment.operation.status.policy": 11,
+    "equipment.operation.inspection.template": 19,
+    "equipment.operation.inspection.template.line": 171,
+    "equipment.operation.approval.rule": 2,
+    "equipment.operation.location": 4,
+    "product.product": 6,
+    "equipment.operation.cost.rule": 3
+  },
+  "preserved": {},
+  "created_total": 256,
+  "native_units_activated": [
+    "uom.product_uom_cubic_meter",
+    "uom.product_uom_km"
+  ],
+  "native_units_reused": 10,
+  "transaction_counts_unchanged": true,
+  "scope": "Company reference configuration; no physical equipment, stock, invoices, amounts, rates or invented qualifications.",
+  "pending_business_inputs": [
+    "Company legal/country/currency and tax/account validation",
+    "Actual sites/timezones and named site responsibility before activating location templates",
+    "Two different qualified approval users and actual operator/employee qualifications",
+    "Review category checklists against manufacturer and safety requirements",
+    "Approve service prices/taxes/accounts before activating service templates",
+    "Actual equipment, meter baselines, OEM maintenance intervals and measured consumption standards"
+  ],
+  "database": "equipment_operations",
+  "mode": "applied"
+}

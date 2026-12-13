@@ -35,3 +35,7 @@ Current release: [1.8 workflow, positive financial acceptance, security, load/re
 [44-section comparison](MASTER_REQUIREMENTS_REVIEW_AR.md) remains the detailed scope reference.
 [Sample-data guide](DEMO_DATA_AR.md): explicit isolated company, repeat-safe generation and archival.
 Earlier release evidence retains its actual execution date.
+
+[Company master-data setup (Arabic)](MASTER_DATA_SETUP_AR.md): repeat-safe bilingual
+reference catalog, actual application evidence, inactive site/service templates and
+remaining organization-specific inputs. Compatible with the current 1.8 release.
