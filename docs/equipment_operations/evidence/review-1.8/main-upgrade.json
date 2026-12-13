@@ -1,0 +1,11 @@
+{
+  "database": "equipment_operations",
+  "addons": 9,
+  "installed_version": "19.0.1.8.0",
+  "retained_demo_equipment": 6,
+  "retained_demo_draft_requests": 4,
+  "backup": "pre-1.8 database + matching filestore + private config",
+  "http_login": "PASS",
+  "positive_financial_fixtures": "isolated equipment_acceptance18 only",
+  "production_deployed": false
+}

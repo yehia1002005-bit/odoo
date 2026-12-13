@@ -5,9 +5,9 @@ flowchart LR
   R[Requester draft] --> S[Submit]
   S --> A[Independent supervisor approval]
   S --> X[Reject or return for amendment]
-  A --> W[Create work orders]
+  A --> W[Create dated orders: request Scheduled]
   W --> C[Company/site/category/qualification/maintenance checks]
-  C --> B[Concurrent-safe equipment/operator reservation]
+  C --> B[Concurrent-safe reservation and release: request Assigned]
   B --> D[Schedule and supervisor start]
   D --> O[Assigned operator start]
   O --> T[Productive / waiting / downtime segments]
@@ -44,8 +44,10 @@ flowchart LR
   AP --> RV[Documented reversal preserves original source]
 ```
 
-Cross-company ownership transfer and canceled commercial allocation reassignment
-remain outside these flows. The 1.2 paths below preserve original evidence.
+Cross-company ownership transfer and reassignment to a different commercial source
+remain outside these flows. Cancelled uninvoiced quotations can be restored with a
+reason while preserving source allocations; partial invoices reserve native quantities
+and posted corrections remain native credits. The 1.2 paths below preserve original evidence.
 
 
 ```mermaid

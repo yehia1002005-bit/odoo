@@ -1,0 +1,118 @@
+{
+  "finance": {
+    "heading": "الرقابة المالية وربحية المعدات",
+    "cards": [
+      "200.00",
+      "100.00",
+      "100.00",
+      "50.0"
+    ],
+    "sizes": [
+      {
+        "size": "desktop",
+        "width": 1440,
+        "rtl": true,
+        "horizontal_overflow": false
+      },
+      {
+        "size": "phone",
+        "width": 390,
+        "rtl": true,
+        "horizontal_overflow": false
+      },
+      {
+        "size": "tablet",
+        "width": 768,
+        "rtl": true,
+        "horizontal_overflow": false
+      }
+    ],
+    "source_rows": 2
+  },
+  "fuel": {
+    "heading": "التحكم في الوقود والطاقة",
+    "cards": [
+      "0",
+      "0",
+      "1",
+      "0"
+    ],
+    "sizes": [
+      {
+        "size": "desktop",
+        "width": 1440,
+        "rtl": true,
+        "horizontal_overflow": false
+      },
+      {
+        "size": "phone",
+        "width": 390,
+        "rtl": true,
+        "horizontal_overflow": false
+      },
+      {
+        "size": "tablet",
+        "width": 768,
+        "rtl": true,
+        "horizontal_overflow": false
+      }
+    ],
+    "source_rows": 1
+  },
+  "billing": {
+    "heading": "التحكم في فوترة خدمات المعدات",
+    "cards": [
+      "0",
+      "0",
+      "2",
+      "0"
+    ],
+    "sizes": [
+      {
+        "size": "desktop",
+        "width": 1440,
+        "rtl": true,
+        "horizontal_overflow": false
+      },
+      {
+        "size": "phone",
+        "width": 390,
+        "rtl": true,
+        "horizontal_overflow": false
+      },
+      {
+        "size": "tablet",
+        "width": 768,
+        "rtl": true,
+        "horizontal_overflow": false
+      }
+    ],
+    "source_rows": 2
+  },
+  "assigned_request": {
+    "stage": "مخصص",
+    "role": "dispatcher",
+    "sizes": [
+      {
+        "size": "desktop",
+        "width": 1440,
+        "rtl": true,
+        "horizontal_overflow": false
+      },
+      {
+        "size": "phone",
+        "width": 390,
+        "rtl": true,
+        "horizontal_overflow": false
+      },
+      {
+        "size": "tablet",
+        "width": 768,
+        "rtl": true,
+        "horizontal_overflow": false
+      }
+    ]
+  },
+  "javascript_errors": [],
+  "scope": "Isolated synthetic positive financial fixtures; automated browser/visual review, not customer or physical-device acceptance."
+}
