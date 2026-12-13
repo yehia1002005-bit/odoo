@@ -206,3 +206,42 @@ class TestEquipmentFuel(TestEquipmentDispatch):
         backorder.move_ids.picked = True
         backorder.move_ids._action_done()
         self.assertEqual(request.net_issued_quantity, 20)
+
+    def test_fuel_workspace_uses_real_approval_and_completed_stock_evidence(self):
+        from odoo import fields
+        dashboard = self.env['equipment.operation.dashboard'].create({'company_id': self.company.id,
+            'equipment_id': self.equipment.id, 'date_from': fields.Date.today(),
+            'date_to': fields.Date.today(), 'perspective': 'fuel'})
+        request = self._fuel_request()
+        request.action_submit()
+        self.assertEqual(dashboard.fuel_workspace['cards'][0]['value'], 1)
+        action = dashboard.action_open_fuel_queue('submitted')
+        self.assertIn(request, self.env[action['res_model']].search(action['domain']))
+        request.action_approve()
+        request.action_create_transfer()
+        self.env['stock.quant']._update_available_quantity(self.product, self.warehouse.lot_stock_id, 100)
+        move = request.picking_id.move_ids
+        move._action_assign()
+        move.quantity = 20
+        move.picked = True
+        move._action_done()
+        dashboard.invalidate_recordset()
+        self.assertEqual(dashboard.fuel_workspace['cards'][2]['value'], 1)
+        self.assertEqual(dashboard.fuel_workspace['issue_rows'][0]['issued'], 20)
+        self.assertEqual(dashboard.fuel_workspace['issue_rows'][0]['net'], 20)
+        from odoo import Command
+        other_site = self.env['equipment.operation.location'].create({'name': 'Restricted fuel site', 'code': 'FUEL16-RESTRICTED'})
+        other_user = self.env['res.users'].create({'name': 'Restricted stock reader', 'login': 'fuel16-restricted-reader',
+            'company_id': self.company.id, 'company_ids': [Command.set(self.company.ids)],
+            'equipment_location_ids': [Command.set(other_site.ids)],
+            'group_ids': [Command.set((self.env.ref('equipment_operations_management.group_requester') |
+                                       self.env.ref('stock.group_stock_user')).ids)]})
+        self.assertEqual(self.env['stock.move'].with_user(other_user).search_count([('id', '=', move.id)]), 1)
+        restricted = self.env['equipment.operation.dashboard'].with_user(other_user).create({
+            'company_id': self.company.id, 'date_from': fields.Date.today(),
+            'date_to': fields.Date.today(), 'perspective': 'fuel'})
+        self.assertEqual(restricted.fuel_workspace['cards'][2]['value'], 0)
+        dashboard.operator_id = self.operator
+        self.assertIsNone(dashboard.fuel_workspace['cards'][2]['value'])
+        with self.assertRaises(UserError):
+            dashboard.action_open_fuel_queue('issues')

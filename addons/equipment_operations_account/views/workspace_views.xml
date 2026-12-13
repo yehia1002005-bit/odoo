@@ -1,0 +1,76 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+  <menuitem id="menu_finance_root" name="Financial Management" parent="equipment_operations_management.menu_root" sequence="70" groups="equipment_operations_account.group_finance_viewer"/>
+  <record id="menu_costs" model="ir.ui.menu">
+    <field name="parent_id" ref="menu_finance_root"/>
+    <field name="sequence">20</field>
+  </record>
+  <menuitem id="menu_financial_workspace" name="Finance Dashboard" parent="menu_finance_root" action="action_dashboard_finance" sequence="1"/>
+  <record id="action_equipment_revenue" model="ir.actions.server">
+    <field name="name">Posted Equipment Revenue</field>
+    <field name="model_id" ref="equipment_operations_dashboard.model_equipment_operation_dashboard"/>
+    <field name="state">code</field>
+    <field name="code">action = env['equipment.operation.dashboard'].action_open_equipment_revenue_library()</field>
+    <field name="group_ids" eval="[Command.link(ref('equipment_operations_account.group_finance_viewer'))]"/>
+  </record>
+  <record id="action_order_costs" model="ir.actions.act_window">
+    <field name="name">Operation Cost Allocations</field>
+    <field name="res_model">equipment.operation.cost</field>
+    <field name="view_mode">list,form,pivot</field>
+    <field name="domain">[('order_id','!=',False)]</field>
+    <field name="context">{'group_by':'order_id'}</field>
+  </record>
+  <menuitem id="menu_operation_costs" name="Operation Costs" parent="menu_costs" action="action_order_costs" sequence="15"/>
+  <menuitem id="menu_equipment_revenue" name="Posted Equipment Revenue" parent="menu_finance_root" action="action_equipment_revenue" sequence="30"/>
+  <menuitem id="menu_equipment_profitability" name="Equipment Profitability Analysis" parent="menu_finance_root" action="action_dashboard_finance" sequence="40"/>
+  <record id="view_financial_source_review" model="ir.ui.view">
+    <field name="name">equipment.financial.source.review</field>
+    <field name="model">equipment.operation.dashboard</field>
+    <field name="arch" type="xml">
+      <form create="0" edit="0" delete="0" class="o_equipment_workspace">
+        <sheet>
+          <group>
+            <field name="company_id"/>
+            <field name="equipment_id"/>
+            <field name="location_id"/>
+            <field name="date_from"/>
+            <field name="date_to"/>
+          </group>
+          <group string="Posted Finance in Company Currency" groups="equipment_operations_account.group_finance_viewer">
+            <field name="currency_id"/>
+            <field name="posted_external_revenue"/>
+            <field name="allocated_posted_cost"/>
+            <field name="allocated_result"/>
+            <button name="action_open_posted_revenue" type="object" string="Open Posted Revenue Sources"/>
+            <button name="action_open_posted_costs" type="object" string="Open Source Cost Allocations"/>
+          </group>
+          <p>Review both source sets. Allocated results exclude unallocated expenses and are not a statement of complete operating profit.</p>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="view_finance_workspace_payload" model="ir.ui.view">
+    <field name="name">equipment.finance.workspace.payload</field>
+    <field name="model">equipment.operation.dashboard</field>
+    <field name="inherit_id" ref="equipment_operations_dashboard.view_dashboard_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet" position="inside">
+        <field name="finance_workspace" invisible="1" groups="equipment_operations_account.group_finance_viewer"/>
+      </xpath>
+    </field>
+  </record>
+  <menuitem id="menu_financial_reports" name="Financial Reports" parent="equipment_operations_management.menu_reports_root" sequence="50" groups="equipment_operations_account.group_finance_viewer"/>
+  <menuitem id="menu_report_posted_costs" name="Posted Operating Cost Reports" parent="menu_financial_reports" action="action_actual_costs"/>
+  <menuitem id="menu_report_equipment_revenue" name="Equipment Revenue Reports" parent="menu_financial_reports" action="action_equipment_revenue"/>
+  <menuitem id="menu_report_profitability" name="Equipment Profitability Report" parent="menu_financial_reports" action="action_dashboard_finance"/>
+  <record id="action_equipment_costs" model="ir.actions.act_window">
+    <field name="name">Equipment Costs</field>
+    <field name="res_model">equipment.operation.cost</field>
+    <field name="view_mode">list,form,pivot</field>
+    <field name="context">{'group_by':'equipment_id'}</field>
+  </record>
+  <record id="menu_cost_records" model="ir.ui.menu">
+    <field name="name">Equipment Costs</field>
+    <field name="action" ref="action_equipment_costs"/>
+  </record>
+</odoo>

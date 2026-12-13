@@ -45,6 +45,11 @@ class TestEquipmentCommercial(TestEquipmentExecution, AccountTestInvoicingCommon
         line = log.sale_line_ids
         self.assertEqual(line.product_uom_qty, 2)
         line.order_id.action_confirm()
+        queue = self.env['equipment.operation.dashboard'].create({'company_id': log.company_id.id,
+            'date_from': log.date, 'date_to': log.date})
+        self.assertEqual(queue.billing_workspace['cards'][0]['value'], 1)
+        action = queue.action_open_billing_queue('pending')
+        self.assertIn(line, self.env[action['res_model']].search(action['domain']))
         invoice = line.order_id._create_invoices()
         self.assertEqual(len(invoice), 1)
         invoice.action_post()
@@ -62,6 +67,12 @@ class TestEquipmentCommercial(TestEquipmentExecution, AccountTestInvoicingCommon
             }
         )
         self.assertEqual(dashboard.posted_external_revenue, 200)
+        self.assertEqual(dashboard.finance_workspace['cards'][0]['value'], 200)
+        self.assertEqual(dashboard.billing_workspace['cards'][2]['value'], 1)
+        action = dashboard.action_open_billing_queue('posted')
+        self.assertEqual(self.env[action['res_model']].search(action['domain']), invoice)
+        revenue_action = dashboard.action_open_posted_revenue()
+        self.assertIn(source, self.env[revenue_action['res_model']].search(revenue_action['domain']))
         with self.assertRaises(UserError):
             line.order_id._create_invoices()
         with self.assertRaises(UserError):
@@ -71,3 +82,32 @@ class TestEquipmentCommercial(TestEquipmentExecution, AccountTestInvoicingCommon
         order, log = self._approved_billable_log()
         with self.assertRaises(UserError):
             log.action_prepare_sale()
+
+    def test_billing_filters_match_one_invoice_line_not_different_lines(self):
+        order, log = self._approved_billable_log()
+        customer = self.env['res.partner'].create({'name': 'Scoped billing customer'})
+        order.request_id._workflow_write({'customer_id': customer.id})
+        log.action_prepare_sale()
+        log.sale_line_ids.order_id.action_confirm()
+        invoice = log.sale_line_ids.order_id._create_invoices()
+        other_site = self.env['equipment.operation.location'].create({'name': 'Other billing site', 'code': 'BILL16'})
+        other_asset = self.env['maintenance.equipment'].create({'name': 'Other billing asset',
+            'operation_enabled': True, 'operation_code': 'BILL16', 'category_id': self.category.id,
+            'operation_location_id': other_site.id})
+        request = self._request()
+        request.location_id = other_site
+        request.action_submit()
+        request.action_approve()
+        other_order = self.env['equipment.operation.order'].browse(request.action_create_order()['res_id'])
+        invoice.write({'invoice_line_ids': [Command.create({'name': 'Other draft service',
+            'product_id': log.service_product_id.id, 'quantity': 1, 'price_unit': 100,
+            'account_id': self.company_data['default_account_revenue'].id,
+            'equipment_operation_equipment_id': other_asset.id,
+            'equipment_operation_order_id': other_order.id, 'equipment_revenue_kind': 'service'})]})
+        dashboard = self.env['equipment.operation.dashboard'].create({'company_id': invoice.company_id.id,
+            'date_from': invoice.date, 'date_to': invoice.date,
+            'equipment_id': self.equipment.id, 'location_id': other_site.id})
+        self.assertFalse(dashboard._billing_invoice_ids())
+        self.assertEqual(dashboard.billing_workspace['cards'][1]['value'], 0)
+        dashboard.location_id = self.location
+        self.assertEqual(dashboard._billing_invoice_ids(), invoice.ids)

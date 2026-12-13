@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 20:46+0000\n"
-"PO-Revision-Date: 2026-12-12 20:46+0000\n"
+"POT-Creation-Date: 2026-12-13 02:03+0000\n"
+"PO-Revision-Date: 2026-12-13 02:03+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -130,6 +130,12 @@ msgid "Allocated Margin"
 msgstr ""
 
 #. module: equipment_operations_account
+#. odoo-python
+#: code:addons/equipment_operations_account/models/workspace.py:0
+msgid "Allocated Margin (%)"
+msgstr ""
+
+#. module: equipment_operations_account
 #: model:ir.model.fields.selection,name:equipment_operations_account.selection__equipment_operation_cost__kind__overhead
 #: model:ir.model.fields.selection,name:equipment_operations_account.selection__equipment_operation_cost_rule__kind__overhead
 msgid "Allocated Overhead"
@@ -138,6 +144,12 @@ msgstr ""
 #. module: equipment_operations_account
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_dashboard__allocated_posted_cost
 msgid "Allocated Posted Cost"
+msgstr ""
+
+#. module: equipment_operations_account
+#. odoo-python
+#: code:addons/equipment_operations_account/models/workspace.py:0
+msgid "Allocated Posted Operating Costs"
 msgstr ""
 
 #. module: equipment_operations_account
@@ -334,6 +346,13 @@ msgstr ""
 #. module: equipment_operations_account
 #: model_terms:ir.ui.view,arch_db:equipment_operations_account.view_cost_review_form
 msgid "Certify Financial Coverage"
+msgstr ""
+
+#. module: equipment_operations_account
+#. odoo-python
+#: code:addons/equipment_operations_account/models/workspace.py:0
+msgid ""
+"Clear activity filters before reviewing equipment-level financial totals."
 msgstr ""
 
 #. module: equipment_operations_account
@@ -606,11 +625,6 @@ msgid "Equipment Cost Accountant"
 msgstr ""
 
 #. module: equipment_operations_account
-#: model:ir.ui.menu,name:equipment_operations_account.menu_cost_records
-msgid "Equipment Cost Allocations"
-msgstr ""
-
-#. module: equipment_operations_account
 #: model:ir.model,name:equipment_operations_account.model_equipment_operation_cost
 msgid "Equipment Cost Estimate and Posted Expense Allocation"
 msgstr ""
@@ -623,6 +637,8 @@ msgstr ""
 
 #. module: equipment_operations_account
 #: model:ir.actions.act_window,name:equipment_operations_account.action_costs
+#: model:ir.actions.act_window,name:equipment_operations_account.action_equipment_costs
+#: model:ir.ui.menu,name:equipment_operations_account.menu_cost_records
 msgid "Equipment Costs"
 msgstr ""
 
@@ -657,14 +673,31 @@ msgid "Equipment Posted Cost Distribution Rule"
 msgstr ""
 
 #. module: equipment_operations_account
+#: model:ir.ui.menu,name:equipment_operations_account.menu_equipment_profitability
+msgid "Equipment Profitability Analysis"
+msgstr ""
+
+#. module: equipment_operations_account
 #: model:ir.actions.report,name:equipment_operations_account.action_report_profitability
 #: model:ir.model,name:equipment_operations_account.model_report_equipment_operations_account_profitability
+#: model:ir.ui.menu,name:equipment_operations_account.menu_report_profitability
 msgid "Equipment Profitability Report"
 msgstr ""
 
 #. module: equipment_operations_account
 #: model:ir.model.fields,field_description:equipment_operations_account.field_account_move_line__equipment_revenue_kind
 msgid "Equipment Revenue Classification"
+msgstr ""
+
+#. module: equipment_operations_account
+#: model:ir.ui.menu,name:equipment_operations_account.menu_report_equipment_revenue
+msgid "Equipment Revenue Reports"
+msgstr ""
+
+#. module: equipment_operations_account
+#. odoo-python
+#: code:addons/equipment_operations_account/models/workspace.py:0
+msgid "Equipment financial viewing rights are required."
 msgstr ""
 
 #. module: equipment_operations_account
@@ -707,7 +740,13 @@ msgstr ""
 #. module: equipment_operations_account
 #: model:ir.actions.act_window,name:equipment_operations_account.action_dashboard_finance
 #: model:ir.ui.menu,name:equipment_operations_account.menu_dashboard_finance
+#: model:ir.ui.menu,name:equipment_operations_account.menu_financial_workspace
 msgid "Finance Dashboard"
+msgstr ""
+
+#. module: equipment_operations_account
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_dashboard__finance_workspace
+msgid "Finance Workspace"
 msgstr ""
 
 #. module: equipment_operations_account
@@ -719,6 +758,22 @@ msgstr ""
 #: model:ir.actions.act_window,name:equipment_operations_account.action_cost_review
 #: model:ir.ui.menu,name:equipment_operations_account.menu_cost_review
 msgid "Financial Coverage Reviews"
+msgstr ""
+
+#. module: equipment_operations_account
+#: model:ir.ui.menu,name:equipment_operations_account.menu_finance_root
+msgid "Financial Management"
+msgstr ""
+
+#. module: equipment_operations_account
+#: model:ir.ui.menu,name:equipment_operations_account.menu_financial_reports
+msgid "Financial Reports"
+msgstr ""
+
+#. module: equipment_operations_account
+#. odoo-python
+#: code:addons/equipment_operations_account/models/workspace.py:0
+msgid "Financial Source Review"
 msgstr ""
 
 #. module: equipment_operations_account
@@ -1193,7 +1248,13 @@ msgid "Open Capital Sources"
 msgstr ""
 
 #. module: equipment_operations_account
+#: model_terms:ir.ui.view,arch_db:equipment_operations_account.view_financial_source_review
+msgid "Open Posted Revenue Sources"
+msgstr ""
+
+#. module: equipment_operations_account
 #: model_terms:ir.ui.view,arch_db:equipment_operations_account.view_financial_dashboard
+#: model_terms:ir.ui.view,arch_db:equipment_operations_account.view_financial_source_review
 msgid "Open Source Cost Allocations"
 msgstr ""
 
@@ -1205,6 +1266,16 @@ msgstr ""
 #. module: equipment_operations_account
 #: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_dashboard__operating_cashflow
 msgid "Operating Cashflow"
+msgstr ""
+
+#. module: equipment_operations_account
+#: model:ir.actions.act_window,name:equipment_operations_account.action_order_costs
+msgid "Operation Cost Allocations"
+msgstr ""
+
+#. module: equipment_operations_account
+#: model:ir.ui.menu,name:equipment_operations_account.menu_operation_costs
+msgid "Operation Costs"
 msgstr ""
 
 #. module: equipment_operations_account
@@ -1234,6 +1305,12 @@ msgid "Posted Actual"
 msgstr ""
 
 #. module: equipment_operations_account
+#. odoo-python
+#: code:addons/equipment_operations_account/models/workspace.py:0
+msgid "Posted Cost Classification Sources"
+msgstr ""
+
+#. module: equipment_operations_account
 #: model:ir.ui.menu,name:equipment_operations_account.menu_actual_costs
 msgid "Posted Costs Analysis"
 msgstr ""
@@ -1246,6 +1323,18 @@ msgstr ""
 #. module: equipment_operations_account
 #: model:ir.model,name:equipment_operations_account.model_equipment_operation_cashflow
 msgid "Posted Equipment Cash Flow Allocation"
+msgstr ""
+
+#. module: equipment_operations_account
+#: model:ir.actions.server,name:equipment_operations_account.action_equipment_revenue
+#: model:ir.ui.menu,name:equipment_operations_account.menu_equipment_revenue
+msgid "Posted Equipment Revenue"
+msgstr ""
+
+#. module: equipment_operations_account
+#. odoo-python
+#: code:addons/equipment_operations_account/models/workspace.py:0
+msgid "Posted Equipment Service Revenue Sources"
 msgstr ""
 
 #. module: equipment_operations_account
@@ -1265,8 +1354,20 @@ msgid "Posted External Revenue"
 msgstr ""
 
 #. module: equipment_operations_account
+#. odoo-python
+#: code:addons/equipment_operations_account/models/workspace.py:0
+msgid "Posted External Service Revenue"
+msgstr ""
+
+#. module: equipment_operations_account
 #: model_terms:ir.ui.view,arch_db:equipment_operations_account.view_financial_dashboard
+#: model_terms:ir.ui.view,arch_db:equipment_operations_account.view_financial_source_review
 msgid "Posted Finance in Company Currency"
+msgstr ""
+
+#. module: equipment_operations_account
+#: model:ir.ui.menu,name:equipment_operations_account.menu_report_posted_costs
+msgid "Posted Operating Cost Reports"
 msgstr ""
 
 #. module: equipment_operations_account
@@ -1319,6 +1420,12 @@ msgid "Responsible User"
 msgstr ""
 
 #. module: equipment_operations_account
+#. odoo-python
+#: code:addons/equipment_operations_account/models/workspace.py:0
+msgid "Result After Posted Cost Allocation"
+msgstr ""
+
+#. module: equipment_operations_account
 #: model_terms:ir.ui.view,arch_db:equipment_operations_account.view_financial_dashboard
 msgid ""
 "Result includes only approved allocations from posted expenses. Reconcile "
@@ -1367,6 +1474,13 @@ msgstr ""
 #: model:ir.model.fields.selection,name:equipment_operations_account.selection__equipment_operation_investment__state__reversed
 #: model:ir.model.fields.selection,name:equipment_operations_account.selection__equipment_operation_ledger_allocation__state__reversed
 msgid "Reversed"
+msgstr ""
+
+#. module: equipment_operations_account
+#: model_terms:ir.ui.view,arch_db:equipment_operations_account.view_financial_source_review
+msgid ""
+"Review both source sets. Allocated results exclude unallocated expenses and "
+"are not a statement of complete operating profit."
 msgstr ""
 
 #. module: equipment_operations_account
@@ -1497,6 +1611,12 @@ msgstr ""
 #: model:ir.model.fields,help:equipment_operations_account.field_equipment_operation_investment__activity_exception_decoration
 #: model:ir.model.fields,help:equipment_operations_account.field_equipment_operation_ledger_allocation__activity_exception_decoration
 msgid "Type of the exception activity on record."
+msgstr ""
+
+#. module: equipment_operations_account
+#. odoo-python
+#: code:addons/equipment_operations_account/models/workspace.py:0
+msgid "Unknown operating cost classification."
 msgstr ""
 
 #. module: equipment_operations_account

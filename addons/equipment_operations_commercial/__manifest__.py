@@ -1,5 +1,5 @@
 {'name': 'Equipment Operations - Commercial Services',
- 'version': '19.0.1.5.1',
+ 'version': '19.0.1.6.0',
  'author': 'Equipment Operations Project',
  'license': 'LGPL-3',
  'depends': ['equipment_operations_account', 'sale_management', 'purchase'],
@@ -7,5 +7,6 @@
           'security/ir.model.access.csv',
           'security/rental_security.xml',
           'views/commercial_views.xml',
-          'views/rental_views.xml'],
+          'views/rental_views.xml',
+          'views/workspace_views.xml'],
  'installable': True}

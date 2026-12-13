@@ -24,6 +24,9 @@ class TestEquipmentExecution(TestEquipmentDispatch):
         order, log = self._running_order_log()
         with freeze_time(self.start):
             log.action_start()
+            self.equipment.invalidate_recordset()
+            self.assertEqual(self.equipment.current_operation_operator_id, self.operator)
+            self.assertEqual(self.equipment.active_operation_order_id, order)
         with freeze_time(self.start + timedelta(hours=1)):
             log.action_pause()
         with freeze_time(self.start + timedelta(hours=1, minutes=30)):

@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+  <record id="view_equipment_safety_card" model="ir.ui.view">
+    <field name="name">equipment.safety.card</field>
+    <field name="model">maintenance.equipment</field>
+    <field name="inherit_id" ref="equipment_operations_management.view_equipment_kanban"/>
+    <field name="arch" type="xml">
+      <xpath expr="//kanban/templates" position="before">
+        <field name="operation_safety_blocked"/>
+        <field name="operation_meter_maintenance_due"/>
+      </xpath>
+      <xpath expr="//div[hasclass('o_equipment_card_facts')]" position="after">
+        <div class="o_equipment_card_alert text-danger" t-if="record.operation_safety_blocked.raw_value">
+          <i class="fa fa-shield"/> Critical Safety Hold</div>
+        <div class="o_equipment_card_alert text-warning" t-if="record.operation_meter_maintenance_due.raw_value">
+          <i class="fa fa-wrench"/> Meter Maintenance Due</div>
+      </xpath>
+    </field>
+  </record>
+</odoo>

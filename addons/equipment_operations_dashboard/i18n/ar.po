@@ -368,6 +368,7 @@ msgstr "قائمة التشغيل"
 #: model:ir.model.fields,field_description:equipment_operations_dashboard.field_equipment_operation_dashboard__display_name
 #: model:ir.model.fields,field_description:equipment_operations_dashboard.field_report_equipment_operations_dashboard_executive__display_name
 #: model:ir.model.fields,field_description:equipment_operations_dashboard.field_equipment_operation_demo_workspace__display_name
+#: model:ir.model.fields,field_description:equipment_operations_dashboard.field_maintenance_equipment__display_name
 msgid "Display Name"
 msgstr "اسم العرض"
 
@@ -426,6 +427,7 @@ msgstr "إدارة وتشغيل المعدات"
 #. odoo-python
 #: code:addons/equipment_operations_dashboard/models/dashboard.py:0
 #: model_terms:ir.ui.view,arch_db:equipment_operations_dashboard.view_dashboard_form
+#: code:addons/equipment_operations_dashboard/models/workspace_heading.py:0
 msgid "Equipment Operations Overview"
 msgstr "نظرة عامة على تشغيل المعدات"
 
@@ -499,6 +501,7 @@ msgstr "ساعة"
 #: model:ir.model.fields,field_description:equipment_operations_dashboard.field_equipment_operation_dashboard__id
 #: model:ir.model.fields,field_description:equipment_operations_dashboard.field_report_equipment_operations_dashboard_executive__id
 #: model:ir.model.fields,field_description:equipment_operations_dashboard.field_equipment_operation_demo_workspace__id
+#: model:ir.model.fields,field_description:equipment_operations_dashboard.field_maintenance_equipment__id
 msgid "ID"
 msgstr "المُعرف"
 
@@ -547,6 +550,7 @@ msgstr "نظرة مباشرة على تشغيل المعدات"
 
 #. module: equipment_operations_dashboard
 #: model_terms:ir.ui.view,arch_db:equipment_operations_dashboard.view_dashboard_form
+#: code:addons/equipment_operations_dashboard/models/workspace_heading.py:0
 msgid "Live availability, approved work, and equipment readiness."
 msgstr "رؤية واضحة للتوافر، والتشغيل المعتمد، وجاهزية المعدات."
 
@@ -1085,3 +1089,382 @@ msgstr "فتح لوحة القيادة التجريبية"
 #: model:ir.module.module,shortdesc:base.module_equipment_operations_dashboard
 msgid "Equipment Operations - Live Dashboard"
 msgstr "إدارة المعدات - لوحات المؤشرات"
+
+#. module: equipment_operations_dashboard
+#: model_terms:ir.ui.view,arch_db:equipment_operations_dashboard.view_equipment_utilization_card
+msgid "<span>Month-to-date Utilization (%)</span>"
+msgstr "<span>نسبة الاستغلال منذ بداية الشهر (%)</span>"
+
+#. module: equipment_operations_dashboard
+#. odoo-javascript
+#: code:addons/equipment_operations_dashboard/static/src/overview/overview.xml:0
+msgid ""
+"Allocated results are not complete operating profit until all relevant "
+"expenses have been allocated and independently reviewed. Activity filters "
+"must be cleared before interpreting equipment-level financial totals."
+msgstr ""
+"لا تمثّل نتائج التخصيص ربحًا تشغيليًا كاملًا قبل تخصيص جميع المصروفات "
+"المعنية ومراجعتها باستقلالية. أزل مرشّحات النشاط قبل تفسير الإجماليات "
+"المالية على مستوى المعدة."
+
+#. module: equipment_operations_dashboard
+#. odoo-javascript
+#: code:addons/equipment_operations_dashboard/static/src/overview/overview.xml:0
+msgid ""
+"Approval and issue queues show the current backlog. Completed stock "
+"operations and measured consumption use the selected UTC period. An operator"
+" filter applies to measurements; request counters are unavailable for that "
+"filter."
+msgstr ""
+"تعرض قوائم الاعتماد والصرف الأعمال المعلّقة الحالية. تخضع الحركات المخزنية "
+"المنفذة والاستهلاك المقاس للفترة المحددة بالتوقيت العالمي. يطبّق مرشّح "
+"المشغّل على القياسات؛ ولا تتاح مؤشرات الطلبات عند استخدامه."
+
+#. module: equipment_operations_dashboard
+#. odoo-javascript
+#. odoo-python
+#: code:addons/equipment_operations_dashboard/models/workspace_heading.py:0
+#: code:addons/equipment_operations_dashboard/static/src/overview/overview.js:0
+msgid ""
+"Approve requests, trace physical issues and review independently measured "
+"consumption."
+msgstr ""
+"اعتماد الطلبات وتتبع الصرف الفعلي ومراجعة الاستهلاك المقاس بصورة مستقلة."
+
+#. module: equipment_operations_dashboard
+#. odoo-javascript
+#: code:addons/equipment_operations_dashboard/static/src/overview/overview.xml:0
+msgid "Approved measurements without a comparable fuel standard:"
+msgstr "قياسات معتمدة دون معيار وقود قابل للمقارنة:"
+
+#. module: equipment_operations_dashboard
+#. odoo-javascript
+#: code:addons/equipment_operations_dashboard/static/src/overview/overview.xml:0
+msgid "Approved service to customer invoice"
+msgstr "من الخدمة المعتمدة إلى فاتورة العميل"
+
+#. module: equipment_operations_dashboard
+#. odoo-javascript
+#: code:addons/equipment_operations_dashboard/static/src/overview/overview.xml:0
+msgid "Authorized database records"
+msgstr "سجلات قاعدة البيانات المصرّح بها"
+
+#. module: equipment_operations_dashboard
+#. odoo-javascript
+#: code:addons/equipment_operations_dashboard/static/src/overview/overview.xml:0
+msgid "CONTROLLED BILLING"
+msgstr "الفوترة الخاضعة للرقابة"
+
+#. module: equipment_operations_dashboard
+#: model_terms:ir.ui.view,arch_db:equipment_operations_dashboard.view_equipment_utilization_card
+msgid ""
+"Complete daily capacity and access to the full equipment log scope are "
+"required."
+msgstr ""
+"يتطلب المؤشر تقويم طاقة يوميًا مكتملًا وصلاحية الاطلاع على كامل نطاق سجلات "
+"المعدة."
+
+#. module: equipment_operations_dashboard
+#. odoo-javascript
+#. odoo-python
+#: code:addons/equipment_operations_dashboard/models/workspace_heading.py:0
+#: code:addons/equipment_operations_dashboard/static/src/overview/overview.js:0
+msgid "Equipment Billing Control"
+msgstr "التحكم في فوترة خدمات المعدات"
+
+#. module: equipment_operations_dashboard
+#. odoo-javascript
+#. odoo-python
+#: code:addons/equipment_operations_dashboard/models/workspace_heading.py:0
+#: code:addons/equipment_operations_dashboard/static/src/overview/overview.js:0
+msgid "Financial Control and Profitability"
+msgstr "الرقابة المالية وربحية المعدات"
+
+#. module: equipment_operations_dashboard
+#. odoo-javascript
+#. odoo-python
+#: code:addons/equipment_operations_dashboard/models/workspace_heading.py:0
+#: code:addons/equipment_operations_dashboard/static/src/overview/overview.js:0
+msgid ""
+"Follow approved services through quotations, partial invoicing and credit "
+"notes."
+msgstr ""
+"متابعة الخدمات المعتمدة عبر عروض الأسعار والفوترة الجزئية والإشعارات "
+"الدائنة."
+
+#. module: equipment_operations_dashboard
+#. odoo-javascript
+#. odoo-python
+#: code:addons/equipment_operations_dashboard/models/workspace_heading.py:0
+#: code:addons/equipment_operations_dashboard/static/src/overview/overview.js:0
+msgid "Fuel and Energy Control"
+msgstr "التحكم في الوقود والطاقة"
+
+#. module: equipment_operations_dashboard
+#. odoo-javascript
+#: code:addons/equipment_operations_dashboard/static/src/overview/overview.xml:0
+msgid "Fuel issued and returned by product and unit"
+msgstr "الوقود المصروف والمرتجع حسب المنتج ووحدة القياس"
+
+#. module: equipment_operations_dashboard
+#. odoo-javascript
+#: code:addons/equipment_operations_dashboard/static/src/overview/overview.xml:0
+msgid "INVENTORY EVIDENCE"
+msgstr "الأدلة المخزنية"
+
+#. module: equipment_operations_dashboard
+#. odoo-javascript
+#: code:addons/equipment_operations_dashboard/static/src/overview/overview.xml:0
+msgid ""
+"Invoice only approved, unbilled service quantities through the source sales "
+"document. Posting and partial invoicing retain duplicate-quantity controls."
+msgstr ""
+"تُفوتر كميات الخدمات المعتمدة وغير المفوترة فقط عبر مستند البيع الأصلي. تبقى"
+" ضوابط منع تكرار الكميات سارية عند الترحيل والفوترة الجزئية."
+
+#. module: equipment_operations_dashboard
+#. odoo-javascript
+#: code:addons/equipment_operations_dashboard/static/src/overview/overview.xml:0
+msgid "Issued"
+msgstr "المصروف"
+
+#. module: equipment_operations_dashboard
+#: model:ir.model,name:equipment_operations_dashboard.model_maintenance_equipment
+msgid "Maintenance Equipment"
+msgstr "المعدات"
+
+#. module: equipment_operations_dashboard
+#: model:ir.model.fields,field_description:equipment_operations_dashboard.field_maintenance_equipment__operation_month_utilization
+msgid "Month-to-date Utilization (%)"
+msgstr "نسبة الاستغلال منذ بداية الشهر (%)"
+
+#. module: equipment_operations_dashboard
+#. odoo-javascript
+#: code:addons/equipment_operations_dashboard/static/src/overview/overview.xml:0
+msgid "Net Issued"
+msgstr "صافي المصروف"
+
+#. module: equipment_operations_dashboard
+#. odoo-javascript
+#: code:addons/equipment_operations_dashboard/static/src/overview/overview.xml:0
+msgid ""
+"No approved measurements in this period. Record consumption against an "
+"approved operating log to populate this analysis."
+msgstr ""
+"لا توجد قياسات معتمدة خلال هذه الفترة. سجّل الاستهلاك مقابل سجل تشغيل معتمد "
+"لتعبئة هذا التحليل."
+
+#. module: equipment_operations_dashboard
+#. odoo-javascript
+#: code:addons/equipment_operations_dashboard/static/src/overview/overview.xml:0
+msgid ""
+"No visible completed fuel movements for this scope. Inventory read access is"
+" required to review stock issues."
+msgstr ""
+"لا توجد حركات وقود منفذة ظاهرة ضمن هذا النطاق. تتطلب مراجعة الصرف صلاحية "
+"قراءة المخزون."
+
+#. module: equipment_operations_dashboard
+#. odoo-javascript
+#: code:addons/equipment_operations_dashboard/static/src/overview/overview.xml:0
+msgid "Open Posted Revenue Sources"
+msgstr "فتح مصادر الإيرادات المرحلة"
+
+#. module: equipment_operations_dashboard
+#. odoo-javascript
+#: code:addons/equipment_operations_dashboard/static/src/overview/overview.xml:0
+msgid "Open Source Cost Allocations"
+msgstr "فتح تخصيصات التكاليف المصدرية"
+
+#. module: equipment_operations_dashboard
+#. odoo-javascript
+#. odoo-python
+#: code:addons/equipment_operations_dashboard/models/workspace_heading.py:0
+#: code:addons/equipment_operations_dashboard/static/src/overview/overview.js:0
+msgid "Operating Cost Intelligence"
+msgstr "تحليل تكاليف التشغيل"
+
+#. module: equipment_operations_dashboard
+#: model:ir.model.fields,field_description:equipment_operations_dashboard.field_maintenance_equipment__operation_capacity_ids
+msgid "Operation Capacity"
+msgstr "تقويم الطاقة التشغيلية"
+
+#. module: equipment_operations_dashboard
+#: model:ir.model.fields,field_description:equipment_operations_dashboard.field_maintenance_equipment__operation_month_utilization_defined
+msgid "Operation Month Utilization Defined"
+msgstr "قابلية احتساب الاستغلال الشهري"
+
+#. module: equipment_operations_dashboard
+#. odoo-javascript
+#: code:addons/equipment_operations_dashboard/static/src/overview/overview.xml:0
+msgid ""
+"Posted costs and external revenue only, in the selected company currency. "
+"Internal charges and equipment disposals are excluded from service revenue."
+msgstr ""
+"تكاليف مرحلة وإيرادات خارجية فقط بعملة الشركة المحددة. لا تُصنّف التحميلات "
+"الداخلية أو بيع المعدات ضمن إيرادات الخدمات."
+
+#. module: equipment_operations_dashboard
+#. odoo-javascript
+#: code:addons/equipment_operations_dashboard/static/src/overview/overview.xml:0
+msgid ""
+"Ready services use operating-log dates. Invoice counters use accounting "
+"dates and count matching invoices once, even when they contain several "
+"equipment lines. A dash means the current role cannot read that source."
+msgstr ""
+"تُصنّف الخدمات الجاهزة حسب تواريخ سجلات التشغيل. تعتمد مؤشرات الفواتير على "
+"تواريخ القيود، وتعدّ كل فاتورة مطابقة مرة واحدة حتى لو تضمنت عدة بنود معدات."
+" تعني الشرطة أن الصلاحية الحالية لا تتيح قراءة المصدر."
+
+#. module: equipment_operations_dashboard
+#. odoo-javascript
+#: code:addons/equipment_operations_dashboard/static/src/overview/overview.xml:0
+msgid "Returned"
+msgstr "المرتجع"
+
+#. module: equipment_operations_dashboard
+#. odoo-javascript
+#: code:addons/equipment_operations_dashboard/static/src/overview/overview.xml:0
+msgid "Review Financial Sources"
+msgstr "مراجعة المصادر المالية"
+
+#. module: equipment_operations_dashboard
+#. odoo-javascript
+#. odoo-python
+#: code:addons/equipment_operations_dashboard/models/workspace_heading.py:0
+#: code:addons/equipment_operations_dashboard/static/src/overview/overview.js:0
+msgid ""
+"Review posted service revenue and traceable cost allocations in company "
+"currency."
+msgstr ""
+"مراجعة إيرادات الخدمات المرحلة وتخصيصات التكاليف القابلة للتتبع بعملة "
+"الشركة."
+
+#. module: equipment_operations_dashboard
+#. odoo-javascript
+#: code:addons/equipment_operations_dashboard/static/src/overview/overview.js:0
+msgid "Select a reporting period"
+msgstr "حدّد فترة التقرير"
+
+#. module: equipment_operations_dashboard
+#. odoo-javascript
+#. odoo-python
+#: code:addons/equipment_operations_dashboard/models/workspace_heading.py:0
+#: code:addons/equipment_operations_dashboard/static/src/overview/overview.js:0
+msgid ""
+"Separate posted costs from estimates and inspect the original accounting "
+"evidence."
+msgstr "تمييز التكاليف المرحلة عن التقديرات وفحص الأدلة المحاسبية الأصلية."
+
+#. module: equipment_operations_dashboard
+#. odoo-javascript
+#: code:addons/equipment_operations_dashboard/static/src/overview/overview.xml:0
+msgid ""
+"Stock quantities are grouped by product and stock movement unit. Net issued "
+"can be negative when returns relate to issues from an earlier period. It is "
+"not measured consumption."
+msgstr ""
+"تُجمع الكميات حسب المنتج ووحدة الحركة المخزنية. قد يكون صافي المصروف سالبًا "
+"إذا ارتبطت المرتجعات بصرف في فترة سابقة. ولا يمثّل صافي المصروف الاستهلاك "
+"المقاس."
+
+#. module: equipment_operations_dashboard
+#. odoo-javascript
+#: code:addons/equipment_operations_dashboard/static/src/overview/overview.xml:0
+msgid "View source records"
+msgstr "فتح السجلات المصدرية"
+
+#. module: equipment_operations_dashboard
+#: model:ir.model.fields,field_description:equipment_operations_dashboard.field_equipment_operation_dashboard__workspace_description
+msgid "Workspace Description"
+msgstr "وصف مساحة العمل"
+
+#. module: equipment_operations_dashboard
+#: model:ir.model.fields,field_description:equipment_operations_dashboard.field_equipment_operation_dashboard__workspace_title
+msgid "Workspace Title"
+msgstr "عنوان مساحة العمل"
+
+#. module: equipment_operations_dashboard
+#. odoo-javascript
+#: code:addons/equipment_operations_dashboard/static/src/overview/overview.xml:0
+msgid "Approved Services Awaiting Quotation"
+msgstr "خدمات معتمدة بانتظار عرض السعر"
+
+#. module: equipment_operations_dashboard
+#. odoo-javascript
+#: code:addons/equipment_operations_dashboard/static/src/overview/overview.xml:0
+msgid "Customer Service Sales"
+msgstr "مبيعات خدمات العملاء"
+
+#. module: equipment_operations_dashboard
+#. odoo-javascript
+#: code:addons/equipment_operations_dashboard/static/src/overview/overview.xml:0
+msgid ""
+"No approved posted cost allocations for this scope. Estimates and "
+"unallocated journal expenses are excluded."
+msgstr ""
+"لا توجد تخصيصات تكاليف مرحلة ومعتمدة ضمن هذا النطاق. تُستبعد التقديرات "
+"والمصروفات المحاسبية غير المخصصة."
+
+#. module: equipment_operations_dashboard
+#. odoo-javascript
+#: code:addons/equipment_operations_dashboard/static/src/overview/overview.xml:0
+msgid "Operating cost distribution"
+msgstr "توزيع تكاليف التشغيل"
+
+#. module: equipment_operations_dashboard
+#. odoo-javascript
+#: code:addons/equipment_operations_dashboard/static/src/overview/overview.xml:0
+msgid "POSTED COST STRUCTURE"
+msgstr "هيكل التكاليف المرحلة"
+
+#. module: equipment_operations_dashboard
+#. odoo-javascript
+#: code:addons/equipment_operations_dashboard/static/src/overview/overview.xml:0
+msgid ""
+"Ready services use operating-log dates. Invoice counters use accounting "
+"dates and count matching invoices once, even when they contain several "
+"equipment lines. A dash means the current role cannot read that source. "
+"Invoice totals may include other services; equipment revenue is calculated "
+"from matching posted journal lines."
+msgstr ""
+"تُصنّف الخدمات الجاهزة حسب تواريخ سجلات التشغيل. تعتمد مؤشرات الفواتير على "
+"تواريخ القيود، وتعدّ كل فاتورة مطابقة مرة واحدة حتى لو تضمنت عدة بنود معدات."
+" تعني الشرطة أن الصلاحية الحالية لا تتيح قراءة المصدر. قد تتضمن إجماليات "
+"الفواتير خدمات أخرى؛ ويُحتسب إيراد المعدات من بنود القيود المرحلة المطابقة "
+"فقط."
+
+#. module: equipment_operations_dashboard
+#: model_terms:ir.ui.view,arch_db:equipment_operations_dashboard.view_dashboard_form
+msgid "Advanced Filters"
+msgstr "مرشّحات إضافية"
+
+#. module: equipment_operations_dashboard
+#. odoo-javascript
+#: code:addons/equipment_operations_dashboard/static/src/overview/overview.xml:0
+msgid "Allocated Posted Cost Distribution"
+msgstr "توزيع التكاليف المرحلة المخصصة"
+
+#. module: equipment_operations_dashboard
+#. odoo-javascript
+#: code:addons/equipment_operations_dashboard/static/src/overview/overview.xml:0
+msgid "Cost shares require a positive total without negative categories."
+msgstr "يتطلب احتساب الحصص إجماليًا موجبًا دون تصنيفات سالبة."
+
+#. module: equipment_operations_dashboard
+#. odoo-javascript
+#: code:addons/equipment_operations_dashboard/static/src/overview/overview.xml:0
+msgid "Inventory read access is required to review stock issues."
+msgstr "تتطلب مراجعة الصرف صلاحية قراءة المخزون."
+
+#. module: equipment_operations_dashboard
+#. odoo-javascript
+#: code:addons/equipment_operations_dashboard/static/src/overview/overview.xml:0
+msgid "Remove the operator filter to review fuel requests and stock issues."
+msgstr "أزل مرشّح المشغّل لمراجعة طلبات الوقود وحركات الصرف المخزني."
+
+#. module: equipment_operations_dashboard
+#. odoo-javascript
+#: code:addons/equipment_operations_dashboard/static/src/overview/overview.xml:0
+msgid "No visible completed fuel movements for this scope."
+msgstr "لا توجد حركات وقود منفذة ظاهرة ضمن هذا النطاق."

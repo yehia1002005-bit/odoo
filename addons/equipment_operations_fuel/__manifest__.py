@@ -1,5 +1,5 @@
 {'name': 'Equipment Operations - Fuel and Energy',
- 'version': '19.0.1.5.1',
+ 'version': '19.0.1.6.0',
  'author': 'Equipment Operations Project',
  'license': 'LGPL-3',
  'depends': ['equipment_operations_dashboard', 'stock'],
@@ -7,5 +7,7 @@
           'security/ir.model.access.csv',
           'views/fuel_views.xml',
           'views/inventory_views.xml',
-          'report/document_reports.xml'],
- 'installable': True}
+          'report/document_reports.xml',
+          'views/workspace_views.xml'],
+ 'installable': True,
+ 'assets': {'web.assets_backend': ['equipment_operations_fuel/static/src/defined_number.js']}}

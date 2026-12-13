@@ -1,0 +1,67 @@
+{
+  "fuel": {
+    "rtl": true,
+    "heading": "التحكم في الوقود والطاقة",
+    "desktop_and_phone": true,
+    "tablet": true,
+    "source_drilldown": true,
+    "advanced_filters": true
+  },
+  "finance": {
+    "rtl": true,
+    "heading": "الرقابة المالية وربحية المعدات",
+    "desktop_and_phone": true,
+    "tablet": true,
+    "source_drilldown": true,
+    "advanced_filters": true
+  },
+  "billing": {
+    "rtl": true,
+    "heading": "التحكم في فوترة خدمات المعدات",
+    "desktop_and_phone": true,
+    "tablet": true,
+    "source_drilldown": true,
+    "advanced_filters": true
+  },
+  "equipment": {
+    "actual_demo_cards": 6,
+    "live_fields": true
+  },
+  "menus": [
+    {
+      "id": 456,
+      "name": "الإدارة المالية",
+      "parent_id": [
+        164,
+        "إدارة وتشغيل المعدات"
+      ]
+    },
+    {
+      "id": 373,
+      "name": "الوقود والطاقة",
+      "parent_id": [
+        164,
+        "إدارة وتشغيل المعدات"
+      ]
+    },
+    {
+      "id": 475,
+      "name": "الفوترة",
+      "parent_id": [
+        436,
+        "إدارة وتشغيل المعدات/التأجير والخدمات"
+      ]
+    },
+    {
+      "id": 449,
+      "name": "التقارير",
+      "parent_id": [
+        164,
+        "إدارة وتشغيل المعدات"
+      ]
+    }
+  ],
+  "javascript_errors": [],
+  "database": "equipment_operations",
+  "scope": "isolated DEMO company 2, existing draft fixtures, no invented postings"
+}

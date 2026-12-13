@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+  <menuitem id="menu_maintenance_reports" name="Maintenance and Safety Reports" parent="equipment_operations_management.menu_reports_root" sequence="40"/>
+  <menuitem id="menu_report_inspections" name="Equipment Inspection Reports" parent="menu_maintenance_reports" action="action_inspections"/>
+  <menuitem id="menu_report_failures" name="Breakdown and Downtime Reports" parent="menu_maintenance_reports" action="action_advanced_downtime"/>
+  <menuitem id="menu_report_service_coverage" name="Warranty and Service Coverage" parent="menu_maintenance_reports" action="action_service_agreements" groups="equipment_operations_inspection.group_maintenance,equipment_operations_management.group_internal_auditor"/>
+</odoo>

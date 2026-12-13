@@ -78,3 +78,18 @@ class ProjectDashboard(models.TransientModel):
         if parent:
             return parent()
         return None
+
+    @api.depends('project_id')
+    def _compute_fuel_workspace(self):
+        parent = getattr(super(), '_compute_fuel_workspace', None)
+        return parent() if parent else None
+
+    @api.depends('project_id')
+    def _compute_finance_workspace(self):
+        parent = getattr(super(), '_compute_finance_workspace', None)
+        return parent() if parent else None
+
+    @api.depends('project_id')
+    def _compute_billing_workspace(self):
+        parent = getattr(super(), '_compute_billing_workspace', None)
+        return parent() if parent else None

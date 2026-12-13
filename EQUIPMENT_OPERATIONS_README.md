@@ -1,8 +1,8 @@
 # Equipment Operations Management / إدارة وتشغيل المعدات
 
-Development release **19.0.1.5.1**, based on verified Odoo 19 commit
+Development release **19.0.1.6.0**, based on verified Odoo 19 commit
 `7fabfabc8b1a565bd10a11474e8576019e444f75`.
-Use branch **feature/equipment-demo-data-19**, targeting **19.0**.
+Use branch **feature/equipment-control-workspaces-19**, targeting **19.0**.
 The repository default branch targets Odoo 20.
 
 Nine optional core/bridge addons extend native Maintenance equipment. The operation
@@ -11,11 +11,10 @@ fuel/stock, inspections, maintenance, rental/services, billing and operational c
 Eleven dashboard perspectives and thirteen native reports retain the Arabic/English
 industrial visual identity. Financial authority remains native Odoo Accounting.
 
-Version 1.5 adds configurable business status policies and immutable transition
-history; independently approved warranty/maintenance agreements linked to native
-maintenance requests; and category-controlled receiving inspections that block
-dispatch until receipt is completed. Availability counters and drill-downs exclude
-business and receiving holds. See [release notes](docs/equipment_operations/RELEASE_1_5.md)
+Version 1.6 adds dedicated fuel, finance and billing workspaces with source drill-downs,
+stock issue/return evidence, posted cost composition, controlled invoice queues,
+Arabic Reports navigation and live equipment readiness cards. The industrial navy /
+orange identity is retained. See [release notes](docs/equipment_operations/RELEASE_1_6.md)
 and the [requirements comparison](docs/equipment_operations/MASTER_REQUIREMENTS_REVIEW_AR.md).
 
 | Addon | Purpose |
@@ -30,10 +29,10 @@ and the [requirements comparison](docs/equipment_operations/MASTER_REQUIREMENTS_
 | equipment_operations_project | Projects/tasks, human timesheets and activity filters |
 | equipment_operations_fleet | Canonical vehicle association and native odometer display |
 
-Fresh installation on the verified Odoo 19 base passed **98 automated tests**.
+Fresh installation on the verified Odoo 19 base passed **103 automated tests**.
 Arabic RTL desktop/mobile browser checks passed on isolated DEMO workflows.
 Exact current and historical validation boundaries are in
-[TEST_RESULTS_1_5_1.md](docs/equipment_operations/TEST_RESULTS_1_5_1.md).
+[TEST_RESULTS_1_6.md](docs/equipment_operations/TEST_RESULTS_1_6.md).
 
 Start with [installation](docs/equipment_operations/INSTALLATION.md),
 [Arabic user guide](docs/equipment_operations/USER_GUIDE_AR.md),

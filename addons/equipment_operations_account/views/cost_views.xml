@@ -101,7 +101,7 @@
           <field name="allocated_margin" invisible="not margin_defined"/>
           <button name="action_open_posted_costs" type="object" string="Open Source Cost Allocations"/>
         </group>
-        <div class="o_equipment_finance_note" groups="equipment_operations_account.group_finance_viewer" role="status">Result includes only approved allocations from posted expenses. Reconcile complete cost allocation before treating this as operating profit. Internal operations are excluded from external service revenue.</div>
+        <div class="o_equipment_finance_note" invisible="perspective not in ('executive', 'finance', 'cost', 'commercial')" groups="equipment_operations_account.group_finance_viewer" role="status">Result includes only approved allocations from posted expenses. Reconcile complete cost allocation before treating this as operating profit. Internal operations are excluded from external service revenue.</div>
       </xpath>
     </field>
   </record>

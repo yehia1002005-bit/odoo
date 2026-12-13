@@ -616,6 +616,8 @@ msgstr "تقدير تكلفة المعدة وتخصيص المصروفات ال�
 
 #. module: equipment_operations_account
 #: model:ir.actions.act_window,name:equipment_operations_account.action_costs
+#: model:ir.actions.act_window,name:equipment_operations_account.action_equipment_costs
+#: model:ir.ui.menu,name:equipment_operations_account.menu_cost_records
 msgid "Equipment Costs"
 msgstr "تكاليف المعدات"
 
@@ -694,6 +696,7 @@ msgstr "اختر عملة واحدة أو اجمع حسب الشركة والع�
 #. module: equipment_operations_account
 #: model:ir.actions.act_window,name:equipment_operations_account.action_dashboard_finance
 #: model:ir.ui.menu,name:equipment_operations_account.menu_dashboard_finance
+#: model:ir.ui.menu,name:equipment_operations_account.menu_financial_workspace
 msgid "Finance Dashboard"
 msgstr "لوحة الإدارة المالية"
 
@@ -1182,6 +1185,7 @@ msgstr "عرض مصادر الاستثمار"
 
 #. module: equipment_operations_account
 #: model_terms:ir.ui.view,arch_db:equipment_operations_account.view_financial_dashboard
+#: model_terms:ir.ui.view,arch_db:equipment_operations_account.view_financial_source_review
 msgid "Open Source Cost Allocations"
 msgstr "فتح تخصيصات التكاليف المصدرية"
 
@@ -1249,6 +1253,7 @@ msgstr "الإيراد الخارجي المُرحّل"
 
 #. module: equipment_operations_account
 #: model_terms:ir.ui.view,arch_db:equipment_operations_account.view_financial_dashboard
+#: model_terms:ir.ui.view,arch_db:equipment_operations_account.view_financial_source_review
 msgid "Posted Finance in Company Currency"
 msgstr "البيانات المالية المرحلة بعملة الشركة"
 
@@ -1554,6 +1559,7 @@ msgstr "كشف تكاليف المعدات"
 #: model:ir.actions.report,name:equipment_operations_account.action_report_profitability
 #: model_terms:ir.ui.view,arch_db:equipment_operations_account.profitability
 #: model:ir.model,name:equipment_operations_account.model_report_equipment_operations_account_profitability
+#: model:ir.ui.menu,name:equipment_operations_account.menu_report_profitability
 msgid "Equipment Profitability Report"
 msgstr "تقرير ربحية المعدات"
 
@@ -1571,3 +1577,124 @@ msgstr "منظور العرض"
 #: model:ir.module.module,shortdesc:base.module_equipment_operations_account
 msgid "Equipment Operations - Costs and Accounting"
 msgstr "إدارة المعدات - المحاسبة والتكاليف"
+
+#. module: equipment_operations_account
+#. odoo-python
+#: code:addons/equipment_operations_account/models/workspace.py:0
+msgid "Allocated Margin (%)"
+msgstr "هامش نتيجة التخصيص (%)"
+
+#. module: equipment_operations_account
+#. odoo-python
+#: code:addons/equipment_operations_account/models/workspace.py:0
+msgid "Allocated Posted Operating Costs"
+msgstr "تكاليف التشغيل المرحلة المخصصة"
+
+#. module: equipment_operations_account
+#. odoo-python
+#: code:addons/equipment_operations_account/models/workspace.py:0
+msgid ""
+"Clear activity filters before reviewing equipment-level financial totals."
+msgstr "أزل مرشّحات النشاط قبل مراجعة الإجماليات المالية على مستوى المعدة."
+
+#. module: equipment_operations_account
+#: model:ir.ui.menu,name:equipment_operations_account.menu_equipment_profitability
+msgid "Equipment Profitability Analysis"
+msgstr "تحليل ربحية المعدات"
+
+#. module: equipment_operations_account
+#: model:ir.ui.menu,name:equipment_operations_account.menu_report_equipment_revenue
+msgid "Equipment Revenue Reports"
+msgstr "تقارير إيرادات المعدات"
+
+#. module: equipment_operations_account
+#. odoo-python
+#: code:addons/equipment_operations_account/models/workspace.py:0
+msgid "Equipment financial viewing rights are required."
+msgstr "يتطلب هذا الإجراء صلاحية الاطلاع على مالية المعدات."
+
+#. module: equipment_operations_account
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_dashboard__finance_workspace
+msgid "Finance Workspace"
+msgstr "مساحة العمل المالية"
+
+#. module: equipment_operations_account
+#: model:ir.ui.menu,name:equipment_operations_account.menu_finance_root
+msgid "Financial Management"
+msgstr "الإدارة المالية"
+
+#. module: equipment_operations_account
+#: model:ir.ui.menu,name:equipment_operations_account.menu_financial_reports
+msgid "Financial Reports"
+msgstr "التقارير المالية"
+
+#. module: equipment_operations_account
+#. odoo-python
+#: code:addons/equipment_operations_account/models/workspace.py:0
+msgid "Financial Source Review"
+msgstr "مراجعة المصادر المالية"
+
+#. module: equipment_operations_account
+#: model_terms:ir.ui.view,arch_db:equipment_operations_account.view_financial_source_review
+msgid "Open Posted Revenue Sources"
+msgstr "فتح مصادر الإيرادات المرحلة"
+
+#. module: equipment_operations_account
+#: model:ir.actions.act_window,name:equipment_operations_account.action_order_costs
+msgid "Operation Cost Allocations"
+msgstr "تخصيص تكاليف العمليات"
+
+#. module: equipment_operations_account
+#: model:ir.ui.menu,name:equipment_operations_account.menu_operation_costs
+msgid "Operation Costs"
+msgstr "تكاليف العمليات"
+
+#. module: equipment_operations_account
+#: model:ir.actions.server,name:equipment_operations_account.action_equipment_revenue
+#: model:ir.ui.menu,name:equipment_operations_account.menu_equipment_revenue
+msgid "Posted Equipment Revenue"
+msgstr "إيرادات المعدات المرحلة"
+
+#. module: equipment_operations_account
+#. odoo-python
+#: code:addons/equipment_operations_account/models/workspace.py:0
+msgid "Posted Equipment Service Revenue Sources"
+msgstr "مصادر إيرادات خدمات المعدات المرحلة"
+
+#. module: equipment_operations_account
+#. odoo-python
+#: code:addons/equipment_operations_account/models/workspace.py:0
+msgid "Posted External Service Revenue"
+msgstr "إيرادات الخدمات الخارجية المرحلة"
+
+#. module: equipment_operations_account
+#: model:ir.ui.menu,name:equipment_operations_account.menu_report_posted_costs
+msgid "Posted Operating Cost Reports"
+msgstr "تقارير تكاليف التشغيل المرحلة"
+
+#. module: equipment_operations_account
+#. odoo-python
+#: code:addons/equipment_operations_account/models/workspace.py:0
+msgid "Result After Posted Cost Allocation"
+msgstr "النتيجة بعد تخصيص التكاليف المرحلة"
+
+#. module: equipment_operations_account
+#: model_terms:ir.ui.view,arch_db:equipment_operations_account.view_financial_source_review
+msgid ""
+"Review both source sets. Allocated results exclude unallocated expenses and "
+"are not a statement of complete operating profit."
+msgstr ""
+"راجع مجموعتي المصادر معًا. تستبعد نتائج التخصيص المصروفات غير المخصصة ولا "
+"تمثّل بيانًا بالربح التشغيلي الكامل."
+
+#. module: equipment_operations_account
+#. odoo-python
+#: code:addons/equipment_operations_account/models/workspace.py:0
+msgid "Posted Cost Classification Sources"
+msgstr "مصادر التكاليف المرحلة حسب التصنيف"
+
+#. module: equipment_operations_account
+#. odoo-python
+#: code:addons/equipment_operations_account/models/workspace.py:0
+msgid "Unknown operating cost classification."
+msgstr "تصنيف تكلفة التشغيل المطلوب غير معروف."

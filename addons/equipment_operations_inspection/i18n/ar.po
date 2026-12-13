@@ -1995,3 +1995,48 @@ msgstr "اتفاقيات الخدمة"
 #: model:ir.module.module,shortdesc:base.module_equipment_operations_inspection
 msgid "Equipment Operations - Inspection and Safety"
 msgstr "إدارة المعدات - الفحص والسلامة"
+
+#. module: equipment_operations_inspection
+#: model_terms:ir.ui.view,arch_db:equipment_operations_inspection.view_equipment_safety_card
+msgid "<i class=\"fa fa-shield\"/> Critical Safety Hold"
+msgstr "<i class=\"fa fa-shield\"/> حظر بسبب عيب سلامة حرج"
+
+#. module: equipment_operations_inspection
+#: model_terms:ir.ui.view,arch_db:equipment_operations_inspection.view_equipment_safety_card
+msgid "<i class=\"fa fa-wrench\"/> Meter Maintenance Due"
+msgstr "<i class=\"fa fa-wrench\"/> حل موعد الصيانة المرتبطة بالعداد"
+
+#. module: equipment_operations_inspection
+#: model:ir.ui.menu,name:equipment_operations_inspection.menu_report_failures
+msgid "Breakdown and Downtime Reports"
+msgstr "تقارير الأعطال والتوقفات"
+
+#. module: equipment_operations_inspection
+#: model:ir.model.fields,field_description:equipment_operations_inspection.field_maintenance_equipment__operation_safety_blocked
+msgid "Critical Safety Hold"
+msgstr "حظر بسبب عيب سلامة حرج"
+
+#. module: equipment_operations_inspection
+#: model:ir.ui.menu,name:equipment_operations_inspection.menu_report_inspections
+msgid "Equipment Inspection Reports"
+msgstr "تقارير فحص المعدات"
+
+#. module: equipment_operations_inspection
+#: model:ir.ui.menu,name:equipment_operations_inspection.menu_maintenance_reports
+msgid "Maintenance and Safety Reports"
+msgstr "تقارير الصيانة والسلامة"
+
+#. module: equipment_operations_inspection
+#: model:ir.model.fields,field_description:equipment_operations_inspection.field_maintenance_equipment__operation_meter_maintenance_due
+msgid "Meter Maintenance Due"
+msgstr "حل موعد الصيانة المرتبطة بالعداد"
+
+#. module: equipment_operations_inspection
+#: model:ir.model.fields,field_description:equipment_operations_inspection.field_maintenance_equipment__operation_maintenance_plan_ids
+msgid "Operation Maintenance Plan"
+msgstr "خطط صيانة المعدة"
+
+#. module: equipment_operations_inspection
+#: model:ir.ui.menu,name:equipment_operations_inspection.menu_report_service_coverage
+msgid "Warranty and Service Coverage"
+msgstr "تغطية الضمان والصيانة"

@@ -57,6 +57,12 @@ class TestEquipmentCost(TestEquipmentFoundation, AccountTestInvoicingCommon):
         count = self.env["account.move"].search_count([])
         cost.action_approve()
         self.assertEqual(cost.actual_amount, 60)
+        dashboard = self.env['equipment.operation.dashboard'].create({'company_id': self.company.id,
+            'equipment_id': self.equipment.id, 'date_from': source.date, 'date_to': source.date})
+        self.assertEqual(dashboard.finance_workspace['cost_rows'][0]['amount'], 60)
+        self.assertEqual(dashboard.finance_workspace['cost_rows'][0]['share'], 100)
+        action = dashboard.action_open_cost_kind(cost.kind)
+        self.assertIn(cost, self.env[action['res_model']].search(action['domain']))
         self.assertEqual(self.env["account.move"].search_count([]), count)
         other = self.equipment.copy(
             {"operation_code": "COST-OTHER", "serial_no": False}

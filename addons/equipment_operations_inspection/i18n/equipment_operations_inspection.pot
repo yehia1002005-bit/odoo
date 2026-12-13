@@ -6,14 +6,24 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 20:46+0000\n"
-"PO-Revision-Date: 2026-12-12 20:46+0000\n"
+"POT-Creation-Date: 2026-12-13 02:03+0000\n"
+"PO-Revision-Date: 2026-12-13 02:03+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
+
+#. module: equipment_operations_inspection
+#: model_terms:ir.ui.view,arch_db:equipment_operations_inspection.view_equipment_safety_card
+msgid "<i class=\"fa fa-shield\"/> Critical Safety Hold"
+msgstr ""
+
+#. module: equipment_operations_inspection
+#: model_terms:ir.ui.view,arch_db:equipment_operations_inspection.view_equipment_safety_card
+msgid "<i class=\"fa fa-wrench\"/> Meter Maintenance Due"
+msgstr ""
 
 #. module: equipment_operations_inspection
 #: model_terms:ir.ui.view,arch_db:equipment_operations_inspection.view_reliability_dashboard
@@ -280,6 +290,11 @@ msgstr ""
 #: model:ir.actions.report,name:equipment_operations_inspection.action_report_downtime
 #: model:ir.model,name:equipment_operations_inspection.model_report_equipment_operations_inspection_downtime
 msgid "Breakdown and Downtime Report"
+msgstr ""
+
+#. module: equipment_operations_inspection
+#: model:ir.ui.menu,name:equipment_operations_inspection.menu_report_failures
+msgid "Breakdown and Downtime Reports"
 msgstr ""
 
 #. module: equipment_operations_inspection
@@ -561,6 +576,11 @@ msgid "Critical Failure"
 msgstr ""
 
 #. module: equipment_operations_inspection
+#: model:ir.model.fields,field_description:equipment_operations_inspection.field_maintenance_equipment__operation_safety_blocked
+msgid "Critical Safety Hold"
+msgstr ""
+
+#. module: equipment_operations_inspection
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_service_agreement__currency_id
 msgid "Currency"
 msgstr ""
@@ -731,6 +751,11 @@ msgstr ""
 #: model:ir.actions.report,name:equipment_operations_inspection.action_report_inspection
 #: model:ir.model,name:equipment_operations_inspection.model_report_equipment_operations_inspection_inspection
 msgid "Equipment Inspection Report"
+msgstr ""
+
+#. module: equipment_operations_inspection
+#: model:ir.ui.menu,name:equipment_operations_inspection.menu_report_inspections
+msgid "Equipment Inspection Reports"
 msgstr ""
 
 #. module: equipment_operations_inspection
@@ -1199,6 +1224,11 @@ msgid "Maintenance and Safety"
 msgstr ""
 
 #. module: equipment_operations_inspection
+#: model:ir.ui.menu,name:equipment_operations_inspection.menu_maintenance_reports
+msgid "Maintenance and Safety Reports"
+msgstr ""
+
+#. module: equipment_operations_inspection
 #: model:ir.model.constraint,message:equipment_operations_inspection.constraint_equipment_operation_maintenance_plan_interval
 msgid "Maintenance interval and duration must be positive."
 msgstr ""
@@ -1237,6 +1267,11 @@ msgstr ""
 #. module: equipment_operations_inspection
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_maintenance_plan__meter_id
 msgid "Meter"
+msgstr ""
+
+#. module: equipment_operations_inspection
+#: model:ir.model.fields,field_description:equipment_operations_inspection.field_maintenance_equipment__operation_meter_maintenance_due
+msgid "Meter Maintenance Due"
 msgstr ""
 
 #. module: equipment_operations_inspection
@@ -1499,6 +1534,11 @@ msgstr ""
 #. module: equipment_operations_inspection
 #: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_downtime__operation_log_id
 msgid "Operation Log"
+msgstr ""
+
+#. module: equipment_operations_inspection
+#: model:ir.model.fields,field_description:equipment_operations_inspection.field_maintenance_equipment__operation_maintenance_plan_ids
+msgid "Operation Maintenance Plan"
 msgstr ""
 
 #. module: equipment_operations_inspection
@@ -2050,6 +2090,11 @@ msgstr ""
 #. module: equipment_operations_inspection
 #: model:ir.model.fields.selection,name:equipment_operations_inspection.selection__equipment_operation_service_agreement__kind__warranty
 msgid "Warranty"
+msgstr ""
+
+#. module: equipment_operations_inspection
+#: model:ir.ui.menu,name:equipment_operations_inspection.menu_report_service_coverage
+msgid "Warranty and Service Coverage"
 msgstr ""
 
 #. module: equipment_operations_inspection

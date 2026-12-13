@@ -31,14 +31,10 @@ boundaries rather than an assertion that the complete master scope is finished.
 The original Odoo README and native code remain unchanged. Linked Mermaid diagrams
 render on GitHub. JSON dictionaries contain schema/coverage, not live personal data.
 
-Current release: [1.5 behavior](RELEASE_1_5.md),
-[executed tests](TEST_RESULTS_1_5.md),
-[Arabic requirements comparison](MASTER_REQUIREMENTS_REVIEW_AR.md).
+Current release: [1.6 behavior](RELEASE_1_6.md),
+[actual execution](TEST_RESULTS_1_6.md),
+[Arabic control-workspace guide](CONTROL_WORKSPACES_AR.md),
+[44-section comparison](MASTER_REQUIREMENTS_REVIEW_AR.md).
 
-[آلية البيانات التجريبية 1.5.1](DEMO_DATA_AR.md): إنشاء صريح في شركة مستقلة، ومنع التكرار، وأرشفة واستعادة دون حذف السجلات.
-
-Current increment: [1.5.1 actual tests](TEST_RESULTS_1_5_1.md),
-[Arabic naming map](ARABIC_NAMING_MAP.json), and the [44-section comparison](MASTER_REQUIREMENTS_REVIEW_AR.md).
-
-Current increment: [1.5.1 actual tests](TEST_RESULTS_1_5_1.md),
-[Arabic naming map](ARABIC_NAMING_MAP.json), and the [44-section comparison](MASTER_REQUIREMENTS_REVIEW_AR.md).
+[آلية البيانات التجريبية](DEMO_DATA_AR.md): إنشاء صريح في شركة مستقلة، ومنع التكرار، وأرشفة واستعادة دون حذف السجلات.
+Historical 1.4/1.5/1.5.1 evidence retains its original execution dates.

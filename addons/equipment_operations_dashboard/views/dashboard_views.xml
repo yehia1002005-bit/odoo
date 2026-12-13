@@ -61,29 +61,14 @@
               <img src="/equipment_operations_management/static/description/icon.svg" alt="Equipment Operations"/>
               <div>
                 <span class="o_equipment_hero_eyebrow">EQUIPMENT OPERATIONS</span>
-                <h1>Equipment Operations Overview</h1>
-                <p>Live availability, approved work, and equipment readiness.</p>
+                <h1><field name="workspace_title" readonly="1" nolabel="1" class="text-white"/></h1>
+                <p><field name="workspace_description" readonly="1" nolabel="1" class="text-white"/></p>
               </div>
             </div>
             <span class="o_equipment_hero_badge">
               <i class="fa fa-shield" role="img" aria-hidden="true"/>Your authorized operating scope</span>
           </div>
-          <group class="o_equipment_scope">
-            <group>
-              <field name="perspective"/>
-              <field name="company_id"/>
-              <field name="location_id" placeholder="All operating sites"/>
-              <field name="equipment_id" placeholder="All equipment"/>
-            </group>
-            <group>
-              <field name="date_from"/>
-              <field name="date_to"/>
-              <field name="updated_at" readonly="1"/>
-              <field name="operator_id"/>
-              <field name="customer_id"/>
-            </group>
-          </group>
-          <field name="activity_scope_filtered" invisible="1"/>
+          <group class="o_equipment_scope"><group><field name="perspective"/><field name="company_id"/></group><group><field name="date_from"/><field name="date_to"/></group></group><details class="o_equipment_advanced_filters"><summary>Advanced Filters</summary><group><group><field name="location_id" placeholder="All operating sites"/><field name="equipment_id" placeholder="All equipment"/></group><group><field name="operator_id"/><field name="customer_id"/><field name="updated_at" readonly="1"/></group></group></details><field name="activity_scope_filtered" invisible="1"/>
           <p class="o_equipment_panel_note" invisible="not activity_scope_filtered">Activity filters apply to approved logs, productivity and service queues. Equipment counts remain current. Equipment capacity ratios, reliability and financial totals require an unfiltered equipment scope.</p>
           <field name="equipment_count" widget="equipment_operations_overview" nolabel="1" class="o_equipment_overview_field"/>
           <group invisible="1">

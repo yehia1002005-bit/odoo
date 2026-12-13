@@ -9,3 +9,5 @@ from . import service_agreement
 from . import receiving
 
 from . import demo_workspace
+
+from . import equipment_card

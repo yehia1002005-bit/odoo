@@ -6944,3 +6944,112 @@ msgstr "استخدم إجراء إنشاء البيانات التجريبية �
 #: model:ir.module.module,shortdesc:base.module_equipment_operations_management
 msgid "Equipment Operations Management"
 msgstr "إدارة وتشغيل المعدات"
+
+#. module: equipment_operations_management
+#: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_equipment_kanban
+msgid "<i class=\"fa fa-ban\"/> Not Ready"
+msgstr "<i class=\"fa fa-ban\"/> غير جاهزة"
+
+#. module: equipment_operations_management
+#: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_equipment_kanban
+msgid "<i class=\"fa fa-check-circle\"/> Ready"
+msgstr "<i class=\"fa fa-check-circle\"/> جاهزة"
+
+#. module: equipment_operations_management
+#: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_equipment_kanban
+msgid "<span>Active Work Order</span>"
+msgstr "<span>أمر التشغيل النشط</span>"
+
+#. module: equipment_operations_management
+#: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_equipment_kanban
+msgid "<span>Approved Operating Hours</span>"
+msgstr "<span>ساعات التشغيل المعتمدة</span>"
+
+#. module: equipment_operations_management
+#: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_equipment_kanban
+msgid "<span>Current Operator</span>"
+msgstr "<span>المشغّل الحالي</span>"
+
+#. module: equipment_operations_management
+#: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_equipment_kanban
+msgid "<span>Current Technical Readiness</span>"
+msgstr "<span>الجاهزية الفنية الحالية</span>"
+
+#. module: equipment_operations_management
+#: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_equipment_kanban
+msgid "<span>Next Scheduled Maintenance</span>"
+msgstr "<span>أقرب موعد صيانة مجدول</span>"
+
+#. module: equipment_operations_management
+#: model:ir.model.fields,field_description:equipment_operations_management.field_maintenance_equipment__operation_dispatch_ready
+msgid "Current Technical Readiness"
+msgstr "الجاهزية الفنية الحالية"
+
+#. module: equipment_operations_management
+#: model:ir.model.fields,help:equipment_operations_management.field_maintenance_equipment__operation_dispatch_ready
+msgid ""
+"Current equipment condition only. Scheduling still validates reservations, "
+"qualifications and the requested time interval."
+msgstr ""
+"حالة المعدة الحالية فقط. تظل الجدولة خاضعة للتحقق من الحجوزات والمؤهلات "
+"والفترة المطلوبة."
+
+#. module: equipment_operations_management
+#: model:ir.ui.menu,name:equipment_operations_management.menu_report_logs
+msgid "Daily Operation Reports"
+msgstr "تقارير التشغيل اليومية"
+
+#. module: equipment_operations_management
+#: model:ir.ui.menu,name:equipment_operations_management.menu_report_transfers
+msgid "Equipment Movement Reports"
+msgstr "تقارير حركة المعدات"
+
+#. module: equipment_operations_management
+#: model:ir.ui.menu,name:equipment_operations_management.menu_report_requests
+msgid "Equipment Operation Requests"
+msgstr "طلبات تشغيل المعدات"
+
+#. module: equipment_operations_management
+#: model:ir.ui.menu,name:equipment_operations_management.menu_report_orders
+msgid "Equipment Work Orders"
+msgstr "أوامر تشغيل المعدات"
+
+#. module: equipment_operations_management
+#: model:ir.model.fields,field_description:equipment_operations_management.field_maintenance_equipment__operation_next_maintenance_at
+msgid "Next Scheduled Maintenance"
+msgstr "أقرب موعد صيانة مجدول"
+
+#. module: equipment_operations_management
+#: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_equipment_kanban
+msgid "No Visible Active Work Order"
+msgstr "لا يوجد أمر تشغيل نشط ظاهر"
+
+#. module: equipment_operations_management
+#: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_equipment_kanban
+msgid "Not assigned or not visible"
+msgstr "غير مخصص أو غير ظاهر"
+
+#. module: equipment_operations_management
+#: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_equipment_kanban
+msgid "Not scheduled or not visible"
+msgstr "غير مجدول أو غير ظاهر"
+
+#. module: equipment_operations_management
+#: model:ir.model.fields,field_description:equipment_operations_management.field_maintenance_equipment__operation_card_log_ids
+msgid "Operation Card Log"
+msgstr "سجلات ملخص بطاقة المعدة"
+
+#. module: equipment_operations_management
+#: model:ir.ui.menu,name:equipment_operations_management.menu_operational_reports
+msgid "Operational Reports"
+msgstr "التقارير التشغيلية"
+
+#. module: equipment_operations_management
+#: model:ir.ui.menu,name:equipment_operations_management.menu_productivity_reports
+msgid "Productivity Reports"
+msgstr "تقارير الإنتاجية"
+
+#. module: equipment_operations_management
+#: model:ir.ui.menu,name:equipment_operations_management.menu_reports_root
+msgid "Reports"
+msgstr "التقارير"

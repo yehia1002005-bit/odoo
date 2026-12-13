@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 20:46+0000\n"
-"PO-Revision-Date: 2026-12-12 20:46+0000\n"
+"POT-Creation-Date: 2026-12-13 02:03+0000\n"
+"PO-Revision-Date: 2026-12-13 02:03+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -23,6 +23,12 @@ msgstr ""
 #. module: equipment_operations_fuel
 #: model:ir.model.constraint,message:equipment_operations_fuel.constraint_equipment_operation_fuel_request_picking_unique
 msgid "A stock transfer can fulfill only one fuel authorization."
+msgstr ""
+
+#. module: equipment_operations_fuel
+#. odoo-python
+#: code:addons/equipment_operations_fuel/models/workspace.py:0
+msgid "Abnormal Measured Consumption"
 msgstr ""
 
 #. module: equipment_operations_fuel
@@ -90,6 +96,12 @@ msgid "Approved"
 msgstr ""
 
 #. module: equipment_operations_fuel
+#. odoo-python
+#: code:addons/equipment_operations_fuel/models/workspace.py:0
+msgid "Approved Fuel Awaiting Issue"
+msgstr ""
+
+#. module: equipment_operations_fuel
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_fuel_request__approver_id
 msgid "Approver"
 msgstr ""
@@ -98,6 +110,12 @@ msgstr ""
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_fuel_log__message_attachment_count
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_fuel_request__message_attachment_count
 msgid "Attachment Count"
+msgstr ""
+
+#. module: equipment_operations_fuel
+#. odoo-python
+#: code:addons/equipment_operations_fuel/models/workspace.py:0
+msgid "Awaiting Fuel Approval"
 msgstr ""
 
 #. module: equipment_operations_fuel
@@ -122,14 +140,39 @@ msgid "Company"
 msgstr ""
 
 #. module: equipment_operations_fuel
+#. odoo-javascript
+#: code:addons/equipment_operations_fuel/static/src/defined_number.js:0
+msgid "Comparable operating hours or a matching standard are unavailable."
+msgstr ""
+
+#. module: equipment_operations_fuel
+#. odoo-python
+#: code:addons/equipment_operations_fuel/models/workspace.py:0
+msgid "Completed Fuel Issue Operations"
+msgstr ""
+
+#. module: equipment_operations_fuel
 #: model:ir.actions.act_window,name:equipment_operations_fuel.action_consumption
 msgid "Consumption"
+msgstr ""
+
+#. module: equipment_operations_fuel
+#: model:ir.ui.menu,name:equipment_operations_fuel.menu_fuel_variances
+msgid "Consumption Variance Analysis"
 msgstr ""
 
 #. module: equipment_operations_fuel
 #. odoo-python
 #: code:addons/equipment_operations_fuel/models/fuel.py:0
 msgid "Consumption location must match its operating log."
+msgstr ""
+
+#. module: equipment_operations_fuel
+#. odoo-python
+#: code:addons/equipment_operations_fuel/models/fuel.py:0
+msgid ""
+"Consumption rates and variance are computed from measurement and operating "
+"evidence."
 msgstr ""
 
 #. module: equipment_operations_fuel
@@ -289,9 +332,32 @@ msgid "Fuel Authorizations"
 msgstr ""
 
 #. module: equipment_operations_fuel
+#: model:ir.ui.menu,name:equipment_operations_fuel.menu_report_consumption
+msgid "Fuel Consumption Reports"
+msgstr ""
+
+#. module: equipment_operations_fuel
+#: model:ir.actions.act_window,name:equipment_operations_fuel.action_fuel_variances
+msgid "Fuel Consumption Variance Analysis"
+msgstr ""
+
+#. module: equipment_operations_fuel
+#. odoo-python
+#: code:addons/equipment_operations_fuel/models/workspace.py:0
+#: model:ir.actions.server,name:equipment_operations_fuel.action_fuel_issues
+#: model:ir.ui.menu,name:equipment_operations_fuel.menu_fuel_issues
+msgid "Fuel Issue Operations"
+msgstr ""
+
+#. module: equipment_operations_fuel
 #: model:ir.actions.report,name:equipment_operations_fuel.action_report_fuel_issue
 #: model:ir.model,name:equipment_operations_fuel.model_report_equipment_operations_fuel_fuel_issue
 msgid "Fuel Issue Voucher"
+msgstr ""
+
+#. module: equipment_operations_fuel
+#: model:ir.ui.menu,name:equipment_operations_fuel.menu_report_fuel_issues
+msgid "Fuel Issue Vouchers"
 msgstr ""
 
 #. module: equipment_operations_fuel
@@ -310,6 +376,11 @@ msgid "Fuel Variance Alert Threshold (%)"
 msgstr ""
 
 #. module: equipment_operations_fuel
+#: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_dashboard__fuel_workspace
+msgid "Fuel Workspace"
+msgstr ""
+
+#. module: equipment_operations_fuel
 #: model:ir.ui.menu,name:equipment_operations_fuel.menu_fuel
 msgid "Fuel and Energy"
 msgstr ""
@@ -323,7 +394,19 @@ msgstr ""
 #. module: equipment_operations_fuel
 #: model:ir.actions.act_window,name:equipment_operations_fuel.action_dashboard_fuel
 #: model:ir.ui.menu,name:equipment_operations_fuel.menu_dashboard_fuel
+#: model:ir.ui.menu,name:equipment_operations_fuel.menu_fuel_workspace
 msgid "Fuel and Energy Dashboard"
+msgstr ""
+
+#. module: equipment_operations_fuel
+#: model:ir.ui.menu,name:equipment_operations_fuel.menu_fuel_reports
+msgid "Fuel and Energy Reports"
+msgstr ""
+
+#. module: equipment_operations_fuel
+#. odoo-python
+#: code:addons/equipment_operations_fuel/models/workspace.py:0
+msgid "Fuel and Energy Source Records"
 msgstr ""
 
 #. module: equipment_operations_fuel
@@ -739,6 +822,12 @@ msgid "Record energy only for your assigned operating log."
 msgstr ""
 
 #. module: equipment_operations_fuel
+#. odoo-python
+#: code:addons/equipment_operations_fuel/models/workspace.py:0
+msgid "Remove the operator filter to review fuel requests and stock issues."
+msgstr ""
+
+#. module: equipment_operations_fuel
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_fuel_request__requester_id
 msgid "Requester"
 msgstr ""
@@ -859,9 +948,20 @@ msgstr ""
 
 #. module: equipment_operations_fuel
 #. odoo-python
+#: code:addons/equipment_operations_fuel/models/workspace.py:0
+msgid "Unknown fuel workspace queue."
+msgstr ""
+
+#. module: equipment_operations_fuel
+#. odoo-python
 #: code:addons/equipment_operations_fuel/models/fuel.py:0
 msgid ""
 "Use native stock cancellation or return procedures for an issued transfer."
+msgstr ""
+
+#. module: equipment_operations_fuel
+#: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_fuel_log__variance_defined
+msgid "Variance Defined"
 msgstr ""
 
 #. module: equipment_operations_fuel
