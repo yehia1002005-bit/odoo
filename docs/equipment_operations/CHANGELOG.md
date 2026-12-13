@@ -1,5 +1,12 @@
 # Changelog
 
+## 19.0.1.7.0 — model integrity and simplification, 2026-12-13
+
+- One repeat-safe order factory, company-scoped normalized code indexes and non-destructive upgrade preflight.
+- Serialized price-scope overlap prevention and rejection of matching equal-priority rates.
+- Consolidated navigation, financial cards and progressive disclosure; retained original actions and records.
+- 110 clean-install/upgrade tests, seven transaction races and thirteen actual Arabic PDFs; see REVIEW_1_7_AR.md.
+
 ## 19.0.1.6.0 — control workspaces, 2026-12-13
 
 - Dedicated Arabic fuel/finance/billing dashboards and actual source libraries.

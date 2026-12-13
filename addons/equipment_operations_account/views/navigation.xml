@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+  <record id="menu_dashboard_finance" model="ir.ui.menu">
+    <field name="active" eval="False"/>
+  </record>
+  <record id="menu_equipment_profitability" model="ir.ui.menu">
+    <field name="active" eval="False"/>
+  </record>
+  <record id="menu_dashboard_cost" model="ir.ui.menu"><field name="active" eval="False"/></record>
+</odoo>

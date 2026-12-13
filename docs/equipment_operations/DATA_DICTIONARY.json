@@ -16970,6 +16970,22 @@
       }
     }
   },
+  "res.company": {
+    "description": "Companies",
+    "fields": {
+      "equipment_rate_revision": {
+        "label": "Equipment Rate Revision",
+        "type": "integer",
+        "relation": null,
+        "required": false,
+        "readonly": true,
+        "stored": true,
+        "groups": "base.group_system",
+        "selection": null,
+        "help": null
+      }
+    }
+  },
   "res.users": {
     "description": "User",
     "fields": {

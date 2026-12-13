@@ -1,4 +1,6 @@
 from datetime import datetime
+from psycopg2 import IntegrityError
+from odoo.tools import mute_logger
 from odoo import Command
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tests import TransactionCase, tagged
@@ -149,3 +151,41 @@ class TestEquipmentFoundation(TransactionCase):
             self.equipment,
             self.env["maintenance.equipment"].with_user(self.requester).search([]),
         )
+
+    def test_reference_codes_reject_case_space_duplicates_and_blanks(self):
+        for model, values in [
+            ("maintenance.equipment", {"name": "Duplicate", "company_id": self.company.id,
+                                      "operation_code": " fl-001 "}),
+            ("equipment.operation.location", {"name": "Duplicate", "code": " y01 "}),
+        ]:
+            with self.assertRaises(IntegrityError), mute_logger("odoo.sql_db"), self.cr.savepoint():
+                self.env[model].create(values)
+        policy = self.env["equipment.operation.status.policy"].create({
+            "name": "Identity policy", "code": "READY", "canonical_state": "available"})
+        with self.assertRaises(IntegrityError), mute_logger("odoo.sql_db"), self.cr.savepoint():
+            policy.copy({"code": " ready "})
+        for model, values in [
+            ("maintenance.equipment", {"name": "Blank", "operation_code": "   "}),
+            ("equipment.operation.location", {"name": "Blank", "code": "   "}),
+            ("equipment.operation.status.policy", {"name": "Blank", "code": "   ", "canonical_state": "available"}),
+        ]:
+            with self.assertRaises(IntegrityError), mute_logger("odoo.sql_db"), self.cr.savepoint():
+                self.env[model].create(values)
+        other = self.env["res.company"].create({"name": "Independent identity company"})
+        self.env["equipment.operation.location"].create({"name": "Other yard", "code": "y01", "company_id": other.id})
+        # Native Maintenance equipment without an operations code remains valid.
+        self.env["maintenance.equipment"].create({"name": "Native equipment without code"})
+
+    def test_legacy_identity_preflight_reports_without_merging(self):
+        from odoo.addons.equipment_operations_management.tools.reference_integrity import reference_collisions
+        self.assertFalse(reference_collisions(self.cr))
+        # Simulate the former case-sensitive schema inside a rolled-back savepoint.
+        with self.assertRaisesRegex(RuntimeError, "restore fixture schema"), self.cr.savepoint():
+            self.cr.execute("DROP INDEX maintenance_equipment_code_unique")
+            duplicate = self.env["maintenance.equipment"].create({
+                "name": "Legacy code variant", "operation_code": " fl-001 ", "company_id": self.company.id})
+            issues = reference_collisions(self.cr)
+            issue = next(i for i in issues if i['model'] == 'maintenance.equipment')
+            self.assertEqual(set(issue['ids']), {self.equipment.id, duplicate.id})
+            self.assertTrue(duplicate.exists())
+            raise RuntimeError("restore fixture schema")

@@ -3,6 +3,21 @@ from odoo.exceptions import AccessError
 from odoo.tools import SQL
 
 
+def _lock_revision(records, field="lock_revision"):
+    """Serialize a technical aggregate without changing its business ownership."""
+    records.check_access("read")
+    records.flush_recordset()
+    records.env.cr.execute(SQL(
+        "SELECT id FROM %s WHERE id IN %s ORDER BY id FOR NO KEY UPDATE",
+        SQL.identifier(records._table), tuple(records.ids) or (0,)))
+    # Under REPEATABLE READ the write forces a native retry of stale snapshots.
+    records.env.cr.execute(SQL(
+        "UPDATE %s SET %s = %s + 1 WHERE id IN %s",
+        SQL.identifier(records._table), SQL.identifier(field), SQL.identifier(field),
+        tuple(records.ids) or (0,)))
+    records.invalidate_recordset()
+
+
 class OperationMixin(models.AbstractModel):
     _name = "equipment.operation.mixin"
     _description = "Equipment Company and Security Helpers"
@@ -27,27 +42,8 @@ class OperationMixin(models.AbstractModel):
         self.check_access("write")
 
     def _lock(self):
-        # A revision update forces a serialization retry on an old REPEATABLE READ
-        # snapshot. A row lock alone does not make later conflict searches fresh.
-        self.check_access("read")
-        self.flush_recordset()
-        # NO KEY UPDATE stays compatible with FK KEY SHARE locks already taken
-        # by new assignments/readings, avoiding a lock-upgrade deadlock.
-        self.env.cr.execute(
-            SQL(
-                "SELECT id FROM %s WHERE id IN %s ORDER BY id FOR NO KEY UPDATE",
-                SQL.identifier(self._table),
-                tuple(self.ids) or (0,),
-            )
-        )
-        self.env.cr.execute(
-            SQL(
-                "UPDATE %s SET lock_revision = lock_revision + 1 WHERE id IN %s",
-                SQL.identifier(self._table),
-                tuple(self.ids) or (0,),
-            )
-        )
-        self.invalidate_recordset()
+        _lock_revision(self)
+
 
 
 class ResUsers(models.Model):

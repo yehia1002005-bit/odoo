@@ -1,6 +1,14 @@
 from odoo import api, fields, models, _
 from odoo.exceptions import AccessError, UserError, ValidationError
 from .commercial import BILLING_BASES
+from odoo.addons.equipment_operations_management.models.common import _lock_revision
+
+
+class EquipmentPricingCompany(models.Model):
+    _inherit = "res.company"
+
+    equipment_rate_revision = fields.Integer(default=0, readonly=True, copy=False,
+                                              groups="base.group_system")
 
 
 class OperationRate(models.Model):
@@ -34,6 +42,28 @@ class OperationRate(models.Model):
         "CHECK(valid_until >= valid_from AND period_hours > 0 AND price_unit >= 0)",
         "Rate dates, period hours and price must be valid.",
     )
+
+    def _lock_company_scope(self, companies):
+        _lock_revision(companies, "equipment_rate_revision")
+
+    @api.constrains("active", "company_id", "sequence", "category_id", "customer_id",
+                    "location_id", "operation_type_id", "valid_from", "valid_until")
+    def _check_unique_rate_scope(self):
+        # Scope includes optional dimensions with NULL treated as the generic
+        # dimension. Serialize the company even when this is its first rate.
+        self._lock_company_scope(self.company_id)
+        for rate in self.filtered("active"):
+            domain = [("id", "!=", rate.id), ("company_id", "=", rate.company_id.id),
+                      ("active", "=", True), ("sequence", "=", rate.sequence),
+                      ("valid_from", "<=", rate.valid_until),
+                      ("valid_until", ">=", rate.valid_from)]
+            domain += [(dimension, "=", rate[dimension].id or False) for dimension in
+                       ("category_id", "customer_id", "location_id", "operation_type_id")]
+            # Existence only: hidden pricing records must not allow duplicates.
+            if self.sudo().search_count(domain, limit=1):
+                raise ValidationError(_(
+                    "An active service rate already covers this scope and priority during the selected dates. "
+                    "Change the effective period or use an explicit different priority."))
 
     @api.constrains("product_id")
     def _check_product(self):

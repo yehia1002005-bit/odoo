@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+  <record id="equipment_operations_management.menu_dispatch" model="ir.ui.menu">
+    <field name="action" ref="equipment_operations_dashboard.action_dashboard_dispatch"/>
+  </record>
+  <record id="menu_dashboard_dispatch" model="ir.ui.menu">
+    <field name="active" eval="False"/>
+  </record>
+  <record id="menu_dashboard_equipment" model="ir.ui.menu">
+    <field name="parent_id" ref="equipment_operations_management.menu_equipment_root"/>
+  </record>
+  <record id="menu_dashboard_operators" model="ir.ui.menu">
+    <field name="parent_id" ref="equipment_operations_management.menu_operations"/>
+  </record>
+  <record id="menu_dashboard_operations" model="ir.ui.menu"><field name="parent_id" ref="equipment_operations_management.menu_operations"/></record>
+</odoo>

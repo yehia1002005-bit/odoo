@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+  <record id="menu_dashboard_maintenance" model="ir.ui.menu">
+    <field name="parent_id" ref="equipment_operations_inspection.menu_safety"/>
+  </record>
+</odoo>

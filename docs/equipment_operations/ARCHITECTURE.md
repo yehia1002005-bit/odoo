@@ -74,3 +74,12 @@ financial and project bridges. Native Stock handling links share the fuel addon 
 avoid unnecessary fragmentation. Parent sites use indexed native parent paths;
 descendant access always intersects native company restrictions. Workflow extension
 contracts and release commands are in TECHNICAL_GUIDE.md.
+
+## 1.7 model review
+
+No new business entities. Request-line-specific values extend one order factory;
+request revision locks serialize repeated planning intent. Case/space-normalized
+reference indexes preserve display values and enforce company identity. Pricing scope
+validation shares a private revision-lock helper and serializes on a technical company
+counter. Runtime ties are rejected; no lowest-record-ID pricing policy remains.
+See REVIEW_1_7_AR.md for source ownership, migration and acceptance boundaries.

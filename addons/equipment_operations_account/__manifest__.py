@@ -1,5 +1,5 @@
 {'name': 'Equipment Operations - Costs and Accounting',
- 'version': '19.0.1.6.0',
+ 'version': '19.0.1.7.0',
  'author': 'Equipment Operations Project',
  'license': 'LGPL-3',
  'depends': ['equipment_operations_dashboard', 'account'],
@@ -10,5 +10,6 @@
           'views/cost_views.xml',
           'views/allocation_views.xml',
           'report/document_reports.xml',
-          'views/workspace_views.xml'],
+          'views/workspace_views.xml',
+          'views/navigation.xml'],
  'installable': True}

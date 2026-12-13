@@ -119,3 +119,14 @@ class TestEquipmentDashboard(TestEquipmentExecution):
         self.assertEqual(dashboard.unallocated_request_count, 0)
         with self.assertRaises(ValidationError):
             dashboard.action_open_queue("__arbitrary_model__")
+
+    def test_overview_navigation_has_one_entry_per_purpose(self):
+        parent = self.env.ref('equipment_operations_management.menu_overview')
+        entries = self.env['ir.ui.menu'].search([('parent_id', '=', parent.id), ('active', '=', True)])
+        self.assertEqual(set(entries.ids), {
+            self.env.ref('equipment_operations_dashboard.menu_dashboard').id,
+            self.env.ref('equipment_operations_management.menu_dispatch').id,
+            self.env.ref('equipment_operations_management.menu_analysis').id,
+        })
+        self.assertEqual(self.env.ref('equipment_operations_management.menu_dispatch').action,
+                         self.env.ref('equipment_operations_dashboard.action_dashboard_dispatch'))

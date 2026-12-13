@@ -1,0 +1,111 @@
+{
+  "database": "equipment_clean17",
+  "count": 13,
+  "fixtures": "isolated draft/approved request records; no posted finance or invented operating hours",
+  "reports": [
+    {
+      "report": "equipment_operations_inspection.downtime",
+      "model": "equipment.operation.downtime",
+      "arabic_title": "تقرير الأعطال والتوقفات",
+      "pages": 1,
+      "bytes": 42778,
+      "result": "PASS"
+    },
+    {
+      "report": "equipment_operations_management.daily_log",
+      "model": "equipment.operation.log",
+      "arabic_title": "سجل التشغيل اليومي",
+      "pages": 1,
+      "bytes": 44025,
+      "result": "PASS"
+    },
+    {
+      "report": "equipment_operations_account.equipment_cost",
+      "model": "equipment.operation.cost",
+      "arabic_title": "كشف تكاليف المعدات",
+      "pages": 1,
+      "bytes": 44041,
+      "result": "PASS"
+    },
+    {
+      "report": "equipment_operations_management.equipment_identity",
+      "model": "maintenance.equipment",
+      "arabic_title": "رافعة شوكية تجريبية للطباعة",
+      "pages": 1,
+      "bytes": 26322,
+      "result": "PASS"
+    },
+    {
+      "report": "equipment_operations_inspection.inspection",
+      "model": "equipment.operation.inspection",
+      "arabic_title": "تقرير فحص المعدات",
+      "pages": 1,
+      "bytes": 43258,
+      "result": "PASS"
+    },
+    {
+      "report": "equipment_operations_management.operation_request",
+      "model": "equipment.operation.request",
+      "arabic_title": "طلب تشغيل المعدات",
+      "pages": 1,
+      "bytes": 45526,
+      "result": "PASS"
+    },
+    {
+      "report": "equipment_operations_management.productivity",
+      "model": "equipment.operation.log",
+      "arabic_title": "تقرير إنتاجية المعدات",
+      "pages": 1,
+      "bytes": 42773,
+      "result": "PASS"
+    },
+    {
+      "report": "equipment_operations_account.profitability",
+      "model": "equipment.operation.dashboard",
+      "arabic_title": "تقرير ربحية المعدات",
+      "pages": 1,
+      "bytes": 47098,
+      "result": "PASS"
+    },
+    {
+      "report": "equipment_operations_management.transfer",
+      "model": "equipment.operation.transfer",
+      "arabic_title": "تقرير حركة المعدات",
+      "pages": 1,
+      "bytes": 42763,
+      "result": "PASS"
+    },
+    {
+      "report": "equipment_operations_dashboard.executive",
+      "model": "equipment.operation.dashboard",
+      "arabic_title": "التقرير التنفيذي لأداء المعدات",
+      "pages": 1,
+      "bytes": 46414,
+      "result": "PASS"
+    },
+    {
+      "report": "equipment_operations_fuel.fuel_issue",
+      "model": "equipment.operation.fuel.request",
+      "arabic_title": "سند صرف الوقود",
+      "pages": 1,
+      "bytes": 43281,
+      "result": "PASS"
+    },
+    {
+      "report": "equipment_operations_fuel.fuel_consumption",
+      "model": "equipment.operation.fuel.log",
+      "arabic_title": "تقرير استهلاك الوقود والطاقة",
+      "pages": 1,
+      "bytes": 44592,
+      "result": "PASS"
+    },
+    {
+      "report": "equipment_operations_management.work_order_summary",
+      "model": "equipment.operation.order",
+      "arabic_title": "أمر تشغيل المعدات",
+      "pages": 1,
+      "bytes": 36674,
+      "result": "PASS"
+    }
+  ]
+}

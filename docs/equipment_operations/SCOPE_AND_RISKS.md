@@ -1,9 +1,9 @@
-# Scope and remaining acceptance — 19.0.1.6.0
+# Scope and remaining acceptance — 19.0.1.7.0
 
 This is a tested development release. Local Odoo 19 acceptance and licensed
 Enterprise/Odoo.sh acceptance are separate. No production deployment or agent-initiated
 merge occurred. Earlier PRs were merged externally. This increment uses
-`codex/equipment-operations-gap-closure`, based on `19.0`.
+`feature/equipment-model-governance-19`, based on `19.0`.
 
 | Phase | Implemented and locally exercised | Remaining acceptance / scope |
 |---|---|---|
@@ -78,3 +78,7 @@ and live readiness cards are implemented; see RELEASE_1_6.md and TEST_RESULTS_1_
 Fresh installation and upgrade each passed 103 tests. Earlier numeric results remain
 historical. Native Enterprise bridge and customer/Odoo.sh acceptance gaps above remain
 open; shared dashboard perspectives do not imply installed licensed integrations.
+
+## Current 1.7 acceptance
+
+REVIEW_1_7_AR.md supersedes earlier numeric/current-release summaries: 110 tests on clean install and upgrade, seven independent races, all thirteen Arabic PDFs rendered, and simplified RTL UI verified. Earlier 63/98/103-test and load/restore evidence is historical. Licensed Enterprise bridges and Odoo.sh/customer acceptance remain open.

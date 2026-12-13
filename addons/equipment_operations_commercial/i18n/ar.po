@@ -366,6 +366,7 @@ msgstr "وحدة القياس الافتراضية المستخدمة لكافة
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_purchase_order_line__display_name
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_sale_order__display_name
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_sale_order_line__display_name
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_res_company__display_name
 msgid "Display Name"
 msgstr "اسم العرض"
 
@@ -586,6 +587,7 @@ msgstr "يحتوي على رسالة"
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_purchase_order_line__id
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_sale_order__id
 #: model:ir.model.fields,field_description:equipment_operations_commercial.field_sale_order_line__id
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_res_company__id
 msgid "ID"
 msgstr "المُعرف"
 
@@ -1321,3 +1323,28 @@ msgstr "قائمة الفوترة المطلوبة غير معروفة."
 #: code:addons/equipment_operations_commercial/models/workspace.py:0
 msgid "id"
 msgstr "المعرّف"
+
+#: code:addons/equipment_operations_commercial/models/rental.py:0
+msgid ""
+"An active service rate already covers this scope and priority during the "
+"selected dates. Change the effective period or use an explicit different "
+"priority."
+msgstr ""
+"توجد قاعدة أسعار نشطة تغطي النطاق والأولوية نفسيهما خلال الفترة المحددة. "
+"عدّل فترة السريان أو حدّد أولوية مختلفة بوضوح."
+
+#: model:ir.model,name:equipment_operations_commercial.model_res_company
+msgid "Companies"
+msgstr "الشركات"
+
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_res_company__equipment_rate_revision
+msgid "Equipment Rate Revision"
+msgstr "مراجعة تزامن أسعار المعدات"
+
+#: code:addons/equipment_operations_commercial/models/commercial.py:0
+msgid ""
+"Several service rates match at the same priority. Assign distinct priorities"
+" before applying a rate."
+msgstr ""
+"تطابق عدة قواعد أسعار هذا التشغيل بالأولوية نفسها. حدّد أولويات مختلفة قبل "
+"تطبيق السعر."

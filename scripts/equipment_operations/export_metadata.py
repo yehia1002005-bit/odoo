@@ -31,6 +31,7 @@ with Registry(config["db_name"][0]).cursor() as cr:
             "fleet.vehicle",
             "hr.employee",
             "res.users",
+            "res.company",
             "stock.picking",
             "stock.move",
             "sale.order",

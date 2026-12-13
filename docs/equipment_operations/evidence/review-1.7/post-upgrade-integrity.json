@@ -1,0 +1,64 @@
+{
+  "addons": [
+    [
+      "equipment_operations_account",
+      "19.0.1.7.0",
+      "installed"
+    ],
+    [
+      "equipment_operations_commercial",
+      "19.0.1.7.0",
+      "installed"
+    ],
+    [
+      "equipment_operations_dashboard",
+      "19.0.1.7.0",
+      "installed"
+    ],
+    [
+      "equipment_operations_fleet",
+      "19.0.1.7.0",
+      "installed"
+    ],
+    [
+      "equipment_operations_fuel",
+      "19.0.1.7.0",
+      "installed"
+    ],
+    [
+      "equipment_operations_hr",
+      "19.0.1.7.0",
+      "installed"
+    ],
+    [
+      "equipment_operations_inspection",
+      "19.0.1.7.0",
+      "installed"
+    ],
+    [
+      "equipment_operations_management",
+      "19.0.1.7.0",
+      "installed"
+    ],
+    [
+      "equipment_operations_project",
+      "19.0.1.7.0",
+      "installed"
+    ]
+  ],
+  "normalized_unique_indexes": [
+    [
+      "equipment_operation_location_code_unique",
+      "CREATE UNIQUE INDEX equipment_operation_location_code_unique ON public.equipment_operation_location USING btree (company_id, upper(btrim((code)::text)))"
+    ],
+    [
+      "equipment_operation_status_policy_code_unique",
+      "CREATE UNIQUE INDEX equipment_operation_status_policy_code_unique ON public.equipment_operation_status_policy USING btree (company_id, upper(btrim((code)::text)))"
+    ],
+    [
+      "maintenance_equipment_code_unique",
+      "CREATE UNIQUE INDEX maintenance_equipment_code_unique ON public.maintenance_equipment USING btree (COALESCE(company_id, 0), upper(btrim((operation_code)::text))) WHERE (operation_code IS NOT NULL)"
+    ]
+  ],
+  "retained_demo_equipment": 6
+}

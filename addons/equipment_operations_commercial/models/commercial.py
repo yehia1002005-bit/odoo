@@ -254,6 +254,7 @@ class OperationLog(models.Model):
             raise UserError(
                 _("Commercial source data is frozen after quotation creation.")
             )
+        self.env["equipment.operation.rate"]._lock_company_scope(self.company_id)
         rates = self.env["equipment.operation.rate"].search(
             [
                 ("company_id", "=", self.company_id.id),
@@ -274,7 +275,7 @@ class OperationLog(models.Model):
                 ("operation_type_id", "=", self.order_id.operation_type_id.id),
             ],
             order="sequence, id",
-            limit=1,
+            limit=2,
         )
         if not rates:
             raise UserError(
@@ -282,6 +283,10 @@ class OperationLog(models.Model):
                     "Configure a matching service rate or select a service product manually."
                 )
             )
+        if len(rates) > 1 and rates[0].sequence == rates[1].sequence:
+            raise UserError(_(
+                "Several service rates match at the same priority. Assign distinct priorities before applying a rate."))
+        rates = rates[:1]
         rates._check_log(self)
         return self._workflow_write(
             {
