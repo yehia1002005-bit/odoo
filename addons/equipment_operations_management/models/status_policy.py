@@ -19,7 +19,9 @@ class EquipmentStatusPolicy(models.Model):
     allowed_next_ids = fields.Many2many(
         'equipment.operation.status.policy', 'equipment_status_transition_rel',
         'source_id', 'destination_id', check_company=True, string='Allowed Next Statuses')
-    _code_unique = models.Constraint('UNIQUE(company_id, code)', 'Status code must be unique per company.')
+    _code_unique = models.UniqueIndex('(company_id, upper(btrim(code)))',
+        lambda env, diagnostics: env._('Status code must be unique per company, ignoring case and surrounding spaces.'))
+    _code_nonblank = models.Constraint('CHECK(length(btrim(code)) > 0)', 'Status code cannot be blank.')
 
     @api.constrains('allowed_next_ids', 'company_id')
     def _check_transition_companies(self):

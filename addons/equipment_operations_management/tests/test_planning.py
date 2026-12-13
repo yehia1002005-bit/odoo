@@ -379,3 +379,36 @@ class TestEquipmentPlanning(TestEquipmentExecution):
             self.env[
                 "report.equipment_operations_management.equipment_identity"
             ].with_user(self.requester)._get_report_values(hidden_equipment.ids)
+
+    def test_repeated_order_preparation_reuses_draft_and_allows_later_orders(self):
+        request = self._request()
+        request.action_submit()
+        request.action_approve()
+        first = request.action_create_order()['res_id']
+        self.assertEqual(request.action_create_order()['res_id'], first)
+        self.assertEqual(len(request.order_ids), 1)
+        order = self.env['equipment.operation.order'].browse(first)
+        self._assign(order)
+        order.action_schedule()
+        second = request.action_create_order()['res_id']
+        self.assertNotEqual(first, second)
+        self.assertEqual(request.action_create_order()['res_id'], second)
+        # Multiple orders remain valid business records; the factory reuses drafts.
+        self.assertEqual(len(request.order_ids), 2)
+
+    def test_multiline_order_preparation_reuses_only_each_missing_line(self):
+        request = self._request()
+        Line = self.env['equipment.operation.request.line']
+        Line.create([{'request_id': request.id, 'category_id': self.category.id,
+                      'equipment_count': 1, 'uom_id': request.uom_id.id} for _ in range(2)])
+        request.action_submit()
+        request.action_approve()
+        first = request.action_create_order()
+        ids = set(request.order_ids.ids)
+        self.assertEqual(len(ids), 2)
+        self.assertEqual(first, request.action_create_order())
+        cancelled = request.order_ids[0]
+        cancelled.action_cancel()
+        request.action_create_order()
+        self.assertEqual(len(request.order_ids), 3)
+        self.assertEqual(len(request.order_ids.filtered(lambda o: o.state == 'draft')), 2)

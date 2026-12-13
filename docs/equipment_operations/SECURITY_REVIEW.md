@@ -47,3 +47,12 @@ Derived fuel rate/variance fields reject injected create/write values while reta
 original operator identity check. Equipment-card safety elevation exposes only a boolean
 critical-hold/due threshold; no hidden inspection, incident or employee details are returned.
 Full log-access roles and complete daily capacity are mandatory for card utilization.
+
+## 1.7 concurrency and identity
+
+Normalized identity is enforced by native PostgreSQL unique indexes, including concurrent writes.
+Order preparation retains request write checks and revision locking. Rate validation locks a
+private company revision after ordinary ACL/rule checks; its SQL update changes only that
+technical counter and grants no commercial company-write rights. Hidden conflicting rates
+are checked for existence only; runtime pricing does not expose hidden prices. No automatic
+merge/deletion or posting occurs in migrations. UI aliases are inactive, not deleted.

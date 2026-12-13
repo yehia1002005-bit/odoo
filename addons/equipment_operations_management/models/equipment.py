@@ -53,9 +53,12 @@ class EquipmentLocation(models.Model):
     timezone = fields.Selection(
         [(zone, zone) for zone in pytz.all_timezones], required=True, default="UTC"
     )
-    _code_unique = models.Constraint(
-        "UNIQUE(company_id, code)", "Location code must be unique per company."
+    _code_unique = models.UniqueIndex(
+        "(company_id, upper(btrim(code)))",
+        lambda env, diagnostics: env._("Location code must be unique per company, ignoring case and surrounding spaces.")
     )
+
+    _code_nonblank = models.Constraint("CHECK(length(btrim(code)) > 0)", "Location code cannot be blank.")
 
     @api.constrains("parent_id")
     def _check_parent(self):
@@ -217,9 +220,13 @@ class Equipment(models.Model):
                     _("The primary meter must belong to this equipment.")
                 )
 
-    _code_unique = models.Constraint(
-        "UNIQUE(company_id, operation_code)",
-        "Equipment code must be unique per company.",
+    _code_unique = models.UniqueIndex(
+        "(coalesce(company_id, 0), upper(btrim(operation_code))) WHERE operation_code IS NOT NULL",
+        lambda env, diagnostics: env._("Equipment code must be unique per company, ignoring case and surrounding spaces."),
+    )
+    _operation_code_nonblank = models.Constraint(
+        "CHECK(operation_code IS NULL OR length(btrim(operation_code)) > 0)",
+        "Equipment code cannot be blank.",
     )
     _hours_positive = models.Constraint(
         "CHECK(standard_daily_hours >= 0 AND standard_daily_hours <= 24)",

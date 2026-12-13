@@ -814,3 +814,11 @@
     &[open] summary { margin-block-end: 12px; }
     summary:focus-visible { outline: 3px solid #f59e0b; outline-offset: 3px; }
 }
+
+.o_equipment_workspace .o_equipment_metric_definitions {
+    margin-block: 18px; padding: 12px 18px; border: 1px solid #dbe5ed;
+    border-radius: 12px; background: #fff; color: #526f85;
+    summary { cursor: pointer; font-weight: 600; padding-block: 4px; }
+    &[open] summary { margin-block-end: 14px; }
+    summary:focus-visible { outline: 3px solid #f59e0b; outline-offset: 3px; }
+}

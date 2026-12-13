@@ -1,5 +1,5 @@
 {'name': 'Equipment Operations - Inspection and Safety',
- 'version': '19.0.1.6.0',
+ 'version': '19.0.1.7.0',
  'author': 'Equipment Operations Project',
  'license': 'LGPL-3',
  'depends': ['equipment_operations_management',
@@ -16,5 +16,6 @@
           'views/receiving_views.xml',
           'views/demo_workspace_views.xml',
           'views/equipment_card_views.xml',
-          'views/report_navigation.xml'],
+          'views/report_navigation.xml',
+          'views/navigation.xml'],
  'installable': True}

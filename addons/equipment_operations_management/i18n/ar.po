@@ -7053,3 +7053,42 @@ msgstr "تقارير الإنتاجية"
 #: model:ir.ui.menu,name:equipment_operations_management.menu_reports_root
 msgid "Reports"
 msgstr "التقارير"
+
+#: model:ir.model.constraint,message:equipment_operations_management.constraint_maintenance_equipment_operation_code_nonblank
+msgid "Equipment code cannot be blank."
+msgstr "لا يجوز أن يتكوّن رمز المعدة من مسافات فقط."
+
+#: model:ir.model.constraint,message:equipment_operations_management.constraint_maintenance_equipment_code_unique
+#: code:addons/equipment_operations_management/models/equipment.py:0
+msgid ""
+"Equipment code must be unique per company, ignoring case and surrounding "
+"spaces."
+msgstr ""
+"يجب أن يكون رمز المعدة فريدًا داخل الشركة، بصرف النظر عن حالة الأحرف "
+"والمسافات الطرفية."
+
+#: model:ir.model.constraint,message:equipment_operations_management.constraint_equipment_operation_location_code_nonblank
+msgid "Location code cannot be blank."
+msgstr "لا يجوز أن يتكوّن رمز الموقع من مسافات فقط."
+
+#: model:ir.model.constraint,message:equipment_operations_management.constraint_equipment_operation_location_code_unique
+#: code:addons/equipment_operations_management/models/equipment.py:0
+msgid ""
+"Location code must be unique per company, ignoring case and surrounding "
+"spaces."
+msgstr ""
+"يجب أن يكون رمز الموقع فريدًا داخل الشركة، بصرف النظر عن حالة الأحرف "
+"والمسافات الطرفية."
+
+#: model:ir.model.constraint,message:equipment_operations_management.constraint_equipment_operation_status_policy_code_nonblank
+msgid "Status code cannot be blank."
+msgstr "لا يجوز أن يتكوّن رمز الحالة من مسافات فقط."
+
+#: model:ir.model.constraint,message:equipment_operations_management.constraint_equipment_operation_status_policy_code_unique
+#: code:addons/equipment_operations_management/models/status_policy.py:0
+msgid ""
+"Status code must be unique per company, ignoring case and surrounding "
+"spaces."
+msgstr ""
+"يجب أن يكون رمز الحالة فريدًا داخل الشركة، بصرف النظر عن حالة الأحرف "
+"والمسافات الطرفية."

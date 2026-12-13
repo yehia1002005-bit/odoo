@@ -199,27 +199,41 @@ class OperationRequest(models.Model):
             "group_supervisor",
         )
 
+    def _order_creation_values(self):
+        self.ensure_one()
+        return [{
+            "request_id": self.id,
+            "company_id": self.company_id.id,
+            "location_id": self.location_id.id,
+            "planned_start": self.planned_start,
+            "planned_end": self.planned_end,
+        }]
+
     def action_create_order(self):
         self.ensure_one()
         self._require_group("group_dispatcher")
         self._lock()
         if self.state not in ("approved", "scheduled", "running"):
             raise UserError(_("An approved request is required."))
-        order = self.env["equipment.operation.order"].create(
-            {
-                "request_id": self.id,
-                "company_id": self.company_id.id,
-                "location_id": self.location_id.id,
-                "planned_start": self.planned_start,
-                "planned_end": self.planned_end,
-            }
-        )
-        return {
-            "type": "ir.actions.act_window",
-            "res_model": order._name,
-            "res_id": order.id,
-            "view_mode": "form",
-        }
+        orders = self.env["equipment.operation.order"]
+        for values in self._order_creation_values():
+            # Repeated intent reopens the current planning document. Scheduled /
+            # completed orders remain distinct and additional shifts remain legal.
+            draft = orders.search([
+                ("request_id", "=", self.id),
+                ("request_line_id", "=", values.get("request_line_id", False)),
+                ("state", "=", "draft"),
+                ("planned_start", "=", values["planned_start"]),
+                ("planned_end", "=", values["planned_end"]),
+            ], order="id", limit=1)
+            orders |= draft or orders.create(values)
+        action = {"type": "ir.actions.act_window", "res_model": orders._name,
+                  "view_mode": "form" if len(orders) == 1 else "list,form"}
+        if len(orders) == 1:
+            action["res_id"] = orders.id
+        else:
+            action["domain"] = [("id", "in", orders.ids)]
+        return action
 
 
 class OperationOrder(models.Model):

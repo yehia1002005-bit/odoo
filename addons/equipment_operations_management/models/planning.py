@@ -260,33 +260,11 @@ class OperationRequest(models.Model):
         )._record_decision({"state": "void"})
         return result
 
-    def action_create_order(self):
-        self.ensure_one()
+    def _order_creation_values(self):
+        values = super()._order_creation_values()
         if not self.line_ids:
-            return super().action_create_order()
-        self._require_group("group_dispatcher")
-        self._lock()
-        if self.state not in ("approved", "scheduled", "running"):
-            raise UserError(_("An approved request is required."))
-        orders = self.env["equipment.operation.order"].create(
-            [
-                {
-                    "request_id": self.id,
-                    "request_line_id": line.id,
-                    "company_id": self.company_id.id,
-                    "location_id": self.location_id.id,
-                    "planned_start": self.planned_start,
-                    "planned_end": self.planned_end,
-                }
-                for line in self.line_ids
-            ]
-        )
-        return {
-            "type": "ir.actions.act_window",
-            "res_model": orders._name,
-            "view_mode": "list,form",
-            "domain": [("id", "in", orders.ids)],
-        }
+            return values
+        return [dict(values[0], request_line_id=line.id) for line in self.line_ids]
 
     def _is_target_completed(self):
         self.ensure_one()

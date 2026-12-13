@@ -1468,3 +1468,7 @@ msgstr "أزل مرشّح المشغّل لمراجعة طلبات الوقود 
 #: code:addons/equipment_operations_dashboard/static/src/overview/overview.xml:0
 msgid "No visible completed fuel movements for this scope."
 msgstr "لا توجد حركات وقود منفذة ظاهرة ضمن هذا النطاق."
+
+#: code:addons/equipment_operations_dashboard/static/src/overview/overview.xml:0
+msgid "Calculation Basis"
+msgstr "أساس الاحتساب"

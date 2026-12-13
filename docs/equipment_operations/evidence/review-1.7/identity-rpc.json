@@ -1,0 +1,6 @@
+{
+  "normalized_duplicate_rpc": "rejected",
+  "arabic_validation_message": "لا يمكن إكمال العملية: يجب أن يكون رمز المعدة فريدًا داخل الشركة، بصرف النظر عن حالة الأحرف والمسافات الطرفية.",
+  "database": "equipment_operations",
+  "scope": "DEMO company 2; failed transaction rolled back"
+}

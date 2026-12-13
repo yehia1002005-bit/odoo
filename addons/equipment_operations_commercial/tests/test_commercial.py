@@ -1,7 +1,7 @@
 from datetime import timedelta
 from freezegun import freeze_time
 from odoo import Command
-from odoo.exceptions import UserError
+from odoo.exceptions import UserError, ValidationError
 from odoo.tests import tagged
 from odoo.addons.account.tests.common import AccountTestInvoicingCommon
 from odoo.addons.equipment_operations_management.tests.test_execution import (
@@ -111,3 +111,39 @@ class TestEquipmentCommercial(TestEquipmentExecution, AccountTestInvoicingCommon
         self.assertEqual(dashboard.billing_workspace['cards'][1]['value'], 0)
         dashboard.location_id = self.location
         self.assertEqual(dashboard._billing_invoice_ids(), invoice.ids)
+
+    def test_service_rate_scope_overlap_and_reactivation_are_controlled(self):
+        order, log = self._approved_billable_log()
+        values = {'name': 'Base rate', 'valid_from': log.date, 'valid_until': log.date,
+                  'product_id': log.service_product_id.id, 'price_unit': 100}
+        Rate = self.env['equipment.operation.rate']
+        officer = self.env['res.users'].create({'name': 'Ordinary commercial officer',
+            'login': 'rate-scope-officer', 'company_id': self.company.id,
+            'company_ids': [Command.set(self.company.ids)],
+            'group_ids': [Command.set(self.env.ref('equipment_operations_commercial.group_commercial').ids)]})
+        rate = Rate.with_user(officer).create(values)
+        with self.assertRaises(ValidationError), self.cr.savepoint():
+            Rate.create(dict(values, name='Duplicate period'))
+        rate.active = False
+        replacement = Rate.create(dict(values, name='Replacement'))
+        with self.assertRaises(ValidationError), self.cr.savepoint():
+            rate.active = True
+        replacement.sequence = 20
+        rate.active = True
+        # Different explicit priorities remain a supported fallback policy.
+        self.assertTrue(rate.active and replacement.active)
+
+    def test_ambiguous_matching_rates_cannot_choose_by_record_id(self):
+        order, log = self._approved_billable_log()
+        values = {'name': 'Generic rate', 'valid_from': log.date, 'valid_until': log.date,
+                  'product_id': log.service_product_id.id, 'price_unit': 100}
+        Rate = self.env['equipment.operation.rate']
+        Rate.create(values)
+        specific = Rate.create(dict(values, name='Category rate', category_id=self.category.id, price_unit=150))
+        with self.assertRaises(UserError):
+            log.action_apply_rate()
+        self.assertFalse(log.rate_id)
+        specific.sequence = 5
+        log.action_apply_rate()
+        self.assertEqual(log.rate_id, specific)
+        self.assertEqual(log.applied_rate_price, 150)

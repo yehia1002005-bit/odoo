@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 02:03+0000\n"
-"PO-Revision-Date: 2026-12-13 02:03+0000\n"
+"POT-Creation-Date: 2026-12-13 16:22+0000\n"
+"PO-Revision-Date: 2026-12-13 16:22+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -1470,7 +1470,6 @@ msgstr ""
 #. module: equipment_operations_management
 #. odoo-python
 #: code:addons/equipment_operations_management/models/operation.py:0
-#: code:addons/equipment_operations_management/models/planning.py:0
 msgid "An approved request is required."
 msgstr ""
 
@@ -3628,8 +3627,16 @@ msgid "Equipment category must belong to the equipment company."
 msgstr ""
 
 #. module: equipment_operations_management
-#: model:ir.model.constraint,message:equipment_operations_management.constraint_maintenance_equipment_code_unique
-msgid "Equipment code must be unique per company."
+#: model:ir.model.constraint,message:equipment_operations_management.constraint_maintenance_equipment_operation_code_nonblank
+msgid "Equipment code cannot be blank."
+msgstr ""
+
+#. module: equipment_operations_management
+#. odoo-python
+#: code:addons/equipment_operations_management/models/equipment.py:0
+msgid ""
+"Equipment code must be unique per company, ignoring case and surrounding "
+"spaces."
 msgstr ""
 
 #. module: equipment_operations_management
@@ -4708,8 +4715,16 @@ msgid "Location"
 msgstr ""
 
 #. module: equipment_operations_management
-#: model:ir.model.constraint,message:equipment_operations_management.constraint_equipment_operation_location_code_unique
-msgid "Location code must be unique per company."
+#: model:ir.model.constraint,message:equipment_operations_management.constraint_equipment_operation_location_code_nonblank
+msgid "Location code cannot be blank."
+msgstr ""
+
+#. module: equipment_operations_management
+#. odoo-python
+#: code:addons/equipment_operations_management/models/equipment.py:0
+msgid ""
+"Location code must be unique per company, ignoring case and surrounding "
+"spaces."
 msgstr ""
 
 #. module: equipment_operations_management
@@ -6538,8 +6553,16 @@ msgid ""
 msgstr ""
 
 #. module: equipment_operations_management
-#: model:ir.model.constraint,message:equipment_operations_management.constraint_equipment_operation_status_policy_code_unique
-msgid "Status code must be unique per company."
+#: model:ir.model.constraint,message:equipment_operations_management.constraint_equipment_operation_status_policy_code_nonblank
+msgid "Status code cannot be blank."
+msgstr ""
+
+#. module: equipment_operations_management
+#. odoo-python
+#: code:addons/equipment_operations_management/models/status_policy.py:0
+msgid ""
+"Status code must be unique per company, ignoring case and surrounding "
+"spaces."
 msgstr ""
 
 #. module: equipment_operations_management

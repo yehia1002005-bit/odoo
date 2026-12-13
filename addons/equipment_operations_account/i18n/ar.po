@@ -1698,3 +1698,11 @@ msgstr "مصادر التكاليف المرحلة حسب التصنيف"
 #: code:addons/equipment_operations_account/models/workspace.py:0
 msgid "Unknown operating cost classification."
 msgstr "تصنيف تكلفة التشغيل المطلوب غير معروف."
+
+#: model_terms:ir.ui.view,arch_db:equipment_operations_account.view_advanced_financial_dashboard
+msgid "Financial Coverage and Investment"
+msgstr "التغطية المالية والاستثمار"
+
+#: model_terms:ir.ui.view,arch_db:equipment_operations_account.view_advanced_financial_dashboard
+msgid "<span invisible=\"cost_per_hour_defined\">—</span>"
+msgstr "<span invisible=\"cost_per_hour_defined\">—</span>"
