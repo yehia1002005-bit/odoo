@@ -28,7 +28,8 @@
           'views/report_navigation.xml'],
  'application': True,
  'installable': True,
- 'author': 'Equipment Operations Project',
+ 'author': 'Yahya alnajjar',
+ 'maintainer': 'Yahya alnajjar <y.alnajjar@outlook.sa>',
  'demo': ['demo/equipment_demo.xml'],
  'assets': {'web.assets_backend': ['equipment_operations_management/static/src/equipment_ui.scss',
                                    'equipment_operations_management/static/src/demo/demo_workspace.js']}}

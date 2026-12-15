@@ -32,7 +32,7 @@ files["README.md"] = (root / "EQUIPMENT_OPERATIONS_README.md").read_bytes()
 files["scripts/dev"] = (root / "scripts/dev").read_bytes()
 files["LICENSE"] = (root / "LICENSE").read_bytes()
 files["COPYRIGHT"] = (
-    b"Equipment Operations Project, 2026. Custom addons LGPL-3. Native Arabic terminology retains Odoo source copyright; see dependencies/license documentation.\n"
+    b"Custom addon developer and maintainer: Yahya alnajjar <y.alnajjar@outlook.sa>. Custom addons LGPL-3. Native Arabic terminology retains Odoo source copyright; see dependencies/license documentation.\n"
 )
 files[".github/workflows/equipment-operations.yml"] = (
     root / ".github/workflows/equipment-operations.yml"

@@ -1,5 +1,7 @@
 # Equipment Operations Management / إدارة وتشغيل المعدات
 
+Developer and maintainer: **Yahya alnajjar** · [y.alnajjar@outlook.sa](mailto:y.alnajjar@outlook.sa).
+
 Development release **19.0.1.8.0**, based on verified Odoo 19 commit
 `7fabfabc8b1a565bd10a11474e8576019e444f75`.
 Use branch **feature/equipment-release-acceptance-19**, targeting **19.0**.

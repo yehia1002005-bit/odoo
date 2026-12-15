@@ -1,6 +1,7 @@
 # Dependencies and licensing
 
-Custom addons: LGPL-3 (see packaged LICENSE). Author: Equipment Operations Project.
+Custom addons: LGPL-3 (see packaged LICENSE). Developer and maintainer: Yahya alnajjar
+([y.alnajjar@outlook.sa](mailto:y.alnajjar@outlook.sa)).
 No code from the five reference repositories was copied or bundled. Manifest-level
 reference licenses and exact hashes are recorded in 01_analysis.md, including mixed
 LGPL/AGPL OCA modules. No AGPL external dependency is installed by these addons.
