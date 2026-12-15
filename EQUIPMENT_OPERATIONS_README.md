@@ -1,5 +1,7 @@
 # Equipment Operations Management / إدارة وتشغيل المعدات
 
+Developer and maintainer: **Yahya alnajjar** · [y.alnajjar@outlook.sa](mailto:y.alnajjar@outlook.sa).
+
 Development release **19.0.1.8.0**, based on verified Odoo 19 commit
 `7fabfabc8b1a565bd10a11474e8576019e444f75`.
 Use branch **feature/equipment-release-acceptance-19**, targeting **19.0**.
@@ -51,3 +53,7 @@ repository addon is a runtime dependency. Custom addon license: LGPL-3.
 Version 1.5.1 adds administrator-operated isolated sample data: see
 [Arabic demonstration guide](docs/equipment_operations/DEMO_DATA_AR.md).
 The generator preserves real approval and accounting workflows.
+
+A repeat-safe bilingual company reference catalog is available in
+[master-data setup](docs/equipment_operations/MASTER_DATA_SETUP_AR.md). It preserves
+local edits and keeps unverified site/service templates inactive.
