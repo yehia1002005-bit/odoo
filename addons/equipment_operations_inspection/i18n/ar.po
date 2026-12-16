@@ -2040,3 +2040,15 @@ msgstr "خطط صيانة المعدة"
 #: model:ir.ui.menu,name:equipment_operations_inspection.menu_report_service_coverage
 msgid "Warranty and Service Coverage"
 msgstr "تغطية الضمان والصيانة"
+
+#: code:addons/equipment_operations_inspection/report/document_reports.py:0
+msgid "Inspection Checklist Results"
+msgstr "نتائج بنود الفحص"
+
+#: code:addons/equipment_operations_inspection/report/document_reports.py:0
+msgid "Yes"
+msgstr "نعم"
+
+#: code:addons/equipment_operations_inspection/report/document_reports.py:0
+msgid "No"
+msgstr "لا"

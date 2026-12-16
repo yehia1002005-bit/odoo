@@ -1,0 +1,224 @@
+{
+  "roles": 18,
+  "checks": 108,
+  "results": [
+    {
+      "role": "requester",
+      "checks": [
+        "visible_equipment",
+        "cross_company_rejected",
+        "cross_site_rejected",
+        "documented_financial_read_boundary",
+        "financial_creation_segregation",
+        "approved_history_protected"
+      ],
+      "result": "PASS"
+    },
+    {
+      "role": "operator",
+      "checks": [
+        "visible_equipment",
+        "cross_company_rejected",
+        "cross_site_rejected",
+        "documented_financial_read_boundary",
+        "financial_creation_segregation",
+        "approved_history_protected"
+      ],
+      "result": "PASS"
+    },
+    {
+      "role": "supervisor",
+      "checks": [
+        "visible_equipment",
+        "cross_company_rejected",
+        "cross_site_rejected",
+        "documented_financial_read_boundary",
+        "financial_creation_segregation",
+        "approved_history_protected"
+      ],
+      "result": "PASS"
+    },
+    {
+      "role": "dispatcher",
+      "checks": [
+        "visible_equipment",
+        "cross_company_rejected",
+        "cross_site_rejected",
+        "documented_financial_read_boundary",
+        "financial_creation_segregation",
+        "approved_history_protected"
+      ],
+      "result": "PASS"
+    },
+    {
+      "role": "equipment_officer",
+      "checks": [
+        "visible_equipment",
+        "cross_company_rejected",
+        "cross_site_rejected",
+        "documented_financial_read_boundary",
+        "financial_creation_segregation",
+        "approved_history_protected"
+      ],
+      "result": "PASS"
+    },
+    {
+      "role": "fuel_officer",
+      "checks": [
+        "visible_equipment",
+        "cross_company_rejected",
+        "cross_site_rejected",
+        "documented_financial_read_boundary",
+        "financial_creation_segregation",
+        "approved_history_protected"
+      ],
+      "result": "PASS"
+    },
+    {
+      "role": "maintenance_officer",
+      "checks": [
+        "visible_equipment",
+        "cross_company_rejected",
+        "cross_site_rejected",
+        "documented_financial_read_boundary",
+        "financial_creation_segregation",
+        "approved_history_protected"
+      ],
+      "result": "PASS"
+    },
+    {
+      "role": "safety_officer",
+      "checks": [
+        "visible_equipment",
+        "cross_company_rejected",
+        "cross_site_rejected",
+        "documented_financial_read_boundary",
+        "financial_creation_segregation",
+        "approved_history_protected"
+      ],
+      "result": "PASS"
+    },
+    {
+      "role": "warehouse_officer",
+      "checks": [
+        "visible_equipment",
+        "cross_company_rejected",
+        "cross_site_rejected",
+        "documented_financial_read_boundary",
+        "financial_creation_segregation",
+        "approved_history_protected"
+      ],
+      "result": "PASS"
+    },
+    {
+      "role": "rental_officer",
+      "checks": [
+        "visible_equipment",
+        "cross_company_rejected",
+        "cross_site_rejected",
+        "documented_financial_read_boundary",
+        "financial_creation_segregation",
+        "approved_history_protected"
+      ],
+      "result": "PASS"
+    },
+    {
+      "role": "cost_accountant",
+      "checks": [
+        "visible_equipment",
+        "cross_company_rejected",
+        "cross_site_rejected",
+        "documented_financial_read_boundary",
+        "financial_creation_segregation",
+        "approved_history_protected"
+      ],
+      "result": "PASS"
+    },
+    {
+      "role": "accountant",
+      "checks": [
+        "visible_equipment",
+        "cross_company_rejected",
+        "cross_site_rejected",
+        "documented_financial_read_boundary",
+        "financial_creation_segregation",
+        "approved_history_protected"
+      ],
+      "result": "PASS"
+    },
+    {
+      "role": "branch_manager",
+      "checks": [
+        "visible_equipment",
+        "cross_company_rejected",
+        "cross_site_rejected",
+        "documented_financial_read_boundary",
+        "financial_creation_segregation",
+        "approved_history_protected"
+      ],
+      "result": "PASS"
+    },
+    {
+      "role": "operations_director",
+      "checks": [
+        "visible_equipment",
+        "cross_company_rejected",
+        "cross_site_rejected",
+        "documented_financial_read_boundary",
+        "financial_creation_segregation",
+        "approved_history_protected"
+      ],
+      "result": "PASS"
+    },
+    {
+      "role": "cfo",
+      "checks": [
+        "visible_equipment",
+        "cross_company_rejected",
+        "cross_site_rejected",
+        "documented_financial_read_boundary",
+        "financial_creation_segregation",
+        "approved_history_protected"
+      ],
+      "result": "PASS"
+    },
+    {
+      "role": "executive",
+      "checks": [
+        "visible_equipment",
+        "cross_company_rejected",
+        "cross_site_rejected",
+        "documented_financial_read_boundary",
+        "financial_creation_segregation",
+        "approved_history_protected"
+      ],
+      "result": "PASS"
+    },
+    {
+      "role": "internal_auditor",
+      "checks": [
+        "visible_equipment",
+        "cross_company_rejected",
+        "cross_site_rejected",
+        "documented_financial_read_boundary",
+        "financial_creation_segregation",
+        "approved_history_protected"
+      ],
+      "result": "PASS"
+    },
+    {
+      "role": "application_administrator",
+      "checks": [
+        "visible_equipment",
+        "cross_company_rejected",
+        "cross_site_rejected",
+        "documented_financial_read_boundary",
+        "financial_creation_segregation",
+        "approved_history_protected"
+      ],
+      "result": "PASS"
+    }
+  ],
+  "transaction_rolled_back": true,
+  "scope": "Documented generic job-role equipment/financial access sample; customer responsibility matrix and independent security acceptance remain separate."
+}

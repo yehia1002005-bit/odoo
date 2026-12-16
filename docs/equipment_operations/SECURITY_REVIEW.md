@@ -72,3 +72,12 @@ and anonymous/outsider document access. Bandit 1.8.6 scanned 9,436 non-test Pyth
 lines across nine addons: no findings or errors. These are automated application
 checks, not independent penetration testing or full 18-role customer certification.
 Evidence: `evidence/review-1.8/`; reproduction: ACCEPTANCE_RUNBOOK.md.
+
+## 1.8.1 printing and role verification
+
+Inspection result snapshots enforce record/field access before rendering and use
+escaped QWeb output for notes. A regression checks independent documents, escaped
+HTML and outsider rejection. The bounded eighteen-job-role sample tests financial
+read/create separation, site/company isolation and approved-history protection;
+108 checks passed. HTTP authorization adds 23 checks. These are not independent
+penetration testing or customer-specific role certification.

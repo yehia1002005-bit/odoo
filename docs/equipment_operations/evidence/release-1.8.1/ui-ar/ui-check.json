@@ -1,0 +1,176 @@
+{
+  "language": "ar_001",
+  "finance": {
+    "heading": "الرقابة المالية وربحية المعدات",
+    "cards": [
+      "200.00",
+      "100.00",
+      "100.00",
+      "50.0"
+    ],
+    "sizes": [
+      {
+        "size": "desktop",
+        "width": 1440,
+        "direction": "rtl",
+        "horizontal_overflow": false
+      },
+      {
+        "size": "phone",
+        "width": 390,
+        "direction": "rtl",
+        "horizontal_overflow": false
+      },
+      {
+        "size": "tablet",
+        "width": 768,
+        "direction": "rtl",
+        "horizontal_overflow": false
+      }
+    ],
+    "source_rows": 2
+  },
+  "fuel": {
+    "heading": "التحكم في الوقود والطاقة",
+    "cards": [
+      "0",
+      "0",
+      "1",
+      "0"
+    ],
+    "sizes": [
+      {
+        "size": "desktop",
+        "width": 1440,
+        "direction": "rtl",
+        "horizontal_overflow": false
+      },
+      {
+        "size": "phone",
+        "width": 390,
+        "direction": "rtl",
+        "horizontal_overflow": false
+      },
+      {
+        "size": "tablet",
+        "width": 768,
+        "direction": "rtl",
+        "horizontal_overflow": false
+      }
+    ],
+    "source_rows": 1
+  },
+  "billing": {
+    "heading": "التحكم في فوترة خدمات المعدات",
+    "cards": [
+      "0",
+      "0",
+      "2",
+      "0"
+    ],
+    "sizes": [
+      {
+        "size": "desktop",
+        "width": 1440,
+        "direction": "rtl",
+        "horizontal_overflow": false
+      },
+      {
+        "size": "phone",
+        "width": 390,
+        "direction": "rtl",
+        "horizontal_overflow": false
+      },
+      {
+        "size": "tablet",
+        "width": 768,
+        "direction": "rtl",
+        "horizontal_overflow": false
+      }
+    ],
+    "source_rows": 2
+  },
+  "all_perspectives": [
+    {
+      "perspective": "executive",
+      "label": "نظرة الإدارة التنفيذية",
+      "result": "PASS"
+    },
+    {
+      "perspective": "dispatch",
+      "label": "مركز التحكم بالتشغيل",
+      "result": "PASS"
+    },
+    {
+      "perspective": "operations",
+      "label": "إدارة العمليات",
+      "result": "PASS"
+    },
+    {
+      "perspective": "equipment",
+      "label": "إدارة المعدات",
+      "result": "PASS"
+    },
+    {
+      "perspective": "maintenance",
+      "label": "الصيانة",
+      "result": "PASS"
+    },
+    {
+      "perspective": "yard",
+      "label": "المستودعات والساحات",
+      "result": "PASS"
+    },
+    {
+      "perspective": "fuel",
+      "label": "الوقود والطاقة",
+      "result": "PASS"
+    },
+    {
+      "perspective": "finance",
+      "label": "المالية",
+      "result": "PASS"
+    },
+    {
+      "perspective": "operators",
+      "label": "أداء المشغلين",
+      "result": "PASS"
+    },
+    {
+      "perspective": "commercial",
+      "label": "التأجير وخدمات العملاء",
+      "result": "PASS"
+    },
+    {
+      "perspective": "cost",
+      "label": "محاسبة التكاليف",
+      "result": "PASS"
+    }
+  ],
+  "assigned_request": {
+    "stage": "مخصص",
+    "role": "dispatcher",
+    "sizes": [
+      {
+        "size": "desktop",
+        "width": 1440,
+        "direction": "rtl",
+        "horizontal_overflow": false
+      },
+      {
+        "size": "phone",
+        "width": 390,
+        "direction": "rtl",
+        "horizontal_overflow": false
+      },
+      {
+        "size": "tablet",
+        "width": 768,
+        "direction": "rtl",
+        "horizontal_overflow": false
+      }
+    ]
+  },
+  "javascript_errors": [],
+  "scope": "Isolated synthetic positive financial fixtures; automated browser/visual review, not customer or physical-device acceptance."
+}

@@ -39,3 +39,5 @@ Earlier release evidence retains its actual execution date.
 [Company master-data setup (Arabic)](MASTER_DATA_SETUP_AR.md): repeat-safe bilingual
 reference catalog, actual application evidence, inactive site/service templates and
 remaining organization-specific inputs. Compatible with the current 1.8 release.
+
+Current candidate: [1.8.1 phase-by-phase readiness and concrete remaining actions](RELEASE_READINESS_1_8_1_AR.md). Earlier release summaries retain their historical evidence.

@@ -55,7 +55,7 @@ jobs:
           modules=$(find addons -maxdepth 2 -path '*/equipment_operations_*/__manifest__.py' -printf '%h\n' | sed 's|addons/||' | sort | paste -sd,)
           tags=$(printf '%s' "$modules" | sed 's|^|/|; s|,|,/|g')
           python odoo-bin -d eq_ci --db_host=127.0.0.1 --db_user=eq_ci --db_password=eq_ci --addons-path=addons -i "$modules" --without-demo --test-enable --test-tags="$tags" --stop-after-init --http-interface=127.0.0.1 --logfile=eq-ci.log
-          python scripts/equipment_operations/assert_test_result.py eq-ci.log 114
+          python scripts/equipment_operations/assert_test_result.py eq-ci.log 116
       - name: Verify independent transaction race
         run: |
           python -c "import psycopg2; c=psycopg2.connect(host='127.0.0.1', user='eq_ci', password='eq_ci', dbname='postgres'); c.autocommit=True; c.cursor().execute('CREATE DATABASE eq_concurrency TEMPLATE eq_ci'); c.close()"
@@ -68,6 +68,11 @@ jobs:
       - name: Verify repeat-safe company reference setup
         run: |
           PYTHONPATH=. python scripts/equipment_operations/test_master_data.py -d eq_ci --db_host=127.0.0.1 --db_user=eq_ci --db_password=eq_ci --addons-path=addons --output=eq-master-data.json > eq-master-data.log 2>&1
+      - name: Verify configured request-to-finance cycle and eighteen job roles
+        run: |
+          python -c "import psycopg2; c=psycopg2.connect(host='127.0.0.1', user='eq_ci', password='eq_ci', dbname='postgres'); c.autocommit=True; c.cursor().execute('CREATE DATABASE eq_acceptance_ci TEMPLATE eq_ci'); c.close()"
+          PYTHONPATH=. python scripts/equipment_operations/seed_acceptance.py -d eq_acceptance_ci --db_host=127.0.0.1 --db_user=eq_ci --db_password=eq_ci --addons-path=addons --reference-profile --settings-out=eq-acceptance-private.json --output-dir=eq-acceptance-evidence > eq-acceptance.log 2>&1
+          PYTHONPATH=. python scripts/equipment_operations/security_role_matrix.py -d eq_acceptance_ci --db_host=127.0.0.1 --db_user=eq_ci --db_password=eq_ci --addons-path=addons --settings=eq-acceptance-private.json --output=eq-acceptance-evidence/role-matrix.json >> eq-acceptance.log 2>&1
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -77,3 +82,5 @@ jobs:
             eq-concurrency.log
             eq-master-data.log
             eq-master-data.json
+            eq-acceptance.log
+            eq-acceptance-evidence/*.json

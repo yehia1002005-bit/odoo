@@ -1,0 +1,11 @@
+{
+  "reference_identities_preserved": 256,
+  "posted_invoices_preserved": 2,
+  "financial_values": [
+    200.0,
+    100.0,
+    100.0
+  ],
+  "operating_sources_preserved": true,
+  "result": "PASS"
+}

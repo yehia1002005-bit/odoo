@@ -1,0 +1,28 @@
+{
+  "from": "19.0.1.8.0",
+  "to": "19.0.1.8.1",
+  "financial_source_preservation": "PASS",
+  "source": {
+    "invoice_ids": [
+      28,
+      29
+    ],
+    "states": [
+      "posted",
+      "posted"
+    ],
+    "untaxed": 200.0,
+    "log_id": 31,
+    "log_state": "approved",
+    "request_state": "closed",
+    "order_state": "closed",
+    "sale_invoiced_quantity": 2.0,
+    "fuel_issued": 8.0,
+    "revenue": 200.0,
+    "cost": 100.0,
+    "result": 100.0,
+    "attachment_sha256": "9c0d273c068ba1db54084755e6baa383c240b124313c87f412c1dd7b0d85bef3"
+  },
+  "nine_modules_updated": 9,
+  "scope": "Retained actual posted synthetic financial fixtures; customer accounting/tax acceptance remains separate."
+}

@@ -1,5 +1,5 @@
 {'name': 'Equipment Operations - Fuel and Energy',
- 'version': '19.0.1.8.0',
+ 'version': '19.0.1.8.1',
  'author': 'Yahya alnajjar',
  'maintainer': 'Yahya alnajjar <y.alnajjar@outlook.sa>',
  'license': 'LGPL-3',
