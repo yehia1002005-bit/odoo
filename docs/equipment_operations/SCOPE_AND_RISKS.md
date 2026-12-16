@@ -91,3 +91,11 @@ Arabic PDFs and 5,000-equipment / ten-user load plus restored financial referenc
 Explicit Assigned-stage migration preserves links and terminal states. This supersedes
 earlier numeric summaries; licensed bridges, Odoo.sh and customer/independent UAT
 remain open. Synthetic workload results do not establish a production SLA.
+
+## Current 1.8.1 candidate
+
+RELEASE_READINESS_1_8_1_AR.md is the current phase verdict. Detailed inspection
+printing and missing/zero meter presentation are fixed and regression-covered.
+The current candidate has 116 clean/upgrade tests, eighteen-role access samples,
+configured workflow and English/Arabic UI evidence. Enterprise bridges remain
+unimplemented/unverified, and Odoo.sh/customer/independent acceptance remains open.

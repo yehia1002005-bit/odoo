@@ -1,7 +1,7 @@
-# Reproduce 1.8 isolated acceptance
+# Reproduce 1.8.1 isolated acceptance
 
 Run from the matching Odoo 19 source with all nine equipment addons installed and
-updated to 19.0.1.8.0. Use Python 3.12, PostgreSQL, native Odoo dependencies, patched-Qt
+updated to 19.0.1.8.1. Use Python 3.12, PostgreSQL, native Odoo dependencies, patched-Qt
 wkhtmltopdf and the installed `rtlcss` binary on the server's PATH. Browser QA additionally
 needs Playwright/Chromium; optional static scanning uses a separate Bandit environment.
 These QA packages are not new production addon requirements.
@@ -13,14 +13,14 @@ Never use a production database or the operational `equipment_operations` instan
 Set the shell variables below to private absolute paths; do not print their contents.
 
 1. Install/upgrade all nine addons with `--without-demo --test-enable` and all module
-   tags. `assert_test_result.py LOG 114` verifies that tests actually executed. Run
+   tags. `assert_test_result.py LOG 116` verifies that tests actually executed. Run
    the seven independent transactions listed in the GitHub workflow on a disposable
    clone. Clean-install/upgrade results are separate evidence, not a substituted count.
 2. On a fresh disposable acceptance database, create the controlled positive fixtures:
 
    ```bash
    PYTHONPATH=. python scripts/equipment_operations/seed_acceptance.py \
-     -c "$PRIVATE_ACCEPTANCE_CONFIG" --settings-out "$PRIVATE_FIXTURE_SETTINGS" \
+     -c "$PRIVATE_ACCEPTANCE_CONFIG" --reference-profile --settings-out "$PRIVATE_FIXTURE_SETTINGS" \
      --output-dir "$EVIDENCE_DIR"
    ```
 
@@ -74,3 +74,10 @@ Set the shell variables below to private absolute paths; do not print their cont
    settings, database/configuration backups and passwords outside the release.
    Record licensed Enterprise/Odoo.sh/customer gates as blocked or unexecuted until
    they run in the appropriate environment; see REVIEW_1_8_AR.md.
+
+For the current job-role sample run `security_role_matrix.py` with the same private
+configuration/settings and an output JSON path. It tests six documented boundaries
+for eighteen roles and rolls back temporary users. `acceptance_ui.py --language
+en_US` tests LTR and restores its isolated actors' preferences; Arabic is the default.
+Use `build_release.py --channel rc` for the current candidate. Remaining external
+gates and the phase verdict are in RELEASE_READINESS_1_8_1_AR.md.

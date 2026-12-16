@@ -1,0 +1,21 @@
+{
+  "reviewer": "Codex visual inspection",
+  "date": "2026-12-16",
+  "human_acceptance": false,
+  "reports": [
+    "daily_log",
+    "downtime",
+    "equipment_cost",
+    "equipment_identity",
+    "executive",
+    "fuel_consumption",
+    "fuel_issue",
+    "inspection",
+    "operation_request",
+    "productivity",
+    "profitability",
+    "transfer",
+    "work_order_summary"
+  ],
+  "result": "Arabic connected text and RTL readable; no visible clipping on the thirteen single-page samples; inspection includes nine item results; missing meter observations shown as dashes. Company identity and logo are unchanged installation defaults requiring actual company inputs."
+}

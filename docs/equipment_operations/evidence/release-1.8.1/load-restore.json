@@ -1,0 +1,48 @@
+{
+  "equipment": 5000,
+  "concurrent_restricted_users": 10,
+  "measured_http_requests": 200,
+  "http_errors": 0,
+  "wall_seconds": 12.447,
+  "median_seconds": 0.39,
+  "p95_seconds": 1.171,
+  "operations": {
+    "count": 70,
+    "cards": 70,
+    "dashboard": 60
+  },
+  "database_filestore_restore": "PASS",
+  "retained_dispatch_stage": "assigned",
+  "retained_meter_reading": 123.125,
+  "attachment_sha256": "3b2afa592c6fc080c1c3d023a00bfe71f6593784723cc91827bc94cc76a8fbea",
+  "restore_drill_seconds": 9.102,
+  "financial_restore": {
+    "invoice_count": 2,
+    "invoice_states": [
+      "posted",
+      "posted"
+    ],
+    "invoice_untaxed": 200.0,
+    "sale_invoiced_quantity": 2.0,
+    "request_state": "closed",
+    "operator_employee_id": 4,
+    "operator_employee_user_id": 81,
+    "approved_preoperation_inspections": 1,
+    "allocated_posted_cost": 100.0,
+    "posted_external_revenue": 200.0,
+    "allocated_result": 100.0,
+    "attachment_sha256": "9c0d273c068ba1db54084755e6baa383c240b124313c87f412c1dd7b0d85bef3"
+  },
+  "addon_versions": {
+    "equipment_operations_management": "19.0.1.8.1",
+    "equipment_operations_account": "19.0.1.8.1",
+    "equipment_operations_commercial": "19.0.1.8.1",
+    "equipment_operations_dashboard": "19.0.1.8.1",
+    "equipment_operations_fleet": "19.0.1.8.1",
+    "equipment_operations_fuel": "19.0.1.8.1",
+    "equipment_operations_hr": "19.0.1.8.1",
+    "equipment_operations_inspection": "19.0.1.8.1",
+    "equipment_operations_project": "19.0.1.8.1"
+  },
+  "scope": "Synthetic local count/card/dashboard HTTP workload and restore drill; not production or Odoo.sh certification"
+}

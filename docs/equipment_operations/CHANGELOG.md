@@ -1,5 +1,14 @@
 # Changelog
 
+## 19.0.1.8.1 — release candidate verification, 2026-12-16
+
+- Printed authorized inspection result snapshots, critical flags and escaped notes.
+- Distinguished absent meter observations from real zero readings and preserved native field precision.
+- Verified configured reference data with employee-linked operation/pre-operation safety review, partial posted billing and original cost allocation.
+- Added eighteen-role boundary verification and Arabic/English coverage of eleven dashboard perspectives.
+- Recomputed financial restore checks from source scopes; workload follows independent approval tiers and site restrictions.
+- Added explicit RC packaging and phase-by-phase readiness/remaining-work report; no production acceptance is claimed.
+
 ## Company reference profile 1.0 — compatible with 19.0.1.8.0, 2026-12-13
 
 - Added explicit-company bilingual reference import with native units and stable import identities.

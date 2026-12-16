@@ -61,3 +61,24 @@ class TestEquipmentInspection(TestEquipmentDispatch):
         inspection.action_submit()
         with self.assertRaises(AccessError):
             inspection.line_ids.write({"result": "fail"})
+
+    def test_inspection_report_includes_result_snapshots_and_escapes_notes(self):
+        inspection = self._inspection()
+        inspection.line_ids.write({'result': 'fail', 'note': '<script>FORGED-REPORT</script>'})
+        second = self._inspection()
+        service = self.env['report.equipment_operations_inspection.inspection'].with_context(lang='en_US')
+        values = service._get_report_values((inspection | second).ids)
+        first, other = values['print_documents']
+        self.assertEqual(first['sections'][0]['rows'][0][:3], ['Braking system', 'Yes', 'Fail'])
+        self.assertEqual(other['sections'][0]['rows'][0][2:], ['Pending', ''])
+        html, _ = self.env['ir.actions.report'].with_context(lang='en_US')._render_qweb_html(
+            'equipment_operations_inspection.inspection', inspection.ids)
+        self.assertIn(b'Inspection Checklist Results', html)
+        self.assertIn(b'Braking system', html)
+        self.assertIn(b'&lt;script&gt;FORGED-REPORT&lt;/script&gt;', html)
+        self.assertNotIn(b'<script>FORGED-REPORT</script>', html)
+        outsider = self.env['res.users'].create({'name': 'Inspection print outsider',
+            'login': 'inspection-print-outsider',
+            'group_ids': [Command.set(self.env.ref('base.group_user').ids)]})
+        with self.assertRaises(AccessError):
+            service.with_user(outsider)._get_report_values(inspection.ids)

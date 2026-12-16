@@ -97,3 +97,24 @@ class TestEquipmentExecution(TestEquipmentDispatch):
             log.write({"state": "approved"})
         with self.assertRaises(UserError), freeze_time(self.start - timedelta(hours=1)):
             log.action_start()
+
+    def test_daily_print_distinguishes_missing_and_zero_meter_evidence(self):
+        order, log = self._running_order_log()
+        service = self.env['report.equipment_operations_management.daily_log'].with_context(lang='en_US')
+        def printed():
+            document = service._get_report_values(log.ids)['print_documents'][0]
+            return dict(zip(service._report_fields, [value for label, value in document['cells']]))
+        self.assertEqual(printed()['start_value'], '—')
+        self.assertEqual(printed()['end_value'], '—')
+        meter = self.env['equipment.operation.meter'].create({'name': 'Measured engine hours',
+            'equipment_id': self.equipment.id, 'uom_id': self.env.ref('uom.product_uom_hour').id})
+        log.write({'meter_id': meter.id})
+        self.assertEqual(printed()['start_value'], '—')
+        with freeze_time(self.start):
+            log.action_start()
+        self.assertEqual(printed()['start_value'], '0.000')
+        self.assertEqual(printed()['end_value'], '—')
+        with freeze_time(self.start + timedelta(hours=1, minutes=7, seconds=30)):
+            log.write({'end_value': 1.125})
+            log.action_finish()
+        self.assertEqual(printed()['end_value'], '1.125')

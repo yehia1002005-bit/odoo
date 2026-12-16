@@ -1,0 +1,20 @@
+{
+  "database": "equipment_operations",
+  "addons": 9,
+  "stored_and_manifest_version": "19.0.1.8.1",
+  "developer_author_maintainer_verified": true,
+  "retained_demo_equipment": 6,
+  "retained_demo_requests": 4,
+  "request_states_before_and_after": {
+    "4": "cancelled",
+    "3": "submitted",
+    "2": "submitted",
+    "1": "draft"
+  },
+  "preserved_company_catalog_external_ids": 252,
+  "shared_custom_units": 4,
+  "backup": "pre-1.8.1-20261216 database + matching filestore + private config",
+  "http_login": "PASS",
+  "positive_financial_fixtures": "isolated QA databases only",
+  "production_deployed": false
+}

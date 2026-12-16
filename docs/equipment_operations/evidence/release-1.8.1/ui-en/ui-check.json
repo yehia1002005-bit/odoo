@@ -1,0 +1,176 @@
+{
+  "language": "en_US",
+  "finance": {
+    "heading": "Financial Control and Profitability",
+    "cards": [
+      "200.00",
+      "100.00",
+      "100.00",
+      "50.0"
+    ],
+    "sizes": [
+      {
+        "size": "desktop",
+        "width": 1440,
+        "direction": "ltr",
+        "horizontal_overflow": false
+      },
+      {
+        "size": "phone",
+        "width": 390,
+        "direction": "ltr",
+        "horizontal_overflow": false
+      },
+      {
+        "size": "tablet",
+        "width": 768,
+        "direction": "ltr",
+        "horizontal_overflow": false
+      }
+    ],
+    "source_rows": 2
+  },
+  "fuel": {
+    "heading": "Fuel and Energy Control",
+    "cards": [
+      "0",
+      "0",
+      "1",
+      "0"
+    ],
+    "sizes": [
+      {
+        "size": "desktop",
+        "width": 1440,
+        "direction": "ltr",
+        "horizontal_overflow": false
+      },
+      {
+        "size": "phone",
+        "width": 390,
+        "direction": "ltr",
+        "horizontal_overflow": false
+      },
+      {
+        "size": "tablet",
+        "width": 768,
+        "direction": "ltr",
+        "horizontal_overflow": false
+      }
+    ],
+    "source_rows": 1
+  },
+  "billing": {
+    "heading": "Equipment Billing Control",
+    "cards": [
+      "0",
+      "0",
+      "2",
+      "0"
+    ],
+    "sizes": [
+      {
+        "size": "desktop",
+        "width": 1440,
+        "direction": "ltr",
+        "horizontal_overflow": false
+      },
+      {
+        "size": "phone",
+        "width": 390,
+        "direction": "ltr",
+        "horizontal_overflow": false
+      },
+      {
+        "size": "tablet",
+        "width": 768,
+        "direction": "ltr",
+        "horizontal_overflow": false
+      }
+    ],
+    "source_rows": 2
+  },
+  "all_perspectives": [
+    {
+      "perspective": "executive",
+      "label": "Executive Overview",
+      "result": "PASS"
+    },
+    {
+      "perspective": "dispatch",
+      "label": "Dispatch Center",
+      "result": "PASS"
+    },
+    {
+      "perspective": "operations",
+      "label": "Operations Management",
+      "result": "PASS"
+    },
+    {
+      "perspective": "equipment",
+      "label": "Equipment Management",
+      "result": "PASS"
+    },
+    {
+      "perspective": "maintenance",
+      "label": "Maintenance",
+      "result": "PASS"
+    },
+    {
+      "perspective": "yard",
+      "label": "Warehouses and Yards",
+      "result": "PASS"
+    },
+    {
+      "perspective": "fuel",
+      "label": "Fuel and Energy",
+      "result": "PASS"
+    },
+    {
+      "perspective": "finance",
+      "label": "Finance",
+      "result": "PASS"
+    },
+    {
+      "perspective": "operators",
+      "label": "Operator Performance",
+      "result": "PASS"
+    },
+    {
+      "perspective": "commercial",
+      "label": "Rental and Customer Services",
+      "result": "PASS"
+    },
+    {
+      "perspective": "cost",
+      "label": "Cost Accounting",
+      "result": "PASS"
+    }
+  ],
+  "assigned_request": {
+    "stage": "Assigned",
+    "role": "dispatcher",
+    "sizes": [
+      {
+        "size": "desktop",
+        "width": 1440,
+        "direction": "ltr",
+        "horizontal_overflow": false
+      },
+      {
+        "size": "phone",
+        "width": 390,
+        "direction": "ltr",
+        "horizontal_overflow": false
+      },
+      {
+        "size": "tablet",
+        "width": 768,
+        "direction": "ltr",
+        "horizontal_overflow": false
+      }
+    ]
+  },
+  "javascript_errors": [],
+  "scope": "Isolated synthetic positive financial fixtures; automated browser/visual review, not customer or physical-device acceptance."
+}

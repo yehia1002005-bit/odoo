@@ -69,11 +69,30 @@ args.output.parent.mkdir(parents=True, exist_ok=True)
 def financial_snapshot(env):
     ids=acceptance['ids']
     invoices=env['account.move'].browse(ids['invoices'])
-    dashboard=env['equipment.operation.dashboard'].browse(ids['dashboard'])
+    scope=acceptance.get('financial_scope')
+    if not scope:
+        original=env['equipment.operation.dashboard'].browse(ids['dashboard']).exists()
+        assert original, 'Supply financial_scope when the original transient report has expired'
+        scope={'company_id':original.company_id.id,'equipment_id':original.equipment_id.id,
+               'date_from':original.date_from,'date_to':original.date_to}
+    assert set(scope)=={'company_id','equipment_id','date_from','date_to'}
+    assert scope['company_id']==ids['company'] and scope['equipment_id']==ids['equipment']
+    # Recompute from immutable financial sources; transient dashboard persistence
+    # is not a financial retention guarantee and may expire during a restore drill.
+    dashboard=env['equipment.operation.dashboard'].create(scope)
+    for field,expected in acceptance.get('expected_financials',{}).items():
+        assert field in {'posted_external_revenue','allocated_posted_cost','allocated_result'}
+        assert dashboard[field]==expected, (field,expected,dashboard[field])
+    log=env['equipment.operation.log'].browse(ids['log'])
+    employee=log.assignment_id.operation_employee_id
     return {'invoice_count':len(invoices.exists()), 'invoice_states':invoices.mapped('state'),
             'invoice_untaxed':sum(invoices.mapped('amount_untaxed')),
             'sale_invoiced_quantity':sum(env['sale.order'].browse(ids['sale']).order_line.mapped('qty_invoiced')),
             'request_state':env['equipment.operation.request'].browse(ids['request']).state,
+            'operator_employee_id':employee.id if employee else False,
+            'operator_employee_user_id':employee.user_id.id if employee else False,
+            'approved_preoperation_inspections':env['equipment.operation.inspection'].search_count([
+                ('equipment_id','=',ids['equipment']),('kind','=','pre'),('state','=','approved')]),
             'allocated_posted_cost':dashboard.allocated_posted_cost,
             'posted_external_revenue':dashboard.posted_external_revenue,
             'allocated_result':dashboard.allocated_result,
@@ -132,7 +151,8 @@ try:
             login = f'{database}-user-{n}'
             user = env['res.users'].create({'name': f'ISOLATED LOAD USER {n}', 'login': login,
                 'password': password, 'company_id': env.company.id, 'company_ids': [Command.set(env.company.ids)],
-                'group_ids': [Command.set(env.ref('equipment_operations_management.group_operator').ids)]})
+                'group_ids': [Command.set(env.ref('equipment_operations_management.group_operator').ids)],
+                'equipment_location_ids': [Command.set(site.ids)]})
             credentials.append((login, password)); users |= user
         proof = b'Current equipment release: database and filestore restore evidence'
         attachment = env['ir.attachment'].create({'name': 'LOAD RESTORE PROOF', 'raw': proof,
@@ -148,7 +168,21 @@ try:
             'location_id': site.id, 'category_id': category.id, 'operation_type_id': operation.id,
             'purpose': 'Isolated restoration of released dispatch', 'planned_start': start, 'planned_end': end,
             'uom_id': env.ref('uom.product_uom_unit').id})
-        request.action_submit(); request.action_approve()
+        request.action_submit()
+        if request.approval_ids:
+            for number, step in enumerate(request.approval_ids.sorted('sequence')):
+                # Synthetic users in our owned clone follow the template's real
+                # approval tiers; never deactivate or bypass its policy.
+                approver = env['res.users'].with_context(no_reset_password=True).create({
+                    'name': f'ISOLATED LOAD APPROVER {number}',
+                    'login': database + '-approver-' + str(number), 'password': secrets.token_urlsafe(24),
+                    'company_id': env.company.id, 'company_ids': [Command.set(env.company.ids)],
+                    'equipment_location_ids': [Command.set(site.ids)],
+                    'group_ids': [Command.set(list({step.group_id.id,
+                        env.ref('equipment_operations_management.group_supervisor').id}))]})
+                request.with_user(approver).action_approve()
+        else:
+            request.action_approve()
         order = env['equipment.operation.order'].browse(request.action_create_order()['res_id'])
         assignment = env['equipment.operation.assignment'].create({'order_id': order.id, 'equipment_id': assets[0].id,
             'operator_id': users[0].id, 'planned_start': start, 'planned_end': end})

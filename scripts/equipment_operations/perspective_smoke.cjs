@@ -1,4 +1,4 @@
-// Nine real dashboard perspectives, rendered against isolated authorized review data.
+// Eleven real dashboard perspectives, rendered against isolated authorized review data.
 const fs = require("node:fs");
 const path = require("node:path");
 const assert = require("node:assert/strict");
@@ -55,7 +55,7 @@ const base = process.env.EQ_REVIEW_URL || "http://127.0.0.1:8069";
       return payload.result;
     };
     const fields = await rpc("fields_get", [["perspective"], ["selection"]], {context: {lang: "ar_001"}});
-    assert.equal(fields.perspective.selection.length, 9);
+    assert.equal(fields.perspective.selection.length, 11);
     const page = await context.newPage();
     const errors = [];
     page.on("pageerror", (error) => errors.push(error.message));

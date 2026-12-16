@@ -10,12 +10,14 @@ from pathlib import Path, PurePosixPath
 root = Path(__file__).resolve().parents[2]
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--output-dir", type=Path, default=Path("/workspace/releases"))
-output = parser.parse_args().output_dir
+parser.add_argument("--channel", choices=["dev", "rc"], default="dev")
+args = parser.parse_args()
+output = args.output_dir
 output.mkdir(parents=True, exist_ok=True)
 version = ast.literal_eval(
     (root / "addons/equipment_operations_management/__manifest__.py").read_text()
 )["version"]
-archive = output / f"equipment-operations-{version}-dev.zip"
+archive = output / f"equipment-operations-{version}-{args.channel}.zip"
 files = {}
 for pattern in (
     "addons/equipment_operations_*/**/*",

@@ -2,9 +2,9 @@
 
 Developer and maintainer: **Yahya alnajjar** · [y.alnajjar@outlook.sa](mailto:y.alnajjar@outlook.sa).
 
-Development release **19.0.1.8.0**, based on verified Odoo 19 commit
+Release candidate **19.0.1.8.1**, based on verified Odoo 19 commit
 `7fabfabc8b1a565bd10a11474e8576019e444f75`.
-Use branch **feature/equipment-release-acceptance-19**, targeting **19.0**.
+Use branch **feature/equipment-release-verification-19**, targeting **19.0**.
 The repository default branch targets Odoo 20.
 
 Nine optional core/bridge addons extend native Maintenance equipment. The operation
@@ -13,11 +13,12 @@ fuel/stock, inspections, maintenance, rental/services, billing and operational c
 Eleven dashboard perspectives and thirteen native reports retain the Arabic/English
 industrial visual identity. Financial authority remains native Odoo Accounting.
 
-Version 1.8 adds the explicit Assigned request stage with non-destructive migration,
-fixes service invoice posting for a separate accountant without commercial-field access,
-and prevents mismatched service units. Reproducible isolated acceptance covers the full
-request-to-posted-invoice cycle, security denials, responsive Arabic UI and financial restore. See the [current model/acceptance review](docs/equipment_operations/REVIEW_1_8_AR.md)
-and [requirements comparison](docs/equipment_operations/MASTER_REQUIREMENTS_REVIEW_AR.md).
+Version 1.8.1 prints the actual inspection checklist snapshots and distinguishes
+missing meter observations from a real zero while preserving field precision. It
+adds configured-profile end-to-end acceptance, eighteen-role access checks and
+all eleven Arabic/English dashboard perspectives. See the
+[current phase/readiness and remaining-work report](docs/equipment_operations/RELEASE_READINESS_1_8_1_AR.md).
+Licensed Enterprise bridges and Odoo.sh/customer production acceptance remain open.
 
 | Addon | Purpose |
 |---|---|
@@ -31,11 +32,11 @@ and [requirements comparison](docs/equipment_operations/MASTER_REQUIREMENTS_REVI
 | equipment_operations_project | Projects/tasks, human timesheets and activity filters |
 | equipment_operations_fleet | Canonical vehicle association and native odometer display |
 
-Fresh installation on the verified Odoo 19 base passed **114 automated tests**.
+Fresh installation on the verified Odoo 19 base passed **116 automated tests**.
 Seven transaction races, 23 HTTP security cases, thirteen Arabic PDFs, responsive UI,
 and a 5,000-equipment / ten-user workload plus financial/filestore restore passed locally.
 Exact current and historical validation boundaries are in
-[REVIEW_1_8_AR.md](docs/equipment_operations/REVIEW_1_8_AR.md).
+[RELEASE_READINESS_1_8_1_AR.md](docs/equipment_operations/RELEASE_READINESS_1_8_1_AR.md).
 
 Start with [installation](docs/equipment_operations/INSTALLATION.md),
 [Arabic user guide](docs/equipment_operations/USER_GUIDE_AR.md),
