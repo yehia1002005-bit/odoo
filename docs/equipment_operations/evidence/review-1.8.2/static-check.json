@@ -1,0 +1,9 @@
+{
+  "python_files": 159,
+  "xml_files": 73,
+  "javascript_files": 8,
+  "bandit_findings": 0,
+  "bandit_errors": 0,
+  "bandit_lines": 9777,
+  "result": "PASS"
+}

@@ -1,0 +1,42 @@
+{
+  "requester_self_approval_rejected": true,
+  "first_tier_form": [
+    {
+      "width": 1440,
+      "direction": "rtl",
+      "horizontal_overflow": false
+    },
+    {
+      "width": 390,
+      "direction": "rtl",
+      "horizontal_overflow": false
+    },
+    {
+      "width": 768,
+      "direction": "rtl",
+      "horizontal_overflow": false
+    }
+  ],
+  "supervisor_cannot_repeat_or_skip_manager": true,
+  "two_independent_ui_approvals_and_trail": true,
+  "setup_review": [
+    {
+      "width": 1440,
+      "direction": "rtl",
+      "horizontal_overflow": false
+    },
+    {
+      "width": 390,
+      "direction": "rtl",
+      "horizontal_overflow": false
+    },
+    {
+      "width": 768,
+      "direction": "rtl",
+      "horizontal_overflow": false
+    }
+  ],
+  "setup_read_access_restricted": true,
+  "javascript_errors": [],
+  "production_data_changed": false
+}

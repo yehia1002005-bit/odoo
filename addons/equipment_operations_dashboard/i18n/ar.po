@@ -1472,3 +1472,8 @@ msgstr "لا توجد حركات وقود منفذة ظاهرة ضمن هذا ا
 #: code:addons/equipment_operations_dashboard/static/src/overview/overview.xml:0
 msgid "Calculation Basis"
 msgstr "أساس الاحتساب"
+
+#. module: equipment_operations_dashboard
+#: model:ir.model.fields,field_description:equipment_operations_dashboard.field_equipment_operation_capacity__name
+msgid "Document Number"
+msgstr "رقم المستند"

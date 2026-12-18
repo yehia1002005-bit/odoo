@@ -1,0 +1,123 @@
+{
+  "reports": [
+    {
+      "report": "equipment_operations_dashboard.executive",
+      "model": "equipment.operation.dashboard",
+      "title": "التقرير التنفيذي لأداء المعدات",
+      "pages": 1,
+      "bytes": 41694,
+      "detail_rows_verified": null,
+      "result": "PASS"
+    },
+    {
+      "report": "equipment_operations_management.equipment_identity",
+      "model": "maintenance.equipment",
+      "title": "رافعة اختبار القبول",
+      "pages": 1,
+      "bytes": 25082,
+      "detail_rows_verified": null,
+      "result": "PASS"
+    },
+    {
+      "report": "equipment_operations_management.productivity",
+      "model": "equipment.operation.log",
+      "title": "تقرير إنتاجية المعدات",
+      "pages": 1,
+      "bytes": 39203,
+      "detail_rows_verified": null,
+      "result": "PASS"
+    },
+    {
+      "report": "equipment_operations_fuel.fuel_consumption",
+      "model": "equipment.operation.fuel.log",
+      "title": "تقرير استهلاك الوقود والطاقة",
+      "pages": 1,
+      "bytes": 41154,
+      "detail_rows_verified": null,
+      "result": "PASS"
+    },
+    {
+      "report": "equipment_operations_inspection.downtime",
+      "model": "equipment.operation.downtime",
+      "title": "تقرير الأعطال والتوقفات",
+      "pages": 1,
+      "bytes": 39033,
+      "detail_rows_verified": null,
+      "result": "PASS"
+    },
+    {
+      "report": "equipment_operations_management.transfer",
+      "model": "equipment.operation.transfer",
+      "title": "تقرير حركة المعدات",
+      "pages": 1,
+      "bytes": 38820,
+      "detail_rows_verified": null,
+      "result": "PASS"
+    },
+    {
+      "report": "equipment_operations_account.profitability",
+      "model": "equipment.operation.dashboard",
+      "title": "تقرير ربحية المعدات",
+      "pages": 1,
+      "bytes": 42158,
+      "detail_rows_verified": null,
+      "result": "PASS"
+    },
+    {
+      "report": "equipment_operations_inspection.inspection",
+      "model": "equipment.operation.inspection",
+      "title": "تقرير فحص المعدات",
+      "pages": 1,
+      "bytes": 44171,
+      "detail_rows_verified": 9,
+      "result": "PASS"
+    },
+    {
+      "report": "equipment_operations_management.work_order_summary",
+      "model": "equipment.operation.order",
+      "title": "أمر تشغيل المعدات",
+      "pages": 1,
+      "bytes": 35066,
+      "detail_rows_verified": null,
+      "result": "PASS"
+    },
+    {
+      "report": "equipment_operations_management.daily_log",
+      "model": "equipment.operation.log",
+      "title": "سجل التشغيل اليومي",
+      "pages": 1,
+      "bytes": 41422,
+      "detail_rows_verified": null,
+      "result": "PASS"
+    },
+    {
+      "report": "equipment_operations_fuel.fuel_issue",
+      "model": "equipment.operation.fuel.request",
+      "title": "سند صرف الوقود",
+      "pages": 1,
+      "bytes": 40884,
+      "detail_rows_verified": null,
+      "result": "PASS"
+    },
+    {
+      "report": "equipment_operations_management.operation_request",
+      "model": "equipment.operation.request",
+      "title": "طلب تشغيل المعدات",
+      "pages": 1,
+      "bytes": 41838,
+      "detail_rows_verified": null,
+      "result": "PASS"
+    },
+    {
+      "report": "equipment_operations_account.equipment_cost",
+      "model": "equipment.operation.cost",
+      "title": "كشف تكاليف المعدات",
+      "pages": 1,
+      "bytes": 40489,
+      "detail_rows_verified": null,
+      "result": "PASS"
+    }
+  ],
+  "count": 13,
+  "scope": "Isolated operational/financial fixtures; visual review and customer acceptance are separate"
+}

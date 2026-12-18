@@ -1,0 +1,153 @@
+[
+  {
+    "concurrent_reservation": "PASS",
+    "resource": "both",
+    "results": [
+      {
+        "result": "reserved",
+        "serialization_retries": 0
+      },
+      {
+        "result": "rejected_overlap",
+        "serialization_retries": 1
+      }
+    ],
+    "committed_reservations": 1
+  },
+  {
+    "concurrent_reservation": "PASS",
+    "resource": "equipment",
+    "results": [
+      {
+        "result": "reserved",
+        "serialization_retries": 0
+      },
+      {
+        "result": "rejected_overlap",
+        "serialization_retries": 1
+      }
+    ],
+    "committed_reservations": 1
+  },
+  {
+    "concurrent_reservation": "PASS",
+    "resource": "operator",
+    "results": [
+      {
+        "result": "reserved",
+        "serialization_retries": 0
+      },
+      {
+        "result": "rejected_overlap",
+        "serialization_retries": 1
+      }
+    ],
+    "committed_reservations": 1
+  },
+  {
+    "concurrent_reservation": "PASS",
+    "resource": "request_quota",
+    "results": [
+      {
+        "result": "reserved",
+        "serialization_retries": 0
+      },
+      {
+        "result": "rejected_overlap",
+        "serialization_retries": 1
+      }
+    ],
+    "committed_reservations": 1
+  },
+  {
+    "model_race": "order_factory",
+    "status": "PASS",
+    "results": [
+      {
+        "result": "accepted",
+        "ids": [
+          1524
+        ],
+        "retries": 0
+      },
+      {
+        "result": "accepted",
+        "ids": [
+          1524
+        ],
+        "retries": 1
+      }
+    ]
+  },
+  {
+    "model_race": "order_factory_lines",
+    "status": "PASS",
+    "results": [
+      {
+        "result": "accepted",
+        "ids": [
+          1525,
+          1526
+        ],
+        "retries": 0
+      },
+      {
+        "result": "accepted",
+        "ids": [
+          1525,
+          1526
+        ],
+        "retries": 1
+      }
+    ]
+  },
+  {
+    "model_race": "rate_scope",
+    "status": "PASS",
+    "results": [
+      {
+        "result": "rejected_duplicate",
+        "retries": 1
+      },
+      {
+        "result": "accepted",
+        "ids": [
+          131
+        ],
+        "retries": 0
+      }
+    ]
+  },
+  {
+    "approval_race": "same_user",
+    "status": "PASS",
+    "approved_tiers": 1,
+    "ordinary_user_transactions": true,
+    "results": [
+      {
+        "result": "accepted",
+        "retries": 0
+      },
+      {
+        "result": "rejected_independence",
+        "retries": 1
+      }
+    ]
+  },
+  {
+    "approval_race": "distinct_users",
+    "status": "PASS",
+    "approved_tiers": 2,
+    "ordinary_user_transactions": true,
+    "results": [
+      {
+        "result": "accepted",
+        "retries": 0
+      },
+      {
+        "result": "accepted",
+        "retries": 1
+      }
+    ]
+  }
+]

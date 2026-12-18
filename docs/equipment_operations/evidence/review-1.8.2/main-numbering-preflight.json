@@ -1,0 +1,27 @@
+[
+  {
+    "model": "equipment.operation.transfer",
+    "placeholder_names": 2,
+    "duplicate_groups": 1
+  },
+  {
+    "model": "equipment.operation.capacity",
+    "placeholder_names": 6,
+    "duplicate_groups": 1
+  },
+  {
+    "model": "equipment.operation.fuel.request",
+    "placeholder_names": 5,
+    "duplicate_groups": 1
+  },
+  {
+    "model": "equipment.operation.inspection",
+    "placeholder_names": 1,
+    "duplicate_groups": 0
+  },
+  {
+    "model": "equipment.operation.service.agreement",
+    "placeholder_names": 1,
+    "duplicate_groups": 0
+  }
+]

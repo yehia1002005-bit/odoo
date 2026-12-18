@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+  <function model="equipment.operation.document" name="_ensure_numbering_fallbacks">
+    <value eval="['equipment_operations_account.seq_cashflow', 'equipment_operations_account.seq_cost_distribution', 'equipment_operations_account.seq_cost_review', 'equipment_operations_account.seq_investment', 'equipment_operations_account.sequence_cost']"/>
+  </function>
+</odoo>

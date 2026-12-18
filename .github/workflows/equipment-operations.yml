@@ -55,7 +55,7 @@ jobs:
           modules=$(find addons -maxdepth 2 -path '*/equipment_operations_*/__manifest__.py' -printf '%h\n' | sed 's|addons/||' | sort | paste -sd,)
           tags=$(printf '%s' "$modules" | sed 's|^|/|; s|,|,/|g')
           python odoo-bin -d eq_ci --db_host=127.0.0.1 --db_user=eq_ci --db_password=eq_ci --addons-path=addons -i "$modules" --without-demo --test-enable --test-tags="$tags" --stop-after-init --http-interface=127.0.0.1 --logfile=eq-ci.log
-          python scripts/equipment_operations/assert_test_result.py eq-ci.log 116
+          python scripts/equipment_operations/assert_test_result.py eq-ci.log 131
       - name: Verify independent transaction race
         run: |
           python -c "import psycopg2; c=psycopg2.connect(host='127.0.0.1', user='eq_ci', password='eq_ci', dbname='postgres'); c.autocommit=True; c.cursor().execute('CREATE DATABASE eq_concurrency TEMPLATE eq_ci'); c.close()"
@@ -64,6 +64,12 @@ jobs:
           done
           for resource in order_factory order_factory_lines rate_scope; do
             EQ_MODEL_RACE="$resource" PYTHONPATH=. python scripts/equipment_operations/test_model_concurrency.py -d eq_concurrency --db_host=127.0.0.1 --db_user=eq_ci --db_password=eq_ci --addons-path=addons >> eq-concurrency.log 2>&1
+          done
+      - name: Verify independent approval decisions under concurrency
+        run: |
+          python -c "import psycopg2; c=psycopg2.connect(host='127.0.0.1', user='eq_ci', password='eq_ci', dbname='postgres'); c.autocommit=True; c.cursor().execute('CREATE DATABASE eq_approval_race_ci TEMPLATE eq_ci'); c.close()"
+          for scenario in same_user distinct_users; do
+            EQ_APPROVAL_RACE="$scenario" PYTHONPATH=. python scripts/equipment_operations/test_approval_concurrency.py -d eq_approval_race_ci --db_host=127.0.0.1 --db_user=eq_ci --db_password=eq_ci --addons-path=addons >> eq-approval-race.log 2>&1
           done
       - name: Verify repeat-safe company reference setup
         run: |
@@ -79,6 +85,7 @@ jobs:
           name: equipment-operations-test-evidence
           path: |
             eq-ci.log
+            eq-approval-race.log
             eq-concurrency.log
             eq-master-data.log
             eq-master-data.json

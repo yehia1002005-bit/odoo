@@ -2628,6 +2628,7 @@ msgstr "تاريخ بدء الاستخدام"
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_event__company_id
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_policy__company_id
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_demo_workspace__company_id
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_setup_review__company_id
 msgid "Company"
 msgstr "الشركة"
 
@@ -2738,6 +2739,7 @@ msgstr "أنشئ الطلبات باسمك."
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_event__create_uid
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_policy__create_uid
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_demo_workspace__create_uid
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_setup_review__create_uid
 msgid "Created by"
 msgstr "أنشئ بواسطة"
 
@@ -2765,6 +2767,7 @@ msgstr "أنشئ بواسطة"
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_event__create_date
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_policy__create_date
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_demo_workspace__create_date
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_setup_review__create_date
 msgid "Created on"
 msgstr "أنشئ في"
 
@@ -2914,6 +2917,7 @@ msgstr "سلّم المعدة"
 #: model:ir.model.fields,field_description:equipment_operations_management.field_report_equipment_operations_management_productivity__display_name
 #: model:ir.model.fields,field_description:equipment_operations_management.field_report_equipment_operations_management_transfer__display_name
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_demo_workspace__display_name
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_setup_review__display_name
 msgid "Display Name"
 msgstr "اسم العرض"
 
@@ -3065,6 +3069,8 @@ msgstr "ساعات المحرك"
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_change__equipment_id
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_event__equipment_id
 #: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_demo_workspace_form
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_meter_correction__equipment_id
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_meter_reading__equipment_id
 msgid "Equipment"
 msgstr "المعدات"
 
@@ -4039,6 +4045,7 @@ msgstr "Hongkong"
 #: model:ir.model.fields,field_description:equipment_operations_management.field_report_equipment_operations_management_productivity__id
 #: model:ir.model.fields,field_description:equipment_operations_management.field_report_equipment_operations_management_transfer__id
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_demo_workspace__id
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_setup_review__id
 msgid "ID"
 msgstr "المُعرف"
 
@@ -4285,6 +4292,7 @@ msgstr "Kwajalein"
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_event__write_uid
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_policy__write_uid
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_demo_workspace__write_uid
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_setup_review__write_uid
 msgid "Last Updated by"
 msgstr "آخر تحديث بواسطة"
 
@@ -4312,6 +4320,7 @@ msgstr "آخر تحديث بواسطة"
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_event__write_date
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_policy__write_date
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_demo_workspace__write_date
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_setup_review__write_date
 msgid "Last Updated on"
 msgstr "آخر تحديث في"
 
@@ -4637,6 +4646,7 @@ msgstr "NZ-CHAT"
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_type__name
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_policy__name
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_demo_workspace__name
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_setup_review__name
 msgid "Name"
 msgstr "الاسم"
 
@@ -6686,6 +6696,7 @@ msgid "Source Model"
 msgstr "نوع المستند المرجعي"
 
 #: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_status_change__status_id
+#: code:addons/equipment_operations_management/models/setup_review.py:0
 msgid "Status"
 msgstr "الحالة"
 
@@ -7096,3 +7107,530 @@ msgstr ""
 #: model:ir.model.fields.selection,name:equipment_operations_management.selection__equipment_operation_request__state__assigned
 msgid "Assigned"
 msgstr "مخصص"
+
+#. module: equipment_operations_management
+#. odoo-python
+#: code:addons/equipment_operations_management/models/setup_review.py:0
+msgid "Action Required"
+msgstr "يتطلب معالجة"
+
+#. module: equipment_operations_management
+#. odoo-python
+#: code:addons/equipment_operations_management/models/setup_review.py:0
+msgid ""
+"Activate actual locations after confirming their time zones and responsible "
+"users."
+msgstr ""
+"فعّل المواقع الفعلية بعد التحقق من المناطق الزمنية والمستخدمين المسؤولين "
+"عنها."
+
+#. module: equipment_operations_management
+#. odoo-python
+#: code:addons/equipment_operations_management/models/setup_review.py:0
+msgid "Active Operating Locations"
+msgstr "مواقع التشغيل المفعلة"
+
+#. module: equipment_operations_management
+#. odoo-python
+#: code:addons/equipment_operations_management/models/setup_review.py:0
+msgid ""
+"Active tiers without an eligible internal user are counted. This does not "
+"grant permissions."
+msgstr ""
+"يعرض العدد مستويات الاعتماد النشطة التي لا يتوفر لها مستخدم داخلي مؤهل، ولا "
+"يمنح هذا الفحص أي صلاحيات."
+
+#. module: equipment_operations_management
+#. odoo-python
+#: code:addons/equipment_operations_management/models/setup_review.py:0
+msgid "Approval Required"
+msgstr "يتطلب اعتماداً"
+
+#. module: equipment_operations_management
+#. odoo-python
+#: code:addons/equipment_operations_management/models/setup_review.py:0
+msgid "Approval Role Coverage"
+msgstr "توافر أدوار الاعتماد"
+
+#. module: equipment_operations_management
+#. odoo-python
+#: code:addons/equipment_operations_management/models/setup_review.py:0
+msgid ""
+"Approve actual prices, currencies, units, customer terms and tax "
+"configuration."
+msgstr ""
+"اعتمد الأسعار والعملات ووحدات القياس وشروط العملاء والإعدادات الضريبية "
+"الفعلية."
+
+#. module: equipment_operations_management
+#. odoo-python
+#: code:addons/equipment_operations_management/models/setup_review.py:0
+msgid "Check"
+msgstr "الفحص"
+
+#. module: equipment_operations_management
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_setup_review__check_results
+msgid "Check Results"
+msgstr "نتائج الفحوصات"
+
+#. module: equipment_operations_management
+#. odoo-python
+#: code:addons/equipment_operations_management/models/setup_review.py:0
+msgid "Company Identity"
+msgstr "هوية المنشأة"
+
+#. module: equipment_operations_management
+#. odoo-python
+#: code:addons/equipment_operations_management/models/setup_review.py:0
+msgid ""
+"Confirm allocation drivers and reconcile source expenses without duplicate "
+"journals."
+msgstr ""
+"راجع أسس التوزيع وطابق المصروفات مع مصادرها دون تكرار القيود المحاسبية."
+
+#. module: equipment_operations_management
+#. odoo-python
+#: code:addons/equipment_operations_management/models/setup_review.py:0
+msgid ""
+"Confirm the legal name, country, currency, tax details and logo with the "
+"organization."
+msgstr ""
+"راجع مع المنشأة اسمها النظامي وبلدها وعملتها وبياناتها الضريبية وشعارها."
+
+#. module: equipment_operations_management
+#. odoo-python
+#: code:addons/equipment_operations_management/models/setup_review.py:0
+msgid "Cost Distribution Rules"
+msgstr "قواعد توزيع التكاليف"
+
+#. module: equipment_operations_management
+#. odoo-python
+#: code:addons/equipment_operations_management/models/setup_review.py:0
+msgid ""
+"Counts location and operation combinations lacking distinct eligible "
+"reviewers. Requesters are still excluded on each actual request."
+msgstr ""
+"يعرض العدد حالات المواقع وأنواع العمليات التي لا يتوفر لها معتمدون مؤهلون "
+"مختلفون. ويُستبعد مقدم الطلب عند اعتماد كل طلب فعلي."
+
+#. module: equipment_operations_management
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request__current_reviewer_ids
+msgid "Current Cycle Reviewers"
+msgstr "معتمدو الدورة الحالية"
+
+#. module: equipment_operations_management
+#. odoo-python
+#: code:addons/equipment_operations_management/models/setup_review.py:0
+msgid "Current Operator Qualifications"
+msgstr "مؤهلات المشغلين السارية"
+
+#. module: equipment_operations_management
+#. odoo-python
+#: code:addons/equipment_operations_management/models/setup_review.py:0
+msgid "Current Service Rates"
+msgstr "أسعار الخدمات السارية"
+
+#. module: equipment_operations_management
+#. odoo-python
+#: code:addons/equipment_operations_management/models/setup_review.py:0
+msgid "Enterprise Integration Acceptance"
+msgstr "قبول تكاملات النسخة المؤسسية"
+
+#. module: equipment_operations_management
+#. odoo-python
+#: code:addons/equipment_operations_management/models/setup_review.py:0
+msgid "Equipment Meter Setup"
+msgstr "إعداد عدادات المعدات"
+
+#. module: equipment_operations_management
+#: model:ir.model,name:equipment_operations_management.model_equipment_operation_setup_review
+msgid "Equipment Operations Setup Review"
+msgstr "مراجعة تهيئة تشغيل المعدات"
+
+#. module: equipment_operations_management
+#. odoo-python
+#: code:addons/equipment_operations_management/models/setup_review.py:0
+msgid "Every active location needs a responsible user."
+msgstr "يجب تحديد مستخدم مسؤول لكل موقع مفعل."
+
+#. module: equipment_operations_management
+#. odoo-python
+#: code:addons/equipment_operations_management/models/setup_review.py:0
+msgid ""
+"Finance must approve taxes, accounts, service terms and cost completeness."
+msgstr ""
+"يجب أن تعتمد الإدارة المالية الضرائب والحسابات وشروط الخدمات واكتمال مصادر "
+"التكاليف."
+
+#. module: equipment_operations_management
+#. odoo-python
+#: code:addons/equipment_operations_management/models/setup_review.py:0
+msgid "Financial Configuration Acceptance"
+msgstr "اعتماد التهيئة المالية"
+
+#. module: equipment_operations_management
+#. odoo-python
+#: code:addons/equipment_operations_management/models/setup_review.py:0
+msgid ""
+"Findings reflect records visible to your user. Observed configuration is not"
+" production approval; refresh after making changes."
+msgstr ""
+"تعكس النتائج السجلات التي تسمح صلاحياتك بعرضها. لا يُعد التحقق الآلي من "
+"الإعداد اعتماداً للإنتاج؛ حدّث الفحص بعد إجراء التعديلات."
+
+#. module: equipment_operations_management
+#. odoo-python
+#: code:addons/equipment_operations_management/models/setup_review.py:0
+msgid "Independent Approval Coverage"
+msgstr "توافر المعتمدين المستقلين"
+
+#. module: equipment_operations_management
+#. odoo-python
+#: code:addons/equipment_operations_management/models/setup_review.py:0
+msgid "Inspection Templates"
+msgstr "قوائم الفحص"
+
+#. module: equipment_operations_management
+#. odoo-python
+#: code:addons/equipment_operations_management/models/setup_review.py:0
+msgid "Location Responsibilities"
+msgstr "مسؤوليات المواقع"
+
+#. module: equipment_operations_management
+#. odoo-python
+#: code:addons/equipment_operations_management/models/setup_review.py:0
+msgid "Managed Equipment"
+msgstr "المعدات المُدارة"
+
+#. module: equipment_operations_management
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request__pending_approval_group_id
+msgid "Next Approval Role"
+msgstr "دور الاعتماد التالي"
+
+#. module: equipment_operations_management
+#. odoo-python
+#: code:addons/equipment_operations_management/models/setup_review.py:0
+msgid "Not Verified"
+msgstr "لم يُتحقق منه"
+
+#. module: equipment_operations_management
+#. odoo-python
+#: code:addons/equipment_operations_management/models/setup_review.py:0
+msgid "Observed"
+msgstr "متحقق آلياً"
+
+#. module: equipment_operations_management
+#. odoo-python
+#: code:addons/equipment_operations_management/models/setup_review.py:0
+msgid ""
+"Only a system administrator with equipment manager rights may review setup."
+msgstr ""
+"لا يُسمح بمراجعة الإعداد إلا لمسؤول نظام لديه صلاحيات مدير تشغيل المعدات."
+
+#. module: equipment_operations_management
+#: model:ir.actions.act_window,name:equipment_operations_management.action_setup_review
+#: model:ir.ui.menu,name:equipment_operations_management.menu_setup_review
+#: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_setup_review_form
+msgid "Operational Setup Review"
+msgstr "مراجعة تهيئة التشغيل"
+
+#. module: equipment_operations_management
+#. odoo-python
+#: code:addons/equipment_operations_management/models/setup_review.py:0
+msgid "Read access or the optional application is unavailable."
+msgstr "لا تتوفر صلاحية القراءة أو التطبيق الاختياري المطلوب."
+
+#. module: equipment_operations_management
+#. odoo-python
+#: code:addons/equipment_operations_management/models/setup_review.py:0
+msgid "Record Count"
+msgstr "عدد السجلات"
+
+#. module: equipment_operations_management
+#. odoo-python
+#: code:addons/equipment_operations_management/models/setup_review.py:0
+msgid ""
+"Record Odoo.sh staging installation, upgrade, restore, representative load "
+"and independent security acceptance."
+msgstr ""
+"وثّق التثبيت والترقية والاستعادة على البيئة التجريبية في Odoo.sh، واختبار "
+"الحمل الممثل للاستخدام والقبول الأمني المستقل."
+
+#. module: equipment_operations_management
+#: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_setup_review_form
+msgid "Refresh Checks"
+msgstr "تحديث الفحوصات"
+
+#. module: equipment_operations_management
+#. odoo-python
+#: code:addons/equipment_operations_management/models/setup_review.py:0
+msgid ""
+"Register actual equipment and verify its location, category and opening "
+"readings."
+msgstr ""
+"سجّل المعدات الفعلية وتحقق من مواقعها وتصنيفاتها وقراءات عداداتها "
+"الافتتاحية."
+
+#. module: equipment_operations_management
+#: model:ir.actions.act_window,name:equipment_operations_management.action_my_request_approvals
+#: model:ir.ui.menu,name:equipment_operations_management.menu_my_request_approvals
+msgid "Requests Awaiting My Approval"
+msgstr "طلبات بانتظار اعتمادي"
+
+#. module: equipment_operations_management
+#. odoo-python
+#: code:addons/equipment_operations_management/models/setup_review.py:0
+msgid "Required Follow-up"
+msgstr "الإجراء المطلوب"
+
+#. module: equipment_operations_management
+#. odoo-python
+#: code:addons/equipment_operations_management/models/setup_review.py:0
+msgid ""
+"Review managed equipment without a primary meter; confirm whether "
+"measurement is required."
+msgstr ""
+"راجع المعدات المُدارة التي ليس لها عداد رئيسي، وحدد ما إذا كان القياس "
+"مطلوباً."
+
+#. module: equipment_operations_management
+#. odoo-python
+#: code:addons/equipment_operations_management/models/setup_review.py:0
+msgid "Safety and Field Acceptance"
+msgstr "قبول السلامة والتشغيل الميداني"
+
+#. module: equipment_operations_management
+#. odoo-python
+#: code:addons/equipment_operations_management/models/setup_review.py:0
+msgid ""
+"Safety and operations must review certificates, checklists, shifts and "
+"actual mobile devices."
+msgstr ""
+"يجب أن يراجع مسؤولو السلامة والتشغيل الشهادات وقوائم الفحص والمناوبات "
+"والأجهزة المحمولة الفعلية."
+
+#. module: equipment_operations_management
+#. odoo-python
+#: code:addons/equipment_operations_management/models/setup_review.py:0
+msgid "Select a company from your allowed companies."
+msgstr "اختر شركة من الشركات المسموح لك بالوصول إليها."
+
+#. module: equipment_operations_management
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_setup_review__report_html
+msgid "Setup Findings"
+msgstr "نتائج مراجعة التهيئة"
+
+#. module: equipment_operations_management
+#. odoo-python
+#: code:addons/equipment_operations_management/models/setup_review.py:0
+msgid "Staging and Independent Acceptance"
+msgstr "قبول البيئة التجريبية والفحص المستقل"
+
+#. module: equipment_operations_management
+#. odoo-python
+#: code:addons/equipment_operations_management/models/setup_review.py:0
+msgid ""
+"The safety officer must approve category checklists against manufacturer "
+"requirements."
+msgstr ""
+"يجب أن يعتمد مسؤول السلامة قوائم فحص التصنيفات وفق متطلبات الشركة المصنعة."
+
+#. module: equipment_operations_management
+#. odoo-python
+#: code:addons/equipment_operations_management/models/setup_review.py:0
+msgid ""
+"Validate certificates and match qualified operators to actual equipment "
+"categories."
+msgstr "تحقق من الشهادات وطابق مؤهلات المشغلين مع تصنيفات المعدات الفعلية."
+
+#. module: equipment_operations_management
+#. odoo-python
+#: code:addons/equipment_operations_management/models/setup_review.py:0
+msgid ""
+"Validate the implemented optional bridges on licensed Odoo 19 Enterprise. "
+"Native application installation alone is insufficient."
+msgstr ""
+"تحقق من التكاملات الاختيارية المنفذة على نسخة مرخصة من أودو 19 المؤسسي؛ لا "
+"يكفي تثبيت التطبيق الأصلي وحده."
+
+#. module: equipment_operations_management
+#. odoo-python
+#: code:addons/equipment_operations_management/models/setup_review.py:0
+msgid "enterprise_acceptance"
+msgstr ""
+
+#. module: equipment_operations_management
+#. odoo-python
+#: code:addons/equipment_operations_management/models/setup_review.py:0
+msgid "operation_enabled"
+msgstr ""
+
+#. module: equipment_operations_management
+#. odoo-python
+#: code:addons/equipment_operations_management/models/setup_review.py:0
+msgid "responsible_id"
+msgstr ""
+
+#. module: equipment_operations_management
+#. odoo-python
+#: code:addons/equipment_operations_management/models/setup_review.py:0
+msgid "safety_acceptance"
+msgstr ""
+
+#. module: equipment_operations_management
+#. odoo-python
+#: code:addons/equipment_operations_management/models/setup_review.py:0
+msgid "staging_acceptance"
+msgstr ""
+
+#. module: equipment_operations_management
+#. odoo-python
+#: code:addons/equipment_operations_management/models/setup_review.py:0
+msgid "valid_from"
+msgstr ""
+
+#. module: equipment_operations_management
+#. odoo-python
+#: code:addons/equipment_operations_management/models/setup_review.py:0
+msgid "Operational Setup Review · %s"
+msgstr "مراجعة تهيئة التشغيل · %s"
+
+#. module: equipment_operations_management
+#. odoo-python
+#: code:addons/equipment_operations_management/models/meter.py:0
+msgid ""
+"A meter cannot be moved to another equipment. Create a meter for that "
+"equipment instead."
+msgstr ""
+"لا يمكن نقل العداد إلى معدة أخرى. أنشئ عداداً مستقلاً للمعدة المطلوبة."
+
+#. module: equipment_operations_management
+#. odoo-python
+#: code:addons/equipment_operations_management/models/operation.py:0
+#: code:addons/equipment_operations_management/numbering.py:0
+msgid ""
+"Document numbering is not configured. Ask an administrator to configure the "
+"sequence before creating this document."
+msgstr ""
+"لم تتم تهيئة ترقيم المستندات. اطلب من مسؤول النظام إعداد التسلسل قبل إنشاء "
+"هذا المستند."
+
+#. module: equipment_operations_management
+#. odoo-python
+#: code:addons/equipment_operations_management/models/meter.py:0
+msgid ""
+"Meter replacement links are created only by approved replacement documents."
+msgstr "لا تُنشأ روابط استبدال العدادات إلا من خلال مستندات استبدال معتمدة."
+
+#. module: equipment_operations_management
+#. odoo-python
+#: code:addons/equipment_operations_management/models/operation.py:0
+msgid "New"
+msgstr "جديد"
+
+#. module: equipment_operations_management
+#. odoo-python
+#: code:addons/equipment_operations_management/models/meter.py:0
+msgid "Select an equipment meter before recording this operation."
+msgstr "اختر عداد المعدة قبل تسجيل هذه العملية."
+
+#. module: equipment_operations_management
+#. odoo-python
+#: code:addons/equipment_operations_management/models/meter_correction.py:0
+msgid "The correction meter must match the original reading."
+msgstr "يجب أن يتطابق عداد التصحيح مع عداد القراءة الأصلية."
+
+#. module: equipment_operations_management
+#. odoo-python
+#: code:addons/equipment_operations_management/models/meter.py:0
+msgid ""
+"The meter and its equipment must match. Select the meter belonging to this "
+"equipment."
+msgstr "يجب أن يتطابق العداد مع المعدة. اختر العداد التابع لهذه المعدة."
+
+#. module: equipment_operations_management
+#. odoo-python
+#: code:addons/equipment_operations_management/models/operation_log.py:0
+msgid "The operating log equipment must match its assignment."
+msgstr "يجب أن تتطابق معدة سجل التشغيل مع المعدة المخصصة للعملية."
+
+#. module: equipment_operations_management
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_document__name
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_execution_exception__name
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_log__name
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_meter_correction__name
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_meter_replacement__name
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_operator_shift__name
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_order__name
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_transfer__name
+msgid "Document Number"
+msgstr "رقم المستند"
+
+#. module: equipment_operations_management
+#: model:ir.model.constraint,message:equipment_operations_management.constraint_equipment_operation_capacity_document_number_unique
+#: model:ir.model.constraint,message:equipment_operations_management.constraint_equipment_operation_cashflow_document_number_unique
+#: model:ir.model.constraint,message:equipment_operations_management.constraint_equipment_operation_certificate_document_number_unique
+#: model:ir.model.constraint,message:equipment_operations_management.constraint_equipment_operation_cost_distribution_document_number_unique
+#: model:ir.model.constraint,message:equipment_operations_management.constraint_equipment_operation_cost_document_number_unique
+#: model:ir.model.constraint,message:equipment_operations_management.constraint_equipment_operation_cost_review_document_number_unique
+#: model:ir.model.constraint,message:equipment_operations_management.constraint_equipment_operation_document_document_number_unique
+#: model:ir.model.constraint,message:equipment_operations_management.constraint_equipment_operation_downtime_document_number_unique
+#: model:ir.model.constraint,message:equipment_operations_management.constraint_equipment_operation_execution_exception_document_number_unique
+#: model:ir.model.constraint,message:equipment_operations_management.constraint_equipment_operation_fuel_log_document_number_unique
+#: model:ir.model.constraint,message:equipment_operations_management.constraint_equipment_operation_fuel_request_document_number_unique
+#: model:ir.model.constraint,message:equipment_operations_management.constraint_equipment_operation_incident_document_number_unique
+#: model:ir.model.constraint,message:equipment_operations_management.constraint_equipment_operation_inspection_document_number_unique
+#: model:ir.model.constraint,message:equipment_operations_management.constraint_equipment_operation_investment_document_number_unique
+#: model:ir.model.constraint,message:equipment_operations_management.constraint_equipment_operation_ledger_allocation_document_number_unique
+#: model:ir.model.constraint,message:equipment_operations_management.constraint_equipment_operation_log_document_number_unique
+#: model:ir.model.constraint,message:equipment_operations_management.constraint_equipment_operation_meter_correction_document_number_unique
+#: model:ir.model.constraint,message:equipment_operations_management.constraint_equipment_operation_meter_replacement_document_number_unique
+#: model:ir.model.constraint,message:equipment_operations_management.constraint_equipment_operation_operator_shift_document_number_unique
+#: model:ir.model.constraint,message:equipment_operations_management.constraint_equipment_operation_order_document_number_unique
+#: model:ir.model.constraint,message:equipment_operations_management.constraint_equipment_operation_rental_document_number_unique
+#: model:ir.model.constraint,message:equipment_operations_management.constraint_equipment_operation_request_document_number_unique
+#: model:ir.model.constraint,message:equipment_operations_management.constraint_equipment_operation_service_agreement_document_number_unique
+#: model:ir.model.constraint,message:equipment_operations_management.constraint_equipment_operation_transfer_document_number_unique
+msgid "Document numbers must be unique within the company."
+msgstr "يجب ألا تتكرر أرقام المستندات داخل الشركة."
+
+#. module: equipment_operations_management
+#. odoo-python
+#: code:addons/equipment_operations_management/models/operation.py:0
+#: code:addons/equipment_operations_management/numbering.py:0
+msgid ""
+"Numbering setup is only available during module installation or upgrade."
+msgstr "لا تتاح تهيئة الترقيم إلا أثناء تثبيت الوحدة أو ترقيتها."
+
+#. module: equipment_operations_management
+#: model:ir.model.fields,field_description:equipment_operations_management.field_equipment_operation_request__name
+msgid "Request Number"
+msgstr "رقم الطلب"
+
+#. module: equipment_operations_management
+#. odoo-python
+#: code:addons/equipment_operations_management/numbering.py:0
+msgid ""
+"Automatic document number assigned during upgrade: %(number)s. Previous "
+"technical placeholder: %(previous)s. Workflow decisions and financial "
+"amounts are unchanged."
+msgstr ""
+"أُسند رقم مستند آلي أثناء الترقية: %(number)s. القيمة التقنية السابقة: "
+"%(previous)s. حُفظت قرارات سير العمل والمبالغ المالية دون تغيير."
+
+#. module: equipment_operations_management
+#. odoo-python
+#: code:addons/equipment_operations_management/numbering.py:0
+msgid ""
+"Existing document numbers are duplicated. Resolve the numbering conflict "
+"before upgrading."
+msgstr "توجد أرقام مستندات مكررة. عالج تعارض الترقيم قبل الترقية."
+
+#. module: equipment_operations_management
+#. odoo-python
+#: code:addons/equipment_operations_management/numbering.py:0
+msgid ""
+"The configured sequence would duplicate a document number. Review the "
+"sequence counter before upgrading."
+msgstr ""
+"سيؤدي التسلسل الحالي إلى تكرار رقم مستند. راجع عداد التسلسل قبل الترقية."

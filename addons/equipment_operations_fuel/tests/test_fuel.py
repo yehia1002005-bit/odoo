@@ -7,6 +7,33 @@ from odoo.addons.equipment_operations_management.tests.test_dispatch import (
 
 @tagged("post_install", "-at_install")
 class TestEquipmentFuel(TestEquipmentDispatch):
+    def test_fuel_numbering_and_equipment_meter_evidence(self):
+        request = self._fuel_request()
+        self.assertNotEqual(request.name, 'New')
+        self.assertEqual(request._fields['name'].string, 'Request Number')
+        with self.assertRaises(AccessError):
+            request.write({'name': 'MANUAL-FUEL-NUMBER'})
+        other = self.env['maintenance.equipment'].create({
+            'name': 'Other Fuel Asset', 'operation_code': 'OTHER-FUEL-ASSET',
+            'operation_enabled': True, 'operation_location_id': self.location.id,
+            'category_id': self.category.id})
+        meter = self.env['equipment.operation.meter'].create({
+            'name': 'Other Engine', 'equipment_id': other.id,
+            'uom_id': self.env.ref('uom.product_uom_hour').id})
+        wrong = self.env['equipment.operation.meter.reading'].create({'meter_id': meter.id, 'value': 10})
+        with self.assertRaises(ValidationError), self.cr.savepoint():
+            request.write({'meter_reading_id': wrong.id})
+        correct = self.env['equipment.operation.meter.reading'].create({'meter_id': self.meter.id, 'value': 10})
+        request.meter_reading_id = correct
+        self.assertEqual(request.meter_reading_id.equipment_id, request.equipment_id)
+        order = request.order_id
+        order.action_schedule()
+        assignment = order.assignment_ids[:1]
+        with self.assertRaises(ValidationError), self.cr.savepoint():
+            self.env['equipment.operation.log'].create({'assignment_id': assignment.id, 'meter_id': meter.id})
+        with self.assertRaises(ValidationError), self.cr.savepoint():
+            self.env['equipment.operation.log'].create({'assignment_id': assignment.id, 'equipment_id': other.id})
+
     def test_native_spare_transfer_retains_maintenance_reference(self):
         from odoo import Command
 

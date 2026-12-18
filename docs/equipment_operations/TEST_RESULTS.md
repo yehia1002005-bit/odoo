@@ -1,6 +1,6 @@
 # Current release evidence
 
-See [1.8.1 RC readiness](RELEASE_READINESS_1_8_1_AR.md) and `evidence/release-1.8.1/` for current
+See [1.8.2 approval/setup review](REVIEW_1_8_2_AR.md) and `evidence/review-1.8.2/` for current
 results. The phase-by-phase execution below is historical and retains its actual runtime.
 
 # Executed test evidence

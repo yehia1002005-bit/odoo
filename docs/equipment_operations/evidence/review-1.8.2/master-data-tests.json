@@ -1,0 +1,55 @@
+{
+  "database": "eq_master182",
+  "checks": 12,
+  "results": [
+    {
+      "check": "full_company_reference_catalog_256_records",
+      "result": "PASS"
+    },
+    {
+      "check": "no_equipment_operating_financial_stock_or_user_transactions",
+      "result": "PASS"
+    },
+    {
+      "check": "hierarchical_categories_and_receiving_employee_controls",
+      "result": "PASS"
+    },
+    {
+      "check": "qualified_category_scoped_operation_types",
+      "result": "PASS"
+    },
+    {
+      "check": "controlled_company_status_graph_and_retirement_terminal",
+      "result": "PASS"
+    },
+    {
+      "check": "category_specific_checklists_with_critical_items",
+      "result": "PASS"
+    },
+    {
+      "check": "native_units_reused_and_unverified_locations_services_inactive",
+      "result": "PASS"
+    },
+    {
+      "check": "two_distinct_unconditional_approval_tiers_no_invented_limits",
+      "result": "PASS"
+    },
+    {
+      "check": "native_translated_arabic_and_english_record_values",
+      "result": "PASS"
+    },
+    {
+      "check": "repeat_import_preserves_all_external_record_identities",
+      "result": "PASS"
+    },
+    {
+      "check": "preserves_local_names_prices_archival_and_transition_policy_edits",
+      "result": "PASS"
+    },
+    {
+      "check": "foreign_company_collision_aborts_without_merge_or_partial_configuration",
+      "result": "PASS"
+    }
+  ],
+  "transaction_rolled_back": true
+}

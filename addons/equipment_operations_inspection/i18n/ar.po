@@ -2052,3 +2052,12 @@ msgstr "نعم"
 #: code:addons/equipment_operations_inspection/report/document_reports.py:0
 msgid "No"
 msgstr "لا"
+
+#. module: equipment_operations_inspection
+#: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_certificate__name
+#: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_downtime__name
+#: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_incident__name
+#: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_inspection__name
+#: model:ir.model.fields,field_description:equipment_operations_inspection.field_equipment_operation_service_agreement__name
+msgid "Document Number"
+msgstr "رقم المستند"

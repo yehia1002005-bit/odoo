@@ -1706,3 +1706,13 @@ msgstr "التغطية المالية والاستثمار"
 #: model_terms:ir.ui.view,arch_db:equipment_operations_account.view_advanced_financial_dashboard
 msgid "<span invisible=\"cost_per_hour_defined\">—</span>"
 msgstr "<span invisible=\"cost_per_hour_defined\">—</span>"
+
+#. module: equipment_operations_account
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cashflow__name
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost__name
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_distribution__name
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_cost_review__name
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_investment__name
+#: model:ir.model.fields,field_description:equipment_operations_account.field_equipment_operation_ledger_allocation__name
+msgid "Document Number"
+msgstr "رقم المستند"

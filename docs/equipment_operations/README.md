@@ -41,3 +41,5 @@ reference catalog, actual application evidence, inactive site/service templates 
 remaining organization-specific inputs. Compatible with the current 1.8 release.
 
 Current candidate: [1.8.1 phase-by-phase readiness and concrete remaining actions](RELEASE_READINESS_1_8_1_AR.md). Earlier release summaries retain their historical evidence.
+
+Current 1.8.2 approval/setup candidate: [review](REVIEW_1_8_2_AR.md) and [Arabic approval setup](APPROVAL_SETUP_AR.md).

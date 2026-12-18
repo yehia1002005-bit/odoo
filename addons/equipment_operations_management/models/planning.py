@@ -1,4 +1,5 @@
 from odoo import api, fields, models, _
+from odoo.fields import Domain
 from odoo.exceptions import AccessError, UserError, ValidationError
 
 
@@ -127,10 +128,44 @@ class OperationRequest(models.Model):
         "equipment.operation.request.approval", "request_id", readonly=True, copy=False
     )
     approval_cycle = fields.Integer(default=0, readonly=True, copy=False)
-    can_approve = fields.Boolean(compute="_compute_can_approve")
+    pending_approval_group_id = fields.Many2one(
+        "res.groups", compute="_compute_approval_routing", store=True, index=True,
+        string="Next Approval Role")
+    current_reviewer_ids = fields.Many2many(
+        "res.users", compute="_compute_approval_routing", store=True, context={"active_test": False},
+        string="Current Cycle Reviewers")
+    can_approve = fields.Boolean(compute="_compute_can_approve", search="_search_can_approve")
+
+    @api.depends("approval_ids.state", "approval_ids.cycle", "approval_ids.group_id",
+                 "approval_ids.approver_id", "approval_ids.sequence", "approval_cycle", "state")
+    def _compute_approval_routing(self):
+        for request in self:
+            steps = request.approval_ids.filtered(lambda step: step.cycle == request.approval_cycle)
+            pending = steps.filtered(lambda step: step.state == "pending").sorted("sequence")[:1]
+            request.pending_approval_group_id = pending.group_id if request.state == "submitted" else False
+            request.current_reviewer_ids = steps.filtered(lambda step: step.state == "approved").approver_id
+
+    @api.model
+    def _search_can_approve(self, operator, value):
+        if operator not in ("in", "not in"):
+            return NotImplemented
+        user = self.env.user
+        role = Domain("pending_approval_group_id", "in", user.all_group_ids.ids)
+        if user.has_group("equipment_operations_management.group_supervisor"):
+            role |= Domain("pending_approval_group_id", "=", False)
+        eligible = (Domain("state", "=", "submitted") &
+                    Domain("requester_id", "!=", user.id) &
+                    Domain("current_reviewer_ids", "not in", [user.id]) & role)
+        matches_true = True in value
+        matches_false = False in value
+        if matches_true and matches_false:
+            return Domain.TRUE if operator == "in" else Domain.FALSE
+        if not matches_true and not matches_false:
+            return Domain.FALSE if operator == "in" else Domain.TRUE
+        return eligible if matches_true == (operator == "in") else ~eligible
 
     @api.depends_context("uid")
-    @api.depends("state", "approval_ids.state", "approval_cycle")
+    @api.depends("state", "approval_ids.state", "approval_ids.approver_id", "approval_cycle", "requester_id")
     def _compute_can_approve(self):
         for request in self:
             steps = request.approval_ids.filtered(
@@ -141,6 +176,8 @@ class OperationRequest(models.Model):
             request.can_approve = (
                 request.state == "submitted"
                 and request.requester_id != self.env.user
+                and self.env.user not in request.approval_ids.filtered(
+                    lambda step: step.cycle == request.approval_cycle and step.state == "approved").approver_id
                 and (
                     steps.group_id in self.env.user.all_group_ids
                     if steps
@@ -154,13 +191,13 @@ class OperationRequest(models.Model):
     def _prepare_create_values(self, vals_list):
         values = super()._prepare_create_values(vals_list)
         if any(
-            vals.get("approval_ids") or vals.get("approval_cycle") for vals in values
+            any(vals.get(name) for name in ("approval_ids", "approval_cycle", "pending_approval_group_id", "current_reviewer_ids")) for vals in values
         ):
             raise AccessError(_("Approval evidence is action-controlled."))
         return values
 
     def write(self, vals):
-        if set(vals) & {"approval_ids", "approval_cycle"}:
+        if set(vals) & {"approval_ids", "approval_cycle", "pending_approval_group_id", "current_reviewer_ids"}:
             raise AccessError(_("Approval evidence is action-controlled."))
         return super().write(vals)
 

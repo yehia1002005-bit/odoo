@@ -1,3 +1,13 @@
+## 19.0.1.8.2 — 2026-12-16
+
+- Bound reading/correction/replacement sources explicitly to equipment; rejected forged aliases and meter reassignment, and narrowed meter evidence pickers in logs, fuel and maintenance.
+- Labeled requests with their automatic request number, enforced document number uniqueness, and replaced the silent New fallback with repeat-safe shared numbering fallbacks that preserve company-specific counters.
+
+- Added a role-aware personal approval queue and derived next-tier routing, respecting request ownership, previous reviewers and company/site rules.
+- Matched the approval button to the server's independent-reviewer requirement; preserved archived reviewers in the current cycle display.
+- Added a read-only, scoped setup review with distinct-approver matching and explicit unverified/manual acceptance gates.
+- Added ordinary-user approval transaction races and responsive Arabic browser acceptance. See REVIEW_1_8_2_AR.md for actual execution evidence and outstanding Enterprise/Odoo.sh gates.
+
 # Changelog
 
 ## 19.0.1.8.1 — release candidate verification, 2026-12-16

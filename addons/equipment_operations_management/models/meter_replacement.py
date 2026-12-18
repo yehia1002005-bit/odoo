@@ -1,6 +1,6 @@
 from odoo import api, fields, models, _
 from odoo.exceptions import AccessError, UserError, ValidationError
-from .meter import _REPLACEMENT_TOKEN
+from .meter import _REPLACEMENT_TOKEN, _validate_meter_equipment
 
 
 class MeterReplacement(models.Model):
@@ -45,13 +45,14 @@ class MeterReplacement(models.Model):
                 raise AccessError(_("Meter replacement evidence is action-controlled."))
             meter = self.env["equipment.operation.meter"].browse(vals["meter_id"])
             meter.check_access("read")
+            _validate_meter_equipment(vals, meter)
             vals.update(
                 company_id=meter.company_id.id, location_id=meter.location_id.id
             )
         return values
 
     def write(self, vals):
-        if set(vals) & {"meter_id", "new_meter_id", "approved_by_id", "replaced_at"}:
+        if set(vals) & {"equipment_id", "meter_id", "new_meter_id", "approved_by_id", "replaced_at"}:
             raise AccessError(_("Meter replacement source and evidence are immutable."))
         return super().write(vals)
 

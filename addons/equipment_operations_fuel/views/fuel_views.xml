@@ -49,7 +49,7 @@
             <field name="product_id"/>
             <field name="uom_id"/>
             <field name="quantity"/>
-            <field name="meter_reading_id"/>
+            <field name="meter_reading_id" domain="[('equipment_id', '=', equipment_id)]"/>
             <field name="issued_quantity"/>
             <field name="returned_quantity"/>
             <field name="net_issued_quantity"/>

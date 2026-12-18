@@ -1,0 +1,12 @@
+{
+  "database": "equipment_operations",
+  "version": "19.0.1.8.2",
+  "technical_placeholders_repaired": 15,
+  "real_numbers_ids_states_and_accounting_preserved": true,
+  "internal_audit_notes_created": 15,
+  "outgoing_emails_created": 0,
+  "number_uniqueness_constraints": 22,
+  "backup": "pre-1.8.2-20261216 database + matching filestore + private config",
+  "production_deployed": false,
+  "result": "PASS"
+}

@@ -1,0 +1,117 @@
+{
+  "database": "equipment_operations",
+  "version": "19.0.1.8.2",
+  "normal_admin_http_login": "PASS",
+  "stored_and_manifest_versions_verified": 9,
+  "developer_metadata_preserved": true,
+  "arabic_request_number_labels_and_readonly_verified": true,
+  "meter_source_equipment_backfill_matches": true,
+  "company_1_setup_findings": [
+    {
+      "key": "identity",
+      "label": "هوية المنشأة",
+      "state": "review",
+      "message": "راجع مع المنشأة اسمها النظامي وبلدها وعملتها وبياناتها الضريبية وشعارها.",
+      "count": null
+    },
+    {
+      "key": "locations",
+      "label": "مواقع التشغيل المفعلة",
+      "state": "attention",
+      "message": "فعّل المواقع الفعلية بعد التحقق من المناطق الزمنية والمستخدمين المسؤولين عنها.",
+      "count": 0
+    },
+    {
+      "key": "location_responsible",
+      "label": "مسؤوليات المواقع",
+      "state": "observed",
+      "message": "يجب تحديد مستخدم مسؤول لكل موقع مفعل.",
+      "count": 0
+    },
+    {
+      "key": "equipment",
+      "label": "المعدات المُدارة",
+      "state": "attention",
+      "message": "سجّل المعدات الفعلية وتحقق من مواقعها وتصنيفاتها وقراءات عداداتها الافتتاحية.",
+      "count": 0
+    },
+    {
+      "key": "meters",
+      "label": "إعداد عدادات المعدات",
+      "state": "observed",
+      "message": "راجع المعدات المُدارة التي ليس لها عداد رئيسي، وحدد ما إذا كان القياس مطلوباً.",
+      "count": 0
+    },
+    {
+      "key": "approval_roles",
+      "label": "توافر أدوار الاعتماد",
+      "state": "observed",
+      "message": "يعرض العدد مستويات الاعتماد النشطة التي لا يتوفر لها مستخدم داخلي مؤهل، ولا يمنح هذا الفحص أي صلاحيات.",
+      "count": 0
+    },
+    {
+      "key": "independent_reviewers",
+      "label": "توافر المعتمدين المستقلين",
+      "state": "unverified",
+      "message": "يعرض العدد حالات المواقع وأنواع العمليات التي لا يتوفر لها معتمدون مؤهلون مختلفون. ويُستبعد مقدم الطلب عند اعتماد كل طلب فعلي.",
+      "count": 0
+    },
+    {
+      "key": "qualifications",
+      "label": "مؤهلات المشغلين السارية",
+      "state": "attention",
+      "message": "تحقق من الشهادات وطابق مؤهلات المشغلين مع تصنيفات المعدات الفعلية.",
+      "count": 0
+    },
+    {
+      "key": "rates",
+      "label": "أسعار الخدمات السارية",
+      "state": "attention",
+      "message": "اعتمد الأسعار والعملات ووحدات القياس وشروط العملاء والإعدادات الضريبية الفعلية.",
+      "count": 0
+    },
+    {
+      "key": "cost_rules",
+      "label": "قواعد توزيع التكاليف",
+      "state": "observed",
+      "message": "راجع أسس التوزيع وطابق المصروفات مع مصادرها دون تكرار القيود المحاسبية.",
+      "count": 3
+    },
+    {
+      "key": "inspection_templates",
+      "label": "قوائم الفحص",
+      "state": "observed",
+      "message": "يجب أن يعتمد مسؤول السلامة قوائم فحص التصنيفات وفق متطلبات الشركة المصنعة.",
+      "count": 19
+    },
+    {
+      "key": "financial_acceptance",
+      "label": "اعتماد التهيئة المالية",
+      "state": "review",
+      "message": "يجب أن تعتمد الإدارة المالية الضرائب والحسابات وشروط الخدمات واكتمال مصادر التكاليف.",
+      "count": null
+    },
+    {
+      "key": "safety_acceptance",
+      "label": "قبول السلامة والتشغيل الميداني",
+      "state": "review",
+      "message": "يجب أن يراجع مسؤولو السلامة والتشغيل الشهادات وقوائم الفحص والمناوبات والأجهزة المحمولة الفعلية.",
+      "count": null
+    },
+    {
+      "key": "enterprise_acceptance",
+      "label": "قبول تكاملات النسخة المؤسسية",
+      "state": "review",
+      "message": "تحقق من التكاملات الاختيارية المنفذة على نسخة مرخصة من أودو 19 المؤسسي؛ لا يكفي تثبيت التطبيق الأصلي وحده.",
+      "count": null
+    },
+    {
+      "key": "staging_acceptance",
+      "label": "قبول البيئة التجريبية والفحص المستقل",
+      "state": "review",
+      "message": "وثّق التثبيت والترقية والاستعادة على البيئة التجريبية في Odoo.sh، واختبار الحمل الممثل للاستخدام والقبول الأمني المستقل.",
+      "count": null
+    }
+  ],
+  "production_deployed": false
+}

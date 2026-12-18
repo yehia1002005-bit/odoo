@@ -1,0 +1,21 @@
+{
+  "version": "19.0.1.8.2",
+  "channel": "rc",
+  "complete_against_master_prompt": false,
+  "production_ready": false,
+  "production_deployed": false,
+  "local_clean_install_tests": 130,
+  "local_clean_install_note": "before adding the extra legacy-repair regression; final CI requires 131 tests on the final commit",
+  "local_upgrade_tests": 131,
+  "transaction_races": 9,
+  "reference_setup_tests": 12,
+  "role_checks": 108,
+  "http_security_checks": 23,
+  "arabic_pdf_reports": 13,
+  "arabic_approval_buttons_tested": true,
+  "meter_forms_desktop_and_phone_tested": true,
+  "technical_placeholders_repaired_in_development": 15,
+  "number_uniqueness_constraints": 22,
+  "company_references_states_and_accounting_preserved": true,
+  "outstanding": "Licensed Enterprise bridges, Odoo.sh acceptance, actual customer setup, field/independent acceptance and production approval remain open."
+}

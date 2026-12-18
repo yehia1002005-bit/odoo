@@ -29,7 +29,7 @@
             <field name="name"/>
             <field name="company_id"/>
             <field name="equipment_id"/>
-            <field name="meter_id"/>
+            <field name="meter_id" domain="[('equipment_id', '=', equipment_id), ('active', '=', True)]"/>
             <field name="interval"/>
             <field name="next_due_value"/>
             <field name="block_when_due"/>

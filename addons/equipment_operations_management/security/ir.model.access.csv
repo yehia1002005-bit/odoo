@@ -57,3 +57,4 @@ access_new15_1,equipment.operation.status.policy equipment_operations_management
 access_new15_2,equipment.operation.status.event equipment_operations_management.group_requester,model_equipment_operation_status_event,equipment_operations_management.group_requester,1,0,0,0
 access_new15_3,equipment.operation.status.change equipment_operations_management.group_manager,model_equipment_operation_status_change,equipment_operations_management.group_manager,1,1,1,1
 access_demo_workspace_admin,demo.workspace.admin,model_equipment_operation_demo_workspace,base.group_system,1,1,1,0
+access_setup_review_admin,setup.review.admin,model_equipment_operation_setup_review,base.group_system,1,1,1,1
