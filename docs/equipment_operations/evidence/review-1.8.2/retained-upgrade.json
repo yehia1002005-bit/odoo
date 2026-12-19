@@ -1,0 +1,10 @@
+{
+  "source": "1.8.1",
+  "target": "1.8.2",
+  "posted_invoices": 2,
+  "untaxed_external_revenue": 200,
+  "closed_request_and_order_retained": true,
+  "reference_identities_retained": 256,
+  "new_pending_request_has_two_tiers": true,
+  "result": "PASS"
+}

@@ -100,6 +100,60 @@ class TestEquipmentPlanning(TestEquipmentExecution):
         with self.assertRaises(AccessError):
             request.approval_ids.write({"state": "pending"})
 
+    def test_my_approval_inbox_follows_next_tier_and_excludes_prior_reviewer(self):
+        self.env['equipment.operation.approval.rule'].create([
+            {'name': 'First', 'group_id': self.env.ref('equipment_operations_management.group_manager').id},
+            {'name': 'Second', 'sequence': 20, 'group_id': self.env.ref('equipment_operations_management.group_manager').id}])
+        request = self._request()
+        request.action_submit()
+        mine = self.env['equipment.operation.request']
+        self.assertIn(request, mine.search([('can_approve', '=', True)]))
+        self.assertTrue(request.can_approve)
+        request.action_approve()
+        self.assertFalse(request.can_approve)
+        self.assertNotIn(request, mine.search([('can_approve', '=', True)]))
+        self.assertIn(request, mine.search([('can_approve', '=', False)]))
+        self.assertIn(request, mine.search([('can_approve', '!=', True)]))
+        second = request.with_user(self.second_manager)
+        self.assertTrue(second.can_approve)
+        self.assertIn(second, mine.with_user(self.second_manager).search([('can_approve', '=', True)]))
+        second.action_approve()
+        self.assertNotIn(second, mine.with_user(self.second_manager).search([('can_approve', '=', True)]))
+
+    def test_my_approval_inbox_respects_company_site_and_requester(self):
+        request = self._request()
+        request.action_submit()
+        approver = self.second_manager
+        self.assertIn(request, self.env['equipment.operation.request'].with_user(approver).search([('can_approve', '=', True)]))
+        self.assertNotIn(request, self.env['equipment.operation.request'].with_user(self.requester).search([('can_approve', '=', True)]))
+        hidden = self.env['equipment.operation.location'].create({'name': 'Restricted Yard', 'code': 'APPR-HIDDEN'})
+        approver.equipment_location_ids = [Command.set(hidden.ids)]
+        self.assertNotIn(request, self.env['equipment.operation.request'].with_user(approver).search([('can_approve', '=', True)]))
+        with self.assertRaises(AccessError):
+            request.with_user(approver).action_approve()
+
+    def test_resubmission_starts_new_inbox_cycle_and_routing_is_protected(self):
+        self.env['equipment.operation.approval.rule'].create([
+            {'name': 'First', 'group_id': self.env.ref('equipment_operations_management.group_manager').id},
+            {'name': 'Second', 'sequence': 20, 'group_id': self.env.ref('equipment_operations_management.group_manager').id}])
+        request = self._request()
+        request.action_submit()
+        request.action_approve()
+        request.action_return_to_draft()
+        self.assertEqual(len(request.approval_ids.filtered(lambda step: step.state == 'void')), 1)
+        request.action_submit()
+        self.assertTrue(request.can_approve)
+        self.assertFalse(request.current_reviewer_ids)
+        with self.assertRaises(AccessError):
+            request.write({'pending_approval_group_id': False})
+        with self.assertRaises(AccessError):
+            request.write({'current_reviewer_ids': [Command.clear()]})
+        request.action_approve()
+        request.with_user(self.second_manager).action_approve()
+        self.assertEqual(request.state, 'approved')
+        self.second_manager.active = False
+        self.assertEqual(len(request.current_reviewer_ids), 2)
+
     def test_roster_coverage_conflict_and_reserved_shift_cancellation(self):
         self.operation_type.roster_required = True
         order = self._order()

@@ -24,6 +24,8 @@ class FuelRequest(models.Model):
     _inherit = ["equipment.operation.document"]
     _description = "Equipment Fuel Issue Authorization"
 
+    name = fields.Char(string="Request Number")
+
     state = fields.Selection(
         [
             ("draft", "Draft"),

@@ -57,7 +57,7 @@
               <field name="uom_id"/>
               <field name="trips"/>
               <field name="downtime_reason"/>
-              <field name="meter_id" readonly="state != 'draft'"/>
+              <field name="meter_id" readonly="state != 'draft'" domain="[('equipment_id', '=', equipment_id), ('active', '=', True)]"/>
               <field name="start_value" readonly="state != 'draft'"/>
               <field name="end_value" readonly="state in ['submitted', 'approved']"/>
             </group>

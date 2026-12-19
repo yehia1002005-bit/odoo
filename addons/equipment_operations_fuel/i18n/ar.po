@@ -1018,3 +1018,13 @@ msgstr "قائمة الوقود المطلوبة غير معروفة."
 #: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_fuel_log__variance_defined
 msgid "Variance Defined"
 msgstr "قابلية احتساب الانحراف"
+
+#. module: equipment_operations_fuel
+#: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_fuel_log__name
+msgid "Document Number"
+msgstr "رقم المستند"
+
+#. module: equipment_operations_fuel
+#: model:ir.model.fields,field_description:equipment_operations_fuel.field_equipment_operation_fuel_request__name
+msgid "Request Number"
+msgstr "رقم الطلب"

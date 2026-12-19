@@ -1,0 +1,120 @@
+{
+  "database": "eq_accept_release181",
+  "checks": 23,
+  "results": [
+    {
+      "check": "authorized_source_controls",
+      "result": "PASS"
+    },
+    {
+      "check": "cross_site_asset",
+      "result": "PASS",
+      "rejection": "odoo.exceptions.AccessError"
+    },
+    {
+      "check": "cross_company_asset",
+      "result": "PASS",
+      "rejection": "odoo.exceptions.AccessError"
+    },
+    {
+      "check": "forced_company_context",
+      "result": "PASS",
+      "rejection": "odoo.exceptions.AccessError"
+    },
+    {
+      "check": "financial_record_requester",
+      "result": "PASS",
+      "rejection": "odoo.exceptions.AccessError"
+    },
+    {
+      "check": "financial_record_operator",
+      "result": "PASS",
+      "rejection": "odoo.exceptions.AccessError"
+    },
+    {
+      "check": "financial_record_outsider",
+      "result": "PASS",
+      "rejection": "odoo.exceptions.AccessError"
+    },
+    {
+      "check": "financial_record_fuel",
+      "result": "PASS",
+      "rejection": "odoo.exceptions.AccessError"
+    },
+    {
+      "check": "financial_aggregate",
+      "result": "PASS",
+      "rejection": "odoo.exceptions.AccessError"
+    },
+    {
+      "check": "commercial_field",
+      "result": "PASS",
+      "rejection": "odoo.exceptions.AccessError"
+    },
+    {
+      "check": "context_privilege_injection",
+      "result": "PASS",
+      "rejection": "odoo.exceptions.AccessError"
+    },
+    {
+      "check": "approved_log_mutation",
+      "result": "PASS",
+      "rejection": "odoo.exceptions.UserError"
+    },
+    {
+      "check": "private_workflow_rpc",
+      "result": "PASS",
+      "rejection": "odoo.exceptions.AccessError"
+    },
+    {
+      "check": "request_state_injection",
+      "result": "PASS",
+      "rejection": "odoo.exceptions.AccessError"
+    },
+    {
+      "check": "self_approval",
+      "result": "PASS",
+      "rejection": "odoo.exceptions.UserError"
+    },
+    {
+      "check": "fuel_transfer_role",
+      "result": "PASS",
+      "rejection": "odoo.exceptions.AccessError"
+    },
+    {
+      "check": "derived_consumption_injection",
+      "result": "PASS",
+      "rejection": "odoo.exceptions.AccessError"
+    },
+    {
+      "check": "unrelated_operating_log",
+      "result": "PASS",
+      "rejection": "odoo.exceptions.AccessError"
+    },
+    {
+      "check": "excess_service_invoice",
+      "result": "PASS",
+      "rejection": "odoo.exceptions.ValidationError"
+    },
+    {
+      "check": "rejected_actions_preserve_source_records",
+      "result": "PASS"
+    },
+    {
+      "check": "private_attachment_anonymous",
+      "result": "PASS",
+      "status": 404
+    },
+    {
+      "check": "private_attachment_outsider",
+      "result": "PASS",
+      "status": 404
+    },
+    {
+      "check": "anonymous_report",
+      "result": "PASS",
+      "status": 303
+    }
+  ],
+  "scope": "Isolated HTTP authorization/immutability checks; not independent security certification"
+}

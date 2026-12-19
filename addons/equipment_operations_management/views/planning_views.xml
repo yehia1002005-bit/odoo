@@ -157,7 +157,7 @@
         <field name="name"/>
         <field name="reading_id"/>
         <field name="meter_id"/>
-        <field name="corrected_value"/>
+        <field name="equipment_id" readonly="1"/><field name="corrected_value"/>
         <field name="reason"/>
         <field name="approver_id"/>
         <field name="state" widget="badge"/>
@@ -182,7 +182,7 @@
             <field name="location_id"/>
             <field name="reading_id"/>
             <field name="meter_id"/>
-            <field name="corrected_value"/>
+            <field name="equipment_id" readonly="1"/><field name="corrected_value"/>
             <field name="reason"/>
             <field name="approver_id"/>
             <field name="approved_at"/>

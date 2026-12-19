@@ -11,3 +11,7 @@ from . import test_status_policy
 from . import test_demo_workspace
 
 from . import test_equipment_card
+
+from . import test_setup_review
+
+from . import test_meter_binding

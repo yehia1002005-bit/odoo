@@ -119,6 +119,11 @@ class OperationLog(models.Model):
     def _prepare_create_values(self, vals_list):
         values = super()._prepare_create_values(vals_list)
         for vals in values:
+            assignment = self.env["equipment.operation.assignment"].browse(vals.get("assignment_id"))
+            assignment.check_access("read")
+            if "equipment_id" in vals and vals["equipment_id"] != assignment.equipment_id.id:
+                raise ValidationError(_("The operating log equipment must match its assignment."))
+            vals.pop("equipment_id", None)
             if any(
                 vals.get(field)
                 for field in (
@@ -151,6 +156,7 @@ class OperationLog(models.Model):
     def write(self, vals):
         if set(vals) & {
             "assignment_id",
+            "equipment_id",
             "actual_start",
             "actual_end",
             "approved_by_id",

@@ -1,5 +1,5 @@
 {'name': 'Equipment Operations - Fuel and Energy',
- 'version': '19.0.1.8.1',
+ 'version': '19.0.1.8.2',
  'author': 'Yahya alnajjar',
  'maintainer': 'Yahya alnajjar <y.alnajjar@outlook.sa>',
  'license': 'LGPL-3',
@@ -10,6 +10,7 @@
           'views/inventory_views.xml',
           'report/document_reports.xml',
           'views/workspace_views.xml',
-          'views/navigation.xml'],
+          'views/navigation.xml',
+          'data/numbering_fallbacks.xml'],
  'installable': True,
  'assets': {'web.assets_backend': ['equipment_operations_fuel/static/src/defined_number.js']}}

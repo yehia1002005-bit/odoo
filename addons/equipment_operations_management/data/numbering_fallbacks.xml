@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+  <function model="equipment.operation.document" name="_ensure_numbering_fallbacks">
+    <value eval="['equipment_operations_management.seq_execution_exception', 'equipment_operations_management.seq_meter_correction', 'equipment_operations_management.seq_meter_replacement', 'equipment_operations_management.seq_operator_shift', 'equipment_operations_management.seq_transfer', 'equipment_operations_management.sequence_log', 'equipment_operations_management.sequence_order', 'equipment_operations_management.sequence_request']"/>
+  </function>
+</odoo>

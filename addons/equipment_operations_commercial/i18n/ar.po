@@ -1354,3 +1354,8 @@ msgstr ""
 #: code:addons/equipment_operations_commercial/models/invoice_control.py:0
 msgid "Service sale unit must match the approved source product unit."
 msgstr "يجب أن تتطابق وحدة بند خدمة المعدات مع وحدة المنتج المعتمدة."
+
+#. module: equipment_operations_commercial
+#: model:ir.model.fields,field_description:equipment_operations_commercial.field_equipment_operation_rental__name
+msgid "Document Number"
+msgstr "رقم المستند"

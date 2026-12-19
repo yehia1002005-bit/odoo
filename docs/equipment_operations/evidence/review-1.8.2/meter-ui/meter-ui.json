@@ -1,0 +1,28 @@
+{
+  "checks": [
+    {
+      "form": "reading",
+      "equipment_link_verified": true,
+      "arabic_desktop_and_phone": true
+    },
+    {
+      "form": "correction",
+      "equipment_link_verified": true,
+      "arabic_desktop_and_phone": true
+    },
+    {
+      "form": "replacement",
+      "equipment_link_verified": true,
+      "arabic_desktop_and_phone": true
+    },
+    {
+      "form": "fuel_request",
+      "equipment_link_verified": true,
+      "arabic_desktop_and_phone": true
+    }
+  ],
+  "forged_equipment_rejected": true,
+  "meter_reassignment_rejected": true,
+  "javascript_errors": [],
+  "production_data_changed": false
+}

@@ -1,7 +1,7 @@
-# Reproduce 1.8.1 isolated acceptance
+# Reproduce 1.8.2 isolated acceptance
 
 Run from the matching Odoo 19 source with all nine equipment addons installed and
-updated to 19.0.1.8.1. Use Python 3.12, PostgreSQL, native Odoo dependencies, patched-Qt
+updated to 19.0.1.8.2. Use Python 3.12, PostgreSQL, native Odoo dependencies, patched-Qt
 wkhtmltopdf and the installed `rtlcss` binary on the server's PATH. Browser QA additionally
 needs Playwright/Chromium; optional static scanning uses a separate Bandit environment.
 These QA packages are not new production addon requirements.
@@ -13,7 +13,7 @@ Never use a production database or the operational `equipment_operations` instan
 Set the shell variables below to private absolute paths; do not print their contents.
 
 1. Install/upgrade all nine addons with `--without-demo --test-enable` and all module
-   tags. `assert_test_result.py LOG 116` verifies that tests actually executed. Run
+   tags. `assert_test_result.py LOG 131` verifies that tests actually executed. Run
    the seven independent transactions listed in the GitHub workflow on a disposable
    clone. Clean-install/upgrade results are separate evidence, not a substituted count.
 2. On a fresh disposable acceptance database, create the controlled positive fixtures:
@@ -81,3 +81,11 @@ for eighteen roles and rolls back temporary users. `acceptance_ui.py --language
 en_US` tests LTR and restores its isolated actors' preferences; Arabic is the default.
 Use `build_release.py --channel rc` for the current candidate. Remaining external
 gates and the phase verdict are in RELEASE_READINESS_1_8_1_AR.md.
+
+## Additional 1.8.2 checks
+
+On a disposable database named `eq_approval_race*`, run `test_approval_concurrency.py` once with `EQ_APPROVAL_RACE=same_user` and once with `EQ_APPROVAL_RACE=distinct_users`. Use ordinary actors and retain serialization-retry evidence. Keep this committed-fixture DB separate from the clean reference setup test.
+
+For the Arabic browser scripts, privately prepare an isolated submitted request with two tier snapshots, a setup administrator/review, and meter/reading/correction/replacement fixture IDs. `approval_acceptance.py` clicks the two real approval buttons; `meter_acceptance.py` verifies the source links and automatic request-number display. Credentials must remain in the private fixture settings.
+
+Before upgrade, take database and matching filestore backups. The 1.8.2 pre-migration repairs exact legacy New placeholders with native sequence numbers and one internal audit note each, without outgoing notifications. Real duplicate numbers block the migration for review. Verify states, actual references, financial amounts and all 22 document-number constraints on a restored copy before upgrading the development database. Repeat the upgrade to verify that numbering and notes remain unchanged. See REVIEW_1_8_2_AR.md for executed evidence and remaining gates.

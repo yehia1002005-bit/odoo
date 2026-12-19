@@ -1,0 +1,14 @@
+{
+  "source_database": "equipment_operations private snapshot",
+  "source_version": "19.0.1.8.1",
+  "target_version": "19.0.1.8.2",
+  "technical_placeholders_repaired": 15,
+  "real_document_numbers_preserved": true,
+  "record_ids_and_workflow_states_preserved": true,
+  "accounting_ids_states_amounts_preserved": true,
+  "one_internal_audit_note_per_repair": true,
+  "outgoing_emails_created": 0,
+  "repeated_upgrade_unchanged": true,
+  "number_uniqueness_constraints": 22,
+  "result": "PASS"
+}

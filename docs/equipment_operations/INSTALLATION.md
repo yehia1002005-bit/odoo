@@ -49,7 +49,7 @@ all installed/updated equipment addons. The GitHub workflow contains the full co
 and rejects missing/zero-test summaries. Current Cloud verification uses Python 3.12.14, PostgreSQL 17 in the managed
 Docker database and `/workspace/odoo-runtime/.venv19`; CI uses PostgreSQL 16.
 
-For the current 19.0.1.8.1 update, upgrade all installed equipment addons together
+For the current 19.0.1.8.2 update, upgrade all installed equipment addons together
 (in particular Management, Dashboard, Accounting, Fuel and Inspection), then reload
 the browser to fetch the new backend asset bundle. Use `--i18n-overwrite` only when
 the supplied Arabic catalogs should replace database-local translation edits.
@@ -85,7 +85,7 @@ database, filestore and matching code together to roll back. No credentials belo
 in release packages. Odoo.sh instructions remain a deployment runbook, not evidence
 of an actual Odoo.sh deployment.
 
-The current feature branch is `feature/equipment-release-verification-19`. Use the exact release and rollback notes in RELEASE_1_6.md; current execution evidence is in REVIEW_1_8_AR.md.
+The current feature branch is `feature/equipment-readiness-19`. Use the exact release and rollback notes in RELEASE_1_6.md; current execution evidence is in REVIEW_1_8_AR.md.
 
 For 1.7 run the read-only identity/pricing preflight before upgrade. See REVIEW_1_7_AR.md for conflict handling, actual tests and rollback; preserve links and obtain reviewed data corrections instead of automatic merging.
 
@@ -95,3 +95,5 @@ the database and matching filestore first. The executable isolated migration
 acceptance and complete workflow reproduction are in ACCEPTANCE_RUNBOOK.md.
 
 Current RC readiness and outstanding gates: [RELEASE_READINESS_1_8_1_AR.md](RELEASE_READINESS_1_8_1_AR.md). The 2026-12-16 local development upgrade retained the catalog, six demo assets and all four existing request states. Its private backup `pre-1.8.1-20261216` includes database, matching filestore and configuration. Restore all three with the matching previous code for rollback; this is not an executed Odoo.sh deployment.
+
+Current approval/setup changes and evidence: [REVIEW_1_8_2_AR.md](REVIEW_1_8_2_AR.md).

@@ -1,5 +1,6 @@
 from odoo import api, fields, models, _
 from odoo.exceptions import AccessError, UserError, ValidationError
+from .meter import _validate_meter_equipment
 
 
 class MeterCorrection(models.Model):
@@ -14,6 +15,7 @@ class MeterCorrection(models.Model):
         ondelete="restrict",
     )
     meter_id = fields.Many2one(related="reading_id.meter_id", store=True)
+    equipment_id = fields.Many2one(related="reading_id.equipment_id", store=True, index=True, string="Equipment")
     corrected_value = fields.Float(required=True, digits=(16, 3))
     reason = fields.Text(required=True)
     state = fields.Selection(
@@ -62,6 +64,10 @@ class MeterCorrection(models.Model):
                 vals.get("reading_id")
             )
             reading.check_access("read")
+            _validate_meter_equipment(vals, reading.meter_id)
+            if "meter_id" in vals and vals["meter_id"] != reading.meter_id.id:
+                raise ValidationError(_("The correction meter must match the original reading."))
+            vals.pop("meter_id", None)
             vals.update(
                 company_id=reading.company_id.id, location_id=reading.location_id.id
             )
@@ -69,7 +75,7 @@ class MeterCorrection(models.Model):
         return super()._prepare_create_values(values)
 
     def write(self, vals):
-        if set(vals) & {"reading_id", "approver_id", "approved_at", "approval_key"}:
+        if set(vals) & {"reading_id", "meter_id", "equipment_id", "approver_id", "approved_at", "approval_key"}:
             raise AccessError(
                 _("Correction source and approval evidence are protected.")
             )

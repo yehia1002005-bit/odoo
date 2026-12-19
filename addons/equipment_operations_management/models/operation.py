@@ -1,5 +1,6 @@
 from odoo import api, fields, models, _
 from odoo.exceptions import AccessError, UserError, ValidationError
+from ..numbering import ensure_shared_sequences
 
 
 class OperationDocument(models.AbstractModel):
@@ -9,7 +10,7 @@ class OperationDocument(models.AbstractModel):
     _order = "id desc"
 
     name = fields.Char(
-        required=True, default="New", copy=False, readonly=True, index=True
+        string="Document Number", required=True, default=lambda self: _("New"), copy=False, readonly=True, index=True
     )
     location_id = fields.Many2one(
         "equipment.operation.location",
@@ -20,6 +21,15 @@ class OperationDocument(models.AbstractModel):
     )
     lock_revision = fields.Integer(default=0, readonly=True, copy=False)
     note = fields.Text()
+    _document_number_unique = models.Constraint(
+        "UNIQUE(company_id, name)", "Document numbers must be unique within the company.")
+
+    @api.model
+    def _ensure_numbering_fallbacks(self, template_xmlids):
+        """Install shared fallbacks without modifying scoped counters or policies."""
+        ensure_shared_sequences(self.env, self.env['ir.sequence'].browse([
+            self.env.ref(xmlid).id for xmlid in template_xmlids]))
+        return True
 
     @api.model
     def _prepare_create_values(self, vals_list):
@@ -27,12 +37,11 @@ class OperationDocument(models.AbstractModel):
         for vals in values:
             if vals.get("state", "draft") != "draft":
                 raise AccessError(_("New documents must start in draft."))
-            vals["name"] = (
-                self.env["ir.sequence"]
-                .with_company(vals["company_id"])
-                .next_by_code(self._name)
-                or "New"
-            )
+            number = (self.env["ir.sequence"].with_company(vals["company_id"])
+                      .next_by_code(self._name))
+            if not number:
+                raise ValidationError(_("Document numbering is not configured. Ask an administrator to configure the sequence before creating this document."))
+            vals["name"] = number
         return values
 
     def write(self, vals):
@@ -68,6 +77,8 @@ class OperationRequest(models.Model):
     _name = "equipment.operation.request"
     _inherit = ["equipment.operation.document"]
     _description = "Equipment Operation Request"
+
+    name = fields.Char(string="Request Number")
 
     state = fields.Selection(
         [

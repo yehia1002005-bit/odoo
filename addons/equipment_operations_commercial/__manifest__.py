@@ -1,5 +1,5 @@
 {'name': 'Equipment Operations - Commercial Services',
- 'version': '19.0.1.8.1',
+ 'version': '19.0.1.8.2',
  'author': 'Yahya alnajjar',
  'maintainer': 'Yahya alnajjar <y.alnajjar@outlook.sa>',
  'license': 'LGPL-3',
@@ -10,5 +10,6 @@
           'views/commercial_views.xml',
           'views/rental_views.xml',
           'views/workspace_views.xml',
-          'views/navigation.xml'],
+          'views/navigation.xml',
+          'data/numbering_fallbacks.xml'],
  'installable': True}

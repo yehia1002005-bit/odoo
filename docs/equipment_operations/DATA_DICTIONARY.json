@@ -851,7 +851,7 @@
         "help": null
       },
       "name": {
-        "label": "Name",
+        "label": "Document Number",
         "type": "char",
         "relation": null,
         "required": true,
@@ -1118,7 +1118,7 @@
         "help": null
       },
       "name": {
-        "label": "Name",
+        "label": "Document Number",
         "type": "char",
         "relation": null,
         "required": true,
@@ -1391,7 +1391,7 @@
         "help": null
       },
       "name": {
-        "label": "Name",
+        "label": "Document Number",
         "type": "char",
         "relation": null,
         "required": true,
@@ -1988,7 +1988,7 @@
         "help": null
       },
       "name": {
-        "label": "Name",
+        "label": "Document Number",
         "type": "char",
         "relation": null,
         "required": true,
@@ -2259,7 +2259,7 @@
         "help": null
       },
       "name": {
-        "label": "Name",
+        "label": "Document Number",
         "type": "char",
         "relation": null,
         "required": true,
@@ -2563,7 +2563,7 @@
         "help": null
       },
       "name": {
-        "label": "Name",
+        "label": "Document Number",
         "type": "char",
         "relation": null,
         "required": true,
@@ -4105,7 +4105,7 @@
         "help": null
       },
       "name": {
-        "label": "Name",
+        "label": "Document Number",
         "type": "char",
         "relation": null,
         "required": true,
@@ -4341,7 +4341,7 @@
         "help": null
       },
       "name": {
-        "label": "Name",
+        "label": "Document Number",
         "type": "char",
         "relation": null,
         "required": true,
@@ -4708,7 +4708,7 @@
         "help": null
       },
       "name": {
-        "label": "Name",
+        "label": "Document Number",
         "type": "char",
         "relation": null,
         "required": true,
@@ -5007,7 +5007,7 @@
         "help": null
       },
       "name": {
-        "label": "Name",
+        "label": "Document Number",
         "type": "char",
         "relation": null,
         "required": true,
@@ -5340,7 +5340,7 @@
         "help": null
       },
       "name": {
-        "label": "Name",
+        "label": "Request Number",
         "type": "char",
         "relation": null,
         "required": true,
@@ -5735,7 +5735,7 @@
         "help": null
       },
       "name": {
-        "label": "Name",
+        "label": "Document Number",
         "type": "char",
         "relation": null,
         "required": true,
@@ -6081,7 +6081,7 @@
         "help": null
       },
       "name": {
-        "label": "Name",
+        "label": "Document Number",
         "type": "char",
         "relation": null,
         "required": true,
@@ -6828,7 +6828,7 @@
         "help": null
       },
       "name": {
-        "label": "Name",
+        "label": "Document Number",
         "type": "char",
         "relation": null,
         "required": true,
@@ -7099,7 +7099,7 @@
         "help": null
       },
       "name": {
-        "label": "Name",
+        "label": "Document Number",
         "type": "char",
         "relation": null,
         "required": true,
@@ -10214,7 +10214,7 @@
         "help": null
       },
       "name": {
-        "label": "Name",
+        "label": "Document Number",
         "type": "char",
         "relation": null,
         "required": true,
@@ -11136,6 +11136,17 @@
         "selection": null,
         "help": null
       },
+      "equipment_id": {
+        "label": "Equipment",
+        "type": "many2one",
+        "relation": "maintenance.equipment",
+        "required": false,
+        "readonly": true,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
       "has_message": {
         "label": "Has Message",
         "type": "boolean",
@@ -11203,7 +11214,7 @@
         "help": null
       },
       "name": {
-        "label": "Name",
+        "label": "Document Number",
         "type": "char",
         "relation": null,
         "required": true,
@@ -11393,6 +11404,17 @@
         "label": "Effective Value",
         "type": "float",
         "relation": null,
+        "required": false,
+        "readonly": true,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "equipment_id": {
+        "label": "Equipment",
+        "type": "many2one",
+        "relation": "maintenance.equipment",
         "required": false,
         "readonly": true,
         "stored": true,
@@ -11672,7 +11694,7 @@
         "help": null
       },
       "name": {
-        "label": "Name",
+        "label": "Document Number",
         "type": "char",
         "relation": null,
         "required": true,
@@ -12162,7 +12184,7 @@
         "help": null
       },
       "name": {
-        "label": "Name",
+        "label": "Document Number",
         "type": "char",
         "relation": null,
         "required": true,
@@ -12464,7 +12486,7 @@
         "help": null
       },
       "name": {
-        "label": "Name",
+        "label": "Document Number",
         "type": "char",
         "relation": null,
         "required": true,
@@ -13427,7 +13449,7 @@
         "help": null
       },
       "name": {
-        "label": "Name",
+        "label": "Document Number",
         "type": "char",
         "relation": null,
         "required": true,
@@ -13741,6 +13763,17 @@
         "selection": null,
         "help": null
       },
+      "current_reviewer_ids": {
+        "label": "Current Cycle Reviewers",
+        "type": "many2many",
+        "relation": "res.users",
+        "required": false,
+        "readonly": true,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
       "customer_id": {
         "label": "Customer",
         "type": "many2one",
@@ -13841,7 +13874,7 @@
         "help": null
       },
       "name": {
-        "label": "Name",
+        "label": "Request Number",
         "type": "char",
         "relation": null,
         "required": true,
@@ -13879,6 +13912,17 @@
         "relation": "equipment.operation.order",
         "required": false,
         "readonly": false,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "pending_approval_group_id": {
+        "label": "Next Approval Role",
+        "type": "many2one",
+        "relation": "res.groups",
+        "required": false,
+        "readonly": true,
         "stored": true,
         "groups": null,
         "selection": null,
@@ -14741,7 +14785,7 @@
         "help": null
       },
       "name": {
-        "label": "Name",
+        "label": "Document Number",
         "type": "char",
         "relation": null,
         "required": true,
@@ -14844,6 +14888,121 @@
         "groups": null,
         "selection": null,
         "help": "Website communication history"
+      },
+      "write_date": {
+        "label": "Last Updated on",
+        "type": "datetime",
+        "relation": null,
+        "required": false,
+        "readonly": true,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "write_uid": {
+        "label": "Last Updated by",
+        "type": "many2one",
+        "relation": "res.users",
+        "required": false,
+        "readonly": true,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      }
+    }
+  },
+  "equipment.operation.setup.review": {
+    "description": "Equipment Operations Setup Review",
+    "fields": {
+      "check_results": {
+        "label": "Check Results",
+        "type": "json",
+        "relation": null,
+        "required": false,
+        "readonly": true,
+        "stored": false,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "company_id": {
+        "label": "Company",
+        "type": "many2one",
+        "relation": "res.company",
+        "required": true,
+        "readonly": false,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "create_date": {
+        "label": "Created on",
+        "type": "datetime",
+        "relation": null,
+        "required": false,
+        "readonly": true,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "create_uid": {
+        "label": "Created by",
+        "type": "many2one",
+        "relation": "res.users",
+        "required": false,
+        "readonly": true,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "display_name": {
+        "label": "Display Name",
+        "type": "char",
+        "relation": null,
+        "required": false,
+        "readonly": true,
+        "stored": false,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "id": {
+        "label": "ID",
+        "type": "integer",
+        "relation": null,
+        "required": false,
+        "readonly": true,
+        "stored": true,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "name": {
+        "label": "Name",
+        "type": "char",
+        "relation": null,
+        "required": false,
+        "readonly": true,
+        "stored": false,
+        "groups": null,
+        "selection": null,
+        "help": null
+      },
+      "report_html": {
+        "label": "Setup Findings",
+        "type": "html",
+        "relation": null,
+        "required": false,
+        "readonly": true,
+        "stored": false,
+        "groups": null,
+        "selection": null,
+        "help": null
       },
       "write_date": {
         "label": "Last Updated on",
@@ -15870,7 +16029,7 @@
         "help": null
       },
       "name": {
-        "label": "Name",
+        "label": "Document Number",
         "type": "char",
         "relation": null,
         "required": true,

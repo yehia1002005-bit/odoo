@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+  <function model="equipment.operation.document" name="_ensure_numbering_fallbacks">
+    <value eval="['equipment_operations_dashboard.seq_capacity']"/>
+  </function>
+</odoo>

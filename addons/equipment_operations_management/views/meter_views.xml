@@ -46,7 +46,7 @@
     <field name="arch" type="xml">
       <list class="o_equipment_workspace">
         <field name="meter_id"/>
-        <field name="company_id"/>
+        <field name="equipment_id" readonly="1"/><field name="company_id"/>
         <field name="date"/>
         <field name="value"/>
         <field name="source"/>
@@ -62,7 +62,7 @@
         <sheet>
           <group>
             <field name="meter_id"/>
-            <field name="company_id"/>
+            <field name="equipment_id" readonly="1"/><field name="company_id"/>
             <field name="date"/>
             <field name="value"/>
             <field name="source"/>
