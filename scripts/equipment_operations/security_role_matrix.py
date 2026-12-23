@@ -1,4 +1,4 @@
-"""Verify documented access boundaries for eighteen job roles on isolated fixtures.
+"""Verify documented access boundaries for seven profiles and legacy capabilities on isolated fixtures.
 
 Creates temporary ordinary users, tests real ORM reads/actions and rolls back the
 entire transaction. This is a bounded role sample, not independent penetration QA.
@@ -32,11 +32,13 @@ ROLES = {
     'cfo': 'equipment_operations_account.group_cfo',
     'executive': 'equipment_operations_management.group_executive',
     'internal_auditor': 'equipment_operations_management.group_internal_auditor',
-    'application_administrator': 'equipment_operations_management.group_application_admin',
+    'legacy_admin': 'equipment_operations_management.group_application_admin',
+    'services': 'equipment_operations_management.group_services',
+    'application_administrator': 'equipment_operations_management.group_full_admin',
 }
 FINANCIAL_READERS = {'cost_accountant', 'accountant', 'cfo', 'executive',
-                     'internal_auditor', 'application_administrator'}
-FINANCIAL_CREATORS = {'cost_accountant', 'cfo'}
+                     'internal_auditor', 'legacy_admin', 'application_administrator'}
+FINANCIAL_CREATORS = {'cost_accountant', 'cfo', 'application_administrator'}
 
 
 def main():

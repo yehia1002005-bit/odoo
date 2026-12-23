@@ -139,9 +139,15 @@ class TestEquipmentPlanning(TestEquipmentExecution):
         request = self._request()
         request.action_submit()
         request.action_approve()
+        request.decision_reason = "   "
+        for action in (request.action_cancel, request.action_reject, request.action_return_to_draft):
+            with self.assertRaises(ValidationError):
+                action()
+        request.decision_reason = "Revise target"
         request.action_return_to_draft()
         self.assertEqual(len(request.approval_ids.filtered(lambda step: step.state == 'void')), 1)
         request.action_submit()
+        self.assertFalse(request.decision_reason)
         self.assertTrue(request.can_approve)
         self.assertFalse(request.current_reviewer_ids)
         with self.assertRaises(AccessError):

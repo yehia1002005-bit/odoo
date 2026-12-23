@@ -5677,8 +5677,8 @@ msgstr "تسجيل توقف"
 #. module: equipment_operations_management
 #. odoo-python
 #: code:addons/equipment_operations_management/models/operation.py:0
-msgid "Record a decision reason before rejection."
-msgstr "سجّل سبب القرار قبل الرفض."
+msgid "Enter a reason before rejecting, cancelling or returning the request."
+msgstr "أدخل سبب القرار قبل رفض الطلب أو إلغائه أو إعادته للتعديل."
 
 #. module: equipment_operations_management
 #: model_terms:ir.ui.view,arch_db:equipment_operations_management.view_logs_form
@@ -7323,9 +7323,9 @@ msgstr "متحقق آلياً"
 #. odoo-python
 #: code:addons/equipment_operations_management/models/setup_review.py:0
 msgid ""
-"Only a system administrator with equipment manager rights may review setup."
+"Setup review requires full equipment administration or system and equipment management rights."
 msgstr ""
-"لا يُسمح بمراجعة الإعداد إلا لمسؤول نظام لديه صلاحيات مدير تشغيل المعدات."
+"تتطلب مراجعة الإعدادات صلاحيات مدير تطبيق المعدات الكاملة أو صلاحيات إدارة النظام والمعدات معًا."
 
 #. module: equipment_operations_management
 #: model:ir.actions.act_window,name:equipment_operations_management.action_setup_review
@@ -7634,3 +7634,13 @@ msgid ""
 "sequence counter before upgrading."
 msgstr ""
 "سيؤدي التسلسل الحالي إلى تكرار رقم مستند. راجع عداد التسلسل قبل الترقية."
+
+#. module: equipment_operations_management
+#: model:res.groups,name:equipment_operations_management.group_services
+msgid "Equipment and Services Officer"
+msgstr "مسؤول المعدات والخدمات"
+
+#. module: equipment_operations_management
+#: model:res.groups,name:equipment_operations_management.group_full_admin
+msgid "Full Equipment Administrator"
+msgstr "مدير تطبيق المعدات بصلاحيات كاملة"

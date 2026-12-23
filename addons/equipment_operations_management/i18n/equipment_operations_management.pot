@@ -5547,7 +5547,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/equipment_operations_management/models/setup_review.py:0
 msgid ""
-"Only a system administrator with equipment manager rights may review setup."
+"Setup review requires full equipment administration or system and equipment management rights."
 msgstr ""
 
 #. module: equipment_operations_management
@@ -6479,7 +6479,7 @@ msgstr ""
 #. module: equipment_operations_management
 #. odoo-python
 #: code:addons/equipment_operations_management/models/operation.py:0
-msgid "Record a decision reason before rejection."
+msgid "Enter a reason before rejecting, cancelling or returning the request."
 msgstr ""
 
 #. module: equipment_operations_management
@@ -7619,4 +7619,14 @@ msgstr ""
 #. module: equipment_operations_management
 #: model:ir.module.module,shortdesc:base.module_equipment_operations_management
 msgid "Equipment Operations Management"
+msgstr ""
+
+#. module: equipment_operations_management
+#: model:res.groups,name:equipment_operations_management.group_services
+msgid "Equipment and Services Officer"
+msgstr ""
+
+#. module: equipment_operations_management
+#: model:res.groups,name:equipment_operations_management.group_full_admin
+msgid "Full Equipment Administrator"
 msgstr ""

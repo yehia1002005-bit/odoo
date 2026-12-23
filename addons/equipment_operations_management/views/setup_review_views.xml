@@ -18,7 +18,7 @@
         <field name="res_model">equipment.operation.setup.review</field>
         <field name="view_mode">form</field>
     </record>
-    <menuitem id="menu_setup_review" name="Operational Setup Review" parent="menu_settings" action="action_setup_review" groups="base.group_system" sequence="95"/>
+    <menuitem id="menu_setup_review" name="Operational Setup Review" parent="menu_settings" action="action_setup_review" groups="base.group_system,equipment_operations_management.group_full_admin" sequence="95"/>
     <record id="view_request_approval_routing_list" model="ir.ui.view">
         <field name="name">equipment.operation.request.approval.routing.list</field>
         <field name="model">equipment.operation.request</field>
