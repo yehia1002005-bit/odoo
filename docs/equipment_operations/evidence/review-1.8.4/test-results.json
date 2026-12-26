@@ -25,9 +25,20 @@
     "Confirm the responsible supervisor when preparing a real work order."
   ],
   "not_executed": [
-    "Clean installation of 1.8.4",
-    "Full nine-module test suite after the two fixes",
     "Enterprise and Odoo.sh validation",
     "Customer accounting and tax acceptance"
-  ]
+  ],
+  "github_ci": {
+    "run_id": 51873677992,
+    "job_id": 160376542265,
+    "code_commit": "432731e6366aa67ad275a676e2eca3e6521d510c",
+    "executed_tests": 134,
+    "failed": 0,
+    "errors": 0,
+    "conclusion": "success",
+    "clean_install_all_nine_addons": true,
+    "transaction_and_approval_races": "passed",
+    "reference_setup_and_request_to_finance_cycle": "passed",
+    "url": "https://github.com/yehia1002005-bit/odoo/actions/runs/51873677992"
+  }
 }
