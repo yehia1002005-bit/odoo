@@ -149,11 +149,26 @@ class Inspection(models.Model):
                 )
 
     def write(self, vals):
+        if "line_ids" in vals:
+            self.check_access("write")
+            commands = vals["line_ids"]
+            allowed_ids = set(self.line_ids.ids)
+            if len(self) != 1 or self.state != "draft" or not isinstance(commands, (list, tuple)):
+                raise AccessError(_("Only draft checklist results and notes may be edited."))
+            for command in commands:
+                if (
+                    not isinstance(command, (list, tuple))
+                    or len(command) != 3
+                    or command[0] != 1
+                    or command[1] not in allowed_ids
+                    or not isinstance(command[2], dict)
+                    or set(command[2]) - {"result", "note"}
+                ):
+                    raise AccessError(_("Only draft checklist results and notes may be edited."))
         if set(vals) & {
             "equipment_id",
             "template_id",
             "inspector_id",
-            "line_ids",
             "maintenance_id",
             "reviewed_by_id",
             "released_by_id",

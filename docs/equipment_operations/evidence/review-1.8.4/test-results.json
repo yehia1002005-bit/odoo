@@ -1,0 +1,33 @@
+{
+  "targeted_regression": {
+    "executed": 7,
+    "failed": 0,
+    "errors": 0,
+    "log_summary": "2026-12-26 00:46:00,352 15045 INFO eq_accept_workflow183 odoo.tests.result: 0 failed, 0 error(s) of 7 tests when loading database 'eq_accept_workflow183' "
+  },
+  "fixes": [
+    {
+      "id": "UI-01",
+      "area": "inspection checklist form save",
+      "result": "fixed and retested",
+      "test": "test_form_save_updates_only_owned_draft_checklist_results"
+    },
+    {
+      "id": "UI-02",
+      "area": "cost form analytic read access",
+      "result": "fixed and retested",
+      "test": "test_cost_form_analytic_lookup_is_read_only_and_company_scoped"
+    }
+  ],
+  "additional_observations": [
+    "Native unit labels and some native accounting labels remain English in the generic test chart.",
+    "Log location is entered manually after selecting the assignment.",
+    "Confirm the responsible supervisor when preparing a real work order."
+  ],
+  "not_executed": [
+    "Clean installation of 1.8.4",
+    "Full nine-module test suite after the two fixes",
+    "Enterprise and Odoo.sh validation",
+    "Customer accounting and tax acceptance"
+  ]
+}

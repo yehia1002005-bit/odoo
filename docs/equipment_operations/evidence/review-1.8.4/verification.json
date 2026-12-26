@@ -1,0 +1,81 @@
+{
+  "database": "eq_accept_workflow183",
+  "release": "19.0.1.8.4",
+  "environment": "Odoo 19 Community, isolated clone",
+  "request": {
+    "number": "EQR/2026/00084",
+    "state": "closed",
+    "approvals": 2
+  },
+  "order": {
+    "number": "EQW/2026/00066",
+    "state": "closed"
+  },
+  "log": {
+    "number": "EQL/2026/00031",
+    "state": "approved",
+    "completed_quantity": 10.0,
+    "trips": 2,
+    "operating_hours": 0.04583333333333334,
+    "waiting_hours": 0.0002777777777777778,
+    "segments": [
+      {
+        "kind": "productive",
+        "start": "2026-12-26 00:38:34",
+        "end": "2026-12-26 00:38:35",
+        "seconds": 1.0
+      },
+      {
+        "kind": "waiting",
+        "start": "2026-12-26 00:38:35",
+        "end": "2026-12-26 00:38:36",
+        "seconds": 1.0
+      },
+      {
+        "kind": "productive",
+        "start": "2026-12-26 00:38:36",
+        "end": "2026-12-26 00:41:20",
+        "seconds": 164.0
+      }
+    ]
+  },
+  "meter": {
+    "equipment_code": "WF-FL-001",
+    "start": 1000.0,
+    "end": 1000.1,
+    "current": 1000.1,
+    "reading_count": 3,
+    "fuel_reading_equipment_matches": true
+  },
+  "fuel": {
+    "request_number": "EQF/2026/00007",
+    "issued": 8.0,
+    "measured_consumed": 4.0,
+    "stock_state": "done"
+  },
+  "finance": {
+    "currency": "USD",
+    "invoice_number": "INV/2026/00001",
+    "invoice_state": "posted",
+    "invoice_count": 1,
+    "revenue": 1000.0,
+    "cost_source": "BILL/2026/12/0001",
+    "cost": 300.0,
+    "result": 700.0,
+    "margin_percent": 70.0,
+    "payment_state": "not_paid",
+    "cost_allocation_created_additional_move": false
+  },
+  "controls": {
+    "distinct_approval_tiers": true,
+    "duplicate_billing_blocked_in_ui": true,
+    "seven_profiles": 7,
+    "approved_records_used_for_billing": true
+  },
+  "scope_notes": [
+    "Synthetic generic accounting and USD, no tax or customer-specific acceptance.",
+    "Masters and vendor bill draft prepared through ORM. Main operational actions performed through the browser UI.",
+    "Actual short execution timestamps were used. Fuel variance and productivity are demonstration values.",
+    "Enterprise, Odoo.sh, cash collection, rental, transfers and breakdown cycles are outside this run."
+  ]
+}

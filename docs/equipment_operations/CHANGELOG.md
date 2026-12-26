@@ -1,3 +1,16 @@
+## 19.0.1.8.4 — browser workflow corrections, 2026-12-26
+
+- Allowed the inspection form to update result/note fields on its original draft checklist lines through validated update commands. Retained evidence identity, critical-failure and submitted-record protections.
+- Added read-only analytic plan/account/applicability access for equipment finance viewers so the native distribution widget can load. Kept native company rules and avoided analytic configuration write privileges.
+- Verified seven targeted Odoo regression cases and an Arabic browser workflow with 59 screenshots. Validated posted service revenue of 1000 USD, allocated source expense of 300 USD and a 700 USD result, with duplicate billing blocked.
+- See REVIEW_1_8_4_AR.md for actual scope, execution methods and remaining acceptance work. This is a test candidate.
+
+## 19.0.1.8.3 — seven functional profiles
+
+- Consolidated visible application privileges into seven profiles while retaining technical group identities and existing memberships.
+- Added services and full application administration profiles, scoped setup review and required request decision reasons.
+- See REVIEW_1_8_3_AR.md for the recorded baseline tests and migration guidance.
+
 ## 19.0.1.8.2 — 2026-12-16
 
 - Bound reading/correction/replacement sources explicitly to equipment; rejected forged aliases and meter reassignment, and narrowed meter evidence pickers in logs, fuel and maintenance.

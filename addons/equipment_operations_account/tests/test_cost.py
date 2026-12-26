@@ -84,3 +84,28 @@ class TestEquipmentCost(TestEquipmentFoundation, AccountTestInvoicingCommon):
             self.env["equipment.operation.cost"].with_user(self.requester).search([])
         with self.assertRaises(AccessError):
             self.equipment.with_user(self.requester).action_open_costs()
+
+    def test_cost_form_analytic_lookup_is_read_only_and_company_scoped(self):
+        plan = self.env['account.analytic.plan'].create({'name': 'Equipment Allocation Plan'})
+        account = self.env['account.analytic.account'].create({
+            'name': 'Equipment Cost Centre', 'plan_id': plan.id, 'company_id': self.company.id})
+        other_company = self.env['res.company'].create({'name': 'Other Analytic Company'})
+        foreign = self.env['account.analytic.account'].create({
+            'name': 'Other Cost Centre', 'plan_id': plan.id, 'company_id': other_company.id})
+        for role in ('equipment_operations_account.group_finance',
+                     'equipment_operations_management.group_internal_auditor'):
+            user = self.env['res.users'].create({
+                'name': role, 'login': role + '-analytic-form',
+                'company_id': self.company.id, 'company_ids': [Command.set(self.company.ids)],
+                'group_ids': [Command.set(self.env.ref(role).ids)]})
+            scoped = self.env(user=user, su=False, context=dict(
+                self.env.context, allowed_company_ids=self.company.ids))
+            plans = scoped['account.analytic.plan'].get_relevant_plans(company_id=self.company.id)
+            self.assertIn(plan.id, [row['id'] for row in plans])
+            self.assertEqual(scoped['account.analytic.account'].browse(account.id).read(['name'])[0]['name'], account.name)
+            with self.assertRaises(AccessError):
+                scoped['account.analytic.account'].browse(foreign.id).read(['name'])
+            for model in ('account.analytic.plan', 'account.analytic.account', 'account.analytic.applicability'):
+                self.assertTrue(scoped[model].has_access('read'))
+                for operation in ('create', 'write', 'unlink'):
+                    self.assertFalse(scoped[model].has_access(operation))
