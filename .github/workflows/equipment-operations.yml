@@ -74,7 +74,7 @@ jobs:
       - name: Verify repeat-safe company reference setup
         run: |
           PYTHONPATH=. python scripts/equipment_operations/test_master_data.py -d eq_ci --db_host=127.0.0.1 --db_user=eq_ci --db_password=eq_ci --addons-path=addons --output=eq-master-data.json > eq-master-data.log 2>&1
-      - name: Verify configured request-to-finance cycle and eighteen job roles
+      - name: Verify configured request-to-finance cycle and seven profiles and legacy capabilities
         run: |
           python -c "import psycopg2; c=psycopg2.connect(host='127.0.0.1', user='eq_ci', password='eq_ci', dbname='postgres'); c.autocommit=True; c.cursor().execute('CREATE DATABASE eq_acceptance_ci TEMPLATE eq_ci'); c.close()"
           PYTHONPATH=. python scripts/equipment_operations/seed_acceptance.py -d eq_acceptance_ci --db_host=127.0.0.1 --db_user=eq_ci --db_password=eq_ci --addons-path=addons --reference-profile --settings-out=eq-acceptance-private.json --output-dir=eq-acceptance-evidence > eq-acceptance.log 2>&1

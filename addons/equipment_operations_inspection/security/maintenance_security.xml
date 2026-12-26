@@ -2,7 +2,7 @@
 <odoo>
   <record id="group_maintenance" model="res.groups">
     <field name="name">Equipment Maintenance Officer</field>
-    <field name="privilege_id" ref="equipment_operations_management.privilege_equipment_operations"/>
+    <field name="privilege_id" eval="False"/>
     <field name="implied_ids" eval="[Command.link(ref('equipment_operations_management.group_requester')), Command.link(ref('maintenance.group_equipment_manager'))]"/>
   </record>
   <record id="equipment_operations_management.group_manager" model="res.groups">
@@ -83,5 +83,8 @@
     <field name="code">equipment.operation.incident</field>
     <field name="prefix">EQINC/</field>
     <field name="padding">6</field>
+  </record>
+  <record id="equipment_operations_management.group_services" model="res.groups">
+    <field name="implied_ids" eval="[Command.link(ref('group_maintenance'))]"/>
   </record>
 </odoo>

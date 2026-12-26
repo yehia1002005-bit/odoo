@@ -81,3 +81,31 @@ class TestEquipmentSetupReview(TransactionCase):
         self.assertFalse(_distinct_reviewers([{1}, {1}]))
         self.assertFalse(_distinct_reviewers([{1, 2}, {1, 2}, {1, 2}]))
         self.assertFalse(_distinct_reviewers([{1}, set()]))
+
+    def test_functional_roles_and_scoped_admin(self):
+        ref = self.env.ref
+        core = 'equipment_operations_management.'
+        roles = ref(core + 'privilege_equipment_operations').group_ids
+        expected = ['requester', 'operator', 'supervisor', 'services', 'internal_auditor', 'full_admin']
+        visible = {ref(core + 'group_' + key).id for key in expected}
+        finance = ref('equipment_operations_account.group_finance', raise_if_not_found=False)
+        if finance:
+            visible.add(finance.id)
+        self.assertEqual(set(roles.ids), visible)
+        full = ref(core + 'group_full_admin')
+        self.assertFalse(roles - full.all_implied_ids)
+        self.assertNotIn(ref('base.group_system'), full.all_implied_ids)
+        for xmlid in ('group_policy_manager', 'group_manager', 'group_dispatcher',
+                      'equipment_operations_fuel.group_warehouse_officer',
+                      'equipment_operations_commercial.group_commercial',
+                      'equipment_operations_inspection.group_safety',
+                      'equipment_operations_inspection.group_maintenance'):
+            capability = ref(xmlid if '.' in xmlid else core + xmlid, raise_if_not_found=False)
+            if capability:
+                self.assertIn(capability, full.all_implied_ids)
+        admin = self.env['res.users'].create({
+            'name': 'Equipment admin', 'login': 'eq-full-admin',
+            'group_ids': [Command.set(full.ids)]})
+        review = self.env['equipment.operation.setup.review'].with_user(admin).create({
+            'company_id': self.env.company.id})
+        self.assertTrue(review.check_results)

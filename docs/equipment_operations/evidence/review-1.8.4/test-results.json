@@ -1,0 +1,44 @@
+{
+  "targeted_regression": {
+    "executed": 7,
+    "failed": 0,
+    "errors": 0,
+    "log_summary": "2026-12-26 00:46:00,352 15045 INFO eq_accept_workflow183 odoo.tests.result: 0 failed, 0 error(s) of 7 tests when loading database 'eq_accept_workflow183' "
+  },
+  "fixes": [
+    {
+      "id": "UI-01",
+      "area": "inspection checklist form save",
+      "result": "fixed and retested",
+      "test": "test_form_save_updates_only_owned_draft_checklist_results"
+    },
+    {
+      "id": "UI-02",
+      "area": "cost form analytic read access",
+      "result": "fixed and retested",
+      "test": "test_cost_form_analytic_lookup_is_read_only_and_company_scoped"
+    }
+  ],
+  "additional_observations": [
+    "Native unit labels and some native accounting labels remain English in the generic test chart.",
+    "Log location is entered manually after selecting the assignment.",
+    "Confirm the responsible supervisor when preparing a real work order."
+  ],
+  "not_executed": [
+    "Enterprise and Odoo.sh validation",
+    "Customer accounting and tax acceptance"
+  ],
+  "github_ci": {
+    "run_id": 51873677992,
+    "job_id": 160376542265,
+    "code_commit": "432731e6366aa67ad275a676e2eca3e6521d510c",
+    "executed_tests": 134,
+    "failed": 0,
+    "errors": 0,
+    "conclusion": "success",
+    "clean_install_all_nine_addons": true,
+    "transaction_and_approval_races": "passed",
+    "reference_setup_and_request_to_finance_cycle": "passed",
+    "url": "https://github.com/yehia1002005-bit/odoo/actions/runs/51873677992"
+  }
+}

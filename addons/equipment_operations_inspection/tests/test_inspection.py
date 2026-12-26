@@ -82,3 +82,32 @@ class TestEquipmentInspection(TestEquipmentDispatch):
             'group_ids': [Command.set(self.env.ref('base.group_user').ids)]})
         with self.assertRaises(AccessError):
             service.with_user(outsider)._get_report_values(inspection.ids)
+
+    def test_form_save_updates_only_owned_draft_checklist_results(self):
+        template = self._inspection().template_id
+        model = self.env["equipment.operation.inspection"].with_user(self.operator)
+        values = {"equipment_id": self.equipment.id, "template_id": template.id,
+                  "location_id": self.location.id}
+        inspection = model.create(values)
+        other = model.create(values)
+        line = inspection.line_ids
+        inspection.web_save({"line_ids": [Command.update(line.id, {
+            "result": "pass", "note": "Brakes checked in operator form"})]},
+            specification={"line_ids": {"fields": {"result": {}, "note": {}}}})
+        self.assertEqual(line.result, "pass")
+        self.assertEqual(line.note, "Brakes checked in operator form")
+        forbidden = [Command.create({"name": "Bypass", "result": "pass"}),
+                     Command.delete(line.id), Command.unlink(line.id), Command.clear(),
+                     Command.link(other.line_ids.id), Command.set(other.line_ids.ids),
+                     Command.update(other.line_ids.id, {"result": "pass"}),
+                     Command.update(line.id, {"critical": False})]
+        for command in forbidden:
+            with self.assertRaises(AccessError), self.cr.savepoint():
+                inspection.write({"line_ids": [command]})
+        inspection.write({"line_ids": [Command.update(line.id, {"result": "fail"})]})
+        self.assertEqual(self.equipment.operation_state, "inspection")
+        with self.assertRaises(UserError), self.cr.savepoint():
+            inspection.write({"line_ids": [Command.update(line.id, {"result": "pass"})]})
+        inspection.action_submit()
+        with self.assertRaises(AccessError), self.cr.savepoint():
+            inspection.write({"line_ids": [Command.update(line.id, {"note": "Rewrite"})]})

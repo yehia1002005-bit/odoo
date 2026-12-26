@@ -133,7 +133,7 @@ class OperationRequest(models.Model):
     customer_id = fields.Many2one("res.partner", check_company=True)
     approver_id = fields.Many2one("res.users", readonly=True, copy=False)
     approved_at = fields.Datetime(readonly=True, copy=False)
-    decision_reason = fields.Text(copy=False)
+    decision_reason = fields.Text(copy=False, tracking=True)
     order_ids = fields.One2many("equipment.operation.order", "request_id", copy=False)
     _period = models.Constraint(
         "CHECK(planned_end > planned_start)", "End must be later than start."
@@ -159,14 +159,16 @@ class OperationRequest(models.Model):
         if set(vals) & {"requester_id", "approver_id", "approved_at", "request_date"}:
             raise AccessError(_("Request and approval identities are protected."))
         if set(vals) == {"decision_reason"} and all(
-            r.state == "submitted" for r in self
+            r.state in {"submitted", "approved", "scheduled", "assigned"} for r in self
         ):
             self._require_group("group_supervisor")
             return self._workflow_write(vals)
         return super().write(vals)
 
     def action_submit(self):
-        return self._transition("submitted", {"draft"}, "group_requester")
+        result = self._transition("submitted", {"draft"}, "group_requester")
+        self.filtered("decision_reason")._workflow_write({"decision_reason": False})
+        return result
 
     def action_approve(self):
         self._require_group("group_supervisor")
@@ -184,13 +186,18 @@ class OperationRequest(models.Model):
             }
         )
 
+    def _require_decision_reason(self):
+        self._require_group("group_supervisor")
+        self._lock()
+        if any(not (request.decision_reason or "").strip() for request in self):
+            raise ValidationError(_("Enter a reason before rejecting, cancelling or returning the request."))
+
     def action_reject(self):
-        if any(not request.decision_reason for request in self):
-            raise ValidationError(_("Record a decision reason before rejection."))
+        self._require_decision_reason()
         return self._transition("rejected", {"submitted"}, "group_supervisor")
 
     def action_return_to_draft(self):
-        self._require_group("group_supervisor")
+        self._require_decision_reason()
         if any(request.order_ids for request in self):
             raise UserError(
                 _("A request with work orders cannot be returned to draft.")
@@ -203,6 +210,7 @@ class OperationRequest(models.Model):
         return self._transition("closed", {"completed"}, "group_supervisor")
 
     def action_cancel(self):
+        self._require_decision_reason()
         if any(order.state != "cancelled" for order in self.order_ids):
             raise UserError(_("Cancel work orders before cancelling their request."))
         return self._transition(

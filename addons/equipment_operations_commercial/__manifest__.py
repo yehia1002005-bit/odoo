@@ -1,5 +1,5 @@
 {'name': 'Equipment Operations - Commercial Services',
- 'version': '19.0.1.8.2',
+ 'version': '19.0.1.8.4',
  'author': 'Yahya alnajjar',
  'maintainer': 'Yahya alnajjar <y.alnajjar@outlook.sa>',
  'license': 'LGPL-3',

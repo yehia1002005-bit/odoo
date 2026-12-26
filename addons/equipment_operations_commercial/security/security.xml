@@ -2,7 +2,7 @@
 <odoo>
   <record id="group_commercial" model="res.groups">
     <field name="name">Equipment Commercial Officer</field>
-    <field name="privilege_id" ref="equipment_operations_management.privilege_equipment_operations"/>
+    <field name="privilege_id" eval="False"/>
     <field name="implied_ids" eval="[Command.link(ref('equipment_operations_management.group_requester')), Command.link(ref('sales_team.group_sale_salesman')), Command.link(ref('purchase.group_purchase_user'))]"/>
   </record>
   <record id="equipment_operations_management.group_manager" model="res.groups">
@@ -34,7 +34,10 @@
   </record>
   <record id="group_rental_officer" model="res.groups">
     <field name="name">Equipment Rental Officer</field>
-    <field name="privilege_id" ref="equipment_operations_management.privilege_equipment_operations"/>
+    <field name="privilege_id" eval="False"/>
     <field name="implied_ids" eval="[Command.link(ref('group_commercial'))]"/>
+  </record>
+  <record id="equipment_operations_management.group_services" model="res.groups">
+    <field name="implied_ids" eval="[Command.link(ref('group_rental_officer'))]"/>
   </record>
 </odoo>

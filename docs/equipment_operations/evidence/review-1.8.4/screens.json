@@ -1,0 +1,474 @@
+[
+  {
+    "file": "screenshots/01-equipment.png",
+    "title": "بطاقة المعدة والموقع والعداد",
+    "role": "services",
+    "note": "",
+    "url": "/odoo/action-235/72",
+    "time": "2026-12-26 00:32:30"
+  },
+  {
+    "file": "screenshots/02-equipment-meter.png",
+    "title": "عداد المعدة وقراءة البداية ١٠٠٠",
+    "role": "services",
+    "note": "",
+    "url": "/odoo/action-238/51",
+    "time": "2026-12-26 00:32:31"
+  },
+  {
+    "file": "screenshots/03-request-draft.png",
+    "title": "إنشاء طلب تشغيل مرقم آليًا",
+    "role": "requester",
+    "note": "",
+    "url": "/odoo/action-240/84",
+    "time": "2026-12-26 00:33:18"
+  },
+  {
+    "file": "screenshots/04-request-submitted.png",
+    "title": "إرسال طلب التشغيل للاعتماد",
+    "role": "requester",
+    "note": "",
+    "url": "/odoo/action-240/84",
+    "time": "2026-12-26 00:33:32"
+  },
+  {
+    "file": "screenshots/05-approval-tier-one.png",
+    "title": "اعتماد المستوى الأول بواسطة المشرف",
+    "role": "supervisor",
+    "note": "",
+    "url": "/odoo/action-240/84",
+    "time": "2026-12-26 00:33:35"
+  },
+  {
+    "file": "screenshots/06-request-approved.png",
+    "title": "اعتماد المستوى الثاني بواسطة مدير التطبيق",
+    "role": "admin",
+    "note": "",
+    "url": "/odoo/action-240/84",
+    "time": "2026-12-26 00:33:38"
+  },
+  {
+    "file": "screenshots/07-work-order.png",
+    "title": "إنشاء أمر التشغيل من الطلب المعتمد",
+    "role": "services",
+    "note": "",
+    "url": "/odoo/action-240/84/equipment.operation.order/66",
+    "time": "2026-12-26 00:33:42"
+  },
+  {
+    "file": "screenshots/08-equipment-operator-assignment.png",
+    "title": "تخصيص المعدة والمشغل في الفترة المعتمدة",
+    "role": "services",
+    "note": "",
+    "url": "/odoo/action-242/67",
+    "time": "2026-12-26 00:34:00"
+  },
+  {
+    "file": "screenshots/09-order-scheduled.png",
+    "title": "جدولة أمر التشغيل بعد التحقق من التخصيص",
+    "role": "services",
+    "note": "",
+    "url": "/odoo/action-241/66",
+    "time": "2026-12-26 00:34:03"
+  },
+  {
+    "file": "screenshots/10a-inspection-save-defect.png",
+    "title": "مشكلة حفظ نتائج الفحص المكتشفة أثناء الاختبار",
+    "role": "operator",
+    "note": "ظهر رفض حفظ نتائج البنود. أصلحناه وأعدنا الاختبار لاحقًا.",
+    "url": "/odoo/action-615/9",
+    "time": "2026-12-26 00:36:32"
+  },
+  {
+    "file": "screenshots/10-preoperation-inspection.png",
+    "title": "استكمال عناصر فحص ما قبل التشغيل",
+    "role": "operator",
+    "note": "",
+    "url": "/odoo/action-615/9",
+    "time": "2026-12-26 00:37:23"
+  },
+  {
+    "file": "screenshots/11-inspection-submitted.png",
+    "title": "إرسال فحص السلامة للمراجعة",
+    "role": "operator",
+    "note": "",
+    "url": "/odoo/action-615/9",
+    "time": "2026-12-26 00:37:24"
+  },
+  {
+    "file": "screenshots/12-inspection-approved.png",
+    "title": "اعتماد الفحص بواسطة مسؤول مستقل",
+    "role": "services",
+    "note": "",
+    "url": "/odoo/action-615/9",
+    "time": "2026-12-26 00:37:27"
+  },
+  {
+    "file": "screenshots/13-work-order-started.png",
+    "title": "بدء أمر التشغيل بواسطة المشرف",
+    "role": "supervisor",
+    "note": "",
+    "url": "/odoo/action-241/66",
+    "time": "2026-12-26 00:37:31"
+  },
+  {
+    "file": "screenshots/14-log-draft.png",
+    "title": "سجل تشغيل مرتبط بالتخصيص والعداد",
+    "role": "operator",
+    "note": "",
+    "url": "/odoo/action-245/31",
+    "time": "2026-12-26 00:38:34"
+  },
+  {
+    "file": "screenshots/15-operation-started.png",
+    "title": "بدء تشغيل المعدة وتسجيل قراءة العداد",
+    "role": "operator",
+    "note": "",
+    "url": "/odoo/action-245/31",
+    "time": "2026-12-26 00:38:35"
+  },
+  {
+    "file": "screenshots/16-operation-paused.png",
+    "title": "تسجيل فترة انتظار",
+    "role": "operator",
+    "note": "",
+    "url": "/odoo/action-245/31",
+    "time": "2026-12-26 00:38:35"
+  },
+  {
+    "file": "screenshots/17-operation-resumed.png",
+    "title": "استئناف التشغيل المنتج",
+    "role": "operator",
+    "note": "",
+    "url": "/odoo/action-245/31",
+    "time": "2026-12-26 00:38:36"
+  },
+  {
+    "file": "screenshots/18-fuel-request.png",
+    "title": "إنشاء طلب صرف ٨ وحدات وقود برقم آلي",
+    "role": "services",
+    "note": "",
+    "url": "/odoo/action-606/7",
+    "time": "2026-12-26 00:41:05"
+  },
+  {
+    "file": "screenshots/19-fuel-submitted.png",
+    "title": "إرسال طلب الوقود للاعتماد",
+    "role": "services",
+    "note": "",
+    "url": "/odoo/action-606/7",
+    "time": "2026-12-26 00:41:06"
+  },
+  {
+    "file": "screenshots/20-fuel-approved.png",
+    "title": "اعتماد صرف الوقود بواسطة المشرف",
+    "role": "supervisor",
+    "note": "",
+    "url": "/odoo/action-606/7",
+    "time": "2026-12-26 00:41:09"
+  },
+  {
+    "file": "screenshots/21-stock-transfer-ready.png",
+    "title": "تحويل مخزني مرتبط بطلب الوقود",
+    "role": "services",
+    "note": "",
+    "url": "/odoo/action-606/7/stock.picking/12",
+    "time": "2026-12-26 00:41:13"
+  },
+  {
+    "file": "screenshots/22-stock-transfer-done.png",
+    "title": "تنفيذ الصرف المخزني الفعلي للوقود",
+    "role": "services",
+    "note": "",
+    "url": "/odoo/action-606/7/stock.picking/12",
+    "time": "2026-12-26 00:41:14"
+  },
+  {
+    "file": "screenshots/23-fuel-issued.png",
+    "title": "ظهور كمية الوقود المصروفة من حركة المخزون",
+    "role": "services",
+    "note": "",
+    "url": "/odoo/action-606/7",
+    "time": "2026-12-26 00:41:16"
+  },
+  {
+    "file": "screenshots/24-operator-mobile.png",
+    "title": "واجهة المشغل على الهاتف أثناء التنفيذ",
+    "role": "operator",
+    "note": "",
+    "url": "/odoo/action-245/31",
+    "time": "2026-12-26 00:41:20"
+  },
+  {
+    "file": "screenshots/25-operation-finished.png",
+    "title": "إنهاء التشغيل وتسجيل الإنتاجية والعداد النهائي",
+    "role": "operator",
+    "note": "",
+    "url": "/odoo/action-245/31",
+    "time": "2026-12-26 00:41:21"
+  },
+  {
+    "file": "screenshots/26-log-submitted.png",
+    "title": "إرسال سجل التشغيل لاعتماد المشرف",
+    "role": "operator",
+    "note": "",
+    "url": "/odoo/action-245/31",
+    "time": "2026-12-26 00:41:21"
+  },
+  {
+    "file": "screenshots/27-log-approved.png",
+    "title": "اعتماد سجل التشغيل وساعاته الآلية",
+    "role": "supervisor",
+    "note": "",
+    "url": "/odoo/action-245/31",
+    "time": "2026-12-26 00:41:25"
+  },
+  {
+    "file": "screenshots/28-measured-fuel.png",
+    "title": "تسجيل استهلاك مقاس قدره ٤ وحدات مقابل صرف ٨",
+    "role": "operator",
+    "note": "",
+    "url": "/odoo/action-607/4",
+    "time": "2026-12-26 00:41:31"
+  },
+  {
+    "file": "screenshots/29-consumption-approved.png",
+    "title": "اعتماد الاستهلاك الفعلي مع إبقاء الصرف مستقلًا",
+    "role": "supervisor",
+    "note": "",
+    "url": "/odoo/action-607/4",
+    "time": "2026-12-26 00:41:34"
+  },
+  {
+    "file": "screenshots/30-order-completed.png",
+    "title": "اكتمال أمر التشغيل بالكمية المعتمدة",
+    "role": "supervisor",
+    "note": "",
+    "url": "/odoo/action-241/66",
+    "time": "2026-12-26 00:41:37"
+  },
+  {
+    "file": "screenshots/31-order-closed.png",
+    "title": "إغلاق أمر التشغيل",
+    "role": "supervisor",
+    "note": "",
+    "url": "/odoo/action-241/66",
+    "time": "2026-12-26 00:41:37"
+  },
+  {
+    "file": "screenshots/32-request-closed.png",
+    "title": "إغلاق طلب التشغيل بعد اكتمال الأمر",
+    "role": "supervisor",
+    "note": "",
+    "url": "/odoo/action-240/84",
+    "time": "2026-12-26 00:41:40"
+  },
+  {
+    "file": "screenshots/33-billing-basis.png",
+    "title": "تحديد الخدمة والفوترة على الكمية المعتمدة",
+    "role": "admin",
+    "note": "",
+    "url": "/odoo/action-245/31",
+    "time": "2026-12-26 00:41:50"
+  },
+  {
+    "file": "screenshots/34-service-quotation.png",
+    "title": "عرض سعر مشتق من ١٠ وحدات تشغيل معتمدة",
+    "role": "admin",
+    "note": "",
+    "url": "/odoo/action-245/31/sale.order/14",
+    "time": "2026-12-26 00:41:52"
+  },
+  {
+    "file": "screenshots/35-sale-confirmed.png",
+    "title": "تأكيد أمر بيع الخدمة بقيمة ١٠٠٠",
+    "role": "admin",
+    "note": "",
+    "url": "/odoo/action-245/31/sale.order/14",
+    "time": "2026-12-26 00:41:53"
+  },
+  {
+    "file": "screenshots/36-billing-wizard.png",
+    "title": "معالج فوترة الكمية المعتمدة كاملة",
+    "role": "admin",
+    "note": "",
+    "url": "/odoo/action-245/31",
+    "time": "2026-12-26 00:41:56"
+  },
+  {
+    "file": "screenshots/37-invoice-draft.png",
+    "title": "فاتورة عميل مرتبطة بأمر البيع وسجل التشغيل",
+    "role": "admin",
+    "note": "",
+    "url": "/odoo/action-245/31/5/account.move/28",
+    "time": "2026-12-26 00:41:58"
+  },
+  {
+    "file": "screenshots/38-invoice-posted.png",
+    "title": "ترحيل فاتورة خدمة المعدات",
+    "role": "admin",
+    "note": "",
+    "url": "/odoo/action-245/31/5/account.move/28",
+    "time": "2026-12-26 00:41:59"
+  },
+  {
+    "file": "screenshots/39-duplicate-billing-blocked.png",
+    "title": "منع إعادة فوترة الكمية نفسها",
+    "role": "admin",
+    "note": "",
+    "url": "/odoo/action-245/31",
+    "time": "2026-12-26 00:42:01"
+  },
+  {
+    "file": "screenshots/40-vendor-bill-draft.png",
+    "title": "مراجعة مستند تكلفة أصلي بقيمة ٣٠٠",
+    "role": "admin",
+    "note": "أُدخلت مسودة فاتورة المورد برمجيًا، ثم روجعت ورُحلت من الشاشة.",
+    "url": "/odoo/entries/29",
+    "time": "2026-12-26 00:42:41"
+  },
+  {
+    "file": "screenshots/41-vendor-bill-posted.png",
+    "title": "ترحيل مستند التكلفة في المحاسبة الأصلية",
+    "role": "admin",
+    "note": "",
+    "url": "/odoo/entries/29",
+    "time": "2026-12-26 00:42:42"
+  },
+  {
+    "file": "screenshots/42a-analytic-access-defect.png",
+    "title": "مشكلة فتح نموذج التكلفة قبل تصحيح قراءة الخطط التحليلية",
+    "role": "finance",
+    "note": "أصلحنا صلاحيات القراءة المحددة وأعدنا تجربة النموذج.",
+    "url": "/odoo/action-592",
+    "time": "2026-12-26 00:44:40"
+  },
+  {
+    "file": "screenshots/42-cost-allocation-draft.png",
+    "title": "تخصيص التكلفة الفعلية من سطر محاسبي مرحل",
+    "role": "finance",
+    "note": "",
+    "url": "/odoo/action-592/12",
+    "time": "2026-12-26 00:46:38"
+  },
+  {
+    "file": "screenshots/43-cost-allocation-approved.png",
+    "title": "اعتماد تخصيص التكلفة دون قيد محاسبي إضافي",
+    "role": "finance",
+    "note": "",
+    "url": "/odoo/action-592/12",
+    "time": "2026-12-26 00:46:39"
+  },
+  {
+    "file": "screenshots/44-finance-dashboard.png",
+    "title": "لوحة المالية المستندة إلى الفاتورة والتكلفة المرحلتين",
+    "role": "finance",
+    "note": "",
+    "url": "/odoo/action-594/24/equipment.operation.dashboard/24",
+    "time": "2026-12-26 00:46:43"
+  },
+  {
+    "file": "screenshots/45-finance-details.png",
+    "title": "تفاصيل المؤشرات المالية ومصادرها",
+    "role": "finance",
+    "note": "",
+    "url": "/odoo/action-594/24/equipment.operation.dashboard/24",
+    "time": "2026-12-26 00:46:44"
+  },
+  {
+    "file": "screenshots/46-fuel-dashboard.png",
+    "title": "لوحة الوقود مع الفصل بين الصرف والاستهلاك",
+    "role": "services",
+    "note": "",
+    "url": "/odoo/action-608/25/equipment.operation.dashboard/25",
+    "time": "2026-12-26 00:46:48"
+  },
+  {
+    "file": "screenshots/47-fuel-dashboard-details.png",
+    "title": "تحليل الاستهلاك المقاس والانحراف التجريبي",
+    "role": "services",
+    "note": "مدة الاختبار قصيرة والكميات اصطناعية، فلا تمثل معيار استهلاك تشغيلي.",
+    "url": "/odoo/action-608/25/equipment.operation.dashboard/25",
+    "time": "2026-12-26 00:46:49"
+  },
+  {
+    "file": "screenshots/48-meter-reading-trail.png",
+    "title": "قراءات العداد الآلية مرتبطة بالمعدة",
+    "role": "services",
+    "note": "",
+    "url": "/odoo/action-239",
+    "time": "2026-12-26 00:46:51"
+  },
+  {
+    "file": "screenshots/49-executive-dashboard.png",
+    "title": "لوحة القيادة بعد اكتمال دورة التشغيل",
+    "role": "admin",
+    "note": "",
+    "url": "/odoo/action-543/26/equipment.operation.dashboard/26",
+    "time": "2026-12-26 00:46:54"
+  },
+  {
+    "file": "screenshots/50-executive-dashboard-details.png",
+    "title": "مؤشرات التشغيل والإنتاجية والمالية",
+    "role": "admin",
+    "note": "",
+    "url": "/odoo/action-543/26/equipment.operation.dashboard/26",
+    "time": "2026-12-26 00:46:55"
+  },
+  {
+    "file": "screenshots/51-dashboard-mobile.png",
+    "title": "لوحة القيادة على الهاتف",
+    "role": "admin",
+    "note": "",
+    "url": "/odoo/action-543/26",
+    "time": "2026-12-26 00:46:57"
+  },
+  {
+    "file": "screenshots/52-equipment-after-operation.png",
+    "title": "بطاقة المعدة بعد التنفيذ وتحديث قراءة العداد",
+    "role": "admin",
+    "note": "",
+    "url": "/odoo/action-235/72",
+    "time": "2026-12-26 00:46:59"
+  },
+  {
+    "file": "screenshots/53-automatic-time-segments.png",
+    "title": "الفترات الزمنية الآلية للتشغيل والانتظار والاستئناف",
+    "role": "admin",
+    "note": "",
+    "url": "/odoo/action-245/31",
+    "time": "2026-12-26 00:47:01"
+  },
+  {
+    "file": "screenshots/54-work-order-report.png",
+    "title": "معاينة تقرير أمر التشغيل بالعربية",
+    "role": "admin",
+    "note": "",
+    "url": "/ar/report/html/equipment_operations_management.work_order_summary/66",
+    "time": "2026-12-26 00:47:03"
+  },
+  {
+    "file": "screenshots/55-revenue-drilldown.png",
+    "title": "الانتقال من الإيرادات إلى السطور المحاسبية الأصلية",
+    "role": "finance",
+    "note": "",
+    "url": "/odoo/action-594/24/account.move.line",
+    "time": "2026-12-26 00:47:57"
+  },
+  {
+    "file": "screenshots/56-cost-drilldown.png",
+    "title": "الانتقال من المؤشر إلى تخصيص التكلفة المعتمد",
+    "role": "finance",
+    "note": "",
+    "url": "/odoo/action-594/24/equipment.operation.cost",
+    "time": "2026-12-26 00:47:59"
+  },
+  {
+    "file": "screenshots/57-auditor-cost-review.png",
+    "title": "مراجعة التكلفة من حساب المراجع الداخلي للقراءة",
+    "role": "auditor",
+    "note": "",
+    "url": "/odoo/action-592/12",
+    "time": "2026-12-26 00:48:02"
+  }
+]

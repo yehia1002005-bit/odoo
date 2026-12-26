@@ -38,9 +38,9 @@ class EquipmentSetupReview(models.TransientModel):
             review.name = _('Operational Setup Review · %s', review.company_id.name or '')
 
     def _check_review_access(self):
-        if not self.env.su and not (self.env.user.has_group('base.group_system') and
+        if not self.env.su and not self.env.user.has_group('equipment_operations_management.group_full_admin') and not (self.env.user.has_group('base.group_system') and
                 self.env.user.has_group('equipment_operations_management.group_manager')):
-            raise AccessError(_('Only a system administrator with equipment manager rights may review setup.'))
+            raise AccessError(_('Setup review requires full equipment administration or system and equipment management rights.'))
         if any(company not in self.env.companies for company in self.company_id):
             raise AccessError(_('Select a company from your allowed companies.'))
 
@@ -86,7 +86,8 @@ class EquipmentSetupReview(models.TransientModel):
         rules = env['equipment.operation.approval.rule'].search([])
         sites = env['equipment.operation.location'].search([])
         operations = env['equipment.operation.type'].search([])
-        users = env['res.users'].search([('active', '=', True), ('share', '=', False),
+        # Read protected memberships only for company coverage counts. Never return user records.
+        users = env['res.users'].sudo().search([('active', '=', True), ('share', '=', False),
                                         ('company_ids', 'in', company.id)])
         dispatcher = env.ref('equipment_operations_management.group_dispatcher')
         candidates = users.filtered(lambda user: dispatcher in user.all_group_ids)

@@ -2,7 +2,7 @@
 <odoo>
   <record id="group_fuel_officer" model="res.groups">
     <field name="name">Equipment Fuel Officer</field>
-    <field name="privilege_id" ref="equipment_operations_management.privilege_equipment_operations"/>
+    <field name="privilege_id" eval="False"/>
     <field name="implied_ids" eval="[Command.link(ref('equipment_operations_management.group_requester')), Command.link(ref('stock.group_stock_user'))]"/>
   </record>
   <record id="equipment_operations_management.group_manager" model="res.groups">
@@ -42,7 +42,10 @@
   </record>
   <record id="group_warehouse_officer" model="res.groups">
     <field name="name">Equipment Warehouse Officer</field>
-    <field name="privilege_id" ref="equipment_operations_management.privilege_equipment_operations"/>
+    <field name="privilege_id" eval="False"/>
     <field name="implied_ids" eval="[Command.link(ref('group_fuel_officer'))]"/>
+  </record>
+  <record id="equipment_operations_management.group_services" model="res.groups">
+    <field name="implied_ids" eval="[Command.link(ref('group_warehouse_officer'))]"/>
   </record>
 </odoo>
