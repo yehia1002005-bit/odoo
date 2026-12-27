@@ -1,11 +1,58 @@
-.o_web_client:has(.o_equipment_workspace, .o_equipment_dashboard) {
+.o_web_client:has(.o_equipment_workspace, .o_equipment_dashboard, .o_main_navbar .o_menu_brand[data-menu-xmlid="equipment_operations_management.menu_root"]) {
     .o_main_navbar {
+        // Pair the dark navigation surface with explicit foregrounds in both themes.
+        --NavBar-entry-color: #f8fafc;
+        --NavBar-entry-color--hover: #fff;
+        --NavBar-entry-color--active: #fff;
+        --NavBar-brand-color: #f8fafc;
         --NavBar-entry-backgroundColor: #112b40;
         --NavBar-entry-backgroundColor--hover: #1e4059;
         --NavBar-entry-backgroundColor--focus: #1e4059;
         --NavBar-entry-backgroundColor--active: #284f68;
         border-block-end: 1px solid #25455d;
         background: #112b40;
+        color: #f8fafc;
+    }
+
+    // Dropdowns are rendered in the body overlay, outside their triggering menu.
+    .dropdown-menu,
+    .o-autocomplete--dropdown-menu {
+        background-color: #fff;
+        color: #19394f;
+        border-color: #cbd5e1;
+
+        .dropdown-item,
+        .o-autocomplete--dropdown-item {
+            color: #19394f;
+
+            &:hover, &:focus-visible, &.focus, &.active, &[aria-selected="true"] {
+                background-color: #e8f0f6;
+                color: #102a43;
+            }
+
+            &:focus-visible {
+                outline: 2px solid #a65b00;
+                outline-offset: -2px;
+            }
+
+            &.disabled, &:disabled, &[aria-disabled="true"] {
+                color: #64748b;
+                background-color: transparent;
+            }
+        }
+
+        .dropdown-header { color: #526f85; }
+        .text-muted { color: #64748b !important; }
+        .o_select_menu_input { color: #19394f; background-color: #fff; }
+    }
+
+    .o_app_menu_sidebar {
+        background-color: #fff;
+        color: #19394f;
+
+        .o_sidebar_topbar { background-color: #112b40; color: #f8fafc; }
+        .o_burger_menu_content { background-color: #fff; color: #19394f; }
+        [data-menu-xmlid] { color: #19394f !important; }
     }
 }
 

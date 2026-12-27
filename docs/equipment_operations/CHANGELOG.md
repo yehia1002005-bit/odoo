@@ -1,3 +1,11 @@
+## 19.0.1.8.5 — equipment menu contrast, 2026-12-27
+
+- Paired dark equipment navigation with explicit light entry, brand, hover and active foregrounds using native Odoo navbar variables.
+- Applied white dropdown/autocomplete surfaces with dark text, visible focus/hover states and readable disabled/header text, including body overlays and the mobile sidebar.
+- Scoped changes to equipment workspaces and the active equipment app. Verified that native Inventory navigation retains its styling.
+- Checked nine Arabic menu sections, field choices and mobile navigation under light/dark browser preferences. All 384 measured text/background observations exceeded 4.5:1, with a minimum of 12.07:1. No JavaScript errors were observed.
+- This visual check ran on Odoo 19 Community. It does not certify the licensed Enterprise dark theme. Prior 1.8.4 functional/CI results remain historical evidence for that version.
+
 ## 19.0.1.8.4 — browser workflow corrections, 2026-12-26
 
 - Allowed the inspection form to update result/note fields on its original draft checklist lines through validated update commands. Retained evidence identity, critical-failure and submitted-record protections.

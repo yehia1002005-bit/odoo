@@ -1,0 +1,38 @@
+{
+  "version": "19.0.1.8.5",
+  "checks": 384,
+  "minimum_ratio": 12.07,
+  "minimum_required": 4.5,
+  "modes": [
+    "light",
+    "dark"
+  ],
+  "mobile_checked": true,
+  "unrelated_inventory_theme_unchanged": true,
+  "javascript_errors": [],
+  "scope": "Odoo 19 Community with light/dark browser preference and color_scheme cookie. Licensed Enterprise theme was unavailable.",
+  "screenshots": [
+    "dark-field-menu.png",
+    "dark-menu-01.png",
+    "dark-menu-02.png",
+    "dark-menu-03.png",
+    "dark-menu-04.png",
+    "dark-menu-05.png",
+    "dark-menu-06.png",
+    "dark-menu-07.png",
+    "dark-menu-08.png",
+    "dark-menu-09.png",
+    "dark-mobile-menu.png",
+    "light-field-menu.png",
+    "light-menu-01.png",
+    "light-menu-02.png",
+    "light-menu-03.png",
+    "light-menu-04.png",
+    "light-menu-05.png",
+    "light-menu-06.png",
+    "light-menu-07.png",
+    "light-menu-08.png",
+    "light-menu-09.png",
+    "light-mobile-menu.png"
+  ]
+}
